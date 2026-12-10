@@ -880,6 +880,18 @@ html .backpage.closer .blurb{margin:0;max-width:46ch;font:400 var(--t-body)/1.5 
 html .backpage.closer .blurb:empty{display:none}
 html .body > .cta-row{margin-top:clamp(20px,2.4cqi,36px)}
 html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
+/* DRAWERS ── Start a project + Prices attach to an edge instead of floating: PC slides in flush right, phone rises flush from the bottom. */
+:is(#sheet-contact,#sheet-prices){padding:0;place-items:stretch end;background:rgb(26 26 26/.28)}
+:is(#sheet-contact,#sheet-prices) .sheet{width:min(600px,48%);max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;border-left:var(--hair) solid var(--ink);background:var(--paper)!important;transform:translate3d(100%,0,0);opacity:1}
+:is(#sheet-contact,#sheet-prices).open .sheet{transform:translate3d(0,0,0)}
+:is(#sheet-contact,#sheet-prices) .sheet-head{border-bottom:0;background:transparent;color:var(--red)}
+:is(#sheet-contact,#sheet-prices) .sheet-head button{color:var(--ink)}
+@media (max-width:640px){
+  :is(#sheet-contact,#sheet-prices){place-items:end stretch}
+  :is(#sheet-contact,#sheet-prices) .sheet{position:relative;width:100%;height:auto;max-height:86%;padding-top:14px;border-left:0;border-top:var(--hair) solid var(--ink);transform:translate3d(0,100%,0)}
+  :is(#sheet-contact,#sheet-prices) .sheet::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--ink);opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){:is(#sheet-contact,#sheet-prices) .sheet{transform:none}}
 </style>
 </head>
 <body>
