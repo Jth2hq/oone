@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/oone/">
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="care of TANNER is a practice. Architecture, interiors, print and digital design by Josh Harrison, Brooklyn, NY — buildings, interiors, furniture, books and identity.">
+<meta name="theme-color" content="#E8E4DC">
+<title>care of TANNER — Issue 01</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
+<link rel="preload" href="fonts/lipstick.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/800/counter-long.webp 800w, img/1600/counter-long.webp 1600w" imagesizes="(min-aspect-ratio:3/4) 52vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="brand/care-of-tanner-light.webp">
+<link rel="icon" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/favicon.png">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   care of TANNER — Issue 01, Autumn/Winter 2026
+
+   You are looking at a screen. Everything lives inside it, set in from the
+   glass by ONE margin (--m). Anything that indents or offsets does so
+   inside that margin, never across it.
+
+   Every size inside the screen is a share of the screen (cqi), so a desk
+   reads with the same boldness as a phone: the same things take the same
+   proportion of the glass.
+
+   THE KEY.  ● charcoal brown: story, the person
+             ● cobalt: practice, the work
+             ● lilac:  world — a note, never more than a tenth of a screen
+             ● red:    the accent — a voice, a number, the night light.
+                       Red is never a room; it runs through all of them.
+
+   01 TOKENS  02 BASE  03 DEVICE  04 GLASS  05 REEL  06 STATEMENT
+   07 ON-SCREEN CONTROLS  08 ROOMS + BLOOM  09 PAGE  10 MOMENT
+   11 PRACTICE  12 CONTACT  13 WORLD  14 SHEETS  15 MOTION  16 NARROW
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 01 TOKENS ───────────────────────────────────────────────────────────── */
+@font-face{font-family:"lipstick";src:url(fonts/lipstick.woff2) format("woff2");font-display:swap}
+:root{
+  /* The loft: wall white, linen sheers, painted brick, stainless, a brass edge */
+  --bone:#E8E4DC; --paper:#F4F1EB; --linen:#EAE4D9; --ink:#1C1A18; --ink-2:#5E5A54; --rule:rgb(28 26 24/.16); --hair:.5px;
+  --brass:#B39260; --steel:#C9CAC6;
+  --osd:#F6F3EE;
+
+  --red:   #D8102F;                   /* the "care of" red — lifted from the logo */
+  --blue:  #3A55C9;                   /* cobalt, softened — the loft's blue light */
+  --char:  oklch(.36 .022 50);        /* ≈ #453B34 — walnut gone charcoal: worn, desaturated */
+  --lilac: #9479D2;                   /* soft lavender — the loft's purple light; takes white text */
+  --blue-ink:oklch(.45 .17 262);      /* blue as text on paper (AA) */
+  --lilac-ink:#6A45C4;
+
+  --story:var(--char); --practice:var(--blue); --world:var(--lilac);
+  --cherry:var(--red);
+
+  --sans:"early-sans-variable","early-sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"config-mono-vf",ui-monospace,"SF Mono",monospace;
+  --script:"lipstick",Georgia,serif;
+
+  /* the device (window-relative) */
+  --wall:clamp(10px,2.2vw,32px);
+  --reveal:clamp(5px,calc(.7vw - 1px),10px);
+  --gap:clamp(2px,.22vw,4px);
+  --radius:clamp(16px,1.9vw,28px);
+  --r-in:calc(var(--radius) - var(--reveal));
+
+  /* inside the screen (screen-relative — resolved where used) */
+  --m:clamp(16px,2.4cqi,36px);          /* THE margin */
+  --gutter:clamp(12px,1.6cqi,28px);
+  --block:clamp(36px,5cqi,80px);        /* space between sections */
+  --t-mono:clamp(11px,.78cqi,12.5px);
+  --t-body:clamp(16px,1.12cqi,18px);
+  --t-lede:clamp(19px,1.75cqi,27px);
+  --t-h2:clamp(24px,2.4cqi,38px);
+  --t-h3:clamp(18px,1.45cqi,23px);
+  --t-hero:clamp(44px,5.8cqi,92px);
+
+  --breath:cubic-bezier(.37,0,.63,1);
+  --arrive:cubic-bezier(.22,1,.36,1);
+  --ui:cubic-bezier(.4,0,.2,1);
+}
+
+/* 02 BASE ─────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+html{background:var(--bone);color:var(--ink);-webkit-text-size-adjust:100%;hanging-punctuation:first}
+body{margin:0;font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* night: the wall around the frame falls to the deepest night sky */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2.4s var(--breath);
+  background:radial-gradient(120% 85% at 50% 0%,#0E0D12 0%,#09090C 50%,#060607 100%)}
+html.night body::before{opacity:1}
+html.night .frame{background:
+    repeating-linear-gradient(90deg,rgb(255 255 255/.04) 0 1px,rgb(0 0 0/.05) 1px 2px,transparent 2px 4px),
+    linear-gradient(180deg,#77787a 0%,#5c5d61 47%,#6c6d71 53%,#4e4f53 100%);
+  box-shadow:0 1px 2px rgb(0 0 0/.5),0 3px 10px -4px rgb(0 0 0/.55)}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:4px;border-radius:2px}
+h1,h2,h3,.ln,.deck,.lede,.moment p{text-wrap:balance}
+p,li{text-wrap:pretty}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:var(--t-mono);line-height:1.4;letter-spacing:.04em}
+.dot{display:inline-block;width:.62em;height:.62em;min-width:7px;min-height:7px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+
+/* The logo is always the drawn mark, cropped to its ink so its edge IS the margin. */
+.logo{display:inline-block;aspect-ratio:975/449;height:2.1em;vertical-align:-.34em;
+  background:url(brand/care-of-tanner.webp) center/contain no-repeat}
+.logo.on-dark{background-image:url(brand/care-of-tanner-light.webp)}
+.home{display:block;line-height:0}
+
+/* 03 DEVICE ── plaster, steel reveal, shadow gap ───────────────────────── */
+.device{position:fixed;inset:0;
+  padding:max(var(--wall),env(safe-area-inset-top)) max(var(--wall),env(safe-area-inset-right))
+          max(var(--wall),env(safe-area-inset-bottom)) max(var(--wall),env(safe-area-inset-left))}
+.frame{height:100%;padding:var(--reveal);border-radius:var(--radius);
+  background:
+    repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 1px,rgb(0 0 0/.035) 1px 2px,transparent 2px 4px),
+    linear-gradient(180deg,#dcdcd8 0%,#bfc0bc 47%,#d2d3cf 53%,#acada9 100%);
+  box-shadow:0 1px 2px rgb(26 26 26/.12),0 3px 10px -4px rgb(26 26 26/.14)}
+.reel{position:relative;height:100%;overflow:hidden;overflow:clip;background:#1d1c1a;border-radius:var(--r-in);
+  isolation:isolate;box-shadow:0 0 0 var(--gap) #2a2926;container:screen/size}
+
+/* 04 GLASS ── painted once; only the grain moves ────────────────────────── */
+.glass{position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:inherit;overflow:hidden}
+.glass .scan{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,rgb(0 0 0/.16) 0 1px,transparent 1px 3px)}
+.glass .grain{position:absolute;inset:-24px;opacity:.38;mix-blend-mode:overlay;
+  background:url(brand/grain.png);animation:grain 3.2s steps(4) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)} 25%{transform:translate(-5px,3px)} 50%{transform:translate(4px,-4px)} 75%{transform:translate(-3px,-2px)}}
+.glass .tube{position:absolute;inset:0;
+  background:radial-gradient(110% 110% at 50% 50%,transparent 60%,rgb(0 0 0/.4) 100%),
+             transparent;
+  box-shadow:none}
+.glass .band{position:absolute;left:0;right:0;top:0;height:14%;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(180deg,transparent,rgb(255 255 255/.10) 40%,rgb(216 16 47/.10) 55%,transparent)}
+.glass .band{display:none}
+@keyframes band{0%{opacity:1;transform:translateY(-100%)}100%{opacity:0;transform:translateY(780%)}}
+html[data-room] .glass .scan{opacity:.14}
+html[data-room] .glass .grain{opacity:.2}
+html[data-room] .glass .tube{opacity:.4}
+
+/* 05 REEL ─────────────────────────────────────────────────────────────── */
+.post{position:absolute;inset:0;z-index:1;margin:0;opacity:0;pointer-events:none;transition:opacity .01s linear 1.6s}
+.post.on{opacity:1;z-index:2;pointer-events:auto;transition:opacity 1.6s cubic-bezier(.45,0,.55,1)}
+.post.first{transition-duration:2s;transition-delay:.2s}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post.panel{background:var(--pf,var(--bone));color:var(--pi,var(--ink))}
+.post:not(.panel){color:var(--osd)}
+to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* post type sits inside the margin, clear of the control rows */
+.pt{position:absolute;inset:calc(var(--m) + clamp(48px,4.6cqi,70px)) var(--m) calc(var(--m) + clamp(90px,7cqi,110px));display:flex;flex-direction:column;
+  opacity:0;transition:opacity 1.6s var(--breath) .4s}
+.reel.quiet .post.on .pt{opacity:1}
+.post:not(.panel) .pt{text-shadow:0 1px 18px rgb(0 0 0/.35)}
+.pt.tr{align-items:flex-end;text-align:right}
+.pt.ml{justify-content:center}
+.pt.bl{justify-content:flex-end}
+.pt.c{align-items:center;justify-content:center;text-align:center}
+.pt-stack{font:400 clamp(12px,1.05cqi,16px)/1.6 var(--mono);letter-spacing:.06em}
+.pt-display,.pt-title{font:800 clamp(32px,4.8cqi,80px)/.92 var(--sans);font-stretch:75%;letter-spacing:-.015em}
+.pt-title{font-weight:500;font-stretch:100%}
+.pt-script,.pt-hand,.statement .spoken,.sign{font-synthesis:none}
+.pt-script{font:400 clamp(40px,6cqi,100px)/1 var(--script);color:var(--red);transform:rotate(-5deg)}
+.pt-hand{font:400 clamp(36px,5.2cqi,88px)/1.05 var(--script);transform:rotate(-5deg)}
+.pt-list{width:min(24em,100%);font:400 clamp(18px,1.9cqi,30px)/1.25 var(--sans)}
+.pt-list span{display:block;padding:.26em 0 .16em;border-bottom:var(--hair) solid currentColor}
+.pt .open{margin-top:1.4em;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.04em;
+  border-bottom:var(--hair) solid currentColor;padding-bottom:3px;align-self:flex-start}
+.pt.c .open{align-self:center}
+
+/* 06 STATEMENT ── one breath ──────────────────────────────────────────── */
+.atmos{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.atmos > *{position:absolute;pointer-events:none}
+/* Day is the spa, night is the club: the photograph dims at night, the blooms do the rest. */
+.post img{transition:filter 2.4s var(--breath)}
+html:not(.night) .post img{filter:none}
+html.night .post img{filter:brightness(.46) saturate(1.2) contrast(1.1)}
+/* BLOOMS — color at each door, breathing. Soft light by day, lit by night. */
+.lamp{inset:-20%;mix-blend-mode:color;opacity:.11;animation:breathe 11s var(--breath) infinite alternate}
+.lamp.b-story{background:radial-gradient(70% 85% at 0% 100%,rgb(255 186 110/.85),color-mix(in oklch,rgb(255 186 110/.85) 55%,transparent) 30%,color-mix(in oklch,rgb(255 186 110/.85) 22%,transparent) 58%,color-mix(in oklch,rgb(255 186 110/.85) 6%,transparent) 82%,transparent 100%)}   /* the lamp, through linen */
+.lamp.b-day{background:radial-gradient(80% 70% at 85% 0%,rgb(255 252 244/.8),color-mix(in oklch,rgb(255 252 244/.8) 55%,transparent) 30%,color-mix(in oklch,rgb(255 252 244/.8) 22%,transparent) 58%,color-mix(in oklch,rgb(255 252 244/.8) 6%,transparent) 82%,transparent 100%);animation-delay:-5.2s} /* the window */
+html.night .lamp.b-story{background:radial-gradient(80% 95% at 0% 100%,color-mix(in oklch,var(--red) 85%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 6%,transparent) 82%,transparent 100%)}
+html.night .lamp.b-day{background:radial-gradient(95% 80% at 50% 0%,color-mix(in oklch,var(--red) 40%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 6%,transparent) 82%,transparent 100%)} /* the red gel */
+.lamp.b-practice{background:radial-gradient(75% 85% at 100% 100%,color-mix(in oklch,var(--blue) 80%,transparent),color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 6%,transparent) 82%,transparent 100%);animation-delay:-3.7s}
+.lamp.b-world{background:radial-gradient(65% 65% at 50% 100%,color-mix(in oklch,var(--lilac) 80%,transparent),color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 6%,transparent) 82%,transparent 100%);animation-delay:-7.3s}
+html.night .lamp{mix-blend-mode:color;opacity:.13}
+.statement{position:absolute;inset:0;z-index:3;margin:0;display:grid;place-content:center;padding:0 var(--m);
+  text-align:center;color:var(--osd);pointer-events:none;
+  background:radial-gradient(95% 85% at 50% 50%,rgb(20 18 16/.42),transparent 75%);
+  transition:opacity 2.2s var(--breath)}
+.statement .ln{display:block;font:500 clamp(21px,2.9cqi,46px)/1.16 var(--sans);letter-spacing:-.015em;
+  opacity:0;transform:translateY(.25em);text-shadow:0 1px 22px rgb(0 0 0/.32);
+  animation:line 1.2s var(--arrive) forwards}
+.statement .ln:nth-child(1){animation-delay:1.6s}
+.statement .ln:nth-child(2){animation-delay:2.1s}
+.statement .ln:nth-child(3){animation-delay:2.6s}
+.statement .spoken{margin-top:.5em;font:400 clamp(32px,4.4cqi,72px)/1 var(--script);letter-spacing:0;
+  color:var(--red);text-shadow:0 1px 16px rgb(0 0 0/.25);animation-delay:3.4s}
+/* the logo takes only TANNER's cap height in the line box, so the three lines sit at equal spacing;
+   the red "care of" and its slash pierce above and below without pushing anything */
+.statement .logo{display:inline-block;height:2.05em;vertical-align:baseline;margin:-1.032em .12em -.301em 0}
+@keyframes line{to{opacity:1;transform:none}}
+.reel.quiet .statement{opacity:0}
+
+/* 07 ON-SCREEN CONTROLS ── every control sits exactly on the margin ─────── */
+.hud{position:absolute;inset:var(--m);z-index:4;pointer-events:none;color:var(--osd);
+  opacity:0;animation:exhale 1s var(--arrive) 4.5s forwards}
+.hud > *{position:absolute;pointer-events:auto}
+@keyframes exhale{to{opacity:1}}
+.chip{display:flex;align-items:center;gap:.7em;height:clamp(34px,2.7cqi,42px);padding:0 1.1em;border-radius:999px;
+  background:rgb(18 17 15/.42);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);
+  font:400 clamp(11px,.82cqi,13px)/1 var(--mono);letter-spacing:.04em;color:var(--osd);white-space:nowrap;
+  text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4);transition:background .2s var(--ui)}
+.chip:hover{background:rgb(18 17 15/.62)}
+.reel.light .hud{color:var(--ink)}
+.reel.light .chip{background:rgb(255 255 255/.6);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);text-shadow:none}
+.reel.light .chip:hover{background:#fff}
+.reel.light .hud .home .logo{background-image:url(brand/care-of-tanner.webp);filter:none}
+button.chip{text-transform:uppercase;letter-spacing:.09em}
+.door:hover,.door:focus-visible{background:rgb(18 17 15/.72)}
+.hud .home{top:0;left:0}
+.hud .home .logo{height:clamp(28px,3cqi,46px);vertical-align:0;filter:drop-shadow(0 1px 6px rgb(0 0 0/.4))}
+.hud .controls{top:0;right:0;display:flex;gap:8px}
+.hud .caption{left:0;bottom:calc(clamp(34px,2.7cqi,42px) + 8px);max-width:100%;margin:0}
+.caption .idx{flex:none}
+.caption .cap{overflow:hidden;text-overflow:ellipsis;opacity:.8}
+.door .dot{transition:transform .2s var(--ui)}
+.door:hover .dot,.door:focus-visible .dot{transform:scale(1.6)}
+.door-story{left:0;bottom:0;--c:var(--story)}
+.door-practice{bottom:0;left:50%;translate:-50% 0;--c:var(--practice)}
+.door-world{right:0;bottom:0;--c:var(--world)}
+html[data-room] .post,html[data-room] .statement,html[data-room] .hud{visibility:hidden}
+html.shutting .post,html.shutting .statement,html.shutting .hud{visibility:visible}
+/* rooms keep the landing's pills, in the same places, so the way around never changes */
+.roomnav{position:absolute;inset:auto var(--m) var(--m);z-index:9;pointer-events:none;display:none;height:0}
+html[data-room] .roomnav{display:block}
+.roomnav > *{position:absolute;bottom:0;pointer-events:auto}
+.roomnav .chip{background:rgb(28 26 24/.8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),0 6px 20px -8px rgb(0 0 0/.35);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.roomnav .chip:hover{background:rgb(28 26 24/.92)}
+.room-scroll{scroll-padding-bottom:120px}
+.backpage{padding-bottom:calc(var(--block) + 72px)!important}
+
+/* 08 ROOMS + BLOOM ── the bloom is the fill ───────────────────────────── */
+.room{--m:clamp(16px,6.5cqi,128px);position:absolute;inset:0;z-index:6;display:none;overflow:hidden;overflow:clip;container-type:size;background:var(--weave),var(--paper)}
+:root{--weave:repeating-linear-gradient(90deg,rgb(28 26 24/.022) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(0deg,rgb(255 255 255/.35) 0 1px,transparent 1px 4px)}
+html[data-room=story] #story,html[data-room=practice] #practice,html[data-room=world] #world{display:block}
+.room::before,.room::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+.room::before{background:var(--bloom-a);animation:breathe 11s var(--breath) infinite alternate}
+.room::after{background:var(--bloom-b);animation:breathe 11s var(--breath) -5.5s infinite alternate}
+@keyframes breathe{from{transform:none}to{transform:scale(1.06) translate(1.5%,-1%)}}   /* the discoloration drifts; its strength stays put */
+@keyframes drift{from{transform:translate(-2%,1%)}to{transform:translate(2%,-1%)}}
+#story{--c:var(--char);--c-ink:var(--char);--on-c:var(--paper);
+  --bloom-a:radial-gradient(80% 100% at 4% 40%,color-mix(in oklch,var(--char) 22%,transparent),color-mix(in oklch,color-mix(in oklch,var(--char) 22%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--char) 22%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--char) 22%,transparent) 6%,transparent) 82%,transparent 100%);
+  --bloom-b:radial-gradient(70% 70% at 96% 96%,color-mix(in oklch,var(--red) 12%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 6%,transparent) 82%,transparent 100%)}
+#practice{--c:var(--blue);--c-ink:var(--blue-ink);--on-c:var(--paper);
+  --bloom-a:radial-gradient(80% 100% at 96% 40%,color-mix(in oklch,var(--blue) 42%,transparent),color-mix(in oklch,color-mix(in oklch,var(--blue) 42%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--blue) 42%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--blue) 42%,transparent) 6%,transparent) 82%,transparent 100%);
+  --bloom-b:radial-gradient(70% 70% at 50% 100%,color-mix(in oklch,var(--red) 12%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 12%,transparent) 6%,transparent) 82%,transparent 100%)}
+#world{--c:var(--lilac);--c-ink:var(--lilac-ink);--on-c:var(--paper);
+  --bloom-a:radial-gradient(105% 80% at 50% 100%,color-mix(in oklch,var(--lilac) 40%,transparent),color-mix(in oklch,color-mix(in oklch,var(--lilac) 40%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 40%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 40%,transparent) 6%,transparent) 82%,transparent 100%);
+  --bloom-b:radial-gradient(70% 70% at 4% 20%,color-mix(in oklch,var(--char) 10%,transparent),color-mix(in oklch,color-mix(in oklch,var(--char) 10%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--char) 10%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--char) 10%,transparent) 6%,transparent) 82%,transparent 100%)}
+.room ::selection{background:color-mix(in oklch,var(--red) 20%,transparent)}
+.room :focus-visible{outline-color:var(--red)}
+.room-scroll{position:relative;z-index:1;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:none;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:color-mix(in oklch,var(--c) 55%,transparent) transparent}
+
+.runhead{position:sticky;top:0;z-index:5;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:var(--gutter);padding:calc(var(--m) * .5) var(--m);
+  background:var(--weave),var(--paper);border-bottom:0}
+/* the sprinkler line: red runs overhead as structure, with its collars */
+.runhead::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(var(--m) - 1px),rgb(0 0 0/.28) calc(var(--m) - 1px) calc(var(--m) + 7px),transparent 0),
+    linear-gradient(270deg,transparent calc(var(--m) - 1px),rgb(0 0 0/.28) calc(var(--m) - 1px) calc(var(--m) + 7px),transparent 0),
+    linear-gradient(180deg,color-mix(in oklch,var(--red) 70%,white),var(--red) 45%,color-mix(in oklch,var(--red) 75%,black))}
+.runhead .home .logo{height:clamp(26px,2.4cqi,38px)}
+.runhead .folio{display:flex;align-items:center;gap:.7em;color:var(--ink-2)}
+.runhead .close:hover{color:var(--red)}
+.runhead .close{justify-self:end;display:flex;align-items:center;min-height:44px;text-decoration:none}
+
+.opener,.page,.backpage,.moment{position:relative;z-index:0}
+.opener{min-height:46cqh;display:grid;align-content:end;gap:clamp(12px,1.6cqi,28px);padding:var(--block) var(--m)}
+.opener .part{display:flex;align-items:center;gap:.7em;color:var(--c-ink)}
+.opener h1{margin:0;font-weight:800;font-stretch:75%;font-size:var(--t-hero);line-height:.9;font-family:var(--sans);letter-spacing:-.02em}
+.opener .deck{margin:0;max-width:30ch;font:400 var(--t-lede)/1.3 var(--sans);color:var(--ink-2);letter-spacing:-.012em}
+.opener .cta{justify-self:start;margin-top:clamp(12px,1.8cqi,28px)}
+
+/* buttons — one red call to act, one quiet outline */
+.btn{display:inline-flex;align-items:center;gap:.7em;height:clamp(44px,3.2cqi,52px);padding:0 1.6em;border-radius:999px;
+  font:400 clamp(14px,1cqi,16px)/1 var(--sans);text-decoration:none;cursor:pointer;
+  transition:transform .2s var(--ui),background .2s var(--ui)}
+.btn-act{color:var(--ink);background:color-mix(in oklch,var(--c,var(--blue)) 10%,rgb(255 255 255/.55));
+  box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 3px 0 -1.5px rgb(255 255 255/.7)}
+.btn-act span{color:var(--c-ink,var(--ink))}
+.btn-act:hover{background:color-mix(in oklch,var(--c,var(--blue)) 22%,rgb(255 255 255/.6))}
+.btn-act:active{transform:translateY(1px)}
+.btn-line{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-line:hover{background:rgb(26 26 26/.06)}
+
+/* 09 PAGE ── everything inside the one margin ──────────────────────────── */
+.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--m)}
+.sec{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:clamp(16px,2cqi,32px);
+  padding:var(--block) 0;border-top:var(--hair) solid var(--ink)}
+.sidehead{grid-column:1/4;color:var(--ink-2);line-height:1.5}
+.sidehead .n{display:block;margin-top:.3em}
+.sidehead b{display:block;font-weight:400;color:var(--ink)}
+.sidehead .n{color:var(--red)}
+.body{grid-column:4/-1;min-width:0;font-size:var(--t-body);line-height:1.5}
+.body > *{max-width:40em}
+.body h2{margin:0 0 .7em;font:800 var(--t-h2)/1 var(--sans);font-stretch:75%;letter-spacing:-.01em;max-width:none}
+.body h3{margin:1.8em 0 .6em;font:500 var(--t-h3)/1.2 var(--sans);letter-spacing:-.01em}
+.body p{margin:0 0 1em}
+.body .lede{font:400 var(--t-lede)/1.35 var(--sans);letter-spacing:-.012em;margin-bottom:.8em;max-width:none}
+.body .logo{height:2em;vertical-align:-.34em}
+.body p:has(.logo){padding-top:.5em}
+.notes{list-style:none;padding:1em 0 0;margin:1.6em 0 0;border-top:var(--hair) solid var(--ink);color:var(--ink-2)}
+.notes li{margin-bottom:.4em}
+.cv{list-style:none;margin:0;padding:0;border-top:var(--hair) solid var(--ink)}
+.cv li{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:var(--gutter);align-items:baseline;
+  padding:.9em 0;border-bottom:var(--hair) solid var(--ink)}
+.cv .num{color:var(--red)}
+.cv .what{font-weight:500}
+.cv .what small{display:block;font-weight:400;color:var(--ink-2);font-size:.8em;margin-top:.35em}
+/* the essay — numbers hang in the margin of the list; each line stays one sentence */
+.essay #man-title + p::first-letter{float:left;font:800 3.4em/.82 var(--sans);font-stretch:75%;color:var(--red);padding:.06em .1em 0 0}
+.imperatives{counter-reset:i;list-style:none;margin:1.4em 0;padding:0;border-top:var(--hair) solid var(--ink)}
+.imperatives li{counter-increment:i;position:relative;padding:.9em 0 .9em 3.2em;border-bottom:var(--hair) solid var(--ink)}
+.imperatives li::before{content:counter(i,decimal-leading-zero);position:absolute;left:0;top:1.15em;
+  font:400 var(--t-mono)/1 var(--mono);color:var(--red)}
+.imperatives b{font-weight:600}
+.sign{margin-top:1.6em!important;font:400 clamp(28px,2.4cqi,40px)/1 var(--script);color:var(--red)}
+.sign small{display:block;margin-top:.7em;font:400 var(--t-mono)/1.4 var(--mono);color:var(--ink-2)}
+.refs{color:var(--ink-2);font-size:var(--t-mono)}
+
+.backpage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--block);
+  padding:var(--block) var(--m) var(--m);border-top:var(--hair) solid var(--ink)}
+.backpage .next{grid-column:1/8;text-decoration:none;display:block}
+.backpage .next span{display:block;color:var(--ink-2);margin-bottom:.6em}
+.backpage .next b{font:500 var(--t-h2)/1.1 var(--sans);letter-spacing:-.015em}
+.backpage .next:hover b{color:var(--red)}
+.colophon{grid-column:1/-1;align-self:end;color:var(--ink-2)}
+.colophon p{margin:0 0 .3em}
+.key{display:flex;flex-wrap:wrap;gap:.4em 1.2em;margin:0 0 1em;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:.5em}
+
+/* 10 MOMENT ── one spoken line per room, edge to edge, on its room's ink ─ */
+.moment{background:var(--c);color:var(--on-c);padding:calc(var(--block) * .9) var(--m);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.moment p{grid-column:4/-1;margin:0;max-width:18ch;font:800 clamp(30px,4.2cqi,68px)/1 var(--sans);font-stretch:75%;letter-spacing:-.01em}
+.moment .who{grid-column:4/-1;display:flex;align-items:center;gap:.7em;margin-top:1.2em;opacity:.85}
+
+.portrait{margin:0 0 clamp(20px,2.4cqi,36px);max-width:min(100%,640px)}
+.portrait img{display:block;width:100%;height:auto;border-radius:6px}
+
+.intro{margin:0 0 1.6em;max-width:46ch;font-size:var(--t-lede);line-height:1.35;color:var(--ink)}
+.scen h3{font-weight:600}
+.scen .tags{display:block;margin-top:.8em;color:var(--c-ink);font-size:var(--t-mono);letter-spacing:.04em}
+
+.essay-deck{margin:0 0 1.4em;max-width:44ch;color:var(--ink-2);font-size:var(--t-lede);line-height:1.35}
+
+.form legend small{margin-left:.6em;color:var(--c-ink);font-size:1em}
+.picks.multi span::before{content:"+";display:inline-block;width:1em;margin-right:.35em;text-align:center;color:var(--ink-2)}
+.picks.multi input:checked + span::before{content:"✓";color:var(--c-ink)}
+
+.form .dim{margin:.6em 0 .7em;color:var(--ink-2);font-size:var(--t-mono);line-height:1.4}
+.form .dim:first-of-type{margin-top:0}
+.form .dim b{display:inline-block;min-width:2.4em;font-weight:400;color:var(--red)}
+.form fieldset .picks + .dim{margin-top:1.8em}
+.form fieldset .picks.multi + .picks.multi{margin-top:1.8em}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.picks .pp{margin-left:.6em;font:normal 400 .82em/1 var(--mono);letter-spacing:.02em;color:var(--c-ink,var(--blue-ink))}
+.tally{display:grid;gap:4px;padding:16px 18px;border-radius:14px;background:color-mix(in oklch,var(--blue) 9%,var(--paper));box-shadow:inset 0 0 0 1px var(--rule)}
+.tally p{margin:0}.tally .sum{font:700 clamp(26px,2.6cqi,36px)/1 var(--sans);letter-spacing:-.01em}
+.tally .note{color:var(--ink-2)}
+.vows{list-style:none;margin:0 0 clamp(28px,3.4cqi,44px);padding:0;border-top:var(--hair) solid var(--ink);max-width:62ch}
+.vows li{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline;padding:.85em 0;border-bottom:var(--hair) solid var(--ink)}
+.vows .num{color:var(--acc-ink,var(--red))}
+.vows b{font-weight:700}
+.m-group{margin-top:clamp(18px,2.4cqi,32px)}
+.m-group h3{margin:0 0 .4em;color:var(--red);font-weight:400}
+.m-svc{padding:14px 0;border-top:var(--hair) solid var(--ink)}
+.m-svc h4{margin:0 0 .5em;font:600 var(--t-body)/1.3 var(--sans)}
+.m-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:.35em 0}
+.m-name small{display:block;margin-top:.3em;color:var(--ink-2)}
+.m-price{font:500 var(--t-body)/1 var(--mono);white-space:nowrap}
+.m-price.talk{color:var(--c-ink,var(--blue-ink))}
+.m-hand{margin:.5em 0 0;color:var(--ink-2);font-size:.86em}
+
+/* 11 PRACTICE ── what, how, work ──────────────────────────────────────── */
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gutter);max-width:none!important}
+.svc li{padding:1em 0 1.4em;border-top:var(--hair) solid var(--ink)}
+.svc .num{display:block;color:var(--red);margin-bottom:.6em}
+.svc h3{margin:0 0 .6em;font:500 var(--t-h3)/1.2 var(--sans)}
+.svc p{margin:0;color:var(--ink-2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);max-width:none!important}
+.steps li{padding-top:1em;border-top:var(--hair) solid var(--ink)}
+.steps .num{display:block;font:400 var(--t-mono)/1 var(--mono);color:var(--red)}
+.steps b{display:block;margin:.9em 0 .5em;font-weight:500}
+.steps p{margin:0;color:var(--ink-2)}
+.pfilters{display:grid;gap:12px;margin:0 0 clamp(18px,2cqi,28px)}
+.pfilters .filters{width:max-content;max-width:100%}
+.room .pfilters .needs-f{width:auto}
+.room .pfilters .pcap{margin:0;font:400 var(--t-mono)/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.room .pfilters .needs-f button{height:auto;min-height:32px;padding:.4em 0;text-align:left;white-space:normal;line-height:1.3}
+.needs-f{display:flex;flex-wrap:wrap;gap:.5em}
+.needs-f button{border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.needs-f button span{display:inline-flex;align-items:center;min-height:2.4em;padding:.45em 1em;line-height:1.25;border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--rule);background:rgb(255 255 255/.45);font-size:var(--t-small,14px)}
+.needs-f button[aria-pressed=true] span{box-shadow:inset 0 0 0 1.5px var(--ink);background:color-mix(in oklch,var(--blue) 16%,#fff)}
+.pempty{color:var(--ink-2);margin:1em 0 0}
+.contents{list-style:none;margin:0;padding:0;border-top:var(--hair) solid var(--ink);max-width:none!important}
+/* the wall — one ink: every piece pulled through ink on paper; real color on hover and inside the project */
+.contents.wall{position:relative;border-top:0;columns:3 15em;column-gap:clamp(18px,2.4cqi,40px);padding:clamp(14px,1.6cqi,24px) 0 0}
+.contents.wall li{border:0;break-inside:avoid;margin:0 0 clamp(28px,3.4cqi,52px)}
+.contents.wall li:nth-child(3n+2){padding-top:clamp(0px,4cqi,64px)}
+.contents.wall button{display:block;width:100%;padding:0;text-align:left;grid-template-columns:none}
+.contents.wall .num{display:block;font:800 clamp(26px,2.6cqi,40px)/1 var(--sans);font-stretch:75%;color:var(--red);margin-bottom:.25em}
+.contents.wall .pin{display:block;background:var(--linen)}
+.contents.wall .pin img{display:block;width:100%;height:auto;filter:url(#one-ink);transition:filter .4s var(--ui)}
+.contents.wall .blank{display:grid;place-items:center;aspect-ratio:4/5;background:var(--blue);color:var(--paper);font:800 clamp(24px,2.4cqi,36px)/1 var(--sans);font-stretch:75%;text-align:center;padding:1em}
+.contents.wall .lab{display:flex;align-items:baseline;gap:1em;margin-top:.7em;padding-top:.55em;border-top:var(--hair) solid var(--blue-ink);color:var(--blue-ink)}
+.contents.wall .t{font:400 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:inherit;transform:none!important}
+.contents.wall .yr{margin-left:auto;color:inherit}
+.contents.wall button:hover .pin img,.contents.wall button:focus-visible .pin img{filter:none}
+.contents.wall button:hover .t{color:var(--red)}
+html.night .contents.wall .pin img{filter:url(#one-ink) brightness(.82)}
+html.night .contents.wall .lab{color:var(--lilac);border-color:var(--lilac)}
+.contents li{border-bottom:var(--hair) solid var(--ink)}
+.contents button{width:100%;display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:var(--gutter);
+  align-items:baseline;text-align:left;padding:1em 0}
+.contents .num,.contents .yr{color:var(--ink-2)}
+.contents .num{color:var(--red)}
+.contents .t{font:500 clamp(19px,1.7cqi,27px)/1.15 var(--sans);letter-spacing:-.01em;transition:transform .22s var(--ui),color .22s var(--ui)}
+.contents .t small{display:block;margin-top:.45em;font:400 var(--t-body)/1.3 var(--sans);color:var(--ink-2);letter-spacing:0}
+.contents button:hover .t{transform:translateX(.3em);color:var(--red)}
+
+/* 12 CONTACT ── the ask ───────────────────────────────────────────────── */
+.contact{grid-template-columns:subgrid}
+.form{display:grid;gap:1.6em;max-width:none!important}
+.field{display:grid;gap:.7em}
+.field > span,.form legend{font:400 var(--t-mono)/1.4 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.form input,.form textarea,.form select{width:100%;padding:.75em .9em;border:0;border-radius:10px;
+  background:rgb(255 255 255/.66);box-shadow:inset 0 0 0 1px var(--rule);font-size:var(--t-body);
+  transition:box-shadow .2s var(--ui),background .2s var(--ui)}
+.form textarea{min-height:8em;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em}
+.form fieldset{border:0;margin:0;padding:0;display:grid;gap:0}
+.form legend{display:block;padding:0;margin:0 0 .9em}
+.picks{display:flex;flex-wrap:wrap;gap:.6em}
+.picks label{position:relative;display:inline-flex}
+.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.picks span{display:inline-flex;align-items:center;min-height:2.4em;padding:.45em 1em;line-height:1.25;border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--rule);background:rgb(255 255 255/.5);font-size:.92em;transition:background .2s,color .2s,box-shadow .2s}
+.picks input:checked + span{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);background:color-mix(in oklch,var(--c,var(--blue)) 16%,#fff)}
+.picks input:focus-visible + span{outline:1.5px solid var(--red);outline-offset:3px}
+.form .send{display:flex;align-items:center;gap:1.2em;flex-wrap:wrap;margin-top:clamp(12px,1.6cqi,24px)}
+.form .status{color:var(--ink-2)}
+.form .status.ok{color:var(--blue-ink)}
+.form .status.err{color:var(--red)}
+.direct{color:var(--ink-2)}
+.direct a{color:var(--ink);text-decoration-color:var(--c);text-underline-offset:.2em}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;opacity:0;pointer-events:none;clip-path:inset(50%)}   /* spam trap */
+
+/* 13 WORLD ── the log: tiles, filters, and room for other people ───────── */
+.toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1em;
+  padding:var(--block) 0 clamp(16px,2cqi,28px);border-top:var(--hair) solid var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:0;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.filters button{display:inline-flex;align-items:center;gap:.5em;height:clamp(36px,3.2cqi,46px);padding:0 1.2em;border-radius:0;
+  background:color-mix(in oklch,var(--k,#fff) 20%,var(--paper));font:400 var(--t-mono)/1 var(--mono);letter-spacing:.04em}
+.filters button + button{box-shadow:inset 1px 0 0 var(--rule)}
+.filters button[aria-pressed=true]{background:color-mix(in oklch,var(--k,#fff) 48%,var(--paper));box-shadow:inset 0 -2px 0 var(--ink)}
+.filters sup{font-size:.75em;opacity:.7}
+.tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,16cqi,250px),1fr));
+  grid-auto-rows:minmax(clamp(150px,13cqi,220px),auto);grid-auto-flow:dense;gap:clamp(8px,1cqi,16px);padding-bottom:var(--block)}
+.tile{position:relative;overflow:hidden;border-radius:clamp(10px,1cqi,16px);padding:clamp(12px,1.3cqi,20px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:.6em;text-align:left;text-decoration:none;
+  background:rgb(255 255 255/.6);box-shadow:inset 0 0 0 1px var(--rule);transition:transform .25s var(--ui)}
+.tile:hover{transform:translateY(-3px)}
+.tile .meta{display:flex;align-items:center;gap:.5em;font:400 var(--t-mono)/1.45 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.tile .tb{display:block}
+.tile .t{display:block;margin:0 0 .5em;font:500 clamp(16px,1.3cqi,21px)/1.2 var(--sans);letter-spacing:-.01em}
+.tile .p{display:block;margin:0;font-size:clamp(14px,1.15cqi,18px);line-height:1.4;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile.idea{--k:var(--lilac);background:color-mix(in oklch,var(--lilac) 26%,var(--paper));box-shadow:none}
+.tile.sensation{--k:var(--blue);background:color-mix(in oklch,var(--blue) 11%,var(--paper));box-shadow:none}
+.tile.artifact{--k:var(--char);background:color-mix(in oklch,var(--char) 9%,var(--paper));box-shadow:none}
+.tile.link{--k:var(--red);background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.tile.link:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.tile.link .t .lw::after{content:""}
+.tile.link.soon{cursor:default}
+.tile .dot{--c:var(--k)}
+.tile.photo{grid-row:span 2;padding:0;color:var(--osd);background:#1d1c1a;box-shadow:none}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.photo .cap{position:relative;margin-top:auto;padding:clamp(12px,1.3cqi,20px);
+  background:linear-gradient(transparent,rgb(0 0 0/.6))}
+.tile.photo .meta{color:rgb(255 255 255/.8)}
+.tile.photo .t{color:var(--osd)}
+.tile.wide{grid-column:span 2}
+.tile[hidden]{display:none}
+.add{margin-left:0}
+
+/* 14 SHEETS ── overlays, held inside the glass ─────────────────────────── */
+.sheet-wrap{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:var(--m);
+  background:rgb(26 26 26/.32);opacity:0;visibility:hidden;transition:opacity .32s var(--ui),visibility 0s linear .32s}
+.sheet-wrap.open{opacity:1;visibility:visible;transition:opacity .32s var(--ui)}
+.sheet{width:min(900px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;
+  background:var(--weave),color-mix(in oklch,var(--linen) 55%,var(--paper));border-radius:calc(var(--r-in) * .6);box-shadow:0 24px 60px rgb(0 0 0/.25);
+  transform:translateY(12px);transition:transform .32s var(--arrive);font-size:var(--t-body)}
+.sheet-wrap.open .sheet{transform:none}
+.sheet-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(var(--m) * .4) var(--m);background:var(--paper);border-bottom:var(--hair) solid var(--ink);color:var(--ink-2)}
+.sheet-head button{min-height:44px;color:var(--ink)}
+.sheet-body{padding:var(--m) var(--m) calc(var(--m) * 1.6)}
+.sheet-body h2{margin:0 0 .5em;font:800 var(--t-h2)/1 var(--sans);font-stretch:75%;letter-spacing:-.01em;outline:none}
+.sheet-body .lede{font:400 var(--t-lede)/1.35 var(--sans)}
+.sheet-body .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2em;
+  padding:1em 0;margin:1.2em 0;border-top:var(--hair) solid var(--ink);border-bottom:var(--hair) solid var(--ink)}
+.sheet-body .meta span{display:block;color:var(--ink-2);margin-bottom:.35em}
+.sheet-body p{max-width:62ch}
+@font-face{font-family:"Type Study 01";src:url(fonts/TypeStudy01-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Type Study 02";src:url(fonts/TypeStudy02-Regular.woff2) format("woff2");font-display:swap}
+.spec{padding:clamp(20px,3cqi,40px) 0;border-top:var(--hair) solid var(--ink);color:var(--cherry,#c8102e)}
+.spec p{max-width:none;margin:0 0 .35em;line-height:1.05;text-wrap:balance}
+.spec .s-xl{font-size:clamp(48px,7cqi,104px)}.spec .s-l{font-size:clamp(32px,4.4cqi,64px)}.spec .s-m{font-size:clamp(22px,2.6cqi,36px)}
+.spec .s-abc{font-size:min(clamp(26px,3cqi,44px),4.2cqi);letter-spacing:.04em}
+.spec a{color:var(--ink)}
+.tester{margin:0 0 1.2em;border:var(--hair) solid var(--ink);background:#fff}
+.tbar{display:flex;align-items:center;gap:1em;padding:.7em 1em;border-bottom:var(--hair) solid var(--ink);color:var(--ink-2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.tbar input{flex:1;max-width:220px;accent-color:var(--red)}
+.tbar a{margin-left:auto}
+.tbar .tf{padding:.35em .8em;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink)}
+.tbar .tf[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none}
+.spec .tabc{line-height:1.25;color:var(--red)}
+.tarea{padding:.25em .35em;line-height:1.05;min-height:1.3em;outline:none;color:var(--red)}
+.tarea:focus{background:color-mix(in oklch,var(--red) 4%,#fff)}
+.proc{display:grid;gap:14px}
+.proc img{display:block;width:100%;height:auto;background:#eceae5}
+.pj-doc{margin-top:clamp(18px,2cqi,28px)}
+.pj-gal{display:grid;gap:clamp(14px,1.6cqi,24px);margin-top:clamp(24px,3cqi,44px)}
+.pj-gal figure{margin:0}
+.pj-gal img{display:block;width:100%;height:auto;border-radius:6px;background:#eceae5}
+.pj-gal figcaption{margin-top:.6em;color:var(--ink-2);font-size:.82em}
+
+/* 15 MOTION ── a room wipes across the glass from its door ──────────────── */
+/* rooms open and close by animating the room itself — no full-screen snapshots (iOS freezes on them) */
+/* closing: no snapshot — the room itself draws back toward its own door over the landing */
+/* one continuous move: the next page fades in over whatever was showing, which stays put beneath it */
+.room.leaving{display:block;z-index:5}
+.room.opening,.room.closing{z-index:7;will-change:opacity}
+.room.opening{animation:pagein .7s cubic-bezier(.45,0,.55,1) both}
+.room.closing{animation:pagein .6s cubic-bezier(.45,0,.55,1) reverse both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+@keyframes fade{from{opacity:0}}
+@supports (animation-timeline:view()){
+  .tile,.contents li,.cv li,.svc li,.steps li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+
+/* 16 NARROW SCREENS ── the same proportions, restacked ─────────────────── */
+@container screen (max-width:720px){
+  .chip{padding:0 .9em;gap:.55em}
+  .door [aria-hidden]{display:none}
+  .runhead{grid-template-columns:auto 1fr}
+  .runhead .folio{display:none}
+  .page,.backpage{display:block}
+  .sec{display:block}
+  .sidehead{margin-bottom:1.4em}
+  .colophon{margin-top:2em}
+  .svc,.row2{grid-template-columns:1fr}
+  .moment{display:block}
+  .steps{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,auto)}
+  .tile.wide{grid-column:span 2}
+  .sheet-body .meta{grid-template-columns:1fr 1fr}
+  .add{margin-left:0}
+}
+
+/* NIGHT inside the rooms: not an inverse — the same pages under a dimmed, warmed lamp.
+   Paper drops to lamp-lit linen, ink stays ink, color fields deepen and warm, nothing glows. */
+html.night .room,html.night .sheet-wrap{
+  --paper:oklch(.79 .014 50);--bone:oklch(.77 .014 50);--linen:oklch(.75 .016 48);
+  --ink:#1E1B17;--ink-2:#463F37;--rule:rgb(30 27 23/.2);
+  --blue:#5A72DD;--blue-ink:#8C9EEC;
+  --char:oklch(.30 .02 50);--lilac:#7A62BC;--lilac-ink:#C3B2EE;
+  --red:#B8122C;
+  --weave:repeating-linear-gradient(90deg,rgb(30 27 23/.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgb(255 236 220/.05) 0 1px,transparent 1px 4px);
+  color:var(--ink)}
+html.night .room::before,html.night .room::after{opacity:.35}                       /* blooms turned down */
+html.night .room img,html.night .sheet img{filter:brightness(.8) sepia(.06) saturate(.85)}  /* photos warmed and dimmed */
+html.night .tile{background:color-mix(in oklch,var(--paper) 82%,#fff3)}
+html.night .picks span,html.night .form input,html.night .form textarea,html.night .form select{background:color-mix(in oklch,var(--paper) 80%,#fff)}
+html.night .sheet{box-shadow:0 24px 60px rgb(0 0 0/.55)}
+
+/* 17 EDITORIAL PASS ── after studiomila.work: one ink, huge condensed capitals, small tracked mono labels, hairlines, air.
+   Same palette, same two families — only space, hierarchy and UI change. */
+.room{--block:clamp(64px,9cqi,150px);--rule:rgb(28 26 24/.22)}
+.room::before,.room::after{opacity:0}
+.room .mono,.room .sidehead,.room .folio,.room .part,.room .colophon,.room .tags,.room .who{text-transform:uppercase;letter-spacing:.09em;font-size:var(--t-mono)}
+.room .dot{background:var(--ink)}
+.room .runhead .close{font:400 var(--t-mono)/1 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.room .runhead::after{background:var(--ink);height:1px;bottom:0}
+/* opener: the room's name as a masthead, a hairline, the deck beneath */
+.room .opener{min-height:70cqh;align-content:end;gap:0;padding:var(--block) var(--m) calc(var(--block) * .55)}
+.room .opener .part{margin-bottom:clamp(12px,1.6cqi,24px);color:var(--ink)}
+.room .opener h1{font-size:clamp(50px,max(14.5cqi,min(64px,17.4cqi)),260px);font-weight:900;line-height:.8;text-transform:uppercase;letter-spacing:-.03em;
+  padding-bottom:clamp(14px,1.8cqi,30px);border-bottom:var(--hair) solid var(--ink)}
+.room .opener .deck{max-width:34ch;margin-top:clamp(18px,2.2cqi,34px);color:var(--ink);font-size:var(--t-lede)}
+/* sections: label, then a loud heading, then the content — stacked, full measure */
+.room .sec{border-top:var(--hair) solid var(--ink);row-gap:clamp(24px,3cqi,48px)}
+.room .sidehead{grid-column:1/-1;display:flex;flex-direction:column-reverse;gap:clamp(10px,1.2cqi,18px);color:var(--ink)}
+.room .sidehead .n{margin:0;color:var(--ink-2)}
+.room .sidehead b{font:900 clamp(40px,6.4cqi,112px)/.86 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
+.room .body{grid-column:1/-1}
+.room .body > *{max-width:52em}
+.room .body .lede{font-size:clamp(22px,2.4cqi,40px);line-height:1.2;max-width:28em}
+.room .body h2{font:900 clamp(32px,4.4cqi,72px)/.9 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.015em}
+.room .intro{font-size:var(--t-lede);max-width:40ch}
+/* scenarios: outlined cards */
+.room .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4cqi,22px)}
+.room .svc li{display:flex;flex-direction:column;gap:.8em;padding:clamp(20px,2.2cqi,32px);border:var(--hair) solid var(--ink);border-radius:clamp(14px,1.4cqi,22px);min-height:clamp(240px,22cqi,340px)}
+.room .svc .num{color:var(--ink-2);margin:0}
+.room .svc h3{margin:0;font:800 clamp(22px,2cqi,32px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+.room .svc p{color:var(--ink)}
+.room .scen .tags{margin-top:auto;color:var(--ink)}
+/* steps: big numerals */
+.room .steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.room .steps li{border-top:var(--hair) solid var(--ink)}
+.room .steps .num{font:900 clamp(44px,5cqi,84px)/1 var(--sans);font-stretch:75%;color:var(--ink);margin-top:.15em}
+.room .steps b{font:800 clamp(20px,1.7cqi,28px)/1 var(--sans);font-stretch:75%;text-transform:uppercase}
+.room .steps p{color:var(--ink)}
+/* the spoken line */
+.room .moment p{grid-column:1/-1;max-width:16ch;font-size:clamp(44px,7.5cqi,132px);line-height:.86;text-transform:uppercase;font-weight:900}
+.room .moment .who{grid-column:1/-1}
+/* lists */
+.room .cv{border-top:var(--hair) solid var(--ink)}
+.room .cv .num,.room .imperatives li::before{color:var(--ink-2)}
+.room .cv .what{font-weight:700}
+/* selected work: one project per row — name loud left, the line and the link right, the picture full width beneath */
+.room .pfilters{margin-bottom:clamp(24px,3cqi,48px)}
+.contents.rows{columns:auto;border-top:0;padding:0}
+.contents.rows li{margin:0;padding:0;border-top:var(--hair) solid var(--ink);border-bottom:0}
+.contents.rows li:nth-child(n){padding-top:0}
+.contents.rows button{display:block;width:100%;padding:0;text-align:left;cursor:pointer;background:none;border:0;color:inherit}
+.contents.rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3cqi,64px);align-items:center;padding:clamp(28px,3.6cqi,60px) 0}
+.contents.rows .t{display:block;font:900 clamp(38px,5.6cqi,100px)/.84 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em}
+.contents.rows .cat{display:block;margin-top:1em;font:400 var(--t-mono)/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.contents.rows .say{display:block;max-width:36ch;font-size:var(--t-body);line-height:1.45}
+.contents.rows .go{display:inline-block;margin-top:1.2em;padding-bottom:.35em;border-bottom:var(--hair) solid var(--ink);font:400 var(--t-mono)/1 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.contents.rows .strip{display:block;height:clamp(240px,38cqi,620px);background:var(--linen);margin-bottom:clamp(28px,3.6cqi,60px)}
+.contents.rows .strip img{display:block;width:100%;height:100%;object-fit:contain;filter:url(#one-ink);transition:filter .4s var(--ui)}
+.contents.rows .strip .blank{display:grid;place-items:center;height:100%;font:900 clamp(30px,4cqi,64px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;color:var(--ink-2)}
+.contents.rows button:hover .strip img,.contents.rows button:focus-visible .strip img{filter:none}
+.contents.rows button:hover .go{border-bottom-width:2px}
+html.night .contents.rows .strip img{filter:url(#one-ink) brightness(.82)}
+/* world: flat, outlined, one voice */
+.room .toolbar{border-top:var(--hair) solid var(--ink)}
+.room .tile{border-radius:clamp(12px,1.2cqi,18px)}
+.room .tile.idea,.room .tile.sensation,.room .tile.artifact,.room .tile.link{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.room .tile .t{font:800 clamp(18px,1.6cqi,26px)/1.02 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.005em}
+.room .tile .meta{text-transform:uppercase;letter-spacing:.09em}
+.room .tile .dot{background:var(--k)}
+/* the next room, and the buttons — solid ink pills */
+.room .backpage{border-top:var(--hair) solid var(--ink)}
+.room .backpage .next b{font:900 clamp(40px,6cqi,110px)/.86 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em}
+.room .btn-act,.sheet .btn-act{background:var(--ink);color:var(--paper);box-shadow:none;font:800 clamp(15px,1.15cqi,18px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.02em}
+.room .btn-act span,.sheet .btn-act span{color:inherit}
+.room .btn-act:hover,.sheet .btn-act:hover{background:var(--red)}
+.sheet-body h2{font-weight:900;text-transform:uppercase;font-size:clamp(32px,4cqi,64px);line-height:.88}
+.sheet-head{text-transform:uppercase;letter-spacing:.09em}
+/* baseline: monochrome — ink, paper, charcoal for breaks — and one accent, red, used sparingly. Pop-ups follow the same rules. */
+#story,#practice,#world,.sheet-wrap{--c:var(--char);--c-ink:var(--char);--on-c:var(--paper);--acc:var(--red);--acc-ink:var(--red);--blue-ink:var(--ink);--lilac-ink:var(--ink)}
+.room .moment{background:#383634;color:var(--paper)}
+.room .sec .body > .cv:last-child li:last-child{border-bottom:0}
+.room .sidehead .n,.room .svc .num,.room .cv .num,.room .imperatives li::before,.room .opener .part,.sheet-head{color:var(--acc-ink)}
+.room .opener .part .dot,.room .folio .dot,.room .sidehead .dot{background:var(--acc)}
+.contents.rows .go{border-bottom-color:var(--acc)}
+.contents.rows button:hover .t,.room .backpage .next:hover b{color:var(--acc-ink)}
+.room .svc li:hover{border-color:var(--acc)}
+.room .opener h1{border-bottom:0;padding-bottom:0}
+.room .filters button{background:var(--paper)}
+.room .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.room .tile.link .t .lw::after{color:var(--red)}
+.sheet .btn-act:hover,.room .btn-act:hover{background:var(--red);color:#fff}
+@media (max-width:640px){
+  .contents.rows .row{grid-template-columns:1fr;gap:14px}
+  .room .opener{min-height:0}   /* every room's title starts at the same height on a phone */
+}
+
+/* room buttons: light, not gloomy */
+.roomnav .chip{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);text-shadow:none}
+.roomnav .chip:hover{background:var(--ink);color:var(--paper)}
+html.night .roomnav .chip{background:#26231f;color:var(--osd);box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
+.door:hover,.door:focus-visible{background:rgb(18 17 15/.55)}
+
+/* 19 PROJECT VIEW ── the row you clicked, opened up: same title, same caption line, same picture — now full width */
+.sheet.pj{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;padding:0 var(--m) var(--m);background:var(--paper)!important}
+.pj-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0 calc(-1 * var(--m));padding:clamp(14px,1.6cqi,22px) var(--m);background:var(--paper);border-bottom:var(--hair) solid var(--ink)}
+.pj-bar>*{text-transform:uppercase;letter-spacing:.09em}
+.pj-bar #pj-idx{color:var(--red)}
+.pj-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3cqi,64px);align-items:end;padding:clamp(40px,6cqi,110px) 0 clamp(24px,3cqi,48px)}
+.sheet.pj h2{margin:0;font:900 clamp(48px,8.4cqi,150px)/.82 var(--sans);font-stretch:75%;letter-spacing:-.035em;text-transform:uppercase}
+.sheet.pj h2:focus{outline:none}
+.pj-cat{margin:1.1em 0 0;text-transform:uppercase;letter-spacing:.09em}
+.pj-say{margin:0;max-width:36ch;font-size:var(--t-lede);line-height:1.3}
+.pj-hero{margin:0 calc(-1 * var(--m));height:clamp(300px,62cqh,820px);background:var(--linen)}
+.pj-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.sheet.pj .pj-hero{background:transparent;height:auto}
+.wf-hero{display:block;padding:clamp(16px,2cqi,32px) var(--m)}
+.wf{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5em;width:100%;box-sizing:border-box;padding:1em;border:1px solid var(--ink);border-radius:6px;text-align:center;color:var(--ink);background:linear-gradient(to top right,transparent calc(50% - .5px),var(--rule) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),var(--rule) 50%,transparent calc(50% + .5px))}
+.wf-m{font-size:var(--t-mono);text-transform:uppercase;letter-spacing:.09em;background:var(--paper);padding:.2em .5em}
+.wf-s{max-width:28ch;font-size:.82em;color:var(--ink-2);background:var(--paper);padding:.1em .4em}
+.wf-r{position:absolute;right:.8em;bottom:.6em;font-size:var(--t-mono);color:var(--ink-2)}
+.pj-cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3cqi,64px);padding:clamp(28px,3.6cqi,60px) 0;border-bottom:var(--hair) solid var(--ink)}
+.pj-cols #pj-desc{margin:0;max-width:34ch}
+.pj-cols .pj-gal{margin:0}
+.pj-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:clamp(24px,3cqi,48px)}
+.pj-next{text-align:right;font:700 clamp(14px,1.05cqi,16px)/1.2 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em;cursor:pointer}
+.pj-next .mono{display:block;margin-bottom:.6em;font-size:var(--t-mono);letter-spacing:.09em;color:var(--red)}
+.pj-next:hover,.pj-prev:hover{color:var(--red)}
+.pj-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:clamp(24px,3cqi,48px)}
+.pj-foot>.btn,.pj-foot>.cta-row{grid-column:1/-1;grid-row:1;justify-self:start}
+.pj-foot .pj-next{grid-column:2;justify-self:end}
+.pj-prev{text-align:left;font:700 clamp(14px,1.05cqi,16px)/1.2 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em;cursor:pointer}
+.pj-prev .mono{display:block;margin-bottom:.6em;font-size:var(--t-mono);letter-spacing:.09em;color:var(--red)}
+@media (min-width:641px){.pj-row{row-gap:0}.pj-row>div:first-child{display:contents}.sheet.pj h2{grid-column:1;grid-row:1;align-self:last baseline}.pj-cat{grid-column:1;grid-row:2}.pj-row>div:last-child{grid-column:2;grid-row:1;align-self:last baseline}}
+@media (max-width:640px){.pj-row,.pj-cols{grid-template-columns:1fr}.pj-hero{height:46cqh}.tbar{flex-wrap:wrap}.tbar input{flex:1 1 60%;max-width:none}}
+
+.contents.rows .strip{aspect-ratio:16/7;height:auto;background:var(--linen)}
+.contents.rows .strip img{object-fit:cover}
+
+/* 20 COLOR LOGIC ── red = made by me (projects, my film, what I offer), everywhere.
+   World alone keeps the inspiration key: lilac ideas, blue sensations, charcoal artifacts. Links are plain ink. No room dots. */
+.room .folio .dot,.room .part .dot,.room .opener .part .dot{display:none}
+.room .tile .dot{background:var(--k)}
+.room .filters .dot{display:inline-block}
+.room .key .dot{background:var(--c)}
+.room .tile.link .t .lw::after{color:var(--char)}
+/* full-bleed bands meet the next section with no stray inset rule */
+.room .moment + .page > .sec:first-child,.room .moment + .page > :first-child,.room .moment + .backpage{border-top:0}
+
+/* 21 SOFT ARRIVALS ── pop-ups fade and rise on the GPU only; no layout or visibility snap (iOS) */
+.sheet-wrap{transition:opacity .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sheet-wrap.open{transition:opacity .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.sheet-wrap .sheet{transform:translate3d(0,28px,0) scale(.985);opacity:.001;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sheet-wrap.open .sheet{transform:translate3d(0,0,0) scale(1);opacity:1}
+#sheet-project{padding:0;place-items:stretch}
+.sheet.pj #pj-hero,.sheet.pj .pj-row,.sheet.pj .pj-cols{transition:opacity .35s ease}
+.sheet.pj.swap #pj-hero,.sheet.pj.swap .pj-row,.sheet.pj.swap .pj-cols{opacity:0}
+@media (prefers-reduced-motion:reduce){.sheet-wrap,.sheet-wrap .sheet{transition:opacity .2s linear}.sheet-wrap .sheet{transform:none}}
+
+/* links: no emoji arrow — a drawn hairline corner arrow, same color as the dot */
+.tile.link .t .lw::after,.room .tile.link .t .lw::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.32em;vertical-align:.12em;
+  background:currentColor;color:var(--char);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.2 2H8v4.8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.2 2H8v4.8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.tile.link:hover .t .lw::after{transform:translate(2px,-2px)}
+.form .picks small{color:var(--ink-2);font-size:.88em}
+
+/* 22 ORBIT COLOR IN POP-UPS ── the category's color carries the head band, the marker and the action */
+#sheet-entry[data-k=idea],#sheet-add[data-k=idea],#sheet-manifesto[data-k=idea]{--k:var(--lilac);--kon:#fff}
+#sheet-entry[data-k=artifact],#sheet-add[data-k=artifact]{--k:var(--char);--kon:#fff}
+#sheet-entry[data-k=sensation],#sheet-add[data-k=sensation]{--k:var(--blue);--kon:#fff}
+#sheet-entry[data-k=link],#sheet-add[data-k=link]{--k:var(--red);--kon:#fff}
+#sheet-entry[data-k] .sheet,#sheet-add[data-k] .sheet,#sheet-manifesto[data-k] .sheet{background:var(--paper)!important;box-shadow:0 24px 60px rgb(0 0 0/.22),inset 0 0 0 1px var(--ink)}
+#sheet-entry[data-k] .sheet-head,#sheet-add[data-k] .sheet-head,#sheet-manifesto[data-k] .sheet-head{background:transparent!important;color:var(--ink);border-bottom:1px solid var(--ink)}
+#sheet-entry[data-k] .sheet-head button,#sheet-add[data-k] .sheet-head button,#sheet-manifesto[data-k] .sheet-head button{color:var(--ink)}
+.en-kind{display:flex;align-items:center;gap:.6em;margin:0 0 .8em;text-transform:uppercase;letter-spacing:.09em;color:var(--ink)}
+.en-kind .dot{width:.9em;height:.9em;background:var(--k)}
+
+.en-go.off{opacity:.5;pointer-events:none}
+.en-go .arr{display:inline-block;width:.7em;height:.7em;margin-left:.4em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.2 2H8v4.8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.2 2H8v4.8' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat}
+#sheet-add .picks label{--kk:var(--lilac)}
+#sheet-add .picks label:has([value=sensation]){--kk:var(--blue)}
+#sheet-add .picks label:has([value=artifact]){--kk:var(--char)}
+#sheet-add .picks label:has([value=link]){--kk:var(--red)}
+#sheet-add .picks span{display:flex;align-items:baseline;gap:.5em}
+#sheet-add .picks span::before{content:"";flex:none;width:.75em;height:.75em;border-radius:50%;background:var(--kk);transform:translateY(.05em)}
+#sheet-add .picks input:checked + span{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+.hud .caption.go{cursor:pointer;pointer-events:auto}
+.hud .caption.go .cap{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+
+.en-go[hidden]{display:none!important}
+.sheet{background:var(--paper)!important}
+
+/* the door you chose: black, and still black once you're inside */
+.door[aria-current],.door:active,.roomnav .chip[aria-current],.roomnav .chip:active{background:rgb(18 17 15/.72)!important;color:#F4F1EB!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+html.night .door[aria-current],html.night .door:active,html.night .roomnav .chip[aria-current],html.night .roomnav .chip:active{background:rgb(244 241 235/.72)!important;color:#1C1A18!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)!important}
+.door,.roomnav .chip{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.roomnav .chip{background:rgb(18 17 15/.38);color:#F4F1EB;box-shadow:inset 0 0 0 1px rgb(255 255 255/.18),0 6px 20px -10px rgb(0 0 0/.3);text-shadow:none}
+.roomnav .chip:hover{background:rgb(18 17 15/.55);color:#F4F1EB}
+html.night .roomnav .chip{background:rgb(244 241 235/.14);color:var(--osd);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)}
+.ai-note{margin-top:28px;padding-top:18px;border-top:var(--hair) solid var(--ink)}
+.ai-note h3{margin:0 0 8px}
+/* 21 BUTTONS ── three scales, each with one job. The room pills and the header are the frame and stay as they are;
+   everything inside a page speaks its own language, in ink on paper:
+   L  ACT    opens a form or sends one (Start a project, Get in touch, Add to Orbit, Send): ink outline pill, heading type.
+   M  GO     goes somewhere to read more (See prices, Visit, the process document): mono label on a hairline, arrow.
+   S  SORT   changes what is shown, never leaves the page (Orbit filters): mono label + dot, the chosen one underlined. */
+.room .btn-act,.sheet .btn-act{height:clamp(46px,3.4cqi,56px);padding:0 1.5em;gap:.7em;border-radius:999px;background:transparent;color:var(--ink);
+  box-shadow:inset 0 0 0 1.5px var(--ink);font:800 clamp(15px,1.2cqi,19px)/1 var(--sans);font-stretch:75%;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;
+  -webkit-backdrop-filter:none;backdrop-filter:none;transition:color .2s var(--ui),box-shadow .2s var(--ui)}
+.room .btn-act:hover,.sheet .btn-act:hover{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.btn-link{display:inline-flex;align-items:center;gap:.6em;padding:.5em 0;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);
+  font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-link:hover{color:var(--red);border-bottom-color:var(--red)}
+.room .cta-row,.sheet .cta-row{align-items:center;gap:clamp(16px,2cqi,32px)}
+.room .filters{gap:clamp(14px,1.6cqi,28px);box-shadow:none;border-radius:0;overflow:visible;flex-wrap:wrap;row-gap:6px}
+.room .filters button,.room .filters button + button,.room .filters button[aria-pressed=true]{height:32px;padding:0;gap:.5em;border-radius:0;background:none;color:var(--ink-2);
+  box-shadow:inset 0 -1px 0 transparent;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;-webkit-backdrop-filter:none;backdrop-filter:none}
+.room .filters button:hover{color:var(--ink)}
+.room .filters button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.room .filters button sup{opacity:.6}
+/* 22 NO SPLIT WORDS ── nothing hyphenates or breaks mid-word; arrows ride with the last word */
+body{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.tile .lw{white-space:nowrap}
+.field[hidden]{display:none}
+.cv .what small .ind{display:block;padding-left:1.4em}
+.tile .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .p{-webkit-line-clamp:2}
+.room .tile.photo .dot{background:var(--osd)}
+.tile.photo .cap{display:flex;flex-direction:column;gap:.6em}
+.tile.photo .cap .t{margin:0}
+
+/* 23 TYPE SYSTEM ── six styles, one job each. Everything inside the pages and pop-ups uses only these.
+   1 PAGE TITLE   Story / Practice / Orbit only — sans 900, condensed, caps (the opener h1)
+   2 SECTION      section names, spoken moments, project names (list + project view), step numbers — sans 900, condensed, caps
+   3 TITLE        every subheading: pop-up titles, card + tile titles, step names, CV + price group heads — sans 800, condensed, caps
+   4 BODY         all reading text, one size, one spacing: intro lines, paragraphs, lists, CV, prices, form choices — sans 400 (names 600)
+   5 LABEL        numbers, dates, tags, part + folio, close, filters, form field names, hand-offs — mono, caps
+   +  SIGNATURE   Josh Harrison, under the photo and as the sign-off — lipstick
+   Breaks: lipstick is only ever his name; red is the only accent; buttons keep their three scales (21 BUTTONS);
+   an Orbit tile title may shrink to fit one long word. */
+:root{--t-sec:clamp(40px,6.4cqi,112px);--t-title:clamp(20px,2vw,30px);--t-body:clamp(16px,1.2vw,18px)}
+html .room,html .sheet-wrap,html .room .sheet,html .sheet-wrap .sheet{font-family:var(--sans);font-size:var(--t-body)}
+/* 2 SECTION */
+html .room .sidehead b,html .room .sidehead.mono b,html .room .moment p,html .contents.rows .t,html .room .steps .num,html .sheet.pj h2{
+  font:900 var(--t-sec)/.86 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em}
+/* 4 BODY — one size, one spacing */
+html .room .opener .deck,html .room .body .lede,html .room .intro,html .sheet-body .lede,html .essay-deck,
+html .room p,html .room li,html .sheet-body p,html .sheet-body li,html .room .svc p,html .tile .p,html .m-name,html .m-price,
+html .contents .t small,html .cv .what,html .cv .what small,html .picks span,html .form input,html .form textarea,html .form select{
+  font-family:var(--sans);font-size:var(--t-body);font-weight:400;line-height:1.5;letter-spacing:0}
+html .room .opener .deck,html .room .body .lede,html .room .intro{max-width:46ch}
+html .cv .what,html .room .cv .what{font-weight:600}
+html .cv .what small,html .m-name small{color:var(--ink-2)}
+html .m-price{font-variant-numeric:tabular-nums}
+html .room b,html .sheet-body b,html .imperatives b{font-weight:600}
+/* 3 TITLE — every subheading */
+html .sheet-body h2,html .room .svc h3,html .room .steps b,html .room .tile .t,html .tally .sum,html .backpage .next b,
+html .room .body h3,html .sheet-body h3,html .ai-note h3,html .m-svc h4{
+  font:800 var(--t-title)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;font-style:normal}
+html .room .body h3,html .ai-note h3{margin:2em 0 .7em}
+html .m-svc h4{margin:0 0 .5em}
+/* 5 LABEL */
+html .room .mono,html .sheet .mono,html .sheet-head,html .sheet-head button,html .m-group h3,html .m-group h3 b,html .room .mono li,html .room .mono p,html .sheet .mono p,html .form .dim b,html .m-hand,html .picks .pp,html .field > span,html .form legend,html .refs,html .scen .tags,html .room .tags,html .cv .mono,html .notes li,html .m-name small,html .vows .num{
+  font-family:var(--mono);font-size:var(--t-mono);font-weight:400;font-style:normal;line-height:1.4;letter-spacing:.09em;text-transform:uppercase}
+html .m-name small{color:var(--ink-2)}
+html .form legend small{font-size:1em}
+html .form .picks small{font-size:1em;color:var(--ink-2)}
+html .sheet-body .m-group h3{margin:0 0 .4em;color:var(--red)}
+/* + SIGNATURE */
+html .room .body h2.sig,html .sign{font:400 clamp(34px,3.2cqi,52px)/1 var(--script);text-transform:none;letter-spacing:0;color:var(--red);margin:.1em 0 .4em}
+html .sign{margin-top:1.6em}
+/* page closers: the same shape on every page — a label, a few words, one button */
+html .backpage.closer{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.6cqi,22px);justify-items:start;padding:clamp(40px,6cqi,96px) var(--m);border-top:var(--hair) solid var(--ink)}
+html .backpage.closer .blurb{margin:0;max-width:46ch;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink)}
+html .backpage.closer .blurb:empty{display:none}
+html .body > .cta-row{margin-top:clamp(20px,2.4cqi,36px)}
+html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
+/* GROW FROM WHAT YOU TOUCHED ── these four open full-bleed inside the frame, so they share its corners and edges */
+:is(#sheet-contact,#sheet-prices,#sheet-entry,#sheet-project){padding:0;place-items:stretch;background:transparent;opacity:1!important;transition:none!important}
+:is(#sheet-contact,#sheet-prices,#sheet-entry,#sheet-project):not(.open){visibility:hidden}
+:is(#sheet-contact,#sheet-prices,#sheet-entry,#sheet-project) .sheet,#sheet-entry[data-k] .sheet{position:relative;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;
+  box-shadow:none!important;transition:none!important}
+#sheet-contact .sheet,#sheet-prices .sheet,#sheet-entry .sheet,#sheet-project .sheet{transform:none;opacity:1}   /* ids, not !important, so the motion can still drive them */
+:is(#sheet-contact,#sheet-prices,#sheet-entry) .sheet-body{max-width:960px}
+#sheet-entry[data-k] .sheet-head{border-bottom:var(--hair) solid var(--ink)}
+.m-veil{position:absolute;inset:0;z-index:5;pointer-events:none}
+.m-src{visibility:hidden}
+.m-strips{position:absolute;inset:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none}.m-strips i{display:block;background:var(--ink);will-change:transform}
+.tile,[data-project],[data-sheet]{-webkit-tap-highlight-color:transparent}
+.m-ghost{position:absolute;z-index:10;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform}
+</style>
+</head>
+<body>
+<div class="device">
+ <div class="frame">
+  <div class="reel" id="reel" aria-label="care of TANNER">
+
+    <!-- the reel's posts are written in here, before the statement -->
+    <div class="atmos" aria-hidden="true">
+      <div class="lamp b-day"></div><div class="lamp b-story"></div><div class="lamp b-practice"></div><div class="lamp b-world"></div>
+    </div>
+    <h1 class="statement">
+      <span class="ln"><span class="logo on-dark" role="img" aria-label="care of TANNER"></span> is a practice.</span>
+      <span class="ln">Design is a negotiation.</span>
+      <span class="ln">By middle name, I&rsquo;m Tanner.</span>
+      <span class="ln spoken">Let&rsquo;s meet in the middle.</span>
+    </h1>
+
+    <!-- ON-SCREEN CONTROLS (landing only) -->
+    <nav class="hud" aria-label="Site">
+      <a class="home" href="#" aria-label="care of TANNER, home"><span class="logo on-dark" aria-hidden="true"></span></a>
+      <div class="controls">
+        <button class="chip" id="mode" aria-label="Switch to night">Night</button>
+        <button class="chip" id="pause" aria-pressed="false">Pause</button>
+        <button class="chip" id="next" aria-label="Next post">Next →</button>
+      </div>
+      <button class="chip door door-story" data-go="story">Story</button>
+      <button class="chip door door-practice" data-go="practice">Practice</button>
+      <button class="chip door door-world" data-go="world">Orbit</button>
+      <p class="chip caption" aria-live="polite"><span class="dot" id="cap-dot"></span><span class="idx" id="cap-idx"></span><span class="cap" id="cap-text"></span></p>
+    </nav>
+
+    <!-- the landing's doors, carried through every room -->
+    <nav class="roomnav" aria-label="Rooms">
+      <button class="chip door door-story" data-go="story">Story</button>
+      <button class="chip door door-practice" data-go="practice">Practice</button>
+      <button class="chip door door-world" data-go="world">Orbit</button>
+    </nav>
+
+    <!-- ═══ THE ROOMS ═══ -->
+    <article class="room" id="story" aria-label="Story">
+     <div class="room-scroll" tabindex="-1">
+        <header class="runhead">
+          <a class="home" href="#" aria-label="care of TANNER, home"><span class="logo" aria-hidden="true"></span></a>
+          <span class="folio mono">care of TANNER — Part One: Story — p. 01</span>
+          <a class="close" href="#">Close ×</a>
+        </header>
+        <section class="opener">
+          <span class="part mono">Part One</span>
+          <h1>Story</h1>
+          <p class="deck">Let&rsquo;s meet in the middle: between you and me, dreams and reality,<sup>1</sup> opportunity and constraint, the self you know and the self we find through practice.<sup>2</sup> Made for my orbit&nbsp;— for what&rsquo;s too much to carry alone.</p>
+          <ol class="notes mono">
+            <li>1 — Yes, that&rsquo;s dramatic. Translation: what you want vs. what the budget wants. I&rsquo;ll get you as close as I can.</li>
+            <li>2 — Grad school is hard to shake. Plainly: you figure out what you like by trying things, and I&rsquo;m there for it.</li>
+          </ol>
+        </section>
+      
+        <div class="page">
+          <section class="sec">
+            <div class="sidehead mono"><b>The origin</b><span class="n">01</span></div>
+            <div class="body">
+              <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a design practice and a namesake — architecture, interiors, objects, print and digital work, made with care for the people who use them.<sup>3</sup></p>
+              <p><b>TANNER</b> is my middle name, and &ldquo;care of&rdquo; means looked after by. Bring me a table, a room, a menu or a wedding invite, and it&rsquo;s taken care of. When a friend takes the lead, it&rsquo;ll be care of them.</p>
+              <p>People, places, projects, objects, culture. The work lives in <em>Practice</em>; the friends, makers and things that surround it live in <em>Orbit</em>.<sup>4</sup> Good ideas, better company — the same ideas in different places.</p>
+              <ol class="notes mono">
+                <li>3 — Like the c/o on an envelope: it means it actually gets to you. Postal puns are the brand now.</li>
+                <li>4 — Orbit is where I brag about my friends. Go look; they&rsquo;re great.</li>
+              </ol>
+            </div>
+          </section>
+      
+        </div>
+
+        <section class="moment" aria-label="A spoken line">
+          <p>By middle name, I&rsquo;m Tanner.</p>
+          <span class="who mono">Joshua Tanner Harrison</span>
+        </section>
+
+        <div class="page">
+      
+          <section class="sec">
+            <div class="sidehead mono"><b>The author</b><span class="n">02</span></div>
+            <div class="body">
+              <figure class="portrait"><img src="img/800/supper.webp" srcset="img/800/supper.webp 800w, img/1600/supper.webp 1600w" sizes="(min-width:900px) 40vw, 90vw" alt="Josh Harrison at supper, laughing, in a teal room" loading="lazy" decoding="async" width="1600" height="1061"></figure>
+              <h2 class="sig">Josh Harrison</h2>
+              <p>Brooklyn-based architect and designer working across buildings, interiors, furniture, print, brands and photography. Tanner is his middle name.</p>
+              <h3>Experience</h3>
+              <ol class="cv">
+                <li><span class="mono num">01</span><span class="what">Ralph Lauren<small>Project Manager, Store Design&nbsp;· New York</small><small>Global retail-design documentation: fixture, hardware, finish and image packages, held to one standard across teams and vendors.</small></span><span class="mono">2026 –</span></li>
+                <li><span class="mono num">02</span><span class="what">Wesley Moon Inc.<small>Designer&nbsp;· New York</small><small>High-end residential interiors through Design Development: millwork, stone and mosaic, coordinated with vendors and fabricators.</small></span><span class="mono">2024–26</span></li>
+                <li><span class="mono num">03</span><span class="what">Hart Howerton<small>Designer&nbsp;· New York</small><small>Residential and hospitality interiors from concept through construction documents.</small></span><span class="mono">2023–24</span></li>
+                <li><span class="mono num">04</span><span class="what">Hart Howerton<small>Extern + Summer Designer&nbsp;· San Francisco</small><small>Winter externship on resort and residential planning that led back for the summer as a designer.</small></span><span class="mono">2022</span></li>
+                <li><span class="mono num">05</span><span class="what">MGA Partners<small>Architectural Intern&nbsp;· Philadelphia</small><small>Renderings and design support for cultural and academic buildings, including a performing arts center.</small></span><span class="mono">2021</span></li>
+                <li><span class="mono num">06</span><span class="what">Bedrock Detroit<small>Architecture Coordinator&nbsp;· Detroit</small><small>Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</small></span><span class="mono">2017–20</span></li>
+                <li><span class="mono num">07</span><span class="what">Gensler<small>Extern&nbsp;· Washington, DC</small><small>Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</small></span><span class="mono">2017</span></li>
+                <li><span class="mono num">08</span><span class="what">National Building Museum<small>Extern&nbsp;· Washington, DC</small><small>Winter externship supporting exhibitions and public programs on architecture and design.</small></span><span class="mono">2016</span></li>
+              </ol>
+              <h3>Education</h3>
+              <ol class="cv">
+                <li><span class="mono num">01</span><span class="what">University of Virginia<small>M.Arch</small></span><span class="mono">2020–22</span></li>
+                <li><span class="mono num">02</span><span class="what">University of Virginia<small>BS Architecture, Design Thinking</small><small>BA American Studies, Visual + Popular Culture</small></span><span class="mono">2013–17</span></li>
+              </ol>
+              <h3>Teaching, leadership, recognition</h3>
+              <ol class="cv">
+                <li><span class="mono num">01</span><span class="what">University of Colorado Denver<small>Guest Lecturer&nbsp;· Denver</small><small>The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</small></span><span class="mono">2022</span></li>
+                <li><span class="mono num">02</span><span class="what">Raven Society<small>UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</small></span><span class="mono">2022</span></li>
+                <li><span class="mono num">03</span><span class="what">Bevin + Vito Cetta Endowed Scholarship<small>School of Architecture award supporting a graduate student’s final year.</small></span><span class="mono">2022</span></li>
+                <li><span class="mono num">04</span><span class="what">University of Virginia<small>Student Instructor — foundation studios, architectural theory + computer-aided design</small></span><span class="mono">2016–22</span></li>
+                <li><span class="mono num">05</span><span class="what">Serpentine Society<small>Peter L. Page Grant</small><small>Awarded by UVA’s LGBTQ+ alumni association for academic achievement, financial need and commitment to the LGBTQ+ community.</small></span><span class="mono">2021</span></li>
+                <li><span class="mono num">06</span><span class="what">Venture for America<small>Fellow, Detroit</small><small>National fellowship that led to a role at Bedrock Detroit.</small></span><span class="mono">2017–19</span></li>
+                <li><span class="mono num">07</span><span class="what">Detroit Design 139<small>Exhibition + Publication, Bedrock Detroit</small><small>Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</small></span><span class="mono">2017–19</span></li>
+                <li><span class="mono num">08</span><span class="what">21 Society<small>One of 21 fourth-years recognized at year’s end for quietly serving the University.</small></span><span class="mono">2017</span></li>
+                <li><span class="mono num">09</span><span class="what">University of Virginia<small>Orientation Leader</small><small>Guided incoming first-year and transfer students.</small></span><span class="mono">2016</span></li>
+                <li><span class="mono num">10</span><span class="what">rADical<small>Designer, Director of Operations</small><small>Student-run branding agency: client design work, then recruiting and onboarding.</small></span><span class="mono">2015–17</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sidehead mono"><b>The practice</b><span class="n">03</span></div>
+            <div class="body">
+              <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a design practice built on one belief: any two things have a relationship. I find the thread between them and keep following it, decision after decision, until a space holds together, until we find the &ldquo;you&rdquo; in our work, together.<sup>5</sup></p>
+              <p>The thread, not the trend. A color is never &ldquo;in&rdquo; or &ldquo;out.&rdquo; Design is taking two things, finding how they relate, and repeating that over and over, whatever variables get thrown in. Mixed metals, black with blue, IKEA beside Hollywood Regency:<sup>6</sup> it all works once you find the relation.</p>
+              <p>I start with what&rsquo;s already there: the floor underfoot, the height of the ceiling, the light through the day, the pieces you already love. I take stock, then build toward the finish line with what you&rsquo;ve got. Design is a negotiation. Let&rsquo;s meet in the middle.</p>
+              <ol class="notes mono">
+                <li>5 — Okay, that one&rsquo;s a little greeting card. But I mean it: if the room doesn&rsquo;t feel like yours, I&rsquo;m not done.</li>
+                <li>6 — Hollywood Regency: old-Hollywood glam. Lacquer, brass, a little too much mirror. Yes, it can sit next to your BILLY bookcase.</li>
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        <footer class="backpage closer">
+          <p class="blurb" id="blurb-story"></p>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <span aria-hidden="true">→</span></button></p>
+        </footer>
+     </div>
+    </article>
+
+    <article class="room" id="practice" aria-label="Practice">
+     <div class="room-scroll" tabindex="-1">
+        <header class="runhead">
+          <a class="home" href="#" aria-label="care of TANNER, home"><span class="logo" aria-hidden="true"></span></a>
+          <span class="folio mono">care of TANNER — Part Two: Practice — p. 02</span>
+          <a class="close" href="#">Close ×</a>
+        </header>
+        <section class="opener">
+          <span class="part mono">Part Two</span>
+          <h1>Practice</h1>
+          <p class="deck">One practice, every scale. What are we making?</p>
+        </section>
+
+        <div class="page">
+          <section class="sec">
+            <div class="sidehead mono"><b>The studio</b><span class="n">01</span></div>
+            <div class="body">
+              <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is an independent design practice in Brooklyn — architecture and interiors, objects, print and digital, worked as one landscape.</p>
+              <p>A building, a room, a chair, a book, a website: each is a set of decisions about how someone will feel when they meet it. I take on work at any scale, from choosing the right lamp to seeing a building from first sketch through construction, and keep the same eye on every piece. Every project is a negotiation — between a client and a place, a budget and a wish, two materials meeting at an edge. The work is to find the middle and detail it well.</p>
+              <p class="cta-row stack"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button><button type="button" class="btn-link" data-sheet="sheet-prices">or see prices <span aria-hidden="true">→</span></button></p>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sidehead mono"><b>Where I can help</b><span class="n">02 · Scenarios</span></div>
+            <div class="body">
+              <p class="intro">Film photography is a hobby. I’ve designed wedding pieces for friends and helped my aunt through a house renovation. All of it by hand and by eye, and I’d like to help with yours. No project is too small to ask about.</p>
+              <ul class="svc scen">
+                <li><span class="num mono">01</span><h3>You just moved in, and nothing feels like yours yet.</h3><p>We walk the place together, then pick the furniture, lighting, art and color that make it home: a plan you can shop at your own pace.</p><span class="tags mono">Interiors · Decoration</span></li>
+                <li><span class="num mono">02</span><h3>You’re renovating: a kitchen, a bath, a whole house.</h3><p>A layout that works, finishes that last, and a plan your contractor can price. Anything that needs a licensed pro, I say so up front.</p><span class="tags mono">Renovation · Layout</span></li>
+                <li><span class="num mono">03</span><h3>You’re getting married, or throwing something worth remembering.</h3><p>Invitations, details cards, signs and menus, designed as one set and seen through the printer.</p><span class="tags mono">Print</span></li>
+                <li><span class="num mono">04</span><h3>You want it on film.</h3><p>A half-day shoot on film, for a portrait, a party or a place. Developed and scanned.</p><span class="tags mono">Photography</span></li>
+                <li><span class="num mono">05</span><h3>You’re starting something and it needs a face.</h3><p>A mark, colors and type that fit, with cards to hand out.</p><span class="tags mono">Print · Digital</span></li>
+                <li><span class="num mono">06</span><h3>You need a piece that doesn’t exist yet.</h3><p>A table, a shelf, a light, drawn up and built with makers I trust.</p><span class="tags mono">Furniture</span></li>
+                <li><span class="num mono">07</span><h3>You just want a second set of eyes.</h3><p>One conversation, on site or on a call. You leave with a clear list to act on.</p><span class="tags mono">Any field</span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="moment" aria-label="A spoken line">
+          <p>Design is a negotiation.</p>
+          <span class="who mono">care of TANNER</span>
+        </section>
+
+        <div class="page">
+          <section class="sec">
+            <div class="sidehead mono"><b>How I work</b><span class="n">03 · Approach</span></div>
+            <div class="body">
+              <ol class="steps">
+                <li><span class="num">01</span><b>Listen</b><p>What keeps you up at midnight? We start there.</p></li>
+                <li><span class="num">02</span><b>Provoke</b><p>Schematic design as argument. Options that disagree.</p></li>
+                <li><span class="num">03</span><b>Document</b><p>Drawings, specs and files that builders, makers and printers actually trust.</p></li>
+                <li><span class="num">04</span><b>Steward</b><p>On site and on press through completion. Design ends when the last handle is hung.</p></li>
+              </ol>
+              <div class="ai-note">
+                <h3>On AI, plainly</h3>
+                <p>I use AI early, for ideation: to get options on the table fast, gather references and test a direction before committing to it. It saves hours I’d otherwise bill you for. The judgment, the drawings, the details and the final touch are mine, and you’ll always know where it was used.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="sec">
+            <div class="sidehead mono"><b>Selected work</b><span class="n">04 · Projects</span></div>
+            <div class="body">
+              <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects"></div>
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
+              <ol class="contents rows" id="contents"></ol>
+              <p class="pempty mono" id="pempty" hidden>Nothing filed under this yet.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <footer class="backpage closer">
+          <p class="blurb" id="blurb-practice"></p>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button></p>
+        </footer>
+     </div>
+    </article>
+
+    <article class="room" id="world" aria-label="Orbit">
+     <div class="room-scroll" tabindex="-1">
+        <header class="runhead">
+          <a class="home" href="#" aria-label="care of TANNER, home"><span class="logo" aria-hidden="true"></span></a>
+          <span class="folio mono">care of TANNER — Part Three: Orbit — p. 03</span>
+          <a class="close" href="#">Close ×</a>
+        </header>
+        <section class="opener">
+          <span class="part mono">Part Three</span>
+          <h1>Orbit</h1>
+          <p class="deck">Notes, sightings, and the people worth knowing — add yours.</p>
+        </section>
+
+        <div class="page">
+          <h2 class="vh">The log</h2>
+          <div class="toolbar">
+            <nav class="filters" id="filters" aria-label="Filter the log"></nav>
+          </div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+
+        <footer class="backpage closer">
+          <p class="blurb" id="blurb-orbit"></p>
+          <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <span aria-hidden="true">→</span></button></p>
+        </footer>
+     </div>
+    </article>
+
+    <!-- ═══ SHEETS — overlays, inside the glass ═══ -->
+    <div class="sheet-wrap" id="sheet-project">
+      <div class="sheet pj" role="dialog" aria-modal="true" aria-labelledby="pj-title">
+        <div class="pj-bar mono"><span id="pj-idx"></span><button class="x">Close ×</button></div>
+        <div class="pj-row">
+          <div><h2 id="pj-title" tabindex="-1"></h2><p class="pj-cat mono" id="pj-cat"></p></div>
+          <div><p class="pj-say" id="pj-tag"></p></div>
+        </div>
+        <figure class="pj-hero"><img id="pj-hero" alt=""></figure>
+        <div class="pj-cols">
+          <p id="pj-desc"></p>
+          <div class="pj-gal" id="pj-gal"></div>
+        </div>
+        <div class="pj-foot"><button type="button" class="pj-prev" id="pj-prev"></button><button type="button" class="pj-next" id="pj-next"></button></div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-entry">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="en-title">
+        <div class="sheet-head mono"><span id="en-meta"></span><button class="x">Close ×</button></div>
+        <div class="sheet-body">
+          <img id="en-img" alt="" hidden style="width:100%;border-radius:10px;margin-bottom:1.2em">
+          <p class="en-kind mono" id="en-kind"></p>
+          <h2 id="en-title" tabindex="-1"></h2>
+          <p id="en-text"></p>
+          <p><a class="btn-link en-go" id="en-go" target="_blank" rel="noopener" hidden></a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-process">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Process">
+        <div class="sheet-head mono"><span id="proc-title"></span><button class="x">Close ×</button></div>
+        <div class="sheet-body proc" id="proc-pages"></div>
+      </div>
+    </div>
+    <div class="sheet-wrap" id="sheet-manifesto" data-k="idea">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="man-title">
+        <div class="sheet-head mono"><span>Orbit — Idea, December 2021</span><button class="x">Close ×</button></div>
+        <div class="sheet-body essay">
+          <h2 id="man-title" tabindex="-1">Home as Possibility</h2>
+              <p>I write this with an acknowledgment of my privilege as both a white gay male within the Queer community and as someone that has always had a shelter over their head. I write this from the perspective of having grown up with a single mother raising two children, from having watched her make sacrificial life decisions in order to keep us within a dwelling, from having relocated so many times that growth was never to be held in one place. I know that, because of this, I walk with both an inability to settle and an understanding of home as the overwhelming, all-encompassing emotion of arrival.</p>
+              <p>We choose to adhere to traditions of the past as our rate of change increases exponentially. We&rsquo;re taught Monopoly in order to play the game of capitalism. We clothe our bodies with the market as if it is embedded within our DNA. We assume wealth is interchangeable with value. We accept fiction as fact. We find meaning in that which we orient ourselves to. For those of us born into a world disoriented, it is in our reorientation that greater truths emerge. The reorientation process is a hunt for meaning and quest for acceptance. To consider existence is to consider the inevitable opposite: not existing. The greatest fear and truth does not discriminate; we do. Finding purpose through Queer existentialism requires coveting the sacredly-private on while we hunt and forge towards our own liberating publics. The closeted Queer body is perceived to be in a constant surveillance state of most private and most public, where heightened are performances of harsh stoicism and supercharged eruption.</p>
+              <p>Consider the closet: a room, ubiquitously understood, embedded with spatial implications. To come out of the closet is to shed the first layer of a thickened skin. Delayering the Queer body is non-linear and lifelong; it is a constant shedding of skins at varying intervals dictated by a spectrum of climate conditions one must snake through on their quest for home. &ldquo;Coming out&rdquo; does not rid the closet of what&rsquo;s inside, nor does it imply that layers once worn can&rsquo;t be put back on. The Queer body is Bachelard&rsquo;s casket; delayering (coming out) breaks the dialectics of inside and outside; the most private and most public become one.</p>
+              <p>Consider the house: a collection of rooms, one being a bedroom encompassing a closet. If the closet is acceptance within one&rsquo;s skin, the bedroom is acceptance within one&rsquo;s space, becoming the second most sacred layer. Now we have two layers that one must come out from, each bound by four walls, each with spatial implications, one within the other as a nesting doll.</p>
+              <p>Consider the home: a collection of rooms, one being a bedroom encompassing a closet. In leaving the bedroom, one may walk down the corridor, through the living room, and make a stop in the kitchen before they are able to freely exit; each additional volume within this navigational sequence, too, has its own spatial implications. To feel at home is to know the ease of navigating these layers as one; to have a house is to know the boundaries that define them.</p>
+              <p>Home is an association of place, an unbound, non-physical ideological condition of security that begins with finding comfort in one&rsquo;s skin; for the Queer body, home is first, quite literally, where the heart is.</p>
+              <h3>On How to Design for the Possibility of Home</h3>
+              <ol class="imperatives">
+              <li><b>Be the casket.</b> Make an unimpeachable case that foregrounds your being within a logical operation.</li>
+              <li><b>Unlearn conventions of domesticity</b> embedded in the patriarchal dwelling; consider alternative methods of residence that prioritize identities over formal precedent.</li>
+              <li><b>Design one sacred room</b> with the affect of the first time, every time.</li>
+              <li><b>Layer private and public.</b> Reconsider thresholds and interstitial spaces as opportunities to connect and Queer one&rsquo;s spatial experience.</li>
+              <li><b>Enable spatial autonomy</b> by prescribing the unscripted, embedding an aesthetics of access.</li>
+              <li><b>Consider the skin on your back.</b> Elevate the invisible preconditions of the site; celebrate and orient towards every edge.</li>
+              </ol>
+              <p class="sign">Josh Harrison<small>December 2021</small></p>
+              <p class="refs mono">Selected references &mdash; Ahmed, Queer Phenomenology &middot; Bachelard, The Poetics of Space &middot; Colomina &amp; Bloomer, Sexuality &amp; Space &middot; Foucault, Of Other Spaces &middot; McHarg, Design with Nature &middot; Pallasmaa, The Eyes of the Skin &middot; Potvin, Bachelors of a Different Sort &middot; Solnit, Wanderlust</p>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-prices">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prices-title">
+        <div class="sheet-head mono"><span>Practice — prices</span><button class="x">Close ×</button></div>
+        <div class="sheet-body">
+          <h2 id="prices-title" tabindex="-1">What it costs</h2>
+          <ol class="vows" id="vows"></ol>
+          <div class="menu" id="menu"></div>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-contact">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <div class="sheet-head mono"><span>Practice — start a project</span><button class="x">Close ×</button></div>
+        <div class="sheet-body">
+          <h2 id="contact-title" tabindex="-1">What are we building?</h2>
+              <form class="form" id="contact-form" data-subject="New project — care of TANNER">
+            <div class="row2">
+              <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <fieldset>
+              <legend>What do you need? <small>Click all that apply</small></legend>
+              <p class="dim mono"><b>2D</b> Flat — on paper and on screen</p>
+              <div class="picks multi">
+                <label><input type="checkbox" name="needs" value="2D · A logo &amp; brand look"><span>A logo &amp; brand look</span></label>
+                <label><input type="checkbox" name="needs" value="2D · Design for print — stationery, posters, books"><span>Design for print — stationery, posters, books</span></label>
+                <label><input type="checkbox" name="needs" value="2D · A website"><span>A website</span></label>
+                <label><input type="checkbox" name="needs" value="2D · Photography"><span>Photography</span></label>
+              </div>
+              <p class="dim mono"><b>3D</b> Space and object — things you walk into or hold</p>
+              <div class="picks multi">
+                <label><input type="checkbox" name="needs" value="3D · A design for a new building or addition"><span>A design for a new building or addition</span></label>
+                <label><input type="checkbox" name="needs" value="3D · Renovation &amp; layout planning"><span>Renovation &amp; layout planning</span></label>
+                <label><input type="checkbox" name="needs" value="3D · Architectural drawings &amp; permits"><span>Architectural drawings &amp; permits</span></label>
+                <label><input type="checkbox" name="needs" value="3D · Furniture selection"><span>Furniture selection</span></label>
+                <label><input type="checkbox" name="needs" value="3D · Lighting, paint &amp; finishes"><span>Lighting, paint &amp; finishes</span></label>
+                <label><input type="checkbox" name="needs" value="3D · Decorating &amp; styling a room"><span>Decorating &amp; styling a room</span></label>
+                <label><input type="checkbox" name="needs" value="3D · A custom piece of furniture"><span>A custom piece of furniture</span></label>
+              </div>
+              <p class="dim mono"><b>4D</b> Time — things that unfold, move or change</p>
+              <div class="picks multi">
+                <label><input type="checkbox" name="needs" value="4D · An installation, display or event"><span>An installation, display or event</span></label>
+                <label><input type="checkbox" name="needs" value="4D · A shop or restaurant fit-out, opening to opening"><span>A shop or restaurant fit-out, opening to opening</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Motion, video &amp; social content"><span>Motion, video &amp; social content</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Planning for a property or neighborhood, in phases"><span>Planning for a property or neighborhood, in phases</span></label>
+              </div>
+              <div class="picks multi">
+                <label><input type="checkbox" name="needs" value="Not sure yet"><span>Not sure yet — let’s talk</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>How much of it? <small>Pick one</small></legend>
+              <div class="picks">
+                <label><input type="radio" name="scope" value="A second opinion"><span>A second opinion</span></label>
+                <label><input type="radio" name="scope" value="Help choosing"><span>Help choosing</span></label>
+                <label><input type="radio" name="scope" value="A plan"><span>A plan</span></label>
+                <label><input type="radio" name="scope" value="Design &amp; drawings"><span>Design &amp; drawings</span></label>
+                <label><input type="radio" name="scope" value="Building &amp; making"><span>Building &amp; making</span></label>
+                <label><input type="radio" name="scope" value="All of it"><span>All of it</span></label>
+              </div>
+            </fieldset>
+            <div class="row2">
+              <label class="field"><span>Where</span><input name="location" placeholder="City, or the address"></label>
+              <label class="field"><span>When</span><select name="timing"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 3 months</option><option>Later this year</option><option>Just exploring</option></select></label>
+            </div>
+            <label class="field"><span>Tell me about it</span><textarea name="message" required placeholder="The room, the thing, the problem, the wish."></textarea></label>
+            <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="tally" id="tally" aria-live="polite" hidden>
+                <p class="mono">Your ballpark</p><p class="sum" id="tally-sum"></p><p class="mono note" id="tally-note"></p>
+                <input type="hidden" name="ballpark" id="tally-field">
+              </div>
+            <div class="send"><button class="btn btn-act" type="submit">Send <span aria-hidden="true">→</span></button><span class="status mono" role="status"></span></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-hello">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hello-title">
+        <div class="sheet-head mono"><span>Story — contact</span><button class="x">Close ×</button></div>
+        <div class="sheet-body">
+          <h2 id="hello-title" tabindex="-1">Get in touch</h2>
+          <form class="form" id="hello-form" data-subject="Hello — care of TANNER">
+            <div class="row2">
+              <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
+            <div class="picks multi"><label><input type="checkbox" name="about" value="A project" id="hello-proj"><span>This is about a project</span></label></div>
+            <label class="field" id="hello-type" hidden><span>Project type</span><select name="project_type"><option value="">Choose one</option><optgroup label="2D"><option value="2D · A logo &amp; brand look">A logo &amp; brand look</option><option value="2D · Design for print — stationery, posters, books">Design for print — stationery, posters, books</option><option value="2D · A website">A website</option><option value="2D · Photography">Photography</option></optgroup><optgroup label="3D"><option value="3D · A design for a new building or addition">A design for a new building or addition</option><option value="3D · Renovation &amp; layout planning">Renovation &amp; layout planning</option><option value="3D · Architectural drawings &amp; permits">Architectural drawings &amp; permits</option><option value="3D · Furniture selection">Furniture selection</option><option value="3D · Lighting, paint &amp; finishes">Lighting, paint &amp; finishes</option><option value="3D · Decorating &amp; styling a room">Decorating &amp; styling a room</option><option value="3D · A custom piece of furniture">A custom piece of furniture</option></optgroup><optgroup label="4D"><option value="4D · An installation, display or event">An installation, display or event</option><option value="4D · A shop or restaurant fit-out, opening to opening">A shop or restaurant fit-out, opening to opening</option><option value="4D · Motion, video &amp; social content">Motion, video &amp; social content</option><option value="4D · Planning for a property or neighborhood, in phases">Planning for a property or neighborhood, in phases</option></optgroup><option value="Not sure yet">Not sure yet</option></select></label>
+            <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="cta-row"><button class="btn btn-act" type="submit">Send <span aria-hidden="true">→</span></button></p>
+            <p class="status mono" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-add">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="add-title">
+        <div class="sheet-head mono"><span>Orbit — a submission</span><button class="x">Close ×</button></div>
+        <div class="sheet-body">
+          <h2 id="add-title" tabindex="-1">Add to Orbit</h2>
+          <p>A note, a sighting, a place, a person worth knowing. Everything is read before it goes up.</p>
+          <form class="form" id="add-form" data-subject="Orbit submission — care of TANNER">
+            <fieldset>
+              <legend>What is it?</legend>
+              <div class="picks">
+                <label><input type="radio" name="kind" value="idea" checked><span>An idea <small>— words</small></span></label>
+                <label><input type="radio" name="kind" value="sensation"><span>A sensation <small>— lived: a song, a clip, a night</small></span></label>
+                <label><input type="radio" name="kind" value="artifact"><span>An artifact <small>— made: an object, a ceramic, a photo</small></span></label>
+                <label><input type="radio" name="kind" value="link"><span>A person <small>— a person and what they make</small></span></label>
+              </div>
+            </fieldset>
+            <label class="field"><span>Title</span><input name="title" required maxlength="80"></label>
+            <label class="field"><span>Say it</span><textarea name="text" required maxlength="600"></textarea></label>
+            <label class="field"><span>Link (optional) — a shop, a studio, a friend, a portfolio</span><input name="url" type="url" placeholder="https://"></label>
+            <div class="row2">
+              <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+              <label class="field"><span>Your email (not published)</span><input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="send"><button class="btn btn-act" type="submit">Submit <span aria-hidden="true">→</span></button><span class="status mono" role="status"></span></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE GLASS — on top of everything, catches nothing -->
+    <div class="glass" aria-hidden="true"><div class="scan"></div><div class="grain"></div><div class="tube"></div><div class="band"></div></div>
+  </div>
+ </div>
+</div>
+
+<script>
+/* ═══ CONTENT — edit here, nothing below needs touching ════════════════
+   Images live in img/800 and img/1600 as .webp (photos/ keeps the masters).
+   To add a photograph: export both widths with the same name, add a line
+   to PHOTOS. To add a post to the reel: add a line to POSTS.            */
+
+const PHOTOS = {
+  'leap': {title:"Ochre wall, mid-leap", src:'leap'},
+  'clover-sneaker': {title:"Clover, sneaker", src:'clover-sneaker'},
+  'minisuper': {title:"Minisúper, red awning", src:'minisuper'},
+  'rotunda': {title:"Rotunda, three figures", src:'rotunda'},
+  'platform': {title:"Platform, pushchair", src:'platform'},
+  'calla': {title:"Calla lilies", src:'calla'},
+  'plaza-trees': {title:"Plaza, clipped trees", src:'plaza-trees'},
+  'arcade': {title:"Arcade, checkerboard", src:'arcade'},
+  'stelae': {title:"Stelae, corridor", src:'stelae'},
+  'palm-glass': {title:"Palm through glass", src:'palm-glass'},
+  'breezeblock': {title:"Breezeblock, blue tile", src:'breezeblock'},
+  'shutters': {title:"Shutters, balcony", src:'shutters'},
+  'underpass': {title:"Underpass, columns", src:'underpass'},
+  'shoreline': {title:"Shoreline, foam", src:'shoreline'},
+  'piazza-sphere': {title:"Piazza, mirrored sphere", src:'piazza-sphere'},
+  'ferry-deck': {title:"Ferry deck, fog", src:'ferry-deck'},
+  'city-square': {title:"City square, wet stone", src:'city-square'},
+  'gorse-hill': {title:"Arthur's Seat, gorse", src:'gorse-hill'},
+  'conservatory': {title:"Conservatory, courtyard", src:'conservatory'},
+  'philodendron': {title:"Philodendron, pink wall", src:'philodendron'},
+  'festival-fan': {title:"Festival, paper fan", src:'festival-fan'},
+  'gerbera': {title:"Gerbera, white sill", src:'gerbera'},
+  'window-light': {title:"Window light, hand to brow", src:'window-light'},
+  'mossy-branches': {title:"Mossy branches", src:'mossy-branches'},
+  'lot-sedan': {title:"Lot, sedan, tall grass", src:'lot-sedan'},
+  'boardwalk-house': {title:"Boardwalk, flagged house", src:'boardwalk-house'},
+  'pergola': {title:"Pergola, wisteria", src:'pergola'},
+  'barn-pines': {title:"Barn, pines", src:'barn-pines'},
+  'counter-long': {title:"Counter, long light", src:'counter-long'},
+  'checker-threshold': {title:"Checkerboard threshold", src:'checker-threshold'},
+  'bouquet-park': {title:"Bouquet, bare park", src:'bouquet-park'},
+  'kelp-rocks': {title:"Kelp rocks, surf", src:'kelp-rocks'},
+  'corridor': {title:"Corridor, terrazzo", src:'corridor'},
+  'bethesda': {title:"Bethesda, arches", src:'bethesda'},
+  'land-and-sea': {title:"Land and sea", src:'land-and-sea'},
+  'powder-room': {title:"Powder Room, scarlet", src:'powder-room'},
+  'backboard-ivy': {title:"Backboard, ivy", src:'backboard-ivy'},
+  'jetty-gulls': {title:"Jetty, gulls, fog", src:'jetty-gulls'},
+  'spiral-stair': {title:"Spiral stair, dune grass", src:'spiral-stair'},
+  'dog-hay': {title:"Dog, hay, green bars", src:'dog-hay'},
+  'mirror-bulb': {title:"Mirror bulb, self-portrait", src:'mirror-bulb'}
+};
+
+/* The reel is the Instagram grid. Designed posts are interleaved with the
+   film archive — one post, then three photographs.
+     f      plain | stack | display | title | script | hand | list
+     photo  a PHOTOS key         field  bone | ink | story | practice | world
+     zone   story | practice | world  (the dot)
+     pos    tr | ml | bl | c      project  a PROJECTS id (adds "Open project") */
+const POSTS = [
+  {f:'stack',   photo:'leap',  text:'People\nPlaces\nProjects\nProgress', pos:'tr', idx:'P-002', zone:'world', cap:'Good people, better culture — Brooklyn, NY'},
+  {f:'hand',    field:'world',   text:'A more\nconsidered\nworld.', idx:'N-003', zone:'world', cap:'Notes from the studio'},
+  {f:'title',   field:'bone',    text:'Ideas\nSpaces\nObjects\nPeople', pos:'ml', idx:'002', zone:'story', cap:'care of TANNER — Brooklyn'},
+  {f:'display', photo:'corridor', text:'Same ideas,\ndifferent places', idx:'P-004', zone:'world', cap:'On the move'},
+  {f:'stack',   photo:'checker-threshold', text:'Objects\nSpaces\nSystems\nfor a brighter everyday', pos:'bl', idx:'O-005', zone:'practice', cap:'Studio, Brooklyn'},
+  {f:'display', field:'practice', text:'Troubadour\nClub', idx:'TNR-03', zone:'practice', cap:'Hart Howerton — 2023', project:'troub'},
+  {f:'script',  photo:'festival-fan', text:'Good ideas,\nbetter company.', idx:'P-006', zone:'world', cap:'Late night, New York — 01:26'},
+  {f:'display', field:'ink',     text:'Covert\nRanch', idx:'TNR-04', zone:'practice', cap:'Hart Howerton — 2023', project:'ranch'},
+  {f:'list',    field:'bone',    text:'People\nPlaces\nProjects\nObjects\nCulture\nA brighter everyday', idx:'012', zone:'story', cap:'Index'},
+  {f:'display', field:'story',   text:'When Time\nTakes Over', idx:'TNR-05', zone:'practice', cap:'UVA thesis — 2022', project:'wtto'},
+  {f:'stack',   field:'bone',    text:'People\nSpaces\nMusic\nRepeat', pos:'c', idx:'N-007', zone:'world', cap:'Milan — 22:47'},
+  {f:'display', field:'practice', text:'COR Wellness\nCenter', idx:'TNR-06', zone:'practice', cap:'Bedrock Detroit — 2020', project:'cor'},
+];
+const FIRST = 'counter-long';   // the photograph the statement is written over
+
+/* Projects. needs: any of the options in the contact form's "What do you need?" (exact wording),
+   dims: '2D' | '3D' | '4D'. Both drive the filters above Selected work. */
+const PROJECTS = [
+  {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
+   imgs:[['type-sketch-01','study 01 — sketch'],['type-digital-01','study 01 — digital concept'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
+  {id:'studies',dims:['3D'],needs:[],title:'Studies in Detail',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['studies-sink','']]},
+  {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Matilda + Hunter',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['mh-suite','']]},
+  {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Xo, E+A',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2025',role:'Designer',client:'Emily Fung & Andreas Betancourt — wedding',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['fb-menu-tattoo','']]},
+  {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'Big Baby Turns 30!',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2024',role:'Designer',client:'New Year’s Eve dinner',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['nye-stack','']]},
+  {id:'troub',dims:['3D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
+  {id:'ranch',dims:['3D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
+  {id:'wtto',dims:['3D'],needs:[],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['wtto-cover','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
+  {id:'bcn',dims:['3D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['bcn-frames','']]},
+  {id:'pantry',dims:['3D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['pfa-lawn','']]},
+  {id:'edge',dims:['3D'],needs:[],title:'Centering the Edge',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 7010: Foundation Studio III',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['cte-towers','']]},
+  {id:'cityspace',dims:['3D'],needs:[],title:'Library as Cityspace',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 6020',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['lac-street','']]},
+  {id:'pac',dims:['3D'],needs:[],title:'Performing Arts Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Renderings',client:'MGA Partners, Architects',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['pac-exterior','']]},
+  {id:'dd139',dims:['4D'],needs:[],title:'Detroit Design 139',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2018',role:'Designer',client:'Exhibition',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
+  {id:'detroit',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Design for the City',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2017–19',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['ddc-street','']]},
+  {id:'staging',dims:['3D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['stage-living','']]},
+  {id:'cor',dims:['3D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
+];
+
+/* Image plan — wireframes until the real images go in. One look across the site:
+   photographs carry the landing reel's film grade; drawings are ink on paper; print is shot flat on paper. */
+const WF_T = {
+  photo:  ['Photograph', 'color film grade · daylight · level verticals', '3:2'],
+  film:   ['Film photograph', '35mm · same grade as the landing reel', '3:2'],
+  draw:   ['Drawing', 'ink linework on paper · one weight', '3:2'],
+  plan:   ['Plan or section', 'ink on paper · one weight · no color fills', '3:2'],
+  model:  ['Model photo', 'white model on paper ground · soft side light', '3:2'],
+  render: ['Rendering', 'paper-toned · no sky gradient · matches the photographs', '16:9'],
+  flat:   ['Flat lay', 'overhead on paper ground · even light', '4:5'],
+  detail: ['Detail', 'close crop · paper texture visible', '1:1'],
+  scan:   ['Scan', 'pencil on paper · high contrast', '3:2'],
+  spec:   ['Specimen', 'black type on paper ground', '3:2'],
+  clip:   ['Clip', '10-second loop · no sound · same film grade', '16:9']
+};
+const WF = {
+  types:['scan','spec','detail'], studies:['draw','detail','photo'],
+  matildahunter:['flat','detail','film'], fungbet:['flat','detail','film'], bigbaby:['flat','detail','film'],
+  troub:['photo','photo','plan'], ranch:['photo','photo','plan'],
+  wtto:['draw','model','plan'], bcn:['draw','model','plan'], pantry:['draw','model','plan'], edge:['draw','model','plan'], cityspace:['draw','model','plan'],
+  pac:['render','render','plan'], dd139:['film','photo','clip'], detroit:['film','flat','photo'],
+  staging:['photo','photo','detail'], cor:['photo','plan','detail']
+};
+const wfBox = k => { const [m, st, r] = WF_T[k]; return `<span class="wf" style="aspect-ratio:${r.replace(':', '/')}"><span class="wf-m mono">${m}</span><span class="wf-s">${st}</span><span class="wf-r mono">${r}</span></span>`; };
+
+/* World: notes and links in one feed, newest first.
+     cat   idea | artifact | sensation | link
+     link  href (use '#' for "soon"), kind (the source line), price (for sale) */
+const WORLD = [
+  {id:'manifesto',cat:'idea',date:'2021-12-01',title:'Home as Possibility',text:'On the closet, the bedroom, the house and the home — and six ways to design for the possibility of home.',sheet:'sheet-manifesto'},
+  {id:'l1',cat:'idea',date:'2026-05-12',title:'Lorem ipsum dolor',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p1',cat:'artifact',date:'2026-05-02',title:'Consectetur adipiscing',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'piazza-sphere'},
+  {id:'l2',cat:'sensation',date:'2026-04-28',title:'Sed do eiusmod',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'l3',cat:'idea',date:'2026-04-10',title:'Tempor incididunt',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p2',cat:'artifact',date:'2026-04-04',title:'Ut labore et dolore',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'kelp-rocks'},
+  {id:'l4',cat:'sensation',date:'2026-03-22',title:'Magna aliqua',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p3',cat:'artifact',date:'2026-03-12',title:'Quis nostrud',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'checker-threshold'},
+  {id:'l5',cat:'idea',date:'2026-03-08',title:'Ullamco laboris',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p4',cat:'artifact',date:'2026-02-22',title:'Nisi ut aliquip',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'gorse-hill'},
+  {id:'l6',cat:'sensation',date:'2026-02-14',title:'Ex ea commodo',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'l7',cat:'sensation',date:'2026-02-02',title:'Duis aute irure',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p5',cat:'artifact',date:'2025-12-20',title:'Reprehenderit voluptate',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'bouquet-park'},
+  {id:'l8',cat:'sensation',date:'2026-01-15',title:'Velit esse cillum',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'p6',cat:'artifact',date:'2025-11-22',title:'Excepteur sint',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'powder-room'},
+  {id:'l9',cat:'idea',date:'2025-12-04',title:'Occaecat cupidatat',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'l10',cat:'sensation',date:'2025-11-15',title:'Non proident',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'l11',cat:'sensation',date:'2025-10-30',title:'Sunt in culpa',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'l12',cat:'idea',date:'2025-09-22',title:'Deserunt mollit',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.'},
+  {id:'w03',cat:'link',date:'2026-11-02',kind:'scent',title:'Liza Pittard',text:'Lorem ipsum dolor sit amet.',href:'https://lizapittard.com'},
+  {id:'w04',cat:'link',date:'2026-10-28',kind:'wine',title:'Irving Bottle',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',href:'https://irvingbottle.com'},
+  {id:'w05',cat:'link',date:'2026-10-20',kind:'cake',title:'Love Song',text:'Lorem ipsum dolor sit amet.',href:'https://lovesongva.com'},
+  {id:'w06',cat:'link',date:'2026-10-14',kind:'barber',title:'Trios for Hair',text:'Lorem ipsum dolor sit amet.',href:'https://triosforhair.com'},
+  {id:'w07',cat:'link',date:'2026-10-06',kind:'acupuncture',title:'TAP Acupuncture',text:'Lorem ipsum dolor sit amet.',href:'https://tapacupuncture.com'},
+  {id:'w08',cat:'link',date:'2026-09-30',kind:'textile',title:'Cidney Cher',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',href:'https://cidneycher.com'},
+  {id:'w13',cat:'link',date:'2026-08-18',kind:'type',title:'Klim Type Foundry',text:'Lorem ipsum dolor sit amet.',href:'https://klim.co.nz'},
+  {id:'w14',cat:'link',date:'2026-08-10',kind:'friend',title:'Out of Office Studio',text:'Lorem ipsum dolor sit amet.',href:'#'}
+];
+
+/* ═══ ENGINE ═══════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIELDS = {bone:['#E8E4DC','#1A1A1A'], ink:['#1A1A1A','#EDEAE3'],
+                story:['var(--char)','#F1EEE8'], practice:['var(--blue)','#F3F1EC'], world:['var(--lilac)','#F3F1EC']};
+const LIGHT = ['bone'];   /* light fields take ink controls; the rest keep bone */
+const DOTS = {story:'var(--story)', practice:'var(--practice)', world:'var(--world)'};
+const srcset = k => `img/800/${PHOTOS[k].src}.webp 800w, img/1600/${PHOTOS[k].src}.webp 1600w`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── the reel ──────────────────────────────────────────────────────── */
+const HOLD = 5400, FADE = 1600;   // one breath per post
+const feed = (() => {
+  const used = new Set([FIRST]);
+  const film = Object.keys(PHOTOS).filter(k => !used.has(k))
+    .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
+  const out = [{f:'plain', photo:FIRST, idx:'001', zone:'story', cap:'care of TANNER — Issue 01'}];
+  return out.concat(film);
+})();
+
+function typeHTML(p){
+  if (p.f === 'plain') return '';
+  const lines = esc(p.text).split('\n');
+  const inner = p.f === 'list' ? lines.map(l => `<span>${l}</span>`).join('') : lines.join('<br>');
+  const pos = p.pos || ({stack:'tr', list:'c', script:'c', hand:'c'})[p.f] || 'ml';
+  const open = p.project ? `<button class="open" data-project="${p.project}">Open project</button>` : '';
+  return `<div class="pt ${pos}"><div class="pt-${p.f}">${inner}</div>${open}</div>`;
+}
+function postEl(p, i){
+  const el = document.createElement('figure');
+  el.className = 'post' + (p.photo ? '' : ' panel') + (i === 0 ? ' first' : '');
+  if (i) el.setAttribute('aria-hidden', 'true');
+  if (!p.photo){ const [bg, fg] = FIELDS[p.field] || FIELDS.bone; el.style.cssText = `--pf:${bg};--pi:${fg}`; }
+  el.innerHTML = (p.photo
+    ? `<img data-srcset="${srcset(p.photo)}" sizes="(min-aspect-ratio:3/4) 52vh, 100vw" alt="${esc(PHOTOS[p.photo].title)}" decoding="async">` : '')
+    + typeHTML(p);
+  return el;
+}
+const reel = $('#reel'), anchor = reel.querySelector('.statement');
+const posts = feed.map((p, i) => reel.insertBefore(postEl(p, i), anchor));
+function ready(i){ const img = posts[i]?.querySelector('img'); return img && img.decode ? img.decode().catch(() => {}) : Promise.resolve(); }
+function load(i){ const img = posts[i]?.querySelector('img[data-srcset]'); if (img){ img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); } }
+posts[0].querySelector('img')?.setAttribute('fetchpriority', 'high'); load(0); load(1);
+/* inhale: the first photograph fades up once it is decoded */
+ready(0).then(() => requestAnimationFrame(() => posts[0].classList.add('on')));
+
+let at = 0, timer = null, paused = reduced;
+function caption(){
+  const p = feed[at];
+  reel.classList.toggle('light', !p.photo && LIGHT.includes(p.field || 'bone'));
+  $('#cap-dot').style.background = (p.project || p.photo) ? 'var(--red)' : 'var(--lilac)';
+  $('#cap-idx').textContent = p.idx;
+  $('#cap-text').textContent = p.cap;
+  $('.hud .caption').classList.toggle('go', !!(p.photo || p.project));
+}
+$('.hud .caption').addEventListener('click', () => {
+  const p = feed[at]; if (!p) return;
+  if (p.project){ location.hash = 'practice'; setTimeout(() => openProject(p.project), 650); return; }
+  if (!p.photo) return;
+  location.hash = 'world';
+  setTimeout(() => {
+    const i = WORLD.findIndex(e => e.photo === p.photo);
+    const btn = i >= 0 ? document.querySelector(`#tiles .tile[data-i="${i}"]`) : null;
+    if (btn){ document.querySelector('#filters [data-cat="all"]').click(); btn.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(() => btn.click(), 700); }
+    else { document.querySelector('#filters [data-cat="artifact"]').click(); document.getElementById('tiles').scrollIntoView({block:'start', behavior:'smooth'}); }
+  }, 650);
+});
+let busy = false;
+function show(i){
+  if (busy) return; busy = true;
+  const to = (i + posts.length) % posts.length;
+  load(to); load(to + 1);
+  ready(to).then(() => {                       // never fade to an undecoded image
+    posts[at].classList.remove('on', 'first', 'tune-in');
+    posts[at].setAttribute('aria-hidden', 'true');
+    at = to;
+    posts[at].classList.add('on', 'tune-in');
+    posts[at].removeAttribute('aria-hidden');
+    caption();
+    busy = false;
+  });
+}
+function schedule(){ clearTimeout(timer); if (!paused) timer = setTimeout(() => { show(at + 1); schedule(); }, HOLD + FADE); }
+caption();
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!document.documentElement.dataset.room) schedule(); });
+
+/* day is the spa, night is the club — set by the clock, or by hand */
+function setMode(night){
+  document.documentElement.classList.toggle('night', night);
+  document.querySelector('meta[name=theme-color]').content = night ? '#0A0A0D' : '#E8E4DC';
+  $('#mode').textContent = night ? 'Day' : 'Night';
+  $('#mode').setAttribute('aria-label', night ? 'Switch to day' : 'Switch to night');
+}
+{ let saved = null; try{ saved = localStorage.getItem('cot-mode'); }catch{}
+  const h = new Date().getHours();
+  setMode(saved ? saved === 'night' : (h >= 19 || h < 6)); }
+$('#mode').onclick = () => { const n = !document.documentElement.classList.contains('night'); setMode(n);
+  try{ localStorage.setItem('cot-mode', n ? 'night' : 'day'); }catch{} };
+
+/* the breath: inhale (image), hold (statement), exhale (statement leaves) */
+setTimeout(() => { reel.classList.add('quiet'); schedule(); }, reduced ? 0 : 11000);
+
+$('#next').onclick = () => { reel.classList.add('quiet'); show(at + 1); schedule(); };
+$('#pause').onclick = e => {
+  paused = !paused;
+  e.currentTarget.textContent = paused ? 'Play' : 'Pause';
+  e.currentTarget.setAttribute('aria-pressed', paused);
+  schedule();
+};
+if (reduced){ $('#pause').textContent = 'Play'; $('#pause').setAttribute('aria-pressed', 'true'); }
+reel.addEventListener('click', e => {
+  const b = e.target.closest('.open'); if (b) openProject(b.dataset.project);
+});
+
+/* ── rooms: the hash is the address ─────────────────────────────────── */
+const ROOMS = ['story', 'practice', 'world'];
+const DIR = {story:'left', practice:'right', world:'down'};
+let showing = null;   // set at once, so hashchange + popstate can't run one move twice
+function route(){
+  const room = location.hash.slice(1);
+  const next = ROOMS.includes(room) ? room : null;
+  if (next === showing) return;
+  const showingPrev = showing;
+  showing = next;
+  const swap = () => {
+    if (next) document.documentElement.dataset.room = next; else delete document.documentElement.dataset.room;
+    document.querySelectorAll('[data-go]').forEach(b => b.toggleAttribute('aria-current', b.dataset.go === next));
+    const sc = next && document.querySelector(`#${next} .room-scroll`);
+    if (sc){ sc.scrollTop = 0; sc.focus({preventScroll:true}); }
+    document.title = next ? `${next[0].toUpperCase() + next.slice(1)} — care of TANNER` : 'care of TANNER — Issue 01';
+    if (next){ clearTimeout(timer); } else { schedule(); }
+  };
+  if (reduced){ swap(); return; }
+  const root = document.documentElement;
+  clearTimeout(route.t); document.querySelectorAll('.room').forEach(r => r.classList.remove('opening','closing','leaving'));
+  root.classList.remove('shutting');
+  if (!next){                                        // closing: the room draws back to its door over the landing
+    const el = document.getElementById(showingPrev);
+    root.classList.add('shutting'); el.classList.add('leaving','closing');
+    swap();
+    route.t = setTimeout(() => { el.classList.remove('leaving','closing'); root.classList.remove('shutting'); }, 600);
+    return;
+  }
+  const el = document.getElementById(next), prev = showingPrev && document.getElementById(showingPrev);
+  if (prev) prev.classList.add('leaving'); else root.classList.add('shutting');   // keep what's behind in place
+  swap(); el.classList.add('opening');
+  route.t = setTimeout(() => { el.classList.remove('opening'); prev && prev.classList.remove('leaving'); root.classList.remove('shutting'); }, 700);
+}
+addEventListener('hashchange', route);
+document.querySelectorAll('.roomnav [data-go]').forEach(b => b.addEventListener('click', e => { if (b.dataset.go === showing) e.stopImmediatePropagation(); }, true));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-go]').forEach(x => x.toggleAttribute('aria-current', x.dataset.go === b.dataset.go)); location.hash = b.dataset.go; });
+document.querySelectorAll('.home,.close').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); history.pushState(null, '', location.pathname); route();
+}));
+addEventListener('popstate', route);
+addEventListener('keydown', e => {
+  if (sheetOpen()){
+    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Tab') trapTab(e);
+    return;
+  }
+  const inRoom = !!document.documentElement.dataset.room;
+  if (e.key === 'Escape' && inRoom){ history.pushState(null, '', location.pathname); route(); return; }
+  if (inRoom || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select')) return;
+  const go = {ArrowLeft:'story', ArrowRight:'practice', ArrowDown:'world'}[e.key];
+  if (go){ e.preventDefault(); location.hash = go; }
+});
+
+/* ── sheets: every overlay opens inside the glass ─────────────────────── */
+let openSheetEl = null, lastFocus = null;
+const sheetOpen = () => !!openSheetEl;
+/* GROW FROM WHAT YOU TOUCHED ── Start a project, Prices, a log entry and a project open full-bleed by growing out of the
+   button, link, tile or row you tapped, and shrink back into it on close. A clip, not a scale: nothing inside ever stretches. */
+const MORPH = new Set(['sheet-contact', 'sheet-prices', 'sheet-entry', 'sheet-project']);
+const M_MS = 700, M_EASE = 'cubic-bezier(.76,0,.24,1)';
+let lastTap = null, morphSrc = null;
+document.addEventListener('click', e => { lastTap = e.target.closest('button,a,[data-project]'); }, true);
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function clipOf(src, sh){
+  const r = src.getBoundingClientRect(), b = sh.getBoundingClientRect();
+  const rad = Math.min(parseFloat(getComputedStyle(src).borderTopLeftRadius) || 0, r.height / 2);
+  return `inset(${r.top - b.top}px ${b.right - r.right}px ${b.bottom - r.bottom}px ${r.left - b.left}px round ${rad}px)`;
+}
+function tintOf(src){ let c = getComputedStyle(src).backgroundColor; if (/rgba\(.*,\s*0\)$|transparent/.test(c)) c = getComputedStyle(document.documentElement).getPropertyValue('--paper') || '#F4F1EB'; return c; }
+const MODE = new URLSearchParams(location.search).get('m') || 'grow';   /* preview only: grow | stack | strips | title */
+function morph(el, src, opening, done){
+  const sh = el.querySelector('.sheet'), kids = [...sh.children], full = 'inset(0px 0px 0px 0px round 0px)', tidy = [];
+  let a;
+  if (MODE === 'grow'){
+    /* A · GROW: the thing you tapped becomes the page */
+    const veil = document.createElement('div'); veil.className = 'm-veil'; veil.style.background = tintOf(src); sh.appendChild(veil); tidy.push(veil);
+    const from = clipOf(src, sh);
+    a = sh.animate([{clipPath: opening ? from : full}, {clipPath: opening ? full : from}], {duration: opening ? M_MS : M_MS * .85, easing: M_EASE});
+    veil.animate([{opacity: opening ? 1 : 0}, {opacity: opening ? 0 : 1}], {duration: opening ? M_MS * .9 : M_MS * .7, delay: opening ? M_MS * .15 : M_MS * .1, easing: 'ease', fill: 'both'});
+    el.animate([{backgroundColor:'rgb(26 26 26/0)'}, {backgroundColor:'rgb(26 26 26/.22)'}, {backgroundColor:'rgb(26 26 26/0)'}], {duration: M_MS, easing: 'ease'});
+  } else if (MODE === 'stack'){
+    /* B · STACK: the room steps back like a card, the new page slides up over it */
+    const room = src.closest('.room') || src.closest('section');
+    a = sh.animate([{transform: opening ? 'translate3d(0,100%,0)' : 'none'}, {transform: opening ? 'none' : 'translate3d(0,100%,0)'}], {duration: M_MS, easing: M_EASE});
+    el.animate([{backgroundColor: opening ? 'rgb(26 26 26/0)' : 'rgb(26 26 26/.35)'}, {backgroundColor: opening ? 'rgb(26 26 26/.35)' : 'rgb(26 26 26/0)'}], {duration: M_MS, easing: 'ease'});
+    if (room){ const r0 = {transform:'none', borderRadius:'0px', filter:'brightness(1)'}, r1 = {transform:'scale(.93) translateY(-1.5%)', borderRadius:'18px', filter:'brightness(.85)'};
+      room.animate([opening ? r0 : r1, opening ? r1 : r0], {duration: M_MS, easing: M_EASE, fill: opening ? 'forwards' : 'none'});
+      if (!opening) room.getAnimations().filter(x => x.effect.getComputedTiming().fill === 'forwards').forEach(x => x.cancel()); }
+  } else if (MODE === 'strips'){
+    /* C · STRIPS: five ink bands sweep across, the page is there when they lift */
+    const box = document.createElement('div'); box.className = 'm-strips'; el.appendChild(box); tidy.push(box);
+    for (let i = 0; i < 5; i++){ const b = document.createElement('i'); box.appendChild(b);
+      b.animate([{transform:'scaleY(0)', transformOrigin:'50% 100%'}, {transform:'scaleY(1)', transformOrigin:'50% 100%', offset:.45}, {transform:'scaleY(1)', transformOrigin:'50% 0%', offset:.55}, {transform:'scaleY(0)', transformOrigin:'50% 0%'}],
+        {duration: M_MS * 1.3, delay: i * 55, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both'}); }
+    a = sh.animate([{opacity: opening ? 0 : 1}, {opacity: opening ? 0 : 1, offset: .5}, {opacity: opening ? 1 : 0, offset: .51}, {opacity: opening ? 1 : 0}], {duration: M_MS * 1.3 + 220, easing: 'linear'});
+  } else {
+    /* D · TITLE: no box — the page fades in, the title travels from where you tapped, the rest sets line by line */
+    a = sh.animate([{opacity: opening ? 0 : 1}, {opacity: opening ? 1 : 0}], {duration: opening ? 260 : M_MS, easing: 'ease', ...(opening ? {} : {delay: 0})});
+    if (opening){ const lines = [...sh.querySelectorAll('.sheet-body > *, .pj-row > div > *, .pj-cols > *')].slice(0, 14);
+      lines.forEach((x, i) => x.animate([{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'none'}], {duration: 600, delay: 220 + i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'})); }
+    a = new Promise(r => setTimeout(r, opening ? M_MS : M_MS)); a = {finished: a};
+  }
+  if (MODE !== 'title' && MODE !== 'strips') kids.forEach(k => k.animate(opening ? [{opacity:0, transform:'translateY(14px)'}, {opacity:1, transform:'none'}] : [{opacity:1}, {opacity:0}],
+    opening ? {duration: 460, delay: M_MS * .5, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'} : {duration: 320, easing: 'ease', fill: 'forwards'}));
+  /* the title flies (grow and title modes) */
+  const sT = src.querySelector('.t'), dT = sh.querySelector('h2');
+  let ghost = null;
+  if (sT && dT && (MODE === 'grow' || MODE === 'title')){
+    const w = sh.getBoundingClientRect(), sr = sT.getBoundingClientRect(), dr = dT.getBoundingClientRect();
+    const k = parseFloat(getComputedStyle(sT).fontSize) / parseFloat(getComputedStyle(dT).fontSize);
+    ghost = dT.cloneNode(true); ghost.removeAttribute('id'); ghost.removeAttribute('tabindex'); ghost.className = (dT.className + ' m-ghost').trim();
+    const cs = getComputedStyle(dT);
+    Object.assign(ghost.style, {left: dr.left - w.left + 'px', top: dr.top - w.top + 'px', width: dr.width + 'px', font: cs.font, letterSpacing: cs.letterSpacing, textTransform: cs.textTransform, color: cs.color, fontStretch: cs.fontStretch});
+    (MODE === 'title' ? el : sh).appendChild(ghost); dT.style.opacity = 0; sT.style.opacity = 0;
+    if (MODE === 'title'){ const e = el.getBoundingClientRect(); ghost.style.left = dr.left - e.left + 'px'; ghost.style.top = dr.top - e.top + 'px'; }
+    const at = `translate(${sr.left - dr.left}px,${sr.top - dr.top}px) scale(${k})`;
+    ghost.animate([{transform: opening ? at : 'none'}, {transform: opening ? 'none' : at}], {duration: M_MS, easing: M_EASE, fill: 'forwards'});
+  }
+  a.finished.then(() => { tidy.forEach(x => x.remove()); kids.forEach(k => k.getAnimations().forEach(x => x.cancel()));
+    if (ghost){ ghost.remove(); dT.style.opacity = ''; sT.style.opacity = ''; } done && done(); }, () => { tidy.forEach(x => x.remove()); ghost?.remove(); });
+}
+function openSheet(id, focusSel){
+  lastFocus = document.activeElement;
+  const el = $('#' + id), already = el.classList.contains('open');
+  openSheetEl = el; el.querySelector('.sheet').scrollTop = 0;
+  const src = lastTap && lastTap.isConnected && !lastTap.closest('.sheet-wrap') && lastTap.offsetParent ? lastTap : null;
+  if (MORPH.has(id) && src && !already && !calm()){
+    el.classList.add('open'); morphSrc = src; src.classList.add('m-src');
+    morph(el, src, true);
+  } else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
+  setTimeout(() => el.querySelector(focusSel || 'h2')?.focus({preventScroll:true}), MORPH.has(id) ? M_MS : 460);
+}
+function closeSheet(){
+  if (!openSheetEl) return;
+  const el = openSheetEl, src = morphSrc; openSheetEl = null; morphSrc = null;
+  const back = () => { el.classList.remove('open'); src?.classList.remove('m-src'); lastFocus?.focus?.({preventScroll:true, focusVisible:false}); };
+  if (MORPH.has(el.id) && src && src.isConnected && src.offsetParent && !calm()) morph(el, src, false, back);
+  else back();
+}
+document.querySelectorAll('.sheet-wrap').forEach(w => {
+  w.addEventListener('click', e => { if (e.target === w || e.target.closest('.x') || e.target.closest('[data-close]')) closeSheet(); });
+});
+function trapTab(e){            /* keep focus inside the open sheet */
+  const f = [...openSheetEl.querySelectorAll('button,a[href],input:not(.hp),select,textarea')].filter(x => x.offsetParent);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+
+/* every button that opens a tile does it the same way, in place */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-sheet],[data-scroll="contact"]'); if (!t) return;
+  e.preventDefault();
+  const id = t.dataset.sheet || 'sheet-contact';
+  if (openSheetEl) closeSheet();
+  openSheet(id, id === 'sheet-contact' ? '#contact-title' : id === 'sheet-hello' ? '#hello-title' : id === 'sheet-manifesto' ? '#man-title' : null);
+});
+/* ── prices: one list for the menu and the request form ── */
+const PRICE = {"consult": 100, "low": 55, "high": 85, "prices": {"A logo & brand look": [{"name": "Starter identity — mark, colors, type, a one-page guide", "price": 825, "hours": 15, "parts": "kickoff chat 2h · three directions 6h · refine one 4h · files + guide 3h"}, {"name": "Full brand system", "from": 2200, "note": "Let’s talk first"}], "Design for print — stationery, posters, books": [{"name": "Menu, one or two pages", "price": 375, "hours": 5, "parts": "concept 1.5h · layout 2.5h · one round of edits 1h"}, {"name": "Business cards", "price": 225, "hours": 3, "parts": "layout 2h · print-ready files 1h"}, {"name": "Poster", "price": 300, "hours": 4, "parts": "concept 1.5h · design 2h · files 0.5h"}, {"name": "Invitation suite — invite, details card, envelope", "price": 525, "hours": 7, "parts": "concept 2h · three pieces 4h · press-ready 1h"}, {"name": "Book or zine", "from": 2250, "note": "Let’s talk first"}], "A website": [], "Photography": [{"name": "Half-day film shoot", "price": 390, "hours": 6, "parts": "shoot 4h · scan edit + selects 2h"}], "A design for a new building or addition": [{"name": "Schematic design", "from": 8500, "note": "Let’s talk first"}], "Renovation & layout planning": [{"name": "One room — two layout options, one final plan", "price": 425, "hours": 5, "parts": "site visit + measure 1.5h · options 2.5h · final plan 1h"}, {"name": "Whole apartment", "price": 1275, "hours": 15, "parts": "site visit + measure 3h · options 8h · final plans 4h"}], "Architectural drawings & permits": [], "Furniture selection": [{"name": "One room — a shoppable list", "price": 425, "hours": 5, "parts": "chat 1h · sourcing 3h · the list + links 1h"}, {"name": "Each additional room", "price": 255, "hours": 3, "parts": "sourcing 2h · list 1h"}], "Lighting, paint & finishes": [{"name": "One room — palette + finish schedule", "price": 255, "hours": 3, "parts": "samples + palette 2h · schedule 1h"}, {"name": "Whole home", "price": 765, "hours": 9, "parts": "samples + palette 5h · schedules 4h"}], "Decorating & styling a room": [{"name": "Room plan — concept, layout, shopping list", "price": 525, "hours": 7, "parts": "visit 1.5h · concept board 2h · plan 2h · list 1.5h"}, {"name": "On-site styling day", "price": 75, "note": "per hour, as long as it takes"}], "A custom piece of furniture": [{"name": "Design + shop drawings", "price": 780, "hours": 12, "parts": "sketch options 4h · design 4h · shop drawings 4h"}], "An installation, display or event": [{"name": "Design drawings + coordination", "from": 1100, "note": "Let’s talk first"}], "A shop or restaurant fit-out, opening to opening": [{"name": "Design + coordination through opening", "from": 7500, "note": "Let’s talk first"}], "Motion, video & social content": [], "Planning for a property or neighborhood, in phases": []}, "svc": {"A logo & brand look": {"rate": 55, "concept": true, "handoff": null}, "Design for print — stationery, posters, books": {"rate": 75, "concept": true, "handoff": "Printer — printing at cost"}, "A website": {"rate": 65, "concept": true, "handoff": "Developer builds it"}, "Photography": {"rate": 65, "concept": true, "handoff": "Lab — film + developing at cost"}, "A design for a new building or addition": {"rate": 85, "concept": true, "handoff": "Licensed architect of record for the permit set; general contractor builds"}, "Renovation & layout planning": {"rate": 85, "concept": true, "handoff": "General contractor builds"}, "Architectural drawings & permits": {"rate": 65, "concept": true, "handoff": "Licensed architect stamps and files; filing fees + expediter at cost"}, "Furniture selection": {"rate": 85, "concept": true, "handoff": null}, "Lighting, paint & finishes": {"rate": 85, "concept": true, "handoff": "Painter / electrician install"}, "Decorating & styling a room": {"rate": 75, "concept": true, "handoff": null}, "A custom piece of furniture": {"rate": 65, "concept": true, "handoff": "Fabricator builds — billed by the maker, no markup"}, "An installation, display or event": {"rate": 55, "concept": true, "handoff": "Fabricator and install crew build and hang — materials at cost"}, "A shop or restaurant fit-out, opening to opening": {"rate": 75, "concept": true, "handoff": "General contractor builds; architect of record where permits apply"}, "Motion, video & social content": {"rate": 55, "concept": true, "handoff": "Editor / animator produces"}, "Planning for a property or neighborhood, in phases": {"rate": 75, "concept": true, "handoff": "Planners + civil engineers carry it forward"}}, "scope": {"A second opinion": "first 30 min free · then $100/hr", "Help choosing": "fixed prices", "A plan": "fixed prices", "Design & drawings": "fixed or quoted", "Building & making": "$55–85/hr · makers at cost", "All of it": "let’s talk"}};
+
+/* ── practice: selected work, filtered by the same words as the contact form ── */
+const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
+  dim: d.querySelector('b').textContent.trim(),
+  cap: d.textContent.replace(d.querySelector('b').textContent, '').trim(),
+  options: [...d.nextElementSibling.querySelectorAll('span')].map(x => x.textContent.trim())
+}));
+const pf = {dim:'all', need:null};
+const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
+function renderWork(){
+  const list = PROJECTS.map((p, i) => [p, i]).filter(([p]) =>
+    (pf.dim === 'all' || dimsOf(p).has(pf.dim)) && (!pf.need || (p.needs || []).includes(pf.need)));
+  $('#contents').innerHTML = list.map(([p, i]) => {
+    const cover = p.imgs && p.imgs[0] && p.imgs[0][0];
+    const pic = cover
+      ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="90vw" alt="" loading="lazy" decoding="async">`
+      : `<span class="blank">${esc(p.title)}</span>`;
+    return `<li><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
+      `<span class="row"><span><span class="t">${esc(p.title)}</span><span class="cat">${esc([p.client, p.role, p.year].filter(Boolean).join('\u00a0/ '))}</span></span>` +
+      `<span><span class="say">${esc(p.tag || '')}</span><span class="go">View project ›</span></span></span>` +
+      `</button></li>`;
+  }).join('');
+  $('#pempty').hidden = list.length > 0;
+  const groups = NEEDS.filter(g => pf.dim === 'all' || g.dim === pf.dim);
+  $('#pfilters').innerHTML =
+    `<div class="filters">${['all', ...NEEDS.map(g => g.dim)].map(d => {
+      const n = d === 'all' ? PROJECTS.length : PROJECTS.filter(p => dimsOf(p).has(d)).length;
+      return `<button data-dim="${d}" aria-pressed="${pf.dim === d}">${d === 'all' ? 'All' : d}<sup>${n}</sup></button>`; }).join('')}</div>` +
+    (pf.dim !== 'all' && groups[0] ? `<p class="pcap">${esc(groups[0].cap)}</p>` : '');
+}
+$('#pfilters').addEventListener('click', e => {
+  const d = e.target.closest('[data-dim]'), n = e.target.closest('[data-need]');
+  if (d){ pf.dim = d.dataset.dim; pf.need = null; }
+  else if (n){ pf.need = pf.need === n.dataset.need ? null : n.dataset.need; }
+  else return;
+  renderWork();
+});
+renderWork();
+
+/* prices on the menu and in the form — a vow, not a checkout */
+const $$m = n => '$' + n.toLocaleString('en-US');
+const priceOf = it => it.from ? `from ${$$m(it.from)}` : $$m(it.price) + (it.note && it.note.startsWith('per hour') ? '/hr' : '');
+$('#vows').innerHTML = [
+  [`${$$m(PRICE.consult)}/hr`, 'Consulting, on anything here. The first 30 minutes are free.'],
+  [`${$$m(PRICE.low)}–\u2060${PRICE.high}/hr`, 'Design work: that rate times honest hours, in whole dollars. Bigger jobs get a written estimate first.'],
+  ['No markup', 'Furniture, materials and printing at cost. Trade discounts go to you.'],
+  ['Up front', 'Where a job needs a licensed architect, a contractor or a maker, I say so and hand it off cleanly.']
+].map(([h, t], i) => `<li><span class="num mono">0${i + 1}</span><span><b>${h}.</b> ${t}</span></li>`).join('');
+const mRow = (name, price, sub, talk) => `<div class="m-item"><span class="m-name">${esc(name)}${sub ? `<small class="mono">${esc(sub)}</small>` : ''}</span><span class="m-price ${talk ? 'talk' : ''}">${price}</span></div>`;
+const SMALL = 1000, small = it => !it.from && it.price < SMALL;
+$('#menu').innerHTML = NEEDS.map(g => `<section class="m-group"><h3 class="mono"><b>${g.dim}</b></h3>` + g.options.map(o => {
+  const m = PRICE.svc[o], list = (PRICE.prices[o] || []).filter(small); if (!list.length || !m) return '';
+  return `<div class="m-svc"><h4>${esc(o)}</h4>` +
+    mRow('Consult', `${$$m(PRICE.consult)}/hr`, 'advice, review, a second set of eyes') +
+    list.map(it => mRow(it.name, priceOf(it), [it.parts, it.note].filter(Boolean).join(' · '))).join('') +
+    (m.handoff ? `<p class="m-hand mono">Hands off to — ${esc(m.handoff)}</p>` : '') + `</div>`;
+}).join('') + `</section>`).filter(h => h.includes('m-svc')).join('');
+document.querySelectorAll('#contact-form input[name=scope]').forEach(inp => {
+  const t = PRICE.scope[inp.value]; if (t) inp.nextElementSibling.insertAdjacentHTML('beforeend', `<em class="pp">${t}</em>`);
+});
+function tally(){
+  const picked = [...document.querySelectorAll('#contact-form input[name=needs]:checked')].map(i => PRICE.prices[i.nextElementSibling.firstChild.textContent.trim()]).filter(Boolean);
+  let sum = 0, talks = 0;
+  picked.forEach(list => { if (!list.length){ talks++; return; } const f = list.filter(x => !x.from && !(x.note || '').startsWith('per hour')); if (f.length) sum += Math.min(...f.map(x => x.price)); else talks++; });
+  const box = $('#tally'); box.hidden = !picked.length; if (!picked.length) return;
+  $('#tally-sum').textContent = sum ? `from ${$$m(sum)}` : 'Let’s talk';
+  $('#tally-note').textContent = (sum && talks ? `+ ${talks} we’ll talk through · ` : talks ? `${talks} we’ll talk through · ` : '') + 'No checkout. Just the number, up front.';
+  $('#tally-field').value = $('#tally-sum').textContent + (talks ? ` + ${talks} to discuss` : '');
+}
+$('#contact-form').addEventListener('change', tally);
+$('#hello-proj').addEventListener('change', e => { $('#hello-type').hidden = !e.target.checked; if (!e.target.checked) $('#hello-type select').value = ''; });
+$('#contents').addEventListener('click', e => { const b = e.target.closest('[data-project]'); if (b) openProject(b.dataset.project); });
+function openProject(id){
+  const i = PROJECTS.findIndex(p => p.id === id); if (i < 0) return;
+  const p = PROJECTS[i];
+  $('#pj-idx').textContent = `Practice — ${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+  $('#pj-title').textContent = p.title; $('#pj-tag').textContent = p.tag;
+  $('#pj-cat').textContent = [p.client, p.role, p.year].filter(Boolean).join('\u00a0/ ');
+  const cov = p.imgs && p.imgs[0] && p.imgs[0][0], nx = PROJECTS[(i + 1) % PROJECTS.length];
+  const wf = WF[p.id] || ['photo'];
+  $('#pj-hero').parentElement.innerHTML = '<span id="pj-hero" class="wf-hero">' + wfBox(wf[0]) + '</span>';
+  const pv = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const go = to => () => { const sh = $('.sheet.pj'); sh.classList.add('swap'); setTimeout(() => { openProject(to.id); sh.scrollTo({top:0}); requestAnimationFrame(() => sh.classList.remove('swap')); }, 320); };
+  $('#pj-next').textContent = 'Next →'; $('#pj-next').setAttribute('aria-label', `Next: ${nx.title}`); $('#pj-next').onclick = go(nx);
+  $('#pj-prev').textContent = '← Previous'; $('#pj-prev').setAttribute('aria-label', `Previous: ${pv.title}`); $('#pj-prev').onclick = go(pv);
+  $('#pj-desc').textContent = p.desc;
+  const SPEC = ['A more considered world', 'Ideas Spaces Objects People', 'Good ideas better company', 'The quick brown fox jumps over the lazy dog'];
+  const rest = (p.imgs || []).slice(1);
+  $('#pj-gal').innerHTML = (p.spec ? `<div class="spec"><div class="tester"><div class="tbar mono">${p.spec.map((f, k) => `<button type="button" class="tf" data-k="${k}" aria-pressed="${k === 0}">${esc(f.family)}</button>`).join('')}<input type="range" min="20" max="160" value="72" aria-label="Size"><a class="tdl" href="${p.spec[0].file}" download>Download .otf</a></div><div class="tarea" contenteditable="true" spellcheck="false" style="font-size:72px;font-family:'${p.spec[0].family}',var(--sans)">${SPEC[0]}</div></div><p class="s-abc tabc" style="font-family:'${p.spec[0].family}',var(--sans)">abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>` : '') + wf.slice(1).map(k => `<figure>${wfBox(k)}</figure>`).join('');
+  if (p.doc) {
+    $('#pj-gal').insertAdjacentHTML('beforeend', `<div class="pj-doc"><button class="btn-link" type="button" id="pj-doc">${esc(p.doc.label)} <span aria-hidden="true">→</span></button></div>`);
+    $('#pj-doc').onclick = () => {
+      $('#proc-title').textContent = p.doc.title;
+      $('#proc-pages').innerHTML = Array.from({length: p.doc.pages}, (_, k) => `<img src="${p.doc.dir}/p${String(k + 1).padStart(2, '0')}.webp" alt="Page ${k + 1}" loading="lazy" decoding="async" width="1632" height="1056">`).join('');
+      closeSheet(); openSheet('sheet-process', '.x');
+    };
+  }
+  const rng = $('#pj-gal .tester input'), ta = $('#pj-gal .tarea');
+  if (rng && ta) { rng.oninput = () => { ta.style.fontSize = rng.value + 'px'; }; if (innerWidth < 640) { rng.value = 40; ta.style.fontSize = '40px'; } }
+  document.querySelectorAll('#pj-gal .tf').forEach(b => b.onclick = () => {
+    const f = p.spec[+b.dataset.k]; ta.style.fontFamily = `'${f.family}',var(--sans)`; $('#pj-gal .tabc').style.fontFamily = ta.style.fontFamily;
+    $('#pj-gal .tdl').href = f.file; document.querySelectorAll('#pj-gal .tf').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  openSheet('sheet-project');
+}
+
+/* ── forms: delivered by FormSubmit (no account, no server). The first
+   message triggers a one-time confirmation email to the inbox below. ── */
+// Swap for the care of TANNER address when it exists. Never printed on the page.
+const INBOX = ['harrisonjt95', 'gmail.com'].join('@');
+document.querySelectorAll('form.form').forEach(form => form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const status = form.querySelector('.status'), btn = form.querySelector('[type=submit]');
+  if (form._honey?.value) return;
+  const data = {};
+  new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = data[k] ? data[k] + ', ' + v : v; });
+  data._subject = form.dataset.subject; data._template = 'table'; data._captcha = 'false';
+  btn.disabled = true; status.className = 'status mono'; status.textContent = 'Sending…';
+  try{
+    const r = await fetch('https://formsubmit.co/ajax/' + INBOX, {method:'POST',
+      headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+    if (!r.ok) throw 0;
+    form.reset(); status.className = 'status mono ok';
+    status.textContent = form.id === 'add-form' ? 'Received — it goes up once it has been read.' : 'Sent. I’ll be in touch.';
+  }catch{
+    status.className = 'status mono err';
+    status.textContent = 'That didn’t send. Please try again in a moment.';
+  }finally{ btn.disabled = false; }
+}));
+
+/* ── world: the log ─────────────────────────────────────────────────── */
+const CATS = [['all','All'], ['idea','Ideas'], ['sensation','Sensations'], ['artifact','Artifacts'], ['link','In orbit']];
+const KDOT = {idea:'var(--lilac)', sensation:'var(--blue)', artifact:'var(--char)', link:'var(--red)'};
+const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+WORLD.sort((a, b) => b.date.localeCompare(a.date));
+{ const notes = WORLD.filter(e => e.cat !== 'link'), links = WORLD.filter(e => e.cat === 'link'), mix = [];
+  while (notes.length || links.length){ if (notes.length) mix.push(notes.shift()); if (notes.length) mix.push(notes.shift()); if (links.length) mix.push(links.shift()); }
+  WORLD.splice(0, WORLD.length, ...mix); }
+$('#tiles').innerHTML = WORLD.map((e, i) => {
+  const pic = e.photo && PHOTOS[e.photo];
+  const meta = `<span class="meta"><span class="dot"></span>${e.cat === 'link' ? esc(e.kind || 'link') : e.cat}</span>`;
+  const tt = esc(e.title).replace(/\s+(\S+)$/, ' <span class="lw">$1</span>').replace(/^(\S+)$/, '<span class="lw">$1</span>');
+  if (pic) return `<button class="tile photo ${e.cat}" data-cat="${e.cat}" data-i="${i}">` +
+      `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 50vw, 25vw" alt="" loading="lazy" decoding="async">` +
+      `<span class="cap">${meta}<span class="t">${tt}</span></span></button>`;
+  if (e.cat === 'link')
+    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+  const wide = e.text.length > 160 ? ' wide' : '';
+  return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+}).join('');
+$('#tiles').addEventListener('click', ev => {
+  const t = ev.target.closest('button.tile'); if (!t) return;
+  const e = WORLD[t.dataset.i];
+  if (e.sheet){ openSheet(e.sheet, '#man-title'); return; }
+  const NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
+  const sh = $('#sheet-entry'); sh.dataset.k = e.cat;
+  $('#en-meta').textContent = `Orbit — ${NAME[e.cat]}`;
+  $('#en-kind').innerHTML = `<span class="dot"></span>${esc(NAME[e.cat])}${e.cat === 'link' ? '\u00a0— ' + esc(e.kind || '') : '\u00a0— ' + fmtDate(e.date)}`;
+  $('#en-title').textContent = e.title; $('#en-text').textContent = e.text;
+  const live = e.href && e.href !== '#', go = $('#en-go');
+  go.hidden = e.cat !== 'link';
+  if (e.cat === 'link'){ go.innerHTML = live ? `Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} <i class="arr" aria-hidden="true"></i>` : 'Link coming soon'; go.href = live ? e.href : '#'; go.classList.toggle('off', !live); }
+  const img = $('#en-img');
+  if (e.photo && PHOTOS[e.photo]){ img.srcset = srcset(e.photo); img.sizes = '900px'; img.hidden = false; } else img.hidden = true;
+  openSheet('sheet-entry');
+});
+
+/* a word never splits: a title whose longest word is wider than its tile steps down until it fits */
+const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
+  let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; } });
+new ResizeObserver(() => requestAnimationFrame(fitTitles)).observe($('#tiles'));
+document.querySelectorAll('#tiles .tile').forEach(t => t.querySelector('.dot').style.background = t.classList.contains('photo') ? 'var(--osd)' : KDOT[t.dataset.cat]);
+$('#filters').innerHTML = CATS.map(([k, label]) => {
+  const n = k === 'all' ? WORLD.length : WORLD.filter(e => e.cat === k).length;
+  const dot = k === 'all' ? '' : `<span class="dot" style="background:${KDOT[k]}"></span>`;
+  return `<button data-cat="${k}" aria-pressed="${k === 'all'}"${k === 'all' ? '' : ` style="--k:${KDOT[k]}"`}>${dot}${label}<sup>${n}</sup></button>`;
+}).join('');
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#tiles .tile').forEach(c => c.hidden = b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat);
+});
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => $('#add').click());
+$('#add').onclick = () => { const k = document.querySelector('#add-form [name=kind]:checked'); $('#sheet-add').dataset.k = k ? k.value : 'idea'; openSheet('sheet-add', '#add-title'); };
+document.querySelectorAll('#add-form [name=kind]').forEach(r => r.addEventListener('change', () => { $('#sheet-add').dataset.k = r.value; }));
+
+route();
+</script>
+<div id="pv" style="position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;padding:4px;border-radius:999px;background:#1c1a18;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em">
+<script>(function(){var m=new URLSearchParams(location.search).get('m')||'grow',L=[['grow','A GROW'],['stack','B STACK'],['strips','C STRIPS'],['title','D TITLE']];
+document.write(L.map(function(x){return '<a href="/oone/preview/?m='+x[0]+'" style="padding:8px 10px;border-radius:999px;text-decoration:none;color:'+(x[0]===m?'#1c1a18':'#F4F1EB')+';background:'+(x[0]===m?'#F4F1EB':'transparent')+'">'+x[1]+'</a>'}).join(''))})();</script></div>
+</body>
+</html>
