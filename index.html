@@ -1750,10 +1750,9 @@ $('#vows').innerHTML = [
 const mRow = (name, price, sub, talk) => `<div class="m-item"><span class="m-name">${esc(name)}${sub ? `<small class="mono">${esc(sub)}</small>` : ''}</span><span class="m-price ${talk ? 'talk' : ''}">${price}</span></div>`;
 const SMALL = 1000, small = it => !it.from && it.price < SMALL;
 $('#menu').innerHTML = NEEDS.map(g => `<section class="m-group"><h3 class="mono"><b>${g.dim}</b></h3>` + g.options.map(o => {
-  const m = PRICE.svc[o], list = (PRICE.prices[o] || []).filter(small); if (!list.length || !m) return '';
-  return `<div class="m-svc"><h4>${esc(o)}</h4>` +
-    mRow('Consult', `${$$m(PRICE.consult)}/hr`, 'advice, review, a second set of eyes') +
-    list.map(it => mRow(it.name, priceOf(it), [it.parts, it.note].filter(Boolean).join(' · '))).join('') +
+  const m = PRICE.svc[o], list = PRICE.prices[o] || []; if (!list.length || !m) return '';
+  return `<div class="m-svc"><h4>${esc(o)}</h4>` +             /* consulting is rule 01, said once; big jobs show no number */
+    list.map(it => small(it) ? mRow(it.name, priceOf(it), [it.parts, it.note].filter(Boolean).join(' · ')) : mRow(it.name, 'Let’s talk', '', true)).join('') +
     (m.handoff ? `<p class="m-hand mono">Hands off to — ${esc(m.handoff)}</p>` : '') + `</div>`;
 }).join('') + `</section>`).filter(h => h.includes('m-svc')).join('');
 document.querySelectorAll('#contact-form input[name=scope]').forEach(inp => {
