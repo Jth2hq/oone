@@ -1807,7 +1807,7 @@ function openProject(id){
 /* ── forms: delivered by FormSubmit (no account, no server). The first
    message triggers a one-time confirmation email to the inbox below. ── */
 // Swap for the care of TANNER address when it exists. Never printed on the page.
-const INBOX = ['harrisonjt95', 'gmail.com'].join('@');
+const INBOX = 'careoftanner@gmail.com';   /* every form on the site lands here */
 document.querySelectorAll('form.form').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
   const status = form.querySelector('.status'), btn = form.querySelector('[type=submit]');
