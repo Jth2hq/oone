@@ -1820,6 +1820,8 @@ document.querySelectorAll('form.form').forEach(form => form.addEventListener('su
     const r = await fetch('https://formsubmit.co/ajax/' + INBOX, {method:'POST',
       headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
     if (!r.ok) throw 0;
+    const j = await r.json().catch(() => ({}));
+    if (String(j.success) === 'false'){ btn.disabled = false; status.className = 'status mono err'; status.textContent = j.message || 'Not sent — please try again.'; return; }   /* e.g. the inbox still needs activating */
     form.reset(); status.className = 'status mono ok';
     status.textContent = form.id === 'add-form' ? 'Received — it goes up once it has been read.' : 'Sent. I’ll be in touch.';
   }catch{
