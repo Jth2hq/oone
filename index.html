@@ -692,7 +692,7 @@ html.night .contents.rows .strip img{filter:url(#one-ink) brightness(.82)}
 .sheet .btn-act:hover,.room .btn-act:hover{background:var(--red);color:#fff}
 @media (max-width:640px){
   .contents.rows .row{grid-template-columns:1fr;gap:14px}
-  .room .opener{min-height:58cqh}
+  .room .opener{min-height:0}   /* every room's title starts at the same height on a phone */
 }
 
 /* room buttons: light, not gloomy */
@@ -880,16 +880,35 @@ html .backpage.closer .blurb{margin:0;max-width:46ch;font:400 var(--t-body)/1.5 
 html .backpage.closer .blurb:empty{display:none}
 html .body > .cta-row{margin-top:clamp(20px,2.4cqi,36px)}
 html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
-/* LOG ENTRY OPEN IN PLACE ── full row, full text, same colours as the tile */
-.tile .go,.tile.photo .p{display:none}
-.tile.xp{grid-column:1/-1;grid-row:auto;padding:clamp(18px,2.2cqi,32px);transform:none!important}
-.tile.xp::after{content:"Close ×";position:absolute;top:clamp(14px,1.8cqi,26px);right:clamp(16px,2.2cqi,32px);font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
-.tile.xp .t{font-size:clamp(24px,2.6cqi,40px)!important;line-height:1.05}
-.tile.xp .p{display:block;-webkit-line-clamp:unset;overflow:visible;max-width:62ch;color:var(--ink)}
-.tile.xp .go{display:inline-block;margin-top:1em;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;box-shadow:inset 0 -1px 0 var(--red);padding-bottom:.35em}
-.tile.photo.xp{grid-row:span 3;min-height:clamp(420px,46cqi,720px)}
-.tile.photo.xp::after{color:var(--osd)}
-.tile.photo.xp .p{display:block;color:rgb(255 255 255/.88)}
+/* LOG ENTRY OPEN IN PLACE ── a panel unfolds under the tapped row; the rows below glide down by exactly its height */
+.tiles{position:relative;--push:0px}
+.tile{transition:transform .25s var(--ui),translate .52s cubic-bezier(.32,.72,0,1),box-shadow .25s var(--ui)}
+.tile.below{translate:0 var(--push)}
+.tile.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tile-detail{position:absolute;left:0;right:0;z-index:1;border-radius:clamp(10px,1cqi,16px);background:rgb(255 255 255/.6);box-shadow:inset 0 0 0 1px var(--rule);
+  clip-path:inset(0 0 100% 0 round clamp(10px,1cqi,16px));transition:clip-path .52s cubic-bezier(.32,.72,0,1)}
+.tile-detail.in{clip-path:inset(0 0 0 0 round clamp(10px,1cqi,16px))}
+.tile-detail.idea{background:color-mix(in oklch,var(--lilac) 26%,var(--paper));box-shadow:none}
+.tile-detail.sensation{background:color-mix(in oklch,var(--blue) 11%,var(--paper));box-shadow:none}
+.tile-detail.artifact{background:color-mix(in oklch,var(--char) 9%,var(--paper));box-shadow:none}
+.tile-detail.link{background:#fff}
+.td-in{position:relative;display:grid;gap:clamp(16px,2.4cqi,40px);padding:clamp(18px,2.2cqi,32px);
+  opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .52s cubic-bezier(.32,.72,0,1)}
+.tile-detail.in .td-in{opacity:1;transform:none;transition-delay:.12s,0s}
+.td-in:has(img){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.td-in img{display:block;width:100%;height:auto;max-height:62cqh;object-fit:cover;border-radius:calc(clamp(10px,1cqi,16px) * .6)}
+.td-meta{display:flex;align-items:center;gap:.5em;margin:0 0 .8em;font:400 var(--t-mono)/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.td-meta .dot{--c:var(--k);background:var(--k)!important}
+.tile-detail h3{margin:0 0 .45em;font:800 clamp(26px,2.8cqi,44px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.td-p{margin:0;max-width:60ch;font:400 var(--t-body)/1.5 var(--sans);color:var(--ink)}
+.td-go{display:inline-block;margin-top:1.2em;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);text-decoration:none;box-shadow:inset 0 -1px 0 var(--red);padding-bottom:.35em}
+.td-go.off{box-shadow:none;color:var(--ink-2)}
+.td-x{position:absolute;top:clamp(12px,1.6cqi,22px);right:clamp(14px,2cqi,28px);min-height:44px;padding:0;background:none;border:0;cursor:pointer;
+  font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.tile-detail.idea{--k:var(--lilac)}.tile-detail.sensation{--k:var(--blue)}.tile-detail.artifact{--k:var(--char)}.tile-detail.link{--k:var(--red)}
+@media (max-width:640px){.td-in:has(img){grid-template-columns:1fr}.td-txt{padding-right:0}.tile-detail h3{padding-right:0}}
+.td-txt{padding-top:clamp(18px,2cqi,28px)}
+@media (prefers-reduced-motion:reduce){.tile,.tile-detail,.td-in{transition:none!important}}
 /* DRAWERS ── Start a project + Prices attach to an edge instead of floating: PC slides in flush right, phone rises flush from the bottom. */
 :is(#sheet-contact,#sheet-prices){padding:0;place-items:stretch end;background:rgb(26 26 26/.28)}
 :is(#sheet-contact,#sheet-prices) .sheet{width:min(600px,48%);max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;border-left:var(--hair) solid var(--ink);background:var(--paper)!important;transform:translate3d(100%,0,0);opacity:1}
@@ -899,9 +918,14 @@ html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
 @media (max-width:640px){
   :is(#sheet-contact,#sheet-prices){place-items:end stretch}
   :is(#sheet-contact,#sheet-prices) .sheet{position:relative;width:100%;height:auto;max-height:86%;padding-top:14px;border-left:0;border-top:var(--hair) solid var(--ink);transform:translate3d(0,100%,0)}
+  :is(#sheet-contact,#sheet-prices) .sheet-head{touch-action:none}
   :is(#sheet-contact,#sheet-prices) .sheet::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--ink);opacity:.35}
 }
-@media (prefers-reduced-motion:reduce){:is(#sheet-contact,#sheet-prices) .sheet{transform:none}}
+#sheet-contact,#sheet-prices{opacity:1!important;background:rgb(26 26 26/0)!important;transition:background-color .5s ease,visibility 0s linear .52s!important}
+#sheet-contact.open,#sheet-prices.open{background:rgb(26 26 26/.28)!important;transition:background-color .35s ease,visibility 0s!important}
+:is(#sheet-contact,#sheet-prices) .sheet{opacity:1!important;transition:transform .52s cubic-bezier(.32,.72,0,1)!important;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+:is(#sheet-contact,#sheet-prices) .sheet.drag{transition:none!important}
+@media (prefers-reduced-motion:reduce){:is(#sheet-contact,#sheet-prices) .sheet{transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1698,6 +1722,17 @@ function closeSheet(){
   openSheetEl.classList.remove('open'); openSheetEl = null;
   lastFocus?.focus?.({preventScroll:true});
 }
+/* phone bottom sheets follow your finger down from the top edge, and let go to close */
+['sheet-contact', 'sheet-prices'].forEach(id => {
+  const w = $('#' + id), sh = w.querySelector('.sheet'); let y0 = null, dy = 0, t0 = 0;
+  sh.addEventListener('pointerdown', e => { if (innerWidth > 640 || e.pointerType === 'mouse') return;
+    if (!e.target.closest('.sheet-head') && e.clientY - sh.getBoundingClientRect().top > 44) return;
+    y0 = e.clientY; dy = 0; t0 = performance.now(); sh.classList.add('drag'); sh.setPointerCapture(e.pointerId); });
+  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translate3d(0,${dy}px,0)`; });
+  const end = () => { if (y0 === null) return; y0 = null; sh.classList.remove('drag'); sh.style.transform = '';
+    const v = dy / Math.max(1, performance.now() - t0); if (dy > sh.offsetHeight * .25 || v > .6) closeSheet(); };
+  sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
+});
 document.querySelectorAll('.sheet-wrap').forEach(w => {
   w.addEventListener('click', e => { if (e.target === w || e.target.closest('.x') || e.target.closest('[data-close]')) closeSheet(); });
 });
@@ -1863,9 +1898,9 @@ $('#tiles').innerHTML = WORLD.map((e, i) => {
   const tt = esc(e.title).replace(/\s+(\S+)$/, ' <span class="lw">$1</span>').replace(/^(\S+)$/, '<span class="lw">$1</span>');
   if (pic) return `<button class="tile photo ${e.cat}" data-cat="${e.cat}" data-i="${i}">` +
       `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 50vw, 25vw" alt="" loading="lazy" decoding="async">` +
-      `<span class="cap">${meta}<span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+      `<span class="cap">${meta}<span class="t">${tt}</span></span></button>`;
   if (e.cat === 'link')
-    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span>${e.href && e.href !== '#' ? `<span class="go" data-go="${esc(e.href)}">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} ↗</span>` : ''}</span></button>`;
+    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
   const wide = e.text.length > 160 ? ' wide' : '';
   return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
 }).join('');
@@ -1873,8 +1908,7 @@ $('#tiles').addEventListener('click', ev => {
   const t = ev.target.closest('button.tile'); if (!t) return;
   const e = WORLD[t.dataset.i];
   if (e.sheet){ openSheet(e.sheet, '#man-title'); return; }
-  const gv = ev.target.closest('[data-go]'); if (gv){ window.open(gv.dataset.go, '_blank', 'noopener'); return; }
-  expandTile(t); return;
+  toggleDetail(t); return;
   const NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
   const sh = $('#sheet-entry'); sh.dataset.k = e.cat;
   $('#en-meta').textContent = `Orbit — ${NAME[e.cat]}`;
@@ -1887,21 +1921,51 @@ $('#tiles').addEventListener('click', ev => {
   if (e.photo && PHOTOS[e.photo]){ img.srcset = srcset(e.photo); img.sizes = '900px'; img.hidden = false; } else img.hidden = true;
   openSheet('sheet-entry');
 });
-/* a log entry opens in place: the tile takes the whole row, shows everything, and the others slide to make room */
-function expandTile(t){
-  const tiles = [...document.querySelectorAll('#tiles .tile')], was = new Map(tiles.map(x => [x, x.getBoundingClientRect()]));
-  const open = !t.classList.contains('xp');
-  tiles.forEach(x => { x.classList.remove('xp'); x.setAttribute('aria-expanded', 'false'); });
-  if (open){ t.classList.add('xp'); t.setAttribute('aria-expanded', 'true'); }
-  fitTitles();
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) tiles.forEach(x => {
-    const a = was.get(x), b = x.getBoundingClientRect(); if (!a.width) return;
-    x.animate([{transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, transformOrigin:'0 0'},
-               {transform:'none', transformOrigin:'0 0'}], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'});
-  });
-  if (open) setTimeout(() => t.scrollIntoView({block:'nearest', behavior:'smooth'}), 440);
+/* a log entry opens in place, the way a photo opens in an image grid: a panel unfolds under the row you tapped and the rows below glide down.
+   Nothing above moves, nothing reshuffles, and the motion is transform + clip only, so it stays on the GPU. */
+const DET_MS = 520, DET_EASE = 'cubic-bezier(.32,.72,0,1)';
+const NAMES = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
+let det = null;                                     /* {tile, panel} */
+const scrollerOf = el => { for (let p = el.parentElement; p; p = p.parentElement){ const o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p; } return document.scrollingElement; };
+function closeDetail(instant){
+  if (!det) return; const {tile, panel} = det, grid = $('#tiles'); det = null;
+  tile.classList.remove('on'); tile.setAttribute('aria-expanded', 'false');
+  grid.style.setProperty('--push', '0px'); panel.classList.remove('in');
+  const done = () => { panel.remove(); if (!det){ grid.querySelectorAll('.tile.below').forEach(x => x.classList.remove('below')); grid.style.paddingBottom = ''; } };
+  instant ? done() : setTimeout(done, DET_MS);
 }
-document.addEventListener('keydown', ev => { const x = ev.key === 'Escape' && document.querySelector('#tiles .tile.xp'); if (x) expandTile(x); });
+function toggleDetail(t){
+  const same = det && det.tile === t; closeDetail(!same && !!det); if (same) return;
+  const grid = $('#tiles'), e = WORLD[t.dataset.i], tiles = [...grid.querySelectorAll('.tile')];
+  const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+  const top = t.offsetTop, bot = top + t.offsetHeight;
+  const rowBot = Math.max(...tiles.filter(x => x.offsetTop < bot - 1 && x.offsetTop + x.offsetHeight > top + 1).map(x => x.offsetTop + x.offsetHeight));
+  const pic = e.photo && PHOTOS[e.photo], live = e.href && e.href !== '#';
+  const panel = document.createElement('div');
+  panel.className = `tile-detail ${e.cat}`; panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', e.title);
+  panel.innerHTML = `<div class="td-in">` +
+    (pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : '') +
+    `<div class="td-txt"><p class="td-meta"><span class="dot"></span>${esc(NAMES[e.cat])} — ${e.cat === 'link' ? esc(e.kind || '') : fmtDate(e.date)}</p>` +
+    `<h3>${esc(e.title)}</h3><p class="td-p">${esc(e.text)}</p>` +
+    (e.cat === 'link' ? (live ? `<a class="td-go" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} ↗</a>` : `<span class="td-go off">Link coming soon</span>`) : '') +
+    `</div><button class="td-x" type="button">Close ×</button></div>`;
+  panel.style.top = rowBot + gap + 'px';
+  grid.appendChild(panel);
+  const h = panel.offsetHeight, push = h + gap;
+  tiles.forEach(x => x.classList.toggle('below', x.offsetTop >= rowBot - 1));
+  grid.style.paddingBottom = `calc(var(--block) + ${push}px)`;
+  t.classList.add('on'); t.setAttribute('aria-expanded', 'true');
+  det = {tile: t, panel};
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (det?.panel !== panel) return;
+    grid.style.setProperty('--push', push + 'px'); panel.classList.add('in');
+    const sc = scrollerOf(grid), pr = panel.getBoundingClientRect(), view = sc === document.scrollingElement ? innerHeight : sc.getBoundingClientRect().bottom;
+    const over = pr.top + h - view + 96; if (over > 0) sc.scrollBy({top: Math.min(over, t.getBoundingClientRect().top - 96), behavior: 'smooth'});   /* bring the panel up, never past the tile you tapped */
+  }));
+  panel.querySelector('.td-x').addEventListener('click', () => closeDetail());
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && det) closeDetail(); });
+let tilesW = 0; new ResizeObserver(([r]) => { const w = Math.round(r.contentRect.width); if (w !== tilesW){ tilesW = w; if (det) closeDetail(true); } }).observe($('#tiles'));   /* only a width change reflows the grid */
 /* a word never splits: a title whose longest word is wider than its tile steps down until it fits */
 const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
   let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; } });
