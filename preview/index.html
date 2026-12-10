@@ -1971,7 +1971,7 @@ document.querySelectorAll('#add-form [name=kind]').forEach(r => r.addEventListen
 
 route();
 </script>
-<div id="pv" style="position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;padding:4px;border-radius:999px;background:#1c1a18;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em">
+<div id="pv" style="position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0/.25);transform:translateX(-50%);z-index:99999;display:flex;gap:4px;padding:4px;border-radius:999px;background:#1c1a18;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em">
 <script>(function(){var m=new URLSearchParams(location.search).get('m')||'grow',L=[['grow','A GROW'],['stack','B STACK'],['strips','C STRIPS'],['title','D TITLE']];
 document.write(L.map(function(x){return '<a href="/oone/preview/?m='+x[0]+'" style="padding:8px 10px;border-radius:999px;text-decoration:none;color:'+(x[0]===m?'#1c1a18':'#F4F1EB')+';background:'+(x[0]===m?'#F4F1EB':'transparent')+'">'+x[1]+'</a>'}).join(''))})();</script></div>
 </body>
