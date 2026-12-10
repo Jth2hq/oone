@@ -880,6 +880,16 @@ html .backpage.closer .blurb{margin:0;max-width:46ch;font:400 var(--t-body)/1.5 
 html .backpage.closer .blurb:empty{display:none}
 html .body > .cta-row{margin-top:clamp(20px,2.4cqi,36px)}
 html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
+/* LOG ENTRY OPEN IN PLACE ── full row, full text, same colours as the tile */
+.tile .go,.tile.photo .p{display:none}
+.tile.xp{grid-column:1/-1;grid-row:auto;padding:clamp(18px,2.2cqi,32px);transform:none!important}
+.tile.xp::after{content:"Close ×";position:absolute;top:clamp(14px,1.8cqi,26px);right:clamp(16px,2.2cqi,32px);font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.tile.xp .t{font-size:clamp(24px,2.6cqi,40px)!important;line-height:1.05}
+.tile.xp .p{display:block;-webkit-line-clamp:unset;overflow:visible;max-width:62ch;color:var(--ink)}
+.tile.xp .go{display:inline-block;margin-top:1em;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;box-shadow:inset 0 -1px 0 var(--red);padding-bottom:.35em}
+.tile.photo.xp{grid-row:span 3;min-height:clamp(420px,46cqi,720px)}
+.tile.photo.xp::after{color:var(--osd)}
+.tile.photo.xp .p{display:block;color:rgb(255 255 255/.88)}
 /* DRAWERS ── Start a project + Prices attach to an edge instead of floating: PC slides in flush right, phone rises flush from the bottom. */
 :is(#sheet-contact,#sheet-prices){padding:0;place-items:stretch end;background:rgb(26 26 26/.28)}
 :is(#sheet-contact,#sheet-prices) .sheet{width:min(600px,48%);max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;border-left:var(--hair) solid var(--ink);background:var(--paper)!important;transform:translate3d(100%,0,0);opacity:1}
@@ -1853,9 +1863,9 @@ $('#tiles').innerHTML = WORLD.map((e, i) => {
   const tt = esc(e.title).replace(/\s+(\S+)$/, ' <span class="lw">$1</span>').replace(/^(\S+)$/, '<span class="lw">$1</span>');
   if (pic) return `<button class="tile photo ${e.cat}" data-cat="${e.cat}" data-i="${i}">` +
       `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 50vw, 25vw" alt="" loading="lazy" decoding="async">` +
-      `<span class="cap">${meta}<span class="t">${tt}</span></span></button>`;
+      `<span class="cap">${meta}<span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
   if (e.cat === 'link')
-    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span>${e.href && e.href !== '#' ? `<span class="go" data-go="${esc(e.href)}">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} ↗</span>` : ''}</span></button>`;
   const wide = e.text.length > 160 ? ' wide' : '';
   return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
 }).join('');
@@ -1863,6 +1873,8 @@ $('#tiles').addEventListener('click', ev => {
   const t = ev.target.closest('button.tile'); if (!t) return;
   const e = WORLD[t.dataset.i];
   if (e.sheet){ openSheet(e.sheet, '#man-title'); return; }
+  const gv = ev.target.closest('[data-go]'); if (gv){ window.open(gv.dataset.go, '_blank', 'noopener'); return; }
+  expandTile(t); return;
   const NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
   const sh = $('#sheet-entry'); sh.dataset.k = e.cat;
   $('#en-meta').textContent = `Orbit — ${NAME[e.cat]}`;
@@ -1875,6 +1887,21 @@ $('#tiles').addEventListener('click', ev => {
   if (e.photo && PHOTOS[e.photo]){ img.srcset = srcset(e.photo); img.sizes = '900px'; img.hidden = false; } else img.hidden = true;
   openSheet('sheet-entry');
 });
+/* a log entry opens in place: the tile takes the whole row, shows everything, and the others slide to make room */
+function expandTile(t){
+  const tiles = [...document.querySelectorAll('#tiles .tile')], was = new Map(tiles.map(x => [x, x.getBoundingClientRect()]));
+  const open = !t.classList.contains('xp');
+  tiles.forEach(x => { x.classList.remove('xp'); x.setAttribute('aria-expanded', 'false'); });
+  if (open){ t.classList.add('xp'); t.setAttribute('aria-expanded', 'true'); }
+  fitTitles();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) tiles.forEach(x => {
+    const a = was.get(x), b = x.getBoundingClientRect(); if (!a.width) return;
+    x.animate([{transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, transformOrigin:'0 0'},
+               {transform:'none', transformOrigin:'0 0'}], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'});
+  });
+  if (open) setTimeout(() => t.scrollIntoView({block:'nearest', behavior:'smooth'}), 440);
+}
+document.addEventListener('keydown', ev => { const x = ev.key === 'Escape' && document.querySelector('#tiles .tile.xp'); if (x) expandTile(x); });
 /* a word never splits: a title whose longest word is wider than its tile steps down until it fits */
 const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
   let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; } });
