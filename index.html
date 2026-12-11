@@ -2072,24 +2072,35 @@ function openProject(id){
   openSheet('sheet-project');
 }
 
-/* ── forms: delivered by FormSubmit (no account, no server). The first
-   message triggers a one-time confirmation email to the inbox below. ── */
-// Swap for the care of TANNER address when it exists. Never printed on the page.
-const INBOX = 'careoftanner@gmail.com';   /* every form on the site lands here */
+/* ── forms: the care of TANNER Google script (tools/forms.gs, running under careoftanner@gmail.com).
+   It logs every message in a Sheet and emails it; Add to Orbit waits there for approval, and approved
+   entries come back to Orbit from the same link. Until FORMS is filled in, messages go through FormSubmit. ── */
+const FORMS = '';                          /* the script's web-app link, ending in /exec */
+const INBOX = 'careoftanner@gmail.com';   /* every form on the site lands here. Never printed on the page. */
 document.querySelectorAll('form.form').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
   const status = form.querySelector('.status'), btn = form.querySelector('[type=submit]');
   if (form._honey?.value) return;
   const data = {};
-  new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = data[k] ? data[k] + ', ' + v : v; });
-  data._subject = form.dataset.subject; data._template = 'table'; data._captcha = 'false';
   btn.disabled = true; status.className = 'status mono'; status.textContent = 'Sending…';
   try{
-    const r = await fetch('https://formsubmit.co/ajax/' + INBOX, {method:'POST',
-      headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
-    if (!r.ok) throw 0;
-    const j = await r.json().catch(() => ({}));
-    if (String(j.success) === 'false'){ btn.disabled = false; status.className = 'status mono err'; status.textContent = j.message || 'Not sent — please try again.'; return; }   /* e.g. the inbox still needs activating */
+    let j;
+    if (FORMS){
+      new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = k in data ? [].concat(data[k], v) : v; });
+      data.form = form.id;
+      const r = await fetch(FORMS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});   /* plain text: no preflight */
+      if (!r.ok) throw 0;
+      j = await r.json();
+      if (!j.ok){ status.className = 'status mono err'; status.textContent = j.error || 'Not sent — please try again.'; return; }
+    } else {
+      new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = data[k] ? data[k] + ', ' + v : v; });
+      data._subject = form.dataset.subject; data._template = 'table'; data._captcha = 'false';
+      const r = await fetch('https://formsubmit.co/ajax/' + INBOX, {method:'POST',
+        headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+      if (!r.ok) throw 0;
+      j = await r.json().catch(() => ({}));
+      if (String(j.success) === 'false'){ status.className = 'status mono err'; status.textContent = j.message || 'Not sent — please try again.'; return; }   /* e.g. the inbox still needs activating */
+    }
     form.reset(); status.className = 'status mono ok';
     status.textContent = form.id === 'add-form' ? 'Received — it goes up once it has been read.' : 'Sent. I’ll be in touch.';
   }catch{
@@ -2102,6 +2113,7 @@ document.querySelectorAll('form.form').forEach(form => form.addEventListener('su
 const CATS = [['all','All'], ['idea','Ideas'], ['sensation','Sensations'], ['artifact','Artifacts'], ['link','In orbit']];
 const KDOT = {idea:'var(--lilac)', sensation:'var(--blue)', artifact:'var(--red)', link:'var(--char)'};
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+function drawOrbit(){
 WORLD.sort((a, b) => b.date.localeCompare(a.date));
 { const notes = WORLD.filter(e => e.cat !== 'link'), links = WORLD.filter(e => e.cat === 'link'), mix = [];
   while (notes.length || links.length){ if (notes.length) mix.push(notes.shift()); if (notes.length) mix.push(notes.shift()); if (links.length) mix.push(links.shift()); }
@@ -2118,6 +2130,18 @@ $('#tiles').innerHTML = WORLD.map((e, i) => {
   const wide = e.text.length > 160 ? ' wide' : '';
   return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
 }).join('');
+document.querySelectorAll('#tiles .tile').forEach(t => t.querySelector('.dot').style.background = KDOT[t.dataset.cat]);
+const on = document.querySelector('#filters [aria-pressed=true]')?.dataset.cat || 'all';
+$('#filters').innerHTML = CATS.map(([k, label]) => {
+  const n = k === 'all' ? WORLD.length : WORLD.filter(e => e.cat === k).length;
+  const dot = k === 'all' ? '' : `<span class="dot" style="background:${KDOT[k]}"></span>`;
+  return `<button data-cat="${k}" aria-pressed="${k === on}"${k === 'all' ? '' : ` style="--k:${KDOT[k]}"`}>${dot}${label}<sup>${n}</sup></button>`;
+}).join('');
+/* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
+$('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
+  `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">From care of TANNER</span></span></a>`);
+if (on !== 'all') document.querySelectorAll('#tiles .tile').forEach(c => c.hidden = c.dataset.cat !== on);
+}
 $('#tiles').addEventListener('click', ev => {
   const t = ev.target.closest('button.tile'); if (!t) return;
   const e = WORLD[t.dataset.i];
@@ -2166,8 +2190,8 @@ function closeup(t){
   cu.innerHTML = `<button class="cu-x mono" type="button"><i class="arr w" aria-hidden="true"></i> Back to all</button>` +
     `<div class="cu-in${pic ? ' has-pic' : ''}">` + (pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : '') +
     `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])}${e.cat === 'link' ? (e.kind ? ' — ' + esc(e.kind) : '') : ' — ' + fmtDate(e.date)}</p>` +
-    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` +
-    (e.cat === 'link' ? (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') : '') +
+    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` + (e.by ? `<p class="cu-meta mono">Sent by ${esc(e.by)}</p>` : '') +
+    (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') +
     `</div></div><p class="cu-more mono">More in orbit</p>`;
   cu.hidden = false;
   cu.querySelector('.cu-x').onclick = closeClose;
@@ -2196,15 +2220,16 @@ document.fonts?.ready.then(mason);
 const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
   let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; t.dataset.fit = 1; } }) || (document.querySelector('#tiles .t[data-fit]') && mason());
 new ResizeObserver(() => requestAnimationFrame(fitTitles)).observe($('#tiles'));
-document.querySelectorAll('#tiles .tile').forEach(t => t.querySelector('.dot').style.background = KDOT[t.dataset.cat]);
-$('#filters').innerHTML = CATS.map(([k, label]) => {
-  const n = k === 'all' ? WORLD.length : WORLD.filter(e => e.cat === k).length;
-  const dot = k === 'all' ? '' : `<span class="dot" style="background:${KDOT[k]}"></span>`;
-  return `<button data-cat="${k}" aria-pressed="${k === 'all'}"${k === 'all' ? '' : ` style="--k:${KDOT[k]}"`}>${dot}${label}<sup>${n}</sup></button>`;
-}).join('');
-/* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
-$('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
-  `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">From care of TANNER</span></span></a>`);
+drawOrbit();
+/* VISITORS ── Add to Orbit entries that have been approved, read live from the forms script. Same tiles, same rules. */
+if (FORMS) fetch(FORMS + '?orbit').then(r => r.ok ? r.json() : []).then(list => {
+  const have = new Set(WORLD.map(e => e.id)), add = (Array.isArray(list) ? list : []).filter(e => e && e.id && !have.has(e.id) && ORB_NAME[e.cat] && e.title && e.text);
+  if (!add.length) return;
+  if (orbOpen) closeClose();
+  WORLD.push(...add.map(e => ({id:String(e.id), cat:e.cat, date:String(e.date || ''), title:String(e.title), text:String(e.text), by:String(e.by || ''),
+    ...(/^https?:\/\//i.test(e.href || '') ? {href:e.href} : {})})));
+  drawOrbit(); requestAnimationFrame(() => { fitTitles(); mason(); });
+}).catch(() => {});
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
