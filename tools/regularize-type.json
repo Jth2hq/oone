@@ -1,0 +1,4 @@
+{"01":{"corner":40,"step":3,"sigma":8,"err":2.5,"tip":30,
+  "zones":{"xh":350,"cap":700,"asc":750,"desc":-355,"depth":55,"K_lc":58,"K_uc":68,"minsb":8,"no_desc":"i"}},
+ "02":{"corner":40,"step":2,"sigma":3,"err":1.2,"tip":40,
+  "zones":{"xh":290,"cap":580,"asc":760,"desc":-490,"depth":45,"K_lc":34,"K_uc":40,"minsb":4,"tails":"k"}}}

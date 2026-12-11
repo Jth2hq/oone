@@ -123,13 +123,12 @@ p,li{text-wrap:pretty}
 .reel{position:relative;height:100%;overflow:hidden;overflow:clip;background:#1d1c1a;border-radius:var(--r-in);
   isolation:isolate;box-shadow:0 0 0 var(--gap) #2a2926;container:screen/size}
 
-/* 04 GLASS ── painted once; only the grain moves ────────────────────────── */
+/* 04 GLASS ── painted once; the grain holds still ────────────────────────── */
 .glass{position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:inherit;overflow:hidden}
 .glass .scan{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
   background:repeating-linear-gradient(0deg,rgb(0 0 0/.16) 0 1px,transparent 1px 3px)}
 .glass .grain{position:absolute;inset:-24px;opacity:.38;mix-blend-mode:overlay;
-  background:url(brand/grain.png);animation:grain 3.2s steps(4) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)} 25%{transform:translate(-5px,3px)} 50%{transform:translate(4px,-4px)} 75%{transform:translate(-3px,-2px)}}
+  background:url(brand/grain.png)}
 .glass .tube{position:absolute;inset:0;
   background:radial-gradient(110% 110% at 50% 50%,transparent 60%,rgb(0 0 0/.4) 100%),
              transparent;
@@ -523,8 +522,8 @@ html.night .contents.wall .lab{color:var(--lilac);border-color:var(--lilac)}
   padding:1em 0;margin:1.2em 0;border-top:var(--hair) solid var(--ink);border-bottom:var(--hair) solid var(--ink)}
 .sheet-body .meta span{display:block;color:var(--ink-2);margin-bottom:.35em}
 .sheet-body p{max-width:62ch}
-@font-face{font-family:"Type Study 01";src:url(fonts/TypeStudy01-Regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Type Study 02";src:url(fonts/TypeStudy02-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Type Study 01";src:url(fonts/TypeStudy01-Regular.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Type Study 02";src:url(fonts/TypeStudy02-Regular.woff2?v=2) format("woff2");font-display:swap}
 .spec{padding:clamp(20px,3cqi,40px) 0;border-top:var(--hair) solid var(--ink);color:var(--cherry,#c8102e)}
 .spec p{max-width:none;margin:0 0 .35em;line-height:1.05;text-wrap:balance}
 .spec .s-xl{font-size:clamp(48px,7cqi,104px)}.spec .s-l{font-size:clamp(32px,4.4cqi,64px)}.spec .s-m{font-size:clamp(22px,2.6cqi,36px)}
@@ -1210,8 +1209,8 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
               </ol>
               <h3>Education</h3>
               <ol class="cv">
-                <li><span class="mono num">01</span><span class="what">University of Virginia<small>M.Arch</small></span><span class="mono">2020–22</span></li>
-                <li><span class="mono num">02</span><span class="what">University of Virginia<small>BS Architecture, Design Thinking</small><small>BA American Studies, Visual + Popular Culture</small></span><span class="mono">2013–17</span></li>
+                <li><span class="mono num">01</span><span class="what">University of Virginia<small>Master of Architecture</small></span><span class="mono">2020–22</span></li>
+                <li><span class="mono num">02</span><span class="what">University of Virginia<small>Bachelor of Science in Architecture, Design Thinking</small><small>Bachelor of Arts in American Studies, Visual + Popular Culture</small></span><span class="mono">2013–17</span></li>
               </ol>
               <details class="cvmore">
                 <summary><span class="lbl">See full CV</span><i class="pm" aria-hidden="true"></i></summary>
@@ -1640,6 +1639,14 @@ const POSTS = [
 ];
 const FIRST = 'counter-long';   // the photograph the statement is written over
 
+/* Seasons. The landing reel changes at each solstice / equinox; each season is one Cultural Spit issue.
+   photos: 8 PHOTOS keys; lead opens the reel, the other 7 shuffle each visit.
+   Empty photos = every photograph; empty lead = FIRST. Add the next season as a new line. */
+const SEASONS = [
+  {name:'Winter 26', from:'2026-12-21', issue:'01', lead:'', photos:[]},
+];
+const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).pop() || null;
+
 /* Projects. needs: any of the options in the contact form's "What do you need?" (exact wording),
    dims: '2D' | '3D' | '4D'. Both drive the filters above Selected work. */
 const PROJECTS = [
@@ -1746,10 +1753,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ── the reel ──────────────────────────────────────────────────────── */
 const HOLD = 5400, FADE = 1600;   // one breath per post
 const feed = (() => {
-  const used = new Set([FIRST]);
-  const film = Object.keys(PHOTOS).filter(k => !used.has(k))
+  const lead = (SEASON && PHOTOS[SEASON.lead]) ? SEASON.lead : FIRST;
+  const pool = (SEASON && SEASON.photos.length ? SEASON.photos : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
+  if (SEASON) for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const film = pool
     .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
-  const out = [{f:'plain', photo:FIRST, idx:'001', zone:'story', cap:PHOTOS[FIRST].title}];
+  const out = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}];
   return out.concat(film);
 })();
 
@@ -2197,7 +2206,7 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
 }).join('');
 /* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
 $('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
-  `<span class="meta">Cultural Spit — Issue 01</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
+  `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
