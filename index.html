@@ -939,6 +939,7 @@ html .room .closeup .cu-p{margin:0;max-width:58ch;color:var(--ink)}
   html:root .room .intro,
   html:root .room .body > p{max-width:34em;text-wrap:pretty}
   html:root .roomnav .chip{height:44px;padding:0 1.3em;font-size:13px}
+  html:root .door,html:root .roomnav .chip{border-radius:calc(var(--r-in) * .6)}   /* on a computer the room buttons take their corner from the panel's, like the pop-ups */
   html:root .contents.rows .row{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   html:root .contents.rows .say{max-width:30ch}
   html:root .room .sec:not(:has(.svc,#contents)) .sidehead{grid-column:1/6;grid-row:1;align-self:start;position:sticky;top:calc(var(--m) + 44px + 2.4cqi)}
