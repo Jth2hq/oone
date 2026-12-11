@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
 <link rel="preload" href="fonts/lipstick.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="img/800/counter-long.webp 800w, img/1600/counter-long.webp 1600w" imagesizes="(min-aspect-ratio:3/4) 52vh, 100vw" fetchpriority="high">
 <link rel="preload" as="image" href="brand/care-of-tanner-light.webp">
 <link rel="icon" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/favicon.png">
@@ -1607,10 +1606,10 @@ const POSTS = [
   {f:'stack',   field:'bone',    text:'People\nSpaces\nMusic\nRepeat', pos:'c', idx:'N-007', zone:'world', cap:'Milan — 22:47'},
   {f:'display', field:'practice', text:'COR Wellness\nCenter', idx:'TNR-06', zone:'practice', cap:'Bedrock Detroit — 2020', project:'cor'},
 ];
-const FIRST = 'counter-long';   // the photograph the statement is written over
+const FIRST = 'counter-long';   // first in the reel's order (the reel opens on a random photograph and plays on in order)
 
 /* Seasons. The landing reel changes at each solstice / equinox; each season is one Cultural Spit issue.
-   photos: 8 PHOTOS keys; lead opens the reel, the other 7 shuffle each visit.
+   photos: 8 PHOTOS keys, in order; lead comes first. Each visit opens on a random one and plays on in order, on loop.
    Empty photos = every photograph; empty lead = FIRST. Add the next season as a new line. */
 const SEASONS = [
   {name:'Winter 26', from:'2026-12-21', issue:'01', lead:'', photos:[]},
@@ -1724,11 +1723,11 @@ const HOLD = 5400, FADE = 1600;   // one breath per post
 const feed = (() => {
   const lead = (SEASON && PHOTOS[SEASON.lead]) ? SEASON.lead : FIRST;
   const pool = (SEASON && SEASON.photos.length ? SEASON.photos : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
-  if (SEASON) for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   const film = pool
     .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
-  const out = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}];
-  return out.concat(film);
+  const order = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}].concat(film);
+  const start = Math.floor(Math.random() * order.length);   // a random way in, then the set order, on loop
+  return order.slice(start).concat(order.slice(0, start));
 })();
 
 function typeHTML(p){
