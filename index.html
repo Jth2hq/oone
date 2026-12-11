@@ -915,7 +915,7 @@ html .room .colophon button{white-space:nowrap}
 #tiles{display:block;position:relative;padding-bottom:0;margin-bottom:var(--block)}
 #tiles > .tile{position:absolute;left:0;top:0;margin:0;min-height:0;grid-row:auto;grid-column:auto}
 #tiles.ready > .tile{transition:left .55s cubic-bezier(.65,0,.35,1),top .55s cubic-bezier(.65,0,.35,1),transform .25s var(--ui)}
-#tiles > .tile[hidden]{display:none}
+#tiles > .tile[hidden]{display:none!important}   /* photo tiles too: a filter hides them */
 #tiles > .tile:not(.photo):not(.spit){min-height:clamp(130px,11cqi,180px)}
 #tiles > .tile.photo{display:block}
 #tiles > .tile.photo img{position:relative;inset:auto;display:block;width:100%;height:auto}
