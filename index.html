@@ -1096,6 +1096,32 @@ html:root .tarea:focus{background:#fff}
   html.air .sheet.pj h2{font-size:clamp(44px,5.6cqi,96px)}
   html.air .pj-hero{margin:0;height:clamp(300px,54cqh,720px)}
 }
+
+/* 26 SELECTED WORK + FULL CV ── two of the best per dimension, one row each; the rest of the CV folds away */
+html:root #practice .contents.cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+html:root #practice .contents.cards li[data-n]{grid-column:span 3}
+html:root #practice .contents.cards li[data-n="1"],html:root #practice .contents.cards li[data-n="3"][data-k="0"]{grid-column:1/-1}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"],html:root #practice .contents.cards li[data-n="3"][data-k="0"]{grid-column:span 2} }
+html:root #practice .contents.cards li[data-n="3"][data-k="0"] .pc-pic{aspect-ratio:16/9}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"][data-k="0"] .pc-pic{aspect-ratio:4/3} }
+html:root .contents.cards .pc-pic .blank{letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+html:root #practice .contents.cards .pc-grp{grid-column:1/-1;display:flex;align-items:baseline;gap:1.2em;margin:clamp(8px,1cqi,16px) 0 calc(-1 * clamp(10px,1.4cqi,24px));
+  padding-top:.9em;border-top:var(--hair) solid var(--ink);color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
+html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
+html:root #practice .contents.cards .pc-grp span{color:var(--acc-ink,var(--red))}
+html:root #practice .pfilters{display:none}
+html:root .cvmore{margin-top:clamp(28px,3cqi,48px);max-width:none}
+html:root .cvmore > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:54px;max-width:34em;cursor:pointer;
+  border-top:var(--hair) solid var(--ink);border-bottom:var(--hair) solid var(--ink);font:400 var(--t-mono)/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);-webkit-tap-highlight-color:transparent}
+html:root .cvmore > summary::-webkit-details-marker{display:none}
+html:root .cvmore .pm{position:relative;width:.8em;height:.8em;flex:none}
+html:root .cvmore .pm::before,html:root .cvmore .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor}
+html:root .cvmore .pm::after{transform:rotate(90deg);transition:transform .25s var(--ui)}
+html:root .cvmore[open] .pm::after{transform:rotate(0)}
+html:root .cvmore[open] > summary .lbl::after{content:" — close"}
+html:root .cvmore > summary .lbl::after{content:""}
+html:root .cvmore > h3:first-of-type{margin-top:1.6em}
+@media (hover:hover) and (pointer:fine){ html:root .cvmore > summary:hover .lbl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em} }
 </style>
 </head>
 <body>
@@ -1179,30 +1205,36 @@ html:root .tarea:focus{background:#fff}
                 <li><span class="mono num">01</span><span class="what">Ralph Lauren<small>Project Manager, Store Design&nbsp;· New York</small><small>Global retail-design documentation: fixture, hardware, finish and image packages, held to one standard across teams and vendors.</small></span><span class="mono">2026 –</span></li>
                 <li><span class="mono num">02</span><span class="what">Wesley Moon Inc.<small>Designer&nbsp;· New York</small><small>High-end residential interiors through Design Development: millwork, stone and mosaic, coordinated with vendors and fabricators.</small></span><span class="mono">2024–26</span></li>
                 <li><span class="mono num">03</span><span class="what">Hart Howerton<small>Designer&nbsp;· New York</small><small>Residential and hospitality interiors from concept through construction documents.</small></span><span class="mono">2023–24</span></li>
-                <li><span class="mono num">04</span><span class="what">Hart Howerton<small>Extern + Summer Designer&nbsp;· San Francisco</small><small>Winter externship on resort and residential planning that led back for the summer as a designer.</small></span><span class="mono">2022</span></li>
-                <li><span class="mono num">05</span><span class="what">MGA Partners<small>Architectural Intern&nbsp;· Philadelphia</small><small>Renderings and design support for cultural and academic buildings, including a performing arts center.</small></span><span class="mono">2021</span></li>
-                <li><span class="mono num">06</span><span class="what">Bedrock Detroit<small>Architecture Coordinator&nbsp;· Detroit</small><small>Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</small></span><span class="mono">2017–20</span></li>
-                <li><span class="mono num">07</span><span class="what">Gensler<small>Extern&nbsp;· Washington, DC</small><small>Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</small></span><span class="mono">2017</span></li>
-                <li><span class="mono num">08</span><span class="what">National Building Museum<small>Extern&nbsp;· Washington, DC</small><small>Winter externship supporting exhibitions and public programs on architecture and design.</small></span><span class="mono">2016</span></li>
+                <li><span class="mono num">04</span><span class="what">Bedrock Detroit<small>Architecture Coordinator&nbsp;· Detroit</small><small>Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</small></span><span class="mono">2017–20</span></li>
+                <li><span class="mono num">05</span><span class="what">Venture for America<small>Fellow, Detroit</small><small>National fellowship that led to a role at Bedrock Detroit.</small></span><span class="mono">2017–19</span></li>
               </ol>
               <h3>Education</h3>
               <ol class="cv">
                 <li><span class="mono num">01</span><span class="what">University of Virginia<small>M.Arch</small></span><span class="mono">2020–22</span></li>
                 <li><span class="mono num">02</span><span class="what">University of Virginia<small>BS Architecture, Design Thinking</small><small>BA American Studies, Visual + Popular Culture</small></span><span class="mono">2013–17</span></li>
               </ol>
-              <h3>Teaching, leadership, recognition</h3>
-              <ol class="cv">
-                <li><span class="mono num">01</span><span class="what">University of Colorado Denver<small>Guest Lecturer&nbsp;· Denver</small><small>The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</small></span><span class="mono">2022</span></li>
-                <li><span class="mono num">02</span><span class="what">Raven Society<small>UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</small></span><span class="mono">2022</span></li>
-                <li><span class="mono num">03</span><span class="what">Bevin + Vito Cetta Endowed Scholarship<small>School of Architecture award supporting a graduate student’s final year.</small></span><span class="mono">2022</span></li>
-                <li><span class="mono num">04</span><span class="what">University of Virginia<small>Student Instructor — foundation studios, architectural theory + computer-aided design</small></span><span class="mono">2016–22</span></li>
-                <li><span class="mono num">05</span><span class="what">Serpentine Society<small>Peter L. Page Grant</small><small>Awarded by UVA’s LGBTQ+ alumni association for academic achievement, financial need and commitment to the LGBTQ+ community.</small></span><span class="mono">2021</span></li>
-                <li><span class="mono num">06</span><span class="what">Venture for America<small>Fellow, Detroit</small><small>National fellowship that led to a role at Bedrock Detroit.</small></span><span class="mono">2017–19</span></li>
-                <li><span class="mono num">07</span><span class="what">Detroit Design 139<small>Exhibition + Publication, Bedrock Detroit</small><small>Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</small></span><span class="mono">2017–19</span></li>
-                <li><span class="mono num">08</span><span class="what">21 Society<small>One of 21 fourth-years recognized at year’s end for quietly serving the University.</small></span><span class="mono">2017</span></li>
-                <li><span class="mono num">09</span><span class="what">University of Virginia<small>Orientation Leader</small><small>Guided incoming first-year and transfer students.</small></span><span class="mono">2016</span></li>
-                <li><span class="mono num">10</span><span class="what">rADical<small>Designer, Director of Operations</small><small>Student-run branding agency: client design work, then recruiting and onboarding.</small></span><span class="mono">2015–17</span></li>
-              </ol>
+              <details class="cvmore">
+                <summary><span class="lbl">See full CV</span><i class="pm" aria-hidden="true"></i></summary>
+                <h3>More experience</h3>
+                <ol class="cv">
+                  <li><span class="mono num">01</span><span class="what">Hart Howerton<small>Extern + Summer Designer&nbsp;· San Francisco</small><small>Winter externship on resort and residential planning that led back for the summer as a designer.</small></span><span class="mono">2022</span></li>
+                  <li><span class="mono num">02</span><span class="what">MGA Partners<small>Architectural Intern&nbsp;· Philadelphia</small><small>Renderings and design support for cultural and academic buildings, including a performing arts center.</small></span><span class="mono">2021</span></li>
+                  <li><span class="mono num">03</span><span class="what">Gensler<small>Extern&nbsp;· Washington, DC</small><small>Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</small></span><span class="mono">2017</span></li>
+                  <li><span class="mono num">04</span><span class="what">National Building Museum<small>Extern&nbsp;· Washington, DC</small><small>Winter externship supporting exhibitions and public programs on architecture and design.</small></span><span class="mono">2016</span></li>
+                </ol>
+                <h3>Teaching, leadership, recognition</h3>
+                <ol class="cv">
+                  <li><span class="mono num">01</span><span class="what">University of Colorado Denver<small>Guest Lecturer&nbsp;· Denver</small><small>The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</small></span><span class="mono">2022</span></li>
+                  <li><span class="mono num">02</span><span class="what">Raven Society<small>UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</small></span><span class="mono">2022</span></li>
+                  <li><span class="mono num">03</span><span class="what">Bevin + Vito Cetta Endowed Scholarship<small>School of Architecture award supporting a graduate student’s final year.</small></span><span class="mono">2022</span></li>
+                  <li><span class="mono num">04</span><span class="what">University of Virginia<small>Student Instructor — foundation studios, architectural theory + computer-aided design</small></span><span class="mono">2016–22</span></li>
+                  <li><span class="mono num">05</span><span class="what">Serpentine Society<small>Peter L. Page Grant</small><small>Awarded by UVA’s LGBTQ+ alumni association for academic achievement, financial need and commitment to the LGBTQ+ community.</small></span><span class="mono">2021</span></li>
+                  <li><span class="mono num">06</span><span class="what">Detroit Design 139<small>Exhibition + Publication, Bedrock Detroit</small><small>Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</small></span><span class="mono">2017–19</span></li>
+                  <li><span class="mono num">07</span><span class="what">21 Society<small>One of 21 fourth-years recognized at year’s end for quietly serving the University.</small></span><span class="mono">2017</span></li>
+                  <li><span class="mono num">08</span><span class="what">University of Virginia<small>Orientation Leader</small><small>Guided incoming first-year and transfer students.</small></span><span class="mono">2016</span></li>
+                  <li><span class="mono num">09</span><span class="what">rADical<small>Designer, Director of Operations</small><small>Student-run branding agency: client design work, then recruiting and onboarding.</small></span><span class="mono">2015–17</span></li>
+                </ol>
+              </details>
             </div>
           </section>
 
@@ -1271,10 +1303,12 @@ html:root .tarea:focus{background:#fff}
           <section class="sec">
             <div class="sidehead mono"><b>Selected work</b><span class="n">03 · Projects</span></div>
             <div class="body">
-              <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects"></div>
+              <p class="intro">The best of each dimension. The full portfolio is sent on request.</p>
+              <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects" hidden></div>
               <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
               <ol class="contents cards" id="contents"></ol>
               <p class="pempty mono" id="pempty" hidden>Nothing filed under this yet.</p>
+              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
           <section class="sec">
@@ -1310,6 +1344,14 @@ html:root .tarea:focus{background:#fff}
         </section>
 
         <div class="page">
+          <section class="sec">
+            <div class="sidehead mono"><b>The world</b><span class="n">01</span></div>
+            <div class="body">
+              <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> keeps an orbit: everything around the work that isn&rsquo;t the work. The ideas, sensations and artifacts that shape it, and the people who make the days better.</p>
+              <p>Ideas are things I&rsquo;m thinking through. Sensations are songs, clips and nights worth remembering. Artifacts are film photographs and things made by hand. In orbit are the friends and makers worth knowing&nbsp;— what they make, offer and do.</p>
+              <p>Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p>
+            </div>
+          </section>
           <h2 class="vh">The log</h2>
           <div class="toolbar">
             <nav class="filters" id="filters" aria-label="Filter the log"></nav>
@@ -1480,7 +1522,7 @@ html:root .tarea:focus{background:#fff}
               <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
             </div>
             <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
-            <div class="picks multi"><label><input type="checkbox" name="about" value="A project" id="hello-proj"><span>This is about a project</span></label></div>
+            <div class="picks multi"><label><input type="checkbox" name="about" value="Full portfolio" id="hello-folio"><span>Send me the full portfolio</span></label><label><input type="checkbox" name="about" value="A project" id="hello-proj"><span>This is about a project</span></label></div>
             <label class="field" id="hello-type" hidden><span>Project type</span><select name="project_type"><option value="">Choose one</option><optgroup label="2D"><option value="2D · A logo &amp; brand look">A logo &amp; brand look</option><option value="2D · Design for print — stationery, posters, books">Design for print — stationery, posters, books</option><option value="2D · A website">A website</option><option value="2D · Photography">Photography</option></optgroup><optgroup label="3D"><option value="3D · A design for a new building or addition">A design for a new building or addition</option><option value="3D · Renovation &amp; layout planning">Renovation &amp; layout planning</option><option value="3D · Architectural drawings &amp; permits">Architectural drawings &amp; permits</option><option value="3D · Furniture selection">Furniture selection</option><option value="3D · Lighting, paint &amp; finishes">Lighting, paint &amp; finishes</option><option value="3D · Decorating &amp; styling a room">Decorating &amp; styling a room</option><option value="3D · A custom piece of furniture">A custom piece of furniture</option></optgroup><optgroup label="4D"><option value="4D · An installation, display or event">An installation, display or event</option><option value="4D · A shop or restaurant fit-out, opening to opening">A shop or restaurant fit-out, opening to opening</option><option value="4D · Motion, video &amp; social content">Motion, video &amp; social content</option><option value="4D · Planning for a property or neighborhood, in phases">Planning for a property or neighborhood, in phases</option></optgroup><option value="Not sure yet">Not sure yet</option></select></label>
             <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="cta-row"><button class="btn btn-act" type="submit">Send <i class="arr" aria-hidden="true"></i></button></p>
@@ -1604,8 +1646,8 @@ const PROJECTS = [
   {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
    imgs:[['type-sketch-01','study 01 — sketch'],['type-digital-01','study 01 — digital concept'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
-  {id:'studies',dims:['3D'],needs:[],title:'Studies in Detail',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
-   imgs:[['studies-sink','']]},
+  {id:'studies',dims:['3D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Matilda + Hunter',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['mh-suite','']]},
   {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Xo, E+A',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2025',role:'Designer',client:'Emily Fung & Andreas Betancourt — wedding',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
@@ -1916,18 +1958,24 @@ const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
 }));
 const pf = {dim:'all', need:null};
 const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
+/* SELECTED WORK ── the best of each dimension; everything else is sent on request */
+const BEST = [['2D', ['types', 'matildahunter', 'wtto']], ['3D', ['troub', 'pantry', 'studies']], ['4D', ['detroit', 'dd139']]];
+const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Space and object', '4D':'Time — things that unfold'};
 function renderWork(){
-  const list = PROJECTS.map((p, i) => [p, i]).filter(([p]) =>
-    (pf.dim === 'all' || dimsOf(p).has(pf.dim)) && (!pf.need || (p.needs || []).includes(pf.need)));
-  $('#contents').innerHTML = list.map(([p, i]) => {
+  const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+  const list = BEST.flatMap(([d, ids]) => ids.map(id => byId[id]).filter(Boolean));
+  const card = (p, d, n, k) => {
     const cover = p.imgs && p.imgs[0] && p.imgs[0][0];
     const pic = cover
-      ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="(max-width:640px) 50vw, 33vw" alt="" loading="lazy" decoding="async">`
-      : `<span class="blank">${esc(p.title)}</span>`;
-    return `<li><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
-      `<span class="pc-pic">${pic}</span><span class="pc-m mono">${esc([...dimsOf(p)].join(' '))}\u00a0· ${esc(p.year)}</span><span class="pc-t">${esc(p.title)}</span>` +
+      ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="(max-width:640px) 50vw, 40vw" alt="" loading="lazy" decoding="async">`
+      : `<span class="blank mono">Image to come</span>`;
+    return `<li data-n="${n}" data-k="${k}"><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
+      `<span class="pc-pic">${pic}</span><span class="pc-m mono">${d}\u00a0· ${esc(p.year)}</span><span class="pc-t">${esc(p.title)}</span>` +
       `</button></li>`;
-  }).join('');
+  };
+  $('#contents').innerHTML = BEST.map(([d, ids]) =>
+    `<li class="pc-grp mono" aria-hidden="true"><span>${d}</span>${esc(BEST_NAME[d])}</li>` +
+    ids.map(id => byId[id]).filter(Boolean).map((p, k, a) => card(p, d, a.length, k)).join('')).join('');
   $('#pempty').hidden = list.length > 0;
   const groups = NEEDS.filter(g => pf.dim === 'all' || g.dim === pf.dim);
   $('#pfilters').innerHTML =
@@ -1975,18 +2023,23 @@ function tally(){
   $('#tally-field').value = $('#tally-sum').textContent + (talks ? ` + ${talks} to discuss` : '');
 }
 $('#contact-form').addEventListener('change', tally);
+/* a portfolio request needs no message */
+$('#hello-folio').addEventListener('change', e => { $('#hello-form [name=message]').required = !e.target.checked; });
+document.addEventListener('click', e => { if (e.target.closest('[data-folio]')){ const c = $('#hello-folio'); c.checked = true; c.dispatchEvent(new Event('change')); } });
 $('#hello-proj').addEventListener('change', e => { $('#hello-type').hidden = !e.target.checked; if (!e.target.checked) $('#hello-type select').value = ''; });
 $('#contents').addEventListener('click', e => { const b = e.target.closest('[data-project]'); if (b) openProject(b.dataset.project); });
 function openProject(id){
-  const i = PROJECTS.findIndex(p => p.id === id); if (i < 0) return;
-  const p = PROJECTS[i];
-  $('#pj-idx').textContent = `Practice — ${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+  /* Next / Previous move through the selected work; anything else opened (from the landing reel) uses the full list */
+  const sel = BEST.flatMap(b => b[1]), SEQ = sel.includes(id) ? sel.map(x => PROJECTS.find(p => p.id === x)).filter(Boolean) : PROJECTS;
+  const i = SEQ.findIndex(p => p.id === id); if (i < 0) return;
+  const p = SEQ[i];
+  $('#pj-idx').textContent = `Practice — ${String(i + 1).padStart(2, '0')} / ${String(SEQ.length).padStart(2, '0')}`;
   $('#pj-title').textContent = p.title; $('#pj-tag').textContent = p.tag;
   $('#pj-cat').textContent = [p.client, p.role, p.year].filter(Boolean).join('\u00a0/ ');
-  const cov = p.imgs && p.imgs[0] && p.imgs[0][0], nx = PROJECTS[(i + 1) % PROJECTS.length];
+  const cov = p.imgs && p.imgs[0] && p.imgs[0][0], nx = SEQ[(i + 1) % SEQ.length];
   const wf = WF[p.id] || ['photo'];
   $('#pj-hero').parentElement.innerHTML = '<span id="pj-hero" class="wf-hero">' + wfBox(wf[0]) + '</span>';
-  const pv = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const pv = SEQ[(i - 1 + SEQ.length) % SEQ.length];
   const go = to => () => { const sh = $('.sheet.pj'); sh.classList.add('swap'); setTimeout(() => { openProject(to.id); sh.scrollTo({top:0}); requestAnimationFrame(() => sh.classList.remove('swap')); }, 320); };
   $('#pj-next').innerHTML = 'Next <i class="arr" aria-hidden="true"></i>'; $('#pj-next').setAttribute('aria-label', `Next: ${nx.title}`); $('#pj-next').onclick = go(nx);
   $('#pj-prev').innerHTML = '<i class="arr w" aria-hidden="true"></i> Previous'; $('#pj-prev').setAttribute('aria-label', `Previous: ${pv.title}`); $('#pj-prev').onclick = go(pv);
