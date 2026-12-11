@@ -26,7 +26,11 @@ main{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr 1fr
 .lilac{background:var(--lilac)}.red{background:var(--red)}.char{background:var(--char)}
 h1{margin:0;font:900 clamp(56px,13cqi,220px)/.8 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;color:var(--paper)}
 .big{font:800 clamp(24px,3cqi,48px)/.95 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
-.char:hover{background:#000}
+/* scheme: Wash — Orbit-tile tints, ink type, colour only in the labels and the red 01 */
+.title{background:color-mix(in oklch,var(--blue) 14%,var(--paper))}.lilac{background:color-mix(in oklch,var(--lilac) 26%,var(--paper))}.red{background:color-mix(in oklch,var(--red) 10%,var(--paper))}.char{background:color-mix(in oklch,var(--char) 9%,var(--paper))}
+.b,.b h1,.b .big{color:var(--ink)}.title .mono{color:var(--blue)}.lilac .mono{color:#6b55a8}.red .mono{color:var(--red)}.char .mono{color:var(--ink-2)}.red .big{color:var(--red)}
+a.title:hover{background:color-mix(in oklch,var(--blue) 22%,var(--paper))}
+a.char:hover{background:color-mix(in oklch,var(--char) 16%,var(--paper))}
 @media (max-width:640px){main{grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr 1fr}.title{grid-row:auto;grid-column:1/-1}.lilac{grid-column:1/-1}}
 a{color:inherit}a.mono{text-decoration:none;color:var(--ink)}a.mono:hover{color:var(--red)}
 .logo{display:inline-block;height:28px;aspect-ratio:975/449;background:url(brand/care-of-tanner.webp) center/contain no-repeat;vertical-align:middle}
@@ -36,7 +40,7 @@ a{color:inherit}a.mono{text-decoration:none;color:var(--ink)}a.mono:hover{color:
 <div class="device"><div class="frame"><div class="screen">
   <header><span class="mono">Cultural Spit</span><span class="mono">A weekly digest</span></header>
   <main>
-    <section class="b title"><span class="mono">Cultural Spit</span><h1>Cultural<br>Spit</h1></section>
+    <a class="b title" href="https://claude.ai/artifact/X1rqNyasdEBEX2Pn4YPzmx" target="_blank" rel="noopener"><span class="mono">Play Cultural Spit ↗</span><h1>Cultural<br>Spit</h1></a>
     <section class="b lilac"><span class="mono">Idea</span><span class="big">A weekly digest</span></section>
     <section class="b red"><span class="mono">Issue</span><span class="big">01 — soon</span></section>
     <a class="b char" href="https://careoftanner.com"><span class="mono">From</span><span class="big">care of TANNER ↗</span></a>
