@@ -619,7 +619,7 @@ html.night .sheet{box-shadow:0 24px 60px rgb(0 0 0/.55)}
 .room .body h2{font:900 clamp(32px,4.4cqi,72px)/.9 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.015em}
 .room .intro{font-size:var(--t-lede);max-width:40ch}
 /* scenarios: outlined cards */
-.room .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4cqi,22px);border-top:var(--hair) solid var(--ink);padding-top:var(--even,clamp(12px,1.4cqi,22px))}   /* a hairline under the intro, like Selected work */
+.room .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4cqi,22px)}
 .room .svc li{display:flex;flex-direction:column;gap:.8em;padding:clamp(20px,2.2cqi,32px);border:var(--hair) solid var(--ink);border-radius:clamp(14px,1.4cqi,22px);min-height:clamp(240px,22cqi,340px)}
 .room .svc .num{color:var(--ink-2);margin:0}
 .room .svc h3{margin:0;font:800 clamp(22px,2cqi,32px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
@@ -1106,8 +1106,15 @@ html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
 /* Studio: text, hairline, and what follows sit one even gap apart, measured from the letters themselves (baseline, cap height) */
 html:root #practice{--even:clamp(12px,1.4cqi,22px)}
 html:root #practice .sec .body > .intro{margin-bottom:var(--even);text-box:trim-end cap alphabetic}
-html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap alphabetic;padding-top:var(--even);margin-bottom:calc(var(--even) - var(--rg))}
+html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap alphabetic;box-sizing:content-box;height:1cap;padding-top:var(--even);margin-bottom:0}   /* height:1cap — grid rows don't see the trim on their own */
+/* the cards in the row under a label pull up so label → picture is one even gap (the row gap stays for everything else) */
+html:root #practice .contents.cards li[data-k="0"],html:root #practice .contents.cards li[data-n="2"][data-k="1"]{margin-top:calc(var(--even) - var(--rg))}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"][data-k]{margin-top:calc(var(--even) - var(--rg))} }
 html:root #practice .contents.cards .pc-grp span{margin-right:1.2em}
+/* Where I can help gets the same caption under its hairline, so the tiles start as far down as the projects */
+html:root #practice .svc-cap{display:block;max-width:none;margin:0 0 var(--even);padding-top:var(--even);border-top:var(--hair) solid var(--ink);text-box:trim-both cap alphabetic;
+  color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
+html:root #practice .svc-cap span{margin-right:1.2em;color:var(--acc-ink,var(--red))}
 html:root #practice .contents.cards .pc-grp span{color:var(--acc-ink,var(--red))}
 html:root #practice .pfilters{display:none}
 html:root .cvmore{margin-top:clamp(28px,3cqi,48px);max-width:none}
@@ -1282,7 +1289,8 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
           <section class="sec">
             <div class="sidehead mono"><b>Where I can help</b><span class="n">02 · Scenarios</span></div>
             <div class="body">
-              <p class="intro">Film photography is a hobby. I’ve designed print pieces for friends and helped my aunt through a house renovation. All of it by hand and by eye, and I’d like to help with yours. No project is too small to ask about.</p>
+              <p class="intro">By hand and by eye. No project is too small to ask about.</p>
+              <div class="svc-cap mono"><span>1D–4D</span>All dimensions — line to time</div>
               <ul class="svc scen dims">
                 <li><span class="num mono">1D</span><h3>Line — a second set of eyes.</h3><ul class="combos"><li><b>On anything here.</b> One conversation, on site or on a call.</li><li><b>A clear list.</b> You leave with the next steps to act on.</li><li><b>The first half hour.</b> Free, before anything is billed.</li></ul><span class="tags mono">Consult · On site · On a call</span></li>
                 <li><span class="num mono">2D</span><h3>Flat — on paper and on screen.</h3><ul class="combos"><li><b>Starting something.</b> A mark, colors and type, with cards to hand out.</li><li><b>A menu, a poster, a book.</b> One set, seen through the printer.</li><li><b>On film.</b> A portrait, a party or a place, developed and scanned.</li></ul><span class="tags mono">Brand · Print · Web · Film</span></li>
