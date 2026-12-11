@@ -265,7 +265,13 @@ html[data-room=story] #story,html[data-room=practice] #practice,html[data-room=w
 .room ::selection{background:color-mix(in oklch,var(--red) 20%,transparent)}
 .room :focus-visible{outline-color:var(--red)}
 .room-scroll{position:relative;z-index:1;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;outline:none;
-  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:color-mix(in oklch,var(--c) 55%,transparent) transparent}
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+/* no native scroll bar (it took a gutter and cut the colour bands short); a thin pill like the room buttons floats in only while you scroll */
+.room-scroll::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+.sheet{scrollbar-width:none}
+.sbar{position:absolute;z-index:11;width:6px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .35s var(--ui);
+  background:rgb(28 26 24/.8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),0 6px 20px -8px rgb(0 0 0/.35)}
+.sbar.on{opacity:1;transition-duration:.12s}
 
 .runhead{position:sticky;top:0;z-index:5;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr;
   align-items:center;gap:var(--gutter);padding:calc(var(--m) * .5) var(--m);
@@ -2191,6 +2197,24 @@ $('#add').onclick = () => { const k = document.querySelector('#add-form [name=ki
 document.querySelectorAll('#add-form [name=kind]').forEach(r => r.addEventListener('change', () => { $('#sheet-add').dataset.k = r.value; }));
 
 route();
+
+/* scroll bar: none by default; while you scroll (or try to, at an end) a pill in the buttons' finish shows where you are */
+(() => {
+  const reel = document.getElementById('reel'), SEL = '.room-scroll, .sheet', bars = new Map();
+  function bar(sc){ let b = bars.get(sc); if (!b){ b = document.createElement('i'); b.className = 'sbar'; b.setAttribute('aria-hidden', 'true'); reel.appendChild(b); bars.set(sc, b); } return b; }
+  function show(sc){
+    const total = sc.scrollHeight, view = sc.clientHeight; if (total <= view + 1) return;
+    const b = bar(sc), R = reel.getBoundingClientRect(), r = sc.getBoundingClientRect();
+    const head = sc.classList.contains('room-scroll') ? (sc.querySelector('.runhead')?.offsetHeight || 0) : 0, pad = 6;
+    const track = r.height - head - pad * 2, h = Math.max(36, track * view / total), y = (track - h) * sc.scrollTop / (total - view);
+    b.style.left = (r.right - R.left - pad - 6) + 'px'; b.style.top = (r.top - R.top + head + pad + y) + 'px'; b.style.height = h + 'px';
+    b.classList.add('on'); clearTimeout(b.t); b.t = setTimeout(() => b.classList.remove('on'), 900);
+  }
+  const find = e => e.target && e.target.closest ? e.target.closest(SEL) : null;
+  document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches(SEL)) show(e.target); }, true);
+  document.addEventListener('wheel', e => { const sc = find(e); if (sc) show(sc); }, {passive:true, capture:true});
+  document.addEventListener('touchmove', e => { const sc = find(e); if (sc) show(sc); }, {passive:true, capture:true});
+})();
 </script>
 </body>
 </html>
