@@ -994,6 +994,70 @@ html:root #tiles .tile.link .t .lw::after{content:none}
 @container screen (max-width:899px){ html:root .room .body .lede,html:root .room .intro{max-width:52em;text-wrap:pretty} }
 /* the panel edge reads heavier on a computer screen: thinner there (steel 3 · shadow line 1 · hairline 1); phone keeps 5 · 2 · 1 */
 @media (hover:hover) and (pointer:fine) and (min-width:700px){ :root{--reveal:3px;--gap:1px} }
+
+/* 24 QUIET ── one drawn arrow, one kind of link, projects led by their images, no flashes */
+/* arrows: one hairline drawing, in the color of the text beside it */
+.arr{display:inline-block;flex:none;width:1.15em;height:.72em;vertical-align:.04em;background:currentColor;font-style:normal;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16.6M12 1l4.6 4.5L12 10' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16.6M12 1l4.6 4.5L12 10' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat}
+.arr.w{transform:scaleX(-1)}
+.arr.ne{width:.66em;height:.66em;vertical-align:.08em;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 10 10 1M3.4 1H10v6.6' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 10 10 1M3.4 1H10v6.6' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E")}
+html:root .tile.spit .t .arr.ne{width:.4em;height:.4em;vertical-align:.34em;margin-left:.08em;color:var(--paper)}
+html:root .cu-x .arr{margin-right:.2em}
+
+/* links: a label and an arrow on a hairline, set like an index entry. Two sit side by side; on a phone they stack. */
+html:root .room .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:0;align-items:stretch;
+  margin:1.6em 0 0;padding:0;border-top:var(--hair) solid var(--ink);max-width:34em}
+@container screen (max-width:599px){ html:root .room .cta-row{grid-template-columns:minmax(0,1fr)} }
+html:root .room .cta-row :is(.btn,.btn-act,.btn-link){display:flex;align-items:center;justify-content:space-between;gap:1em;width:100%;min-height:54px;
+  margin:0;padding:0;border:0;border-bottom:var(--hair) solid var(--ink);border-radius:0;background:none;box-shadow:none;transform:none;
+  color:var(--ink);font:400 var(--t-mono)/1.2 var(--mono);font-stretch:100%;letter-spacing:.09em;text-transform:uppercase;text-align:left;text-decoration:none;cursor:pointer;white-space:nowrap}
+html:root .room .backpage .cta-row{grid-column:1/-1;justify-self:stretch;width:100%;border-top:0;margin:0;max-width:34em}
+@container screen (min-width:600px){ html:root .room .backpage .cta-row{max-width:calc(17em - var(--gutter) / 2);grid-template-columns:minmax(0,1fr)} }
+
+/* at the foot of a room the link sits on the footer's own rule: one line, not two */
+html:root .room .backpage .cta-row :is(.btn,.btn-act,.btn-link){border-bottom:0}
+html:root .room .backpage .cta-row + .colophon{margin-top:0}
+
+/* projects: the picture leads, in one ink until you point at it; a small label and a plain title below */
+html:root .contents.cards{list-style:none;margin:0;padding:0;border:0;columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:var(--gutter);row-gap:clamp(26px,3cqi,48px);max-width:none!important}
+@container screen (min-width:900px){ html:root .contents.cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+html:root .contents.cards li{margin:0;padding:0;border:0;animation:none}
+html:root .contents.cards button{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;margin:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+html:root .contents.cards .pc-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--linen)}
+html:root .contents.cards .pc-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:url(#one-ink);transition:filter .4s var(--ui)}
+html:root .contents.cards .pc-pic .blank{display:grid;place-items:center;height:100%;color:var(--ink-2)}
+html:root .contents.cards .pc-m{display:block;margin:.95em 0 .35em;color:var(--ink-2)}
+html:root .contents.cards .pc-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font:500 clamp(16px,1.35cqi,21px)/1.25 var(--sans);letter-spacing:-.005em;text-transform:none}
+html.night .contents.cards .pc-pic img{filter:url(#one-ink) brightness(.82)}
+
+/* in context: the field around the work, set like Story's last section */
+
+/* no flashes: nothing turns red, jumps or lifts. Pointing at something underlines it, that is all. */
+a,button,[role=button]{-webkit-tap-highlight-color:transparent}
+html:root .room :focus-visible,html:root .sheet :focus-visible{outline-color:var(--ink)}
+html:root .runhead .close:hover,html:root .pj-next:hover,html:root .pj-prev:hover,html:root .btn-link:hover,
+html:root .backpage .next:hover b,html:root .room .backpage .next:hover b,
+html:root .contents button:hover .t,html:root .contents.wall button:hover .t,html:root .contents.rows button:hover .t{color:inherit;transform:none;border-bottom-color:currentColor}
+html:root .btn-act:active,html:root .tile:hover,html:root .tile.link:hover .t .lw::after,html:root .door:hover .dot,html:root .door:focus-visible .dot{transform:none}
+html:root .tile.link:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+html:root .room .svc li:hover{border-color:var(--ink)}
+html:root .room .btn-act:hover,html:root .sheet .btn-act:hover{background:var(--ink);color:var(--paper);box-shadow:none}
+html:root .room .cta-row :is(.btn,.btn-act,.btn-link):hover{background:none;color:var(--ink);box-shadow:none}
+html:root .form input:focus,html:root .form textarea:focus,html:root .form select:focus{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+html:root .picks input:focus-visible + span{outline-color:var(--ink)}
+html:root .tarea:focus{background:#fff}
+@media (hover:hover) and (pointer:fine){
+  html:root .runhead .close:hover,html:root .pj-next:hover,html:root .pj-prev:hover,html:root .btn-link:hover,
+  html:root .room .cta-row :is(.btn,.btn-act,.btn-link):hover,html:root .sheet .btn-act:hover,
+  html:root .contents.cards button:hover .pc-t,html:root .closeup .cu-x:hover,html:root .tile:hover .t,
+  html:root .room .colophon a:hover,html:root .room .colophon button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  html:root .contents.cards button:hover .pc-pic img{filter:none}
+}
 </style>
 </head>
 <body>
@@ -1018,7 +1082,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
       <div class="controls">
         <button class="chip" id="mode" aria-label="Switch to night">Night</button>
         <button class="chip" id="pause" aria-pressed="false">Pause</button>
-        <button class="chip" id="next" aria-label="Next post">Next →</button>
+        <button class="chip" id="next" aria-label="Next post">Next <i class="arr" aria-hidden="true"></i></button>
       </div>
       <button class="chip door door-story" data-go="story">Story</button>
       <button class="chip door door-practice" data-go="practice">Practice</button>
@@ -1110,14 +1174,15 @@ html:root #tiles .tile.link .t .lw::after{content:none}
               <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a design practice built on one belief: any two things have a relationship. I find the thread between them and keep following it, decision after decision, until a space holds together, until we find the &ldquo;you&rdquo; in our work, together.</p>
               <p>The thread, not the trend. A color is never &ldquo;in&rdquo; or &ldquo;out.&rdquo; Design is taking two things, finding how they relate, and repeating that over and over, whatever variables get thrown in. Mixed metals, black with blue, IKEA beside Hollywood Regency: it all works once you find the relation.</p>
               <p>I start with what&rsquo;s already there: the floor underfoot, the height of the ceiling, the light through the day, the pieces you already love. I take stock, then build toward the finish line with what you&rsquo;ve got. Design is a negotiation. Let&rsquo;s meet in the middle.</p>
+              <p class="cta-row"><button class="btn btn-act" data-go="practice">Enter Practice <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
         </div>
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-story"></p>
-          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <i class="arr" aria-hidden="true"></i></button></p>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1141,7 +1206,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
             <div class="body">
               <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is an independent design practice in Brooklyn — architecture and interiors, objects, print and digital, worked as one landscape.</p>
               <p>A building, a room, a chair, a book, a website: each is a set of decisions about how someone will feel when they meet it. I take on work at any scale, from choosing the right lamp to seeing a building from first sketch through construction, and keep the same eye on every piece. Every project is a negotiation — between a client and a place, a budget and a wish, two materials meeting at an edge. The work is to find the middle and detail it well.</p>
-              <p class="cta-row stack"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button><button type="button" class="btn-link" data-sheet="sheet-prices">or see prices <span aria-hidden="true">→</span></button></p>
+              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button><button type="button" class="btn-link" data-sheet="sheet-prices">See prices <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
 
@@ -1170,8 +1235,16 @@ html:root #tiles .tile.link .t .lw::after{content:none}
             <div class="body">
               <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects"></div>
               <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
-              <ol class="contents rows" id="contents"></ol>
+              <ol class="contents cards" id="contents"></ol>
               <p class="pempty mono" id="pempty" hidden>Nothing filed under this yet.</p>
+            </div>
+          </section>
+          <section class="sec">
+            <div class="sidehead mono"><b>In context</b><span class="n">04</span></div>
+            <div class="body">
+              <p class="lede">No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p>
+              <p>That field lives in Orbit. Notes, sightings, people&nbsp;— worth knowing.</p>
+              <p class="cta-row"><button class="btn btn-act" data-go="world">Enter Orbit <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
 
@@ -1179,8 +1252,8 @@ html:root #tiles .tile.link .t .lw::after{content:none}
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-practice"></p>
-          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button></p>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1210,8 +1283,8 @@ html:root #tiles .tile.link .t .lw::after{content:none}
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-orbit"></p>
-          <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <i class="arr" aria-hidden="true"></i></button></p>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1286,7 +1359,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
           <h2 id="prices-title" tabindex="-1">What it costs</h2>
           <ol class="vows" id="vows"></ol>
           <div class="menu" id="menu"></div>
-          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button></p>
+          <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button></p>
         </div>
       </div>
     </div>
@@ -1352,7 +1425,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
                 <p class="mono">Your ballpark</p><p class="sum" id="tally-sum"></p><p class="mono note" id="tally-note"></p>
                 <input type="hidden" name="ballpark" id="tally-field">
               </div>
-            <div class="send"><button class="btn btn-act" type="submit">Send <span aria-hidden="true">→</span></button><span class="status mono" role="status"></span></div>
+            <div class="send"><button class="btn btn-act" type="submit">Send <i class="arr" aria-hidden="true"></i></button><span class="status mono" role="status"></span></div>
           </form>
         </div>
       </div>
@@ -1372,7 +1445,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
             <div class="picks multi"><label><input type="checkbox" name="about" value="A project" id="hello-proj"><span>This is about a project</span></label></div>
             <label class="field" id="hello-type" hidden><span>Project type</span><select name="project_type"><option value="">Choose one</option><optgroup label="2D"><option value="2D · A logo &amp; brand look">A logo &amp; brand look</option><option value="2D · Design for print — stationery, posters, books">Design for print — stationery, posters, books</option><option value="2D · A website">A website</option><option value="2D · Photography">Photography</option></optgroup><optgroup label="3D"><option value="3D · A design for a new building or addition">A design for a new building or addition</option><option value="3D · Renovation &amp; layout planning">Renovation &amp; layout planning</option><option value="3D · Architectural drawings &amp; permits">Architectural drawings &amp; permits</option><option value="3D · Furniture selection">Furniture selection</option><option value="3D · Lighting, paint &amp; finishes">Lighting, paint &amp; finishes</option><option value="3D · Decorating &amp; styling a room">Decorating &amp; styling a room</option><option value="3D · A custom piece of furniture">A custom piece of furniture</option></optgroup><optgroup label="4D"><option value="4D · An installation, display or event">An installation, display or event</option><option value="4D · A shop or restaurant fit-out, opening to opening">A shop or restaurant fit-out, opening to opening</option><option value="4D · Motion, video &amp; social content">Motion, video &amp; social content</option><option value="4D · Planning for a property or neighborhood, in phases">Planning for a property or neighborhood, in phases</option></optgroup><option value="Not sure yet">Not sure yet</option></select></label>
             <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="cta-row"><button class="btn btn-act" type="submit">Send <span aria-hidden="true">→</span></button></p>
+            <p class="cta-row"><button class="btn btn-act" type="submit">Send <i class="arr" aria-hidden="true"></i></button></p>
             <p class="status mono" aria-live="polite"></p>
           </form>
         </div>
@@ -1403,7 +1476,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
               <label class="field"><span>Your email (not published)</span><input name="email" type="email" autocomplete="email" required></label>
             </div>
             <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="send"><button class="btn btn-act" type="submit">Submit <span aria-hidden="true">→</span></button><span class="status mono" role="status"></span></div>
+            <div class="send"><button class="btn btn-act" type="submit">Submit <i class="arr" aria-hidden="true"></i></button><span class="status mono" role="status"></span></div>
           </form>
         </div>
       </div>
@@ -1811,11 +1884,10 @@ function renderWork(){
   $('#contents').innerHTML = list.map(([p, i]) => {
     const cover = p.imgs && p.imgs[0] && p.imgs[0][0];
     const pic = cover
-      ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="90vw" alt="" loading="lazy" decoding="async">`
+      ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="(max-width:640px) 50vw, 33vw" alt="" loading="lazy" decoding="async">`
       : `<span class="blank">${esc(p.title)}</span>`;
-    return `<li><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
-      `<span class="row"><span><span class="t">${esc(p.title)}</span><span class="cat">${esc([p.client, p.role, p.year].filter(Boolean).join('\u00a0/ '))}</span></span>` +
-      `<span><span class="say">${esc(p.tag || '')}</span><span class="go">View project ›</span></span></span>` +
+    return `<li><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
+      `<span class="pc-pic">${pic}</span><span class="pc-m mono">${esc([...dimsOf(p)].join(' '))}\u00a0· ${esc(p.year)}</span><span class="pc-t">${esc(p.title)}</span>` +
       `</button></li>`;
   }).join('');
   $('#pempty').hidden = list.length > 0;
@@ -1878,14 +1950,14 @@ function openProject(id){
   $('#pj-hero').parentElement.innerHTML = '<span id="pj-hero" class="wf-hero">' + wfBox(wf[0]) + '</span>';
   const pv = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
   const go = to => () => { const sh = $('.sheet.pj'); sh.classList.add('swap'); setTimeout(() => { openProject(to.id); sh.scrollTo({top:0}); requestAnimationFrame(() => sh.classList.remove('swap')); }, 320); };
-  $('#pj-next').textContent = 'Next →'; $('#pj-next').setAttribute('aria-label', `Next: ${nx.title}`); $('#pj-next').onclick = go(nx);
-  $('#pj-prev').textContent = '← Previous'; $('#pj-prev').setAttribute('aria-label', `Previous: ${pv.title}`); $('#pj-prev').onclick = go(pv);
+  $('#pj-next').innerHTML = 'Next <i class="arr" aria-hidden="true"></i>'; $('#pj-next').setAttribute('aria-label', `Next: ${nx.title}`); $('#pj-next').onclick = go(nx);
+  $('#pj-prev').innerHTML = '<i class="arr w" aria-hidden="true"></i> Previous'; $('#pj-prev').setAttribute('aria-label', `Previous: ${pv.title}`); $('#pj-prev').onclick = go(pv);
   $('#pj-desc').textContent = p.desc;
   const SPEC = ['A more considered world', 'Ideas Spaces Objects People', 'Good ideas better company', 'The quick brown fox jumps over the lazy dog'];
   const rest = (p.imgs || []).slice(1);
   $('#pj-gal').innerHTML = (p.spec ? `<div class="spec"><div class="tester"><div class="tbar mono">${p.spec.map((f, k) => `<button type="button" class="tf" data-k="${k}" aria-pressed="${k === 0}">${esc(f.family)}</button>`).join('')}<input type="range" min="20" max="160" value="72" aria-label="Size"><a class="tdl" href="${p.spec[0].file}" download>Download .otf</a></div><div class="tarea" contenteditable="true" spellcheck="false" style="font-size:72px;font-family:'${p.spec[0].family}',var(--sans)">${SPEC[0]}</div></div><p class="s-abc tabc" style="font-family:'${p.spec[0].family}',var(--sans)">abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>` : '') + wf.slice(1).map(k => `<figure>${wfBox(k)}</figure>`).join('');
   if (p.doc) {
-    $('#pj-gal').insertAdjacentHTML('beforeend', `<div class="pj-doc"><button class="btn-link" type="button" id="pj-doc">${esc(p.doc.label)} <span aria-hidden="true">→</span></button></div>`);
+    $('#pj-gal').insertAdjacentHTML('beforeend', `<div class="pj-doc"><button class="btn-link" type="button" id="pj-doc">${esc(p.doc.label)} <i class="arr" aria-hidden="true"></i></button></div>`);
     $('#pj-doc').onclick = () => {
       $('#proc-title').textContent = p.doc.title;
       $('#proc-pages').innerHTML = Array.from({length: p.doc.pages}, (_, k) => `<img src="${p.doc.dir}/p${String(k + 1).padStart(2, '0')}.webp" alt="Page ${k + 1}" loading="lazy" decoding="async" width="1632" height="1056">`).join('');
@@ -1993,11 +2065,11 @@ function closeup(t){
   if (orbOpen) orbOpen.hidden = false;
   orbOpen = t; t.hidden = true;
   cu.dataset.k = e.cat;
-  cu.innerHTML = `<button class="cu-x mono" type="button">← All of Orbit</button>` +
+  cu.innerHTML = `<button class="cu-x mono" type="button"><i class="arr w" aria-hidden="true"></i> All of Orbit</button>` +
     `<div class="cu-in${pic ? ' has-pic' : ''}">` + (pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : '') +
     `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])}${e.cat === 'link' ? (e.kind ? ' — ' + esc(e.kind) : '') : ' — ' + fmtDate(e.date)}</p>` +
     `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` +
-    (e.cat === 'link' ? (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} ↗</a>` : '') : '') +
+    (e.cat === 'link' ? (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') : '') +
     `</div></div><p class="cu-more mono">More in orbit</p>`;
   cu.hidden = false;
   cu.querySelector('.cu-x').onclick = closeClose;
@@ -2034,7 +2106,7 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
 }).join('');
 /* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
 $('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com" target="_blank" rel="noopener">` +
-  `<span class="meta">Cultural Spit — Issue 01</span><span class="tb"><span class="t">Play Cultural Spit <i aria-hidden="true">↗</i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
+  `<span class="meta">Cultural Spit — Issue 01</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
