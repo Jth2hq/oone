@@ -1233,7 +1233,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
             <div class="body">
               <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a meditation on finding the root, the middle, the stitch, the self.</p>
               <p>The thread, not the trend. I start with what&rsquo;s already there and follow how things relate, decision after decision. Let&rsquo;s meet in the middle.</p>
-              <p class="cta-row"><button class="btn btn-act" data-go="practice">Enter Studio <i class="arr" aria-hidden="true"></i></button></p>
+              <p class="cta-row"><button class="btn btn-act" data-go="practice">Enter Practice <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
         </div>
@@ -1339,6 +1339,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
               <p class="lede">A network, hand-stitched by <span class="logo" role="img" aria-label="care of TANNER"></span>: everything around the work that isn&rsquo;t the work. The ideas, sensations and artifacts that shape it, and the people who make the days better.</p>
               <p>Ideas are things I&rsquo;m thinking through. Sensations are songs, clips and nights worth remembering. Artifacts are film photographs and things made by hand. In orbit are the friends and makers worth knowing&nbsp;— what they make, offer and do.</p>
               <p>Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p>
+              <p class="cta-row"><button class="btn btn-act add" id="add">Enter Orbit <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
           <h2 class="vh">The log</h2>
@@ -1352,7 +1353,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-orbit"></p>
-          <p class="cta-row"><button class="btn btn-act add" id="add">Add to World <i class="arr" aria-hidden="true"></i></button></p>
+          <p class="cta-row"><button class="btn btn-act" data-landing>Return to landing <i class="arr" aria-hidden="true"></i></button></p>
           <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">About</button> · <button data-go="practice">Studio</button> · <button data-go="world">World</button></span></p><p><b>Read</b><a href="https://culturalspit.com">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
@@ -1855,7 +1856,7 @@ function route(){
 addEventListener('hashchange', route);
 document.querySelectorAll('.roomnav [data-go]').forEach(b => b.addEventListener('click', e => { if (b.dataset.go === showing) e.stopImmediatePropagation(); }, true));
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-go]').forEach(x => x.toggleAttribute('aria-current', x.dataset.go === b.dataset.go)); location.hash = b.dataset.go; });
-document.querySelectorAll('.home,.close').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('.home,.close,[data-landing]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault(); history.pushState(null, '', location.pathname); route();
 }));
 addEventListener('popstate', route);
