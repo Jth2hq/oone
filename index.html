@@ -613,7 +613,7 @@ html.night .sheet{box-shadow:0 24px 60px rgb(0 0 0/.55)}
 .room .body h2{font:900 clamp(32px,4.4cqi,72px)/.9 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.015em}
 .room .intro{font-size:var(--t-lede);max-width:40ch}
 /* scenarios: outlined cards */
-.room .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4cqi,22px);border-top:var(--hair) solid var(--ink);padding-top:clamp(12px,1.4cqi,22px)}   /* a hairline under the intro, like Selected work; tiles sit one gap below it */
+.room .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(12px,1.4cqi,22px);border-top:var(--hair) solid var(--ink);padding-top:var(--even,clamp(12px,1.4cqi,22px))}   /* a hairline under the intro, like Selected work */
 .room .svc li{display:flex;flex-direction:column;gap:.8em;padding:clamp(20px,2.2cqi,32px);border:var(--hair) solid var(--ink);border-radius:clamp(14px,1.4cqi,22px);min-height:clamp(240px,22cqi,340px)}
 .room .svc .num{color:var(--ink-2);margin:0}
 .room .svc h3{margin:0;font:800 clamp(22px,2cqi,32px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
@@ -1010,7 +1010,7 @@ html:root .room .backpage .cta-row + .colophon{margin-top:0}
 
 /* projects: the picture leads, in one ink until you point at it; a small label and a plain title below */
 html:root .contents.cards{list-style:none;margin:0;padding:0;border:0;columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:var(--gutter);row-gap:clamp(26px,3cqi,48px);max-width:none!important}
+  column-gap:var(--gutter);--rg:clamp(26px,3cqi,48px);row-gap:var(--rg);max-width:none!important}
 @container screen (min-width:900px){ html:root .contents.cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
 html:root .contents.cards li{margin:0;padding:0;border:0;animation:none}
 html:root .contents.cards button{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;margin:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
@@ -1076,7 +1076,7 @@ html:root .tarea:focus{background:#fff}
   html.air .room .portrait{max-width:min(100%,440px)}
   html.air .room .svc.dims{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--gutter)}
   html.air .room .svc.dims > li{padding:clamp(24px,2.4cqi,40px)}
-  html.air .contents.cards{column-gap:var(--gutter);row-gap:clamp(40px,4cqi,64px)}
+  html.air .contents.cards{column-gap:var(--gutter);--rg:clamp(40px,4cqi,64px);row-gap:var(--rg)}
   html.air .room .colophon{margin-top:0}
   /* pop-ups: same margin and measure as the rooms */
   html.air #reel > .sheet-wrap .sheet-head{padding-block:clamp(14px,1.5cqi,22px)}
@@ -1097,6 +1097,11 @@ html:root .contents.cards .pc-pic .blank{letter-spacing:.09em;text-transform:upp
 html:root #practice .contents.cards .pc-grp{grid-column:1/-1;display:flex;align-items:baseline;gap:1.2em;margin:clamp(8px,1cqi,16px) 0 calc(-1 * clamp(10px,1.4cqi,24px));
   padding-top:.9em;border-top:var(--hair) solid var(--ink);color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
 html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
+/* Studio: text, hairline, and what follows sit one even gap apart, measured from the letters themselves (baseline, cap height) */
+html:root #practice{--even:clamp(12px,1.4cqi,22px)}
+html:root #practice .sec .body > .intro{margin-bottom:var(--even);text-box:trim-end cap alphabetic}
+html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap alphabetic;padding-top:var(--even);margin-bottom:calc(var(--even) - var(--rg))}
+html:root #practice .contents.cards .pc-grp span{margin-right:1.2em}
 html:root #practice .contents.cards .pc-grp span{color:var(--acc-ink,var(--red))}
 html:root #practice .pfilters{display:none}
 html:root .cvmore{margin-top:clamp(28px,3cqi,48px);max-width:none}
