@@ -1113,10 +1113,6 @@ html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
 html:root .room{--even:clamp(24px,2.87cqi,43px)}
 html:root #practice .contents.cards .pc-m{margin-top:var(--even);text-box:trim-start cap alphabetic}
 /* Orbit: hairline, filters, log one even gap apart, like the captions in Studio (filters are 32px tall, text centred) */
-/* the hairline over the log sits off In orbit's last line by the same even gap as the hairlines under the Studio intros — no extra block of space */
-html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar){padding-bottom:var(--even)}
-html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar) .body > :last-child{margin-bottom:0;text-box:trim-end cap alphabetic}
-html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar) .sidehead{margin-bottom:0}
 html:root #world .toolbar{font:400 var(--t-mono)/1 var(--mono);padding-top:calc(var(--even) - (32px - 1cap) / 2);padding-bottom:calc(var(--even) - (32px - 1cap) / 2)}
 html:root #practice .sec .body > .intro{margin-bottom:var(--even);text-box:trim-end cap alphabetic}
 html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap alphabetic;box-sizing:content-box;height:1cap;padding-top:var(--even);margin-bottom:0}   /* height:1cap — grid rows don't see the trim on their own */
