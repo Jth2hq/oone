@@ -1171,6 +1171,11 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 .cu-media.embed.sp{height:152px}
 .cu-media.embed iframe{background:none}
 .cu-in .ap{margin-top:1.4em;max-width:420px}
+
+/* PINNED HEADS ── every header that stays put while its page or pop-up scrolls is solid paper and sits above
+   everything that scrolls under it, on iPhone too (where frosted pills and moving layers can otherwise paint over it) */
+.runhead,.sheet-head,.pj-bar{z-index:40!important;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.sheet-head,.pj-bar,#sheet-entry[data-k] .sheet-head,#sheet-add[data-k] .sheet-head{background:var(--paper)!important}
 </style>
 </head>
 <body>
