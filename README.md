@@ -6,4 +6,5 @@ One file: `index.html`. Edit the CONTENT block at the top of the script — phot
 - `photos/` — full-size masters, not loaded by the site.
 - `brand/` — the logo, in ink and bone.
 - `fonts/` — TG Lipstick. Early Sans and Config Mono come from Typekit kit `ohy2syh`.
-- `tools/forms.gs` — the Google script behind every form (runs under careoftanner@gmail.com): logs messages in a Sheet, emails them, and holds Add to Orbit entries for approval. Its web-app link is `FORMS` in index.html.
+- `tools/forms.gs` — the Google script behind every form (runs under careoftanner@gmail.com): logs messages in a Sheet, emails them, and holds Add to Orbit entries for approval. Its web-app link is `FORMS` in index.html and approve.html.
+- `approve.html` — the Orbit approval page the "Put this on Orbit?" email opens. Not linked from the site.

@@ -3,7 +3,8 @@
 
    · Start a project and Get in touch: each one is saved to the Sheet and sent to the inbox as a designed email.
    · Add to Orbit: saved to the Sheet as "pending" and sent to the inbox as an approval email.
-     Approve puts it on Orbit (the site reads approved entries live); Decline keeps it off.
+     Its buttons open careoftanner.com/approve.html (not a Google page, so it works whichever Google
+     accounts the phone is signed in to). Approve puts it on Orbit (the site reads approved entries live).
      You can change the wording of a row in the Sheet before approving, and set Status back to
      "declined" at any time to take something down (the site catches up within five minutes).
 
@@ -15,6 +16,7 @@
 const INBOX = 'careoftanner@gmail.com';
 const SITE = 'https://careoftanner.com';
 const LOGO = SITE + '/brand/care-of-tanner.png';
+const APPROVE = SITE + '/approve.html';   /* the approval page lives on the site */
 const TZ = 'America/New_York';
 const BOOK = 'care of TANNER — forms';
 const HOURLY_EMAILS = 40;            /* past this many in an hour (a spam burst), rows are still saved but no email goes out */
@@ -58,6 +60,10 @@ function setup(){
 function doPost(e){
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ok:false, error:'That didn’t send. Please try again in a moment.'}); }
+  if (d.action){                                                  /* Approve / Decline from careoftanner.com/approve.html */
+    try { return json_(Object.assign({ok:true}, decide(d.id, d.t, d.action))); }
+    catch (err) { return json_({ok:false, error:err.message || 'That didn’t work. Try again.'}); }
+  }
   if (d._honey) return json_({ok:true});                          /* a bot filled the hidden field: a quiet yes, nothing saved */
   const cfg = FORMS[d.form];
   if (!cfg) return json_({ok:false, error:'That didn’t send. Please try again in a moment.'});
@@ -89,15 +95,16 @@ function doPost(e){
 }
 
 
-/* ── the site reads approved Orbit entries here (?orbit); approval links open here (?review=…) ── */
+/* ── the site reads approved Orbit entries here (?orbit), and the approval page reads one entry (?entry=…&t=…) ── */
 function doGet(e){
   const p = (e && e.parameter) || {};
   if ('orbit' in p) return json_(approved_());
-  if (p.review) return reviewPage_(p.review, p.t, p.do);
+  if (p.entry) return json_(entry_(p.entry, p.t));
+  if (p.review) return page_('Orbit — care of TANNER', `<p style="margin:0;font-family:${SANS};font-size:20px;line-height:1.3">Review this on <a href="${APPROVE}?id=${encodeURIComponent(p.review)}&t=${encodeURIComponent(p.t || '')}" target="_top" style="color:${C.ink}">careoftanner.com →</a></p>`);
   return HtmlService.createHtmlOutput(`<p style="font-family:${SANS};font-size:15px;padding:24px">care of TANNER forms are running.</p>`).setTitle('care of TANNER — forms');
 }
 
-/* Called from the review page's button (google.script.run). */
+/* Approve or decline one Orbit entry (from the approval page, through doPost). */
 function decide(id, token, action){
   if (['approve', 'decline'].indexOf(action) < 0) throw new Error('Unknown action');
   const lock = LockService.getScriptLock();
@@ -145,45 +152,12 @@ function findOrbit_(id, token){
 }
 
 
-/* ── the review page (opened from the approval email) ────────────────── */
-function reviewPage_(id, token, want){
+/* ── one entry for the approval page ──────────────────────────────────── */
+function entry_(id, token){
   const row = findOrbit_(id, token);
-  const title = 'Orbit — care of TANNER';
-  if (!row) return page_(title, `<p style="margin:0;font-family:${SANS};font-size:22px;line-height:1.25;font-weight:500">This link doesn’t match a submission.</p>`);
-  const first = want === 'decline' ? 'decline' : 'approve';
-  const body =
-    `<p class="m" id="st">${esc_(statusLine_(row.status))}</p>` +
-    tile_(row) +
-    `<p class="m by">From ${esc_(row.name)} · ${esc_(row.email)} · <span style="white-space:nowrap">${esc_(fmt_(row.received))}</span></p>` +
-    `<div id="act">` +
-      `<button class="b" data-a="approve"${row.status === 'approved' ? ' hidden' : ''}>Approve — put it on Orbit <span class="arr">→</span></button>` +
-      `<button class="q" data-a="decline"${row.status === 'declined' ? ' hidden' : ''}>${row.status === 'approved' ? 'Take it down' : 'Decline'}</button>` +
-    `</div>` +
-    `<p class="m" id="done" hidden></p>` +
-    `<script>
-      const ID = ${JSON.stringify(String(row.id))}, T = ${JSON.stringify(String(token))};
-      const act = document.getElementById('act'), st = document.getElementById('st'), done = document.getElementById('done');
-      const order = ${JSON.stringify(first)};
-      if (order === 'decline') act.insertBefore(act.querySelector('[data-a=decline]'), act.firstChild);
-      act.addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b) return;
-        act.querySelectorAll('button').forEach(x => x.disabled = true); b.textContent = 'One moment…';
-        google.script.run.withSuccessHandler(r => {
-          act.hidden = true; done.hidden = false;
-          st.textContent = r.status === 'approved' ? 'On Orbit' : 'Declined';
-          done.innerHTML = r.status === 'approved'
-            ? 'It’s on Orbit now. <a href="${SITE}/#world" target="_top">See it on careoftanner.com →</a>'
-            : 'Declined — it stays off Orbit. It’s still in the Sheet if you change your mind.';
-        }).withFailureHandler(err => {
-          act.querySelectorAll('button').forEach(x => x.disabled = false); b.textContent = 'Try again';
-          done.hidden = false; done.textContent = (err && err.message) || 'That didn’t work. Try again.';
-        }).decide(ID, T, b.dataset.a);
-      });
-    </script>`;
-  return page_(title, body);
+  if (!row) return {ok:false, error:'This link doesn’t match a submission.'};
+  return {ok:true, entry:{kind:row.kind, title:row.title, text:row.text, url:row.url, name:row.name, email:row.email, received:fmt_(row.received), status:row.status}};
 }
-
-function statusLine_(s){ return s === 'approved' ? 'On Orbit' : s === 'declined' ? 'Declined' : 'Waiting for you'; }
 
 function page_(title, inner){
   const css = `*{box-sizing:border-box}body{margin:0;background:${C.bone};color:${C.ink};font-family:${SANS};font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -225,8 +199,8 @@ function messageEmail_(cfg, v, when, sheetUrl){
 }
 
 function orbitEmail_(o, sheetUrl){
-  const base = ScriptApp.getService().getUrl(), q = 'review=' + o.id + '&t=' + o.token;
-  const yes = base + '?' + q + '&do=approve', no = base + '?' + q + '&do=decline';
+  const q = 'id=' + o.id + '&t=' + o.token;
+  const yes = APPROVE + '?' + q + '&do=approve', no = APPROVE + '?' + q + '&do=decline';
   const head = `<p style="margin:0 0 6px;font-family:${SANS};font-size:26px;line-height:1.15;font-weight:500;color:${C.ink}">Put this on Orbit?</p>` +
     `<p style="margin:0 0 22px;font-family:${MONO};font-size:13px;line-height:1.5;color:${C.ink2}">From ${esc_(o.name)} · <a href="mailto:${esc_(o.email)}" style="color:${C.ink2};text-decoration:none">${esc_(o.email)}</a></p>`;
   const actions = `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:0 18px 0 0">${button_(yes, 'Approve')}</td>` +
