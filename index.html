@@ -271,7 +271,9 @@ html[data-room=story] #story,html[data-room=practice] #practice,html[data-room=w
 .sheet{scrollbar-width:none}
 .sbar{position:absolute;left:0;top:0;z-index:11;width:8px;height:56px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s var(--ui);will-change:transform,opacity;
   background:rgb(18 17 15/.38);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18),0 6px 20px -10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
-.sbar.on{opacity:1;transition-duration:.1s}
+.sbar.on,.sbar.drag{opacity:1;transition-duration:.1s;pointer-events:auto;cursor:grab;touch-action:none}
+.sbar.drag{cursor:grabbing;background:rgb(18 17 15/.55)}
+.sbar::before{content:"";position:absolute;inset:-10px -12px}   /* a bigger target than it looks */
 
 .runhead{position:sticky;top:0;z-index:5;isolation:isolate;display:grid;grid-template-columns:1fr auto 1fr;
   align-items:center;gap:var(--gutter);padding:calc(var(--m) * .5) var(--m);
@@ -2215,32 +2217,45 @@ document.querySelectorAll('#add-form [name=kind]').forEach(r => r.addEventListen
 
 route();
 
-/* scroll bar: one glass pill, the room buttons' finish, the same size on every page. It marks how far down you are, not how long the page is,
-   and shows only while you scroll by hand: opening a room or a pop-up never calls it up. */
+/* scroll bar: one glass pill, the room buttons' finish, the same size on every page. It marks how far down you are, not how long the page is.
+   It shows only when you scroll by hand or bring the pointer to the right edge (never on opening a room or a pop-up), and it can be
+   grabbed: dragging it top to bottom runs the whole page, however long. */
 (() => {
-  const reel = document.getElementById('reel'), SEL = '.room-scroll, .sheet', H = 56, PAD = 8, FOOT = 28, W = 8;   // FOOT keeps it clear of the panel's rounded corner
+  const reel = document.getElementById('reel'), SEL = '.room-scroll, .sheet', H = 56, PAD = 8, FOOT = 28, W = 8, EDGE = 28;
   const bar = document.createElement('i'); bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true'); reel.appendChild(bar);
-  let intent = 0, t = null;
-  const hide = () => { clearTimeout(t); bar.classList.remove('on'); };
-  function show(sc){
-    if (performance.now() - intent > 1200) return;                       // not a hand on the page: stay hidden
-    const total = sc.scrollHeight, view = sc.clientHeight; if (total <= view + 1) return;
-    const R = reel.getBoundingClientRect(), r = sc.getBoundingClientRect();
+  let intent = 0, t = null, cur = null, drag = null;
+  const geo = sc => { const R = reel.getBoundingClientRect(), r = sc.getBoundingClientRect();
     const head = (sc.querySelector(':scope > .runhead, :scope > .sheet-head') || {offsetHeight:0}).offsetHeight;
-    const p = Math.min(1, Math.max(0, sc.scrollTop / (total - view)));
-    const y = r.top - R.top + head + PAD + (r.height - head - PAD - FOOT - H) * p;
-    bar.style.transform = `translate(${r.right - R.left - PAD - W}px, ${y}px)`;
-    bar.classList.add('on'); clearTimeout(t); t = setTimeout(hide, 700);
-  }
+    return {top: r.top - R.top + head + PAD, len: r.height - head - PAD - FOOT - H, x: r.right - R.left - PAD - W, max: sc.scrollHeight - sc.clientHeight, right: r.right}; };
+  function place(sc){ const g = geo(sc); if (g.max <= 1 || g.len <= 0) return false;
+    const p = Math.min(1, Math.max(0, sc.scrollTop / g.max)); bar.style.transform = `translate(${g.x}px, ${g.top + g.len * p}px)`; cur = sc; return true; }
+  function hide(){ clearTimeout(t); t = null; if (!drag) bar.classList.remove('on'); }
+  function reveal(sc){ if (!place(sc)) return; bar.classList.add('on'); clearTimeout(t); t = setTimeout(hide, 900); }
   const mark = () => { intent = performance.now(); };
   const near = e => e.target && e.target.closest ? e.target.closest(SEL) : null;
-  document.addEventListener('wheel', e => { mark(); const sc = near(e); if (sc) show(sc); }, {passive:true, capture:true});
-  document.addEventListener('touchmove', e => { mark(); const sc = near(e); if (sc) show(sc); }, {passive:true, capture:true});
+  document.addEventListener('wheel', e => { mark(); const sc = near(e); if (sc) reveal(sc); }, {passive:true, capture:true});
+  document.addEventListener('touchmove', e => { if (drag) return; mark(); const sc = near(e); if (sc) reveal(sc); }, {passive:true, capture:true});
   document.addEventListener('touchend', mark, {passive:true, capture:true});
   document.addEventListener('keydown', e => { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) mark(); }, true);
-  document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches(SEL)) show(e.target); }, true);
-  document.addEventListener('click', () => { intent = 0; hide(); }, true);   // a click opens or closes something: no bar
-  addEventListener('hashchange', () => { intent = 0; hide(); });
+  document.addEventListener('scroll', e => { if (!(e.target.matches && e.target.matches(SEL))) return;
+    if (drag) { place(e.target); return; }
+    // a hand started it, or it is still gliding on from one (momentum, up or down): keep showing; a page opening never starts it
+    if (performance.now() - intent < 1200 || (bar.classList.contains('on') && cur === e.target)) { mark(); reveal(e.target); } }, true);
+  // a mouse at the right edge calls it up so it can be caught
+  document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || drag || e.target === bar) return;
+    const sc = near(e); if (sc && geo(sc).right - e.clientX < EDGE) reveal(sc); }, {passive:true});
+  bar.addEventListener('pointerenter', () => clearTimeout(t));
+  bar.addEventListener('pointerleave', () => { if (!drag) t = setTimeout(hide, 900); });
+  bar.addEventListener('pointerdown', e => { if (!cur) return; e.preventDefault(); e.stopPropagation();
+    const g = geo(cur); if (g.max <= 1) return;
+    drag = {sc: cur, y0: e.clientY, p0: cur.scrollTop / g.max, len: g.len}; bar.setPointerCapture(e.pointerId); bar.classList.add('drag', 'on'); clearTimeout(t); });
+  bar.addEventListener('pointermove', e => { if (!drag) return; const d = drag;
+    const p = Math.min(1, Math.max(0, d.p0 + (e.clientY - d.y0) / d.len)); d.sc.scrollTop = p * (d.sc.scrollHeight - d.sc.clientHeight); place(d.sc); });   // live height: images still landing
+  const end = () => { if (!drag) return; drag = null; bar.classList.remove('drag'); t = setTimeout(hide, 900); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end); bar.addEventListener('lostpointercapture', end);
+  bar.addEventListener('click', e => e.stopPropagation(), true);
+  document.addEventListener('click', e => { if (e.target === bar) return; intent = 0; if (!drag) hide(); }, true);   // a click elsewhere opens or closes something: no bar
+  addEventListener('hashchange', () => { intent = 0; drag = null; bar.classList.remove('drag'); hide(); });
 })();
 </script>
 </body>
