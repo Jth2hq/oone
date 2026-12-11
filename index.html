@@ -910,6 +910,23 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
 .tiles .tile.spit .t i{font-style:normal;color:var(--red)}
 .tiles .tile.spit .t{display:block;-webkit-line-clamp:unset;overflow:visible}
 .tiles .tile.spit .p{display:block;-webkit-line-clamp:unset;color:rgb(244 241 235/.75);margin-top:.6em}
+/* LOG ENTRY ── a partial pull-out, never the whole screen: up from the bottom on a phone, out from the right on a computer.
+   It sits flush to the frame's edge, takes the frame's corner radius on its free corners, and the room stays in view, stepped back. */
+#reel > #sheet-entry{place-items:end stretch}
+#reel > #sheet-entry .sheet,#reel > #sheet-entry[data-k] .sheet{height:auto;max-height:78%;border-radius:var(--r-in) var(--r-in) 0 0;box-shadow:0 -1px 0 var(--ink),0 -18px 50px -20px rgb(0 0 0/.35)!important;padding-top:14px}
+#reel > #sheet-entry .sheet::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--ink);opacity:.3;z-index:3}
+#reel > #sheet-entry .sheet-head{touch-action:none}
+#reel > #sheet-entry[data-k] .sheet-head{border-bottom:0}
+#reel > #sheet-entry[data-k=idea] .sheet{background:color-mix(in oklch,var(--lilac) 26%,var(--paper))!important}
+#reel > #sheet-entry[data-k=sensation] .sheet{background:color-mix(in oklch,var(--blue) 12%,var(--paper))!important}
+#reel > #sheet-entry[data-k=artifact] .sheet{background:color-mix(in oklch,var(--char) 10%,var(--paper))!important}
+#reel > #sheet-entry[data-k] .sheet-head{background:transparent!important}
+#reel > #sheet-entry #en-img{border-radius:calc(var(--r-in) * .6)!important}
+@media (min-width:641px){
+  #reel > #sheet-entry{--from:right;place-items:stretch end}
+  #reel > #sheet-entry .sheet,#reel > #sheet-entry[data-k] .sheet{width:min(560px,44%);height:100%;max-height:none;border-radius:var(--r-in) 0 0 var(--r-in);box-shadow:-1px 0 0 var(--ink),-18px 0 50px -20px rgb(0 0 0/.35)!important;padding-top:0}
+  #reel > #sheet-entry .sheet::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -1674,7 +1691,8 @@ const roomNow = () => [...document.querySelectorAll('.room')].find(r => getCompu
 const BACK = {transform:'scale(.93) translateY(-1.5%)', borderRadius:'18px', filter:'brightness(.85)'}, FRONT = {transform:'none', borderRadius:'0px', filter:'brightness(1)'};
 function stack(el, opening, done){
   const sh = el.querySelector('.sheet'), room = roomNow();
-  const a = sh.animate([{transform: opening ? 'translate3d(0,100%,0)' : 'none'}, {transform: opening ? 'none' : 'translate3d(0,100%,0)'}], {duration: M_MS, easing: M_EASE});
+  const off = getComputedStyle(el).getPropertyValue('--from').trim() === 'right' ? 'translate3d(100%,0,0)' : 'translate3d(0,100%,0)';   /* log entries pull out from the right on a computer */
+  const a = sh.animate([{transform: opening ? off : 'none'}, {transform: opening ? 'none' : off}], {duration: M_MS, easing: M_EASE});
   el.animate([{backgroundColor: `rgb(26 26 26/${opening ? 0 : .35})`}, {backgroundColor: `rgb(26 26 26/${opening ? .35 : 0})`}], {duration: M_MS, easing: 'ease'});
   if (room){
     const held = room.getAnimations().filter(x => x.effect.getComputedTiming().fill === 'forwards');
@@ -1696,6 +1714,15 @@ function closeSheet(){
   const back = () => { if (openSheetEl !== el) el.classList.remove('open'); lastFocus?.focus?.({preventScroll:true, focusVisible:false}); };
   calm() ? back() : stack(el, false, back);
 }
+/* a log entry on a phone is a pull-up you can drag back down from its top edge */
+{ const w = $('#sheet-entry'), sh = w.querySelector('.sheet'); let y0 = null, dy = 0, t0 = 0;
+  sh.addEventListener('pointerdown', e => { if (innerWidth > 640 || e.pointerType === 'mouse' || e.clientY - sh.getBoundingClientRect().top > 56) return;
+    y0 = e.clientY; dy = 0; t0 = performance.now(); sh.style.transition = 'none'; sh.setPointerCapture(e.pointerId); });
+  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translate3d(0,${dy}px,0)`; });
+  const end = () => { if (y0 === null) return; y0 = null; const v = dy / Math.max(1, performance.now() - t0);
+    if (dy > sh.offsetHeight * .22 || v > .6){ sh.style.transform = ''; closeSheet(); }
+    else sh.animate([{transform:`translate3d(0,${dy}px,0)`}, {transform:'none'}], {duration: 360, easing: M_EASE}).finished.then(() => sh.style.transform = '', () => {}); };
+  sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end); }
 document.querySelectorAll('.sheet-wrap').forEach(w => {
   w.addEventListener('click', e => { if (e.target === w || e.target.closest('.x') || e.target.closest('[data-close]')) closeSheet(); });
 });
