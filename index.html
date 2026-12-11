@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cultural Spit</title>
+<meta name="description" content="Cultural Spit — a weekly digest, from care of TANNER.">
+<link rel="icon" href="brand/favicon.png">
+<link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
+<style>
+:root{--paper:#F4F1EB;--ink:#1C1A18;--ink-2:#5E5A54;--red:#D8102F;--sans:"forma-djr-banner","Helvetica Neue",Arial,sans-serif;--mono:"config-mono-vf",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#E8E4DC;color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.device{position:fixed;inset:0;padding:max(clamp(10px,2.2vw,32px),env(safe-area-inset-top)) max(clamp(10px,2.2vw,32px),env(safe-area-inset-right)) max(clamp(10px,2.2vw,32px),env(safe-area-inset-bottom)) max(clamp(10px,2.2vw,32px),env(safe-area-inset-left))}
+.frame{height:100%;padding:5px;border-radius:clamp(16px,1.9vw,28px);background:linear-gradient(180deg,#dcdcd8 0%,#bfc0bc 47%,#d2d3cf 53%,#acada9 100%);box-shadow:0 1px 2px rgb(26 26 26/.12),0 3px 10px -4px rgb(26 26 26/.14)}
+.screen{height:100%;border-radius:calc(clamp(16px,1.9vw,28px) - 5px);background:var(--paper);box-shadow:0 0 0 2px #2a2926;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;container-type:inline-size}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:clamp(16px,2.4cqi,36px) clamp(16px,6.5cqi,128px)}
+header{border-bottom:1px solid var(--ink)}footer{border-top:1px solid var(--ink)}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+/* the Orbit key, in colour: idea lavender · sensation blue · artifact charcoal · in orbit red */
+:root{--lilac:#9479D2;--blue:#3A55C9;--char:#2E2C29}
+main{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:6px;padding:6px;min-height:0}
+.b{border-radius:calc(clamp(16px,1.9vw,28px) - 11px);padding:clamp(16px,2.6cqi,40px);display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);text-decoration:none;min-height:0}
+.b .mono{color:rgb(244 241 235/.82)}
+.title{grid-row:1/4;background:var(--blue)}
+.lilac{background:var(--lilac)}.red{background:var(--red)}.char{background:var(--char)}
+h1{margin:0;font:900 clamp(56px,13cqi,220px)/.8 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em;color:var(--paper)}
+.big{font:800 clamp(24px,3cqi,48px)/.95 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.char:hover{background:#000}
+@media (max-width:640px){main{grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr 1fr}.title{grid-row:auto;grid-column:1/-1}.lilac{grid-column:1/-1}}
+a{color:inherit}a.mono{text-decoration:none;color:var(--ink)}a.mono:hover{color:var(--red)}
+.logo{display:inline-block;height:28px;aspect-ratio:975/449;background:url(brand/care-of-tanner.webp) center/contain no-repeat;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="device"><div class="frame"><div class="screen">
+  <header><span class="mono">Cultural Spit</span><span class="mono">A weekly digest</span></header>
+  <main>
+    <section class="b title"><span class="mono">Cultural Spit</span><h1>Cultural<br>Spit</h1></section>
+    <section class="b lilac"><span class="mono">Idea</span><span class="big">A weekly digest</span></section>
+    <section class="b red"><span class="mono">Issue</span><span class="big">01 — soon</span></section>
+    <a class="b char" href="https://careoftanner.com"><span class="mono">From</span><span class="big">care of TANNER ↗</span></a>
+  </main>
+  <footer><a href="https://careoftanner.com" aria-label="care of TANNER"><span class="logo"></span></a><a class="mono" href="https://careoftanner.com">careoftanner.com ↗</a></footer>
+</div></div></div>
+</body>
+</html>
