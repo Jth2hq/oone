@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="air">
 <head>
 <base href="/oone/">
 <meta name="robots" content="noindex">
-<script>if(new URLSearchParams(location.search).get('v')!=='now')document.documentElement.classList.add('air')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="care of TANNER is a practice. Architecture, interiors, print and digital design by Josh Harrison, Brooklyn, NY — buildings, interiors, furniture, books and identity.">
@@ -1223,7 +1222,7 @@ html:root .tarea:focus{background:#fff}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-story"></p>
           <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <i class="arr" aria-hidden="true"></i></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1294,7 +1293,7 @@ html:root .tarea:focus{background:#fff}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-practice"></p>
           <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1325,7 +1324,7 @@ html:root .tarea:focus{background:#fff}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-orbit"></p>
           <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <i class="arr" aria-hidden="true"></i></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com">Cultural Spit <i class="arr ne" aria-hidden="true"></i></a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -2146,7 +2145,7 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
   return `<button data-cat="${k}" aria-pressed="${k === 'all'}"${k === 'all' ? '' : ` style="--k:${KDOT[k]}"`}>${dot}${label}<sup>${n}</sup></button>`;
 }).join('');
 /* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
-$('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com" target="_blank" rel="noopener">` +
+$('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
   `<span class="meta">Cultural Spit — Issue 01</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2160,10 +2159,5 @@ document.querySelectorAll('#add-form [name=kind]').forEach(r => r.addEventListen
 
 route();
 </script>
-<div id="pv" style="position:fixed;top:max(3px,env(safe-area-inset-top));left:50%;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0/.25);transform:translateX(-50%);z-index:99999;display:flex;gap:3px;padding:3px;border-radius:999px;background:#1c1a18;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em"></div>
-<script>(function(){var pv=document.getElementById('pv'),h=document.documentElement;
-function draw(){pv.innerHTML='';[['now','NOW'],['air','NEW · MORE AIR']].forEach(function(x){var on=x[0]==='air'?h.classList.contains('air'):!h.classList.contains('air');var a=document.createElement('button');a.type='button';a.textContent=x[1];
-a.style.cssText='padding:7px 11px;border:0;border-radius:999px;font:inherit;letter-spacing:inherit;cursor:pointer;color:'+(on?'#1c1a18':'#F4F1EB')+';background:'+(on?'#F4F1EB':'transparent');
-a.onclick=function(){h.classList.toggle('air',x[0]==='air');try{history.replaceState(null,'','?v='+(x[0]==='air'?'new':'now')+location.hash)}catch(e){}draw()};pv.appendChild(a)})}draw()})();</script>
 </body>
 </html>
