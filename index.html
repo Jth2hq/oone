@@ -943,7 +943,6 @@ html .room .closeup .cu-p{margin:0;max-width:58ch;color:var(--ink)}
   html:root .contents.rows .say{max-width:30ch}
   html:root .room .sec:not(:has(.svc,#contents)) .sidehead{grid-column:1/6;grid-row:1;align-self:start;position:sticky;top:calc(var(--m) + 44px + 2.4cqi)}
   html:root .room .sec:not(:has(.svc,#contents)) .body{grid-column:6/-1;grid-row:1}
-  html:root .room .page > .room-end{grid-column:6/-1}
   html:root .room .sec:not(:has(.svc,#contents)) .sidehead b{width:min-content;font-size:clamp(48px,6.4cqi,112px);text-box:trim-end cap alphabetic}
   /* the head follows you down and stops on the datum: its baseline lands on the body's last line (the hairline under a button) */
   html:root .room .sec:not(:has(.svc,#contents)):has(> .body > p:last-child) .sidehead{margin-bottom:var(--t-body)}
@@ -961,9 +960,6 @@ html:root .room .opener .deck{min-height:2lh;max-width:none;white-space:nowrap}
 html:root .room .body .lede,html:root .room .body > p{margin:0 0 1em}
 html:root .room .intro{margin:0 0 1.6em}
 html:root .room .body > .cta-row{margin-top:1.6em}
-/* World's last button sits at the bottom like the other rooms': under the log, in the body column, a block above the footer */
-html:root .room .page > .room-end{padding-bottom:var(--block)}
-html:root .room .page > .room-end > .cta-row{margin-top:0}
 html:root .tile,html:root .contents li,html:root .cv li,html:root .svc li,html:root .steps li{animation:none}
 /* Where I can help: four tiles, never an empty slot (one, two by two, or four across);
    number, title, each line and tags start at the same height in every tile of a row */
@@ -1350,9 +1346,14 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
           </div>
           <section class="closeup" id="closeup" hidden aria-live="polite"></section>
           <div class="tiles" id="tiles"></div>
-          <div class="body room-end">
-            <p class="cta-row"><button class="btn btn-act add" id="add">Enter Orbit <i class="arr" aria-hidden="true"></i></button></p>
-          </div>
+          <section class="sec">
+            <div class="sidehead mono"><b>In total</b><span class="n">02</span></div>
+            <div class="body">
+              <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a self, extended&nbsp;— a home stitched room by room, with the door left open.</p>
+              <p>A brand is a home you can visit: the story, the practice and the orbit under one roof. Come in, and add yours.</p>
+              <p class="cta-row"><button class="btn btn-act add" id="add">Enter Orbit <i class="arr" aria-hidden="true"></i></button></p>
+            </div>
+          </section>
         </div>
 
 
