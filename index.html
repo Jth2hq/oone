@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="care of TANNER is a practice. Architecture, interiors, print and digital design by Josh Harrison, Brooklyn, NY — buildings, interiors, furniture, books and identity.">
 <meta name="theme-color" content="#E8E4DC">
-<title>care of TANNER — Issue 01</title>
+<title>care of TANNER</title>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
 <link rel="preload" href="fonts/lipstick.woff2" as="font" type="font/woff2" crossorigin>
@@ -896,13 +896,20 @@ html .cta-row.stack{flex-direction:column;align-items:flex-start;gap:14px}
 .room .svc.dims .tags{margin-top:auto;padding-top:.6em;color:var(--ink-2)}
 .room .scen-note{margin:clamp(18px,2cqi,28px) 0 0;max-width:62ch;color:var(--ink)}
 /* FOOTER ── one quiet row closes every room: a hairline, then mark · write · rooms · © */
-html .room .colophon{justify-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4em var(--gutter);margin-top:clamp(28px,4cqi,64px);padding-top:clamp(20px,2.4cqi,36px);border-top:var(--hair) solid var(--ink)}
+html .room .colophon{justify-self:stretch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4em var(--gutter);margin-top:clamp(28px,4cqi,64px);padding-top:clamp(20px,2.4cqi,36px);border-top:var(--hair) solid var(--ink)}
 html .room .colophon p,html .room .colophon b,html .room .colophon a,html .room .colophon button{margin:0;font-family:var(--mono);font-size:var(--t-mono);font-weight:400;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-decoration:none}
 html .room .colophon b{display:block;color:var(--ink);margin-bottom:.35em}
 html .room .colophon a,html .room .colophon button{overflow-wrap:anywhere}
 html .room .colophon a:hover,html .room .colophon button:hover{color:var(--ink)}
 html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
 @media (max-width:640px){html .room .colophon{grid-template-columns:1fr 1fr}html .room .colophon p:nth-child(2){grid-column:2;grid-row:1}html .room .colophon a{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}}
+/* Cultural Spit tile: ink ground, paper type, the red only on Play */
+.tiles .tile.spit{grid-column:span 2;grid-row:span 2;background:var(--ink);color:var(--paper);box-shadow:none;text-decoration:none;padding:clamp(18px,2.2cqi,32px)}
+.tiles .tile.spit .meta{color:rgb(244 241 235/.7)}
+.tiles .tile.spit .t{font:900 clamp(34px,4.2cqi,72px)/.86 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em;color:var(--paper)}
+.tiles .tile.spit .t i{font-style:normal;color:var(--red)}
+.tiles .tile.spit .t{display:block;-webkit-line-clamp:unset;overflow:visible}
+.tiles .tile.spit .p{display:block;-webkit-line-clamp:unset;color:rgb(244 241 235/.75);margin-top:.6em}
 </style>
 </head>
 <body>
@@ -1026,7 +1033,7 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-story"></p>
           <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1089,7 +1096,7 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-practice"></p>
           <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1119,7 +1126,7 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
         <footer class="backpage closer">
           <p class="blurb" id="blurb-orbit"></p>
           <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <span aria-hidden="true">→</span></button></p>
-          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>© 2026</b>By hand and by eye</p></div>
+          <div class="colophon mono"><p><span class="logo" role="img" aria-label="care of TANNER"></span>Brooklyn, New York</p><p><b>Write</b><a href="mailto:careoftanner@gmail.com">careoftanner@gmail.com</a></p><p><b>Rooms</b><span><button data-go="story">Story</button> · <button data-go="practice">Practice</button> · <button data-go="world">Orbit</button></span></p><p><b>Read</b><a href="https://culturalspit.com" target="_blank" rel="noopener">Cultural Spit ↗</a><br>A weekly digest</p><p><b>© 2026</b>By hand and by eye</p></div>
         </footer>
      </div>
     </article>
@@ -1504,7 +1511,7 @@ const feed = (() => {
   const used = new Set([FIRST]);
   const film = Object.keys(PHOTOS).filter(k => !used.has(k))
     .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
-  const out = [{f:'plain', photo:FIRST, idx:'001', zone:'story', cap:'care of TANNER — Issue 01'}];
+  const out = [{f:'plain', photo:FIRST, idx:'001', zone:'story', cap:PHOTOS[FIRST].title}];
   return out.concat(film);
 })();
 
@@ -1617,7 +1624,7 @@ function route(){
     document.querySelectorAll('[data-go]').forEach(b => b.toggleAttribute('aria-current', b.dataset.go === next));
     const sc = next && document.querySelector(`#${next} .room-scroll`);
     if (sc){ sc.scrollTop = 0; sc.focus({preventScroll:true}); }
-    document.title = next ? `${next[0].toUpperCase() + next.slice(1)} — care of TANNER` : 'care of TANNER — Issue 01';
+    document.title = next ? `${next[0].toUpperCase() + next.slice(1)} — care of TANNER` : 'care of TANNER';
     if (next){ clearTimeout(timer); } else { schedule(); }
   };
   if (reduced){ swap(); return; }
@@ -1888,6 +1895,9 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
   const dot = k === 'all' ? '' : `<span class="dot" style="background:${KDOT[k]}"></span>`;
   return `<button data-cat="${k}" aria-pressed="${k === 'all'}"${k === 'all' ? '' : ` style="--k:${KDOT[k]}"`}>${dot}${label}<sup>${n}</sup></button>`;
 }).join('');
+/* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
+$('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com" target="_blank" rel="noopener">` +
+  `<span class="meta">Cultural Spit — Issue 01</span><span class="tb"><span class="t">Play Cultural Spit <i aria-hidden="true">↗</i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
