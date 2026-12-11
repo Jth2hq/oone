@@ -942,11 +942,11 @@ html .room .closeup .cu-p{margin:0;max-width:58ch;color:var(--ink)}
   html:root .roomnav .chip{height:44px;padding:0 1.3em;font-size:13px}
   html:root .contents.rows .row{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   html:root .contents.rows .say{max-width:30ch}
-  /* side by side, the head sits on the datum: its baseline lands on the last line of the body (the hairline under a button) */
-  html:root .room .sec:not(:has(.svc,#contents)) .sidehead{grid-column:1/6;grid-row:1;align-self:end}
-  html:root .room .sec:not(:has(.svc,#contents)) .body{grid-column:6/-1;grid-row:1;align-self:end}
-  html:root .room .sec:not(:has(.svc,#contents)) .body > :last-child{margin-bottom:0}
+  html:root .room .sec:not(:has(.svc,#contents)) .sidehead{grid-column:1/6;grid-row:1;align-self:start;position:sticky;top:calc(var(--m) + 44px + 2.4cqi)}
+  html:root .room .sec:not(:has(.svc,#contents)) .body{grid-column:6/-1;grid-row:1}
   html:root .room .sec:not(:has(.svc,#contents)) .sidehead b{width:min-content;font-size:clamp(48px,6.4cqi,112px);text-box:trim-end cap alphabetic}
+  /* the head follows you down and stops on the datum: its baseline lands on the body's last line (the hairline under a button) */
+  html:root .room .sec:not(:has(.svc,#contents)):has(> .body > p:last-child) .sidehead{margin-bottom:var(--t-body)}
 }
 
 /* 23 ONE STANDARD ── moving between rooms, nothing jumps: same places, same spacing, same rules.
