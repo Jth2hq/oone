@@ -2075,7 +2075,7 @@ function openProject(id){
 /* ── forms: the care of TANNER Google script (tools/forms.gs, running under careoftanner@gmail.com).
    It logs every message in a Sheet and emails it; Add to Orbit waits there for approval, and approved
    entries come back to Orbit from the same link. Until FORMS is filled in, messages go through FormSubmit. ── */
-const FORMS = '';                          /* the script's web-app link, ending in /exec */
+const FORMS = 'https://script.google.com/macros/s/AKfycby46hwu8QYVtbdFl1rgEMEYDtZ6wDRnSxZiAInC9Z1xuEX08OzbXTZxiZ18yWoQLmqpOg/exec';                          /* the script's web-app link, ending in /exec */
 const INBOX = 'careoftanner@gmail.com';   /* every form on the site lands here. Never printed on the page. */
 document.querySelectorAll('form.form').forEach(form => form.addEventListener('submit', async e => {
   e.preventDefault();
