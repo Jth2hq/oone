@@ -1021,6 +1021,11 @@ html:root .room .backpage .cta-row{grid-column:1/-1;justify-self:stretch;width:1
 html:root .room .backpage .cta-row :is(.btn,.btn-act,.btn-link){border-bottom:0}
 html:root .room .backpage .cta-row + .colophon{margin-top:0}
 
+/* room endings: the closing pair sits at the end of the last section, stacked like Start a project / See prices;
+   the footer is just the quiet row, set on the footer hairline (no second rule) */
+html:root .room .backpage.closer{padding-top:clamp(20px,2.4cqi,36px)}
+html:root .room .backpage.closer .colophon{margin-top:0;padding-top:0;border-top:0}
+
 /* projects: the picture leads, in one ink until you point at it; a small label and a plain title below */
 html:root .contents.cards{list-style:none;margin:0;padding:0;border:0;columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   column-gap:var(--gutter);--rg:clamp(26px,3cqi,48px);row-gap:var(--rg);max-width:none!important}
@@ -1295,14 +1300,13 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
             <div class="body">
               <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a meditation on finding the root, the middle, the stitch, the self.</p>
               <p>The thread, not the trend. I start with what&rsquo;s already there and follow how things relate, decision after decision. Let&rsquo;s meet in the middle.</p>
-              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <i class="arr" aria-hidden="true"></i></button></p>
+              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello">Get in touch <i class="arr" aria-hidden="true"></i></button><button type="button" class="btn-link" data-go="practice">Enter Studio <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
         </div>
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-story"></p>
-          <p class="cta-row"><button class="btn btn-act" data-go="practice">Enter Studio <i class="arr" aria-hidden="true"></i></button></p>
           <div class="colophon mono"><p class="c-id"><span>Brooklyn, New York</span></p><span class="c-act"><button data-sheet="sheet-hello">Get in touch</button><button data-sheet="sheet-contact">Start a project</button><button data-add>Add to Orbit</button></span><p class="c-date">© 2026</p></div>
         </footer>
      </div>
@@ -1368,7 +1372,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
             <div class="body">
               <p class="lede">No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p>
               <p>That field lives in the World. Notes, sightings, people&nbsp;— worth knowing.</p>
-              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button></p>
+              <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-contact">Start a project <i class="arr" aria-hidden="true"></i></button><button type="button" class="btn-link" data-go="world">Enter World <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
 
@@ -1376,7 +1380,6 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-practice"></p>
-          <p class="cta-row"><button class="btn btn-act" data-go="world">Enter World <i class="arr" aria-hidden="true"></i></button></p>
           <div class="colophon mono"><p class="c-id"><span>Brooklyn, New York</span></p><span class="c-act"><button data-sheet="sheet-hello">Get in touch</button><button data-sheet="sheet-contact">Start a project</button><button data-add>Add to Orbit</button></span><p class="c-date">© 2026</p></div>
         </footer>
      </div>
@@ -1415,7 +1418,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
             <div class="body">
               <p class="lede"><span class="logo" role="img" aria-label="care of TANNER"></span> is a world in itself, in orbit with the one it&rsquo;s shaped by:<br>a conversation pit for world-building in a post-digital landscape.</p>
               <p>Let&rsquo;s meet in the middle.</p>
-              <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <i class="arr" aria-hidden="true"></i></button></p>
+              <p class="cta-row"><button class="btn btn-act add" id="add">Add to Orbit <i class="arr" aria-hidden="true"></i></button><button type="button" class="btn-link" data-landing>Return to landing <i class="arr" aria-hidden="true"></i></button></p>
             </div>
           </section>
         </div>
@@ -1423,7 +1426,6 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 
         <footer class="backpage closer">
           <p class="blurb" id="blurb-orbit"></p>
-          <p class="cta-row"><button class="btn btn-act" data-landing>Return to landing <i class="arr" aria-hidden="true"></i></button></p>
           <div class="colophon mono"><p class="c-id"><span>Brooklyn, New York</span></p><span class="c-act"><button data-sheet="sheet-hello">Get in touch</button><button data-sheet="sheet-contact">Start a project</button><button data-add>Add to Orbit</button></span><p class="c-date">© 2026</p></div>
         </footer>
      </div>
