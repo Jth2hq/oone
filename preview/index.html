@@ -990,6 +990,8 @@ html:root .closeup[data-k=artifact] .dot{background:var(--red)}
 html:root .closeup[data-k=link] .dot{background:var(--char)}
 html:root .closeup .cu-in img{max-height:42cqh}
 html:root #tiles .tile.link .t .lw::after{content:none}
+/* below computer size too: every paragraph in a section shares one width and the same line breaking */
+@container screen (max-width:899px){ html:root .room .body .lede,html:root .room .intro{max-width:52em;text-wrap:pretty} }
 /* the panel edge reads heavier on a computer screen: thinner there (steel 3 · shadow line 1 · hairline 1); phone keeps 5 · 2 · 1 */
 @media (hover:hover) and (pointer:fine) and (min-width:700px){ :root{--reveal:3px;--gap:1px} }
 </style>
