@@ -964,9 +964,9 @@ html .room .closeup .cu-p{margin:0;max-width:58ch;color:var(--ink)}
 /* 23 ONE STANDARD ── moving between rooms, nothing jumps: same places, same spacing, same rules.
    Openers: label, title and intro sit at the same height in every room, and the rule under them never moves
    (the intro keeps room for the longest one). The folio's start stays put. */
-html:root .room .opener .deck{min-height:7lh}
+html:root .room .opener .deck{min-height:2lh;max-width:none;white-space:nowrap}
 @container screen (min-width:900px){
-  html:root .room .opener .deck{max-width:44ch;min-height:6lh}
+  html:root .room .opener .deck{max-width:none;min-height:2lh}
   html:root .room .runhead .folio{width:32em;justify-content:flex-start;justify-self:center}
 }
 /* Paragraphs: one gap between paragraphs, one gap from text to the thing after it. Nothing drifts in as you scroll. */
@@ -1044,7 +1044,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
         <section class="opener">
           <span class="part mono">Part One</span>
           <h1>Story</h1>
-          <p class="deck">Let&rsquo;s meet in the middle: between you and me, dreams and reality, opportunity and constraint, the self you know and the self we find through practice. Made for my orbit&nbsp;— for what&rsquo;s too much to carry alone.</p>
+          <p class="deck">Let&rsquo;s meet in the middle.<br>Between you and me.</p>
         </section>
       
         <div class="page">
@@ -1132,7 +1132,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
         <section class="opener">
           <span class="part mono">Part Two</span>
           <h1>Practice</h1>
-          <p class="deck">One practice, every scale. What are we making?</p>
+          <p class="deck">One practice, every scale.<br>What are we making?</p>
         </section>
 
         <div class="page">
@@ -1195,7 +1195,7 @@ html:root #tiles .tile.link .t .lw::after{content:none}
         <section class="opener">
           <span class="part mono">Part Three</span>
           <h1>Orbit</h1>
-          <p class="deck">Notes, sightings, and the people worth knowing — add yours.</p>
+          <p class="deck">Notes, sightings, people.<br>Worth knowing&nbsp;— add yours.</p>
         </section>
 
         <div class="page">
