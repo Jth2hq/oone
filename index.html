@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="air">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1056,6 +1056,46 @@ html:root .tarea:focus{background:#fff}
   html:root .room .colophon a:hover,html:root .room .colophon button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
   html:root .contents.cards button:hover .pc-pic img{filter:none}
 }
+
+/* 25 AIR ── computer screens only (the framed screen 900px+ wide). The phone is untouched.
+   More margin than content: one wider margin shared by header, rooms and pop-ups, and a measured page
+   (never wider than ~1080px), so nothing is fitted edge to edge. Type steps down to sit inside it;
+   grids take fewer, larger columns; sections get more air between them. */
+@container screen (min-width:900px){
+  html.air .room,html.air #reel > .sheet-wrap{
+    --m:max(11cqi,calc((100cqi - 1080px) / 2));
+    --block:clamp(84px,9cqi,156px);
+    --gutter:clamp(20px,2.2cqi,40px);
+    --t-body:clamp(17px,1.3cqi,19px);
+    --t-mono:clamp(11.5px,.82cqi,13px);
+    --t-sec:clamp(40px,4.4cqi,68px);
+    --t-title:clamp(18px,1.5cqi,24px)}
+  /* header: a slim bar, the same margin as the page */
+  html.air .room .runhead{padding-block:clamp(16px,1.8cqi,28px)}
+  html.air .room .runhead .home .logo{height:clamp(26px,2.3cqi,36px)}
+  /* openers: the room name large but not wall to wall */
+  html.air .room .opener{min-height:0;padding-top:calc(var(--block) * .9)}   /* like the phone: the room starts just under the bar, the page flows on */
+  html.air .room .opener h1{font-size:clamp(64px,8.6cqi,140px)}
+  html.air .room .opener .deck{font-size:clamp(19px,1.5cqi,23px)}
+  /* side heads keep their stack, sized to the narrower page */
+  html.air .room .sec:not(:has(.svc,#contents)) .sidehead b{font-size:clamp(40px,4.8cqi,76px)}
+  html.air .room .sec{row-gap:clamp(28px,3.2cqi,52px)}
+  /* spoken-line bands: the line sits in the page, the band still runs the full width */
+  html.air .room .moment{padding-block:calc(var(--block) * .8)}
+  html.air .room .moment p,html.air .room .moment p{font-size:clamp(40px,4.6cqi,72px);max-width:20ch}
+  /* pictures and lists sized to read, not to fill */
+  html.air .room .portrait{max-width:min(100%,440px)}
+  html.air .room .svc.dims{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--gutter)}
+  html.air .room .svc.dims > li{padding:clamp(24px,2.4cqi,40px)}
+  html.air .contents.cards{column-gap:var(--gutter);row-gap:clamp(40px,4cqi,64px)}
+  html.air .room .colophon{margin-top:0}
+  /* pop-ups: same margin and measure as the rooms */
+  html.air #reel > .sheet-wrap .sheet-head{padding-block:clamp(14px,1.5cqi,22px)}
+  html.air #reel > .sheet-wrap .sheet-body{padding-top:clamp(40px,4.4cqi,76px)}
+  html.air #reel > .sheet-wrap:not(#sheet-project) .sheet-body{max-width:calc(1080px + var(--m) * 2)}
+  html.air .sheet.pj h2{font-size:clamp(44px,5.6cqi,96px)}
+  html.air .pj-hero{margin:0;height:clamp(300px,54cqh,720px)}
+}
 </style>
 </head>
 <body>
@@ -2040,8 +2080,8 @@ $('#tiles').addEventListener('click', ev => {
 const ORB_NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
 function mason(){
   const g = $('#tiles'); if (!g || !g.clientWidth) return;
-  const W = g.clientWidth, gap = W <= 640 ? 10 : 14;
-  const n = W <= 640 ? 2 : Math.max(3, Math.floor((W + gap) / (240 + gap))), cw = (W - gap * (n - 1)) / n;
+  const W = g.clientWidth, gap = W <= 640 ? 10 : (document.documentElement.classList.contains('air') && W > 900 ? 22 : 14);
+  const n = W <= 640 ? 2 : Math.max(3, Math.floor((W + gap) / ((document.documentElement.classList.contains('air') && W > 900 ? 300 : 240) + gap))), cw = (W - gap * (n - 1)) / n;
   const cards = [...g.children].filter(c => c.classList.contains('tile') && !c.hidden);
   const sw = n > 2 ? cw * 2 + gap : W;   /* Cultural Spit breaks the grid: two columns wide (the full row on a phone) */
   cards.forEach(c => c.style.width = (c.classList.contains('spit') ? sw : cw) + 'px');
