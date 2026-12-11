@@ -1109,7 +1109,15 @@ html:root #practice .contents.cards .pc-grp{grid-column:1/-1;display:flex;align-
   padding-top:.9em;border-top:var(--hair) solid var(--ink);color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
 html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
 /* Studio: text, hairline, and what follows sit one even gap apart, measured from the letters themselves (baseline, cap height) */
-html:root #practice{--even:clamp(12px,1.4cqi,22px)}
+/* text sits off an object by the same space as the name under the portrait in About (as seen: photo to the top of the letters) */
+html:root .room{--even:clamp(24px,2.87cqi,43px)}
+html:root #practice .contents.cards .pc-m{margin-top:var(--even);text-box:trim-start cap alphabetic}
+/* Orbit: hairline, filters, log one even gap apart, like the captions in Studio (filters are 32px tall, text centred) */
+/* the hairline over the log sits off In orbit's last line by the same even gap as the hairlines under the Studio intros — no extra block of space */
+html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar){padding-bottom:var(--even)}
+html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar) .body > :last-child{margin-bottom:0;text-box:trim-end cap alphabetic}
+html:root #world.room .sec:not(:has(.svc,#contents)):has(+ .vh + .toolbar) .sidehead{margin-bottom:0}
+html:root #world .toolbar{font:400 var(--t-mono)/1 var(--mono);padding-top:calc(var(--even) - (32px - 1cap) / 2);padding-bottom:calc(var(--even) - (32px - 1cap) / 2)}
 html:root #practice .sec .body > .intro{margin-bottom:var(--even);text-box:trim-end cap alphabetic}
 html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap alphabetic;box-sizing:content-box;height:1cap;padding-top:var(--even);margin-bottom:0}   /* height:1cap — grid rows don't see the trim on their own */
 /* the cards in the row under a label pull up so label → picture is one even gap (the row gap stays for everything else) */
@@ -2198,7 +2206,7 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
 }).join('');
 /* CULTURAL SPIT ── the studio's weekly digest: one big tile that breaks the grid and sends people off to play it */
 $('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
-  `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">A weekly digest, from care of TANNER</span></span></a>`);
+  `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">From care of TANNER</span></span></a>`);
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
