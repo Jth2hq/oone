@@ -1100,7 +1100,13 @@ html:root .tarea:focus{background:#fff}
 }
 
 /* 26 SELECTED WORK + FULL CV ── two of the best per dimension, one row each; the rest of the CV folds away */
-html:root #practice .contents.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root #practice .contents.cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+html:root #practice .contents.cards li[data-n]{grid-column:span 3}
+html:root #practice .contents.cards li[data-n="1"],html:root #practice .contents.cards li[data-n="3"][data-k="0"]{grid-column:1/-1}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"],html:root #practice .contents.cards li[data-n="3"][data-k="0"]{grid-column:span 2} }
+html:root #practice .contents.cards li[data-n="3"][data-k="0"] .pc-pic{aspect-ratio:16/9}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"][data-k="0"] .pc-pic{aspect-ratio:4/3} }
+html:root .contents.cards .pc-pic .blank{letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
 html:root #practice .contents.cards .pc-grp{grid-column:1/-1;display:flex;align-items:baseline;gap:1.2em;margin:clamp(8px,1cqi,16px) 0 calc(-1 * clamp(10px,1.4cqi,24px));
   padding-top:.9em;border-top:var(--hair) solid var(--ink);color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
 html:root #practice .contents.cards .pc-grp:first-child{margin-top:0}
@@ -1634,8 +1640,8 @@ const PROJECTS = [
   {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
    imgs:[['type-sketch-01','study 01 — sketch'],['type-digital-01','study 01 — digital concept'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
-  {id:'studies',dims:['3D'],needs:[],title:'Studies in Detail',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
-   imgs:[['studies-sink','']]},
+  {id:'studies',dims:['3D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Matilda + Hunter',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['mh-suite','']]},
   {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Xo, E+A',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2025',role:'Designer',client:'Emily Fung & Andreas Betancourt — wedding',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
@@ -1947,23 +1953,23 @@ const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
 const pf = {dim:'all', need:null};
 const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
 /* SELECTED WORK ── the best of each dimension; everything else is sent on request */
-const BEST = [['2D', ['types', 'matildahunter']], ['3D', ['troub', 'pantry']], ['4D', ['fungbet', 'detroit']]];
+const BEST = [['2D', ['types', 'matildahunter', 'wtto']], ['3D', ['troub', 'pantry', 'studies']], ['4D', ['detroit', 'dd139']]];
 const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Space and object', '4D':'Time — things that unfold'};
 function renderWork(){
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
   const list = BEST.flatMap(([d, ids]) => ids.map(id => byId[id]).filter(Boolean));
-  const card = p => {
+  const card = (p, d, n, k) => {
     const cover = p.imgs && p.imgs[0] && p.imgs[0][0];
     const pic = cover
       ? `<img src="img/800/${cover}.webp" srcset="img/800/${cover}.webp 800w, img/1600/${cover}.webp 1600w" sizes="(max-width:640px) 50vw, 40vw" alt="" loading="lazy" decoding="async">`
-      : `<span class="blank">${esc(p.title)}</span>`;
-    return `<li><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
-      `<span class="pc-pic">${pic}</span><span class="pc-m mono">${esc([...dimsOf(p)].join(' '))}\u00a0· ${esc(p.year)}</span><span class="pc-t">${esc(p.title)}</span>` +
+      : `<span class="blank mono">Image to come</span>`;
+    return `<li data-n="${n}" data-k="${k}"><button data-project="${p.id}" aria-label="${esc(p.title)} — ${esc(p.client)}, ${esc(p.year)}">` +
+      `<span class="pc-pic">${pic}</span><span class="pc-m mono">${d}\u00a0· ${esc(p.year)}</span><span class="pc-t">${esc(p.title)}</span>` +
       `</button></li>`;
   };
   $('#contents').innerHTML = BEST.map(([d, ids]) =>
     `<li class="pc-grp mono" aria-hidden="true"><span>${d}</span>${esc(BEST_NAME[d])}</li>` +
-    ids.map(id => byId[id]).filter(Boolean).map(card).join('')).join('');
+    ids.map(id => byId[id]).filter(Boolean).map((p, k, a) => card(p, d, a.length, k)).join('')).join('');
   $('#pempty').hidden = list.length > 0;
   const groups = NEEDS.filter(g => pf.dim === 'all' || g.dim === pf.dim);
   $('#pfilters').innerHTML =
