@@ -5,11 +5,14 @@
    · Add to Orbit: saved to the Sheet as "pending" and sent to the inbox as an approval email.
      Its buttons open careoftanner.com/approve.html (not a Google page, so it works whichever Google
      accounts the phone is signed in to). Approve puts it on Orbit (the site reads approved entries live).
+   · Uploads (a photo, clip or sound sent with Add to Orbit) are saved, private, in the Drive folder
+     "care of TANNER — Orbit uploads" and attached to the approval email. Approve shares the file so the
+     site can show it; Decline or Take it down makes it private again.
      You can change the wording of a row in the Sheet before approving, and set Status back to
      "declined" at any time to take something down (the site catches up within five minutes).
 
    Setup: paste this whole file into a new project at script.google.com (signed in as careoftanner@gmail.com),
-   press Run once to authorise it, then Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
+   press Run once to authorise it (again after an update that needs new permissions), then Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
    The web-app link goes into index.html as FORMS. If you edit this file later, use Deploy → Manage deployments →
    edit (pencil) → Version: New version, so the link stays the same. */
 
@@ -19,7 +22,9 @@ const LOGO = SITE + '/brand/care-of-tanner.png';
 const APPROVE = SITE + '/approve.html';   /* the approval page lives on the site */
 const TZ = 'America/New_York';
 const BOOK = 'care of TANNER — forms';
-const HOURLY_EMAILS = 40;            /* past this many in an hour (a spam burst), rows are still saved but no email goes out */
+const HOURLY_EMAILS = 40;
+const UPLOADS = 'care of TANNER — Orbit uploads';
+const UPLOAD_MAX = {image:12e6, video:20e6, audio:10e6};   /* bytes; the site resizes photos before sending */            /* past this many in an hour (a spam burst), rows are still saved but no email goes out */
 
 const C = {bone:'#E8E4DC', paper:'#F4F1EB', ink:'#1C1A18', ink2:'#5E5A54', rule:'#D1CFC9', steel:'#C9CAC6', red:'#D8102F'};
 const KINDS = {
@@ -42,17 +47,17 @@ const FORMS = {
     fields:[['kind','Kind'], ['title','Title'], ['text','Text'], ['url','Link'], ['name','Name'], ['email','Email']],
     required:['kind', 'title', 'text', 'name', 'email']}
 };
-const ORBIT_HEAD = ['ID', 'Received', 'Status', 'Kind', 'Title', 'Text', 'Link', 'Name', 'Email', 'On Orbit since', 'Token'];
+const ORBIT_HEAD = ['ID', 'Received', 'Status', 'Kind', 'Title', 'Text', 'Link', 'Name', 'Email', 'On Orbit since', 'Token', 'File', 'File type'];
 const MAX = {name:120, email:200, title:80, text:600, url:500, message:5000};
 
 
 /* Run this once from the editor: it asks for permission, makes the Sheet and sends a test email. */
 function setup(){
-  const book = book_();
+  const book = book_(), folder = uploads_();
   MailApp.sendEmail({to:INBOX, name:'care of TANNER', subject:'Forms connected — care of TANNER',
     body:'The care of TANNER forms are connected. Everything is logged in "' + BOOK + '": ' + book.getUrl(),
     htmlBody:shell_('Connected', '', block_(`<p style="margin:0 0 14px;font-family:${SANS};font-size:24px;line-height:1.2;font-weight:500;color:${C.ink}">The forms are connected.</p>` +
-      `<p style="margin:0;font-family:${SANS};font-size:15px;line-height:1.5;color:${C.ink}">Every message from the site is logged in <a href="${book.getUrl()}" style="color:${C.ink}">${esc_(BOOK)}</a>. Deploy the script as a web app next, then send Claude the link.</p>`))});
+      `<p style="margin:0;font-family:${SANS};font-size:15px;line-height:1.5;color:${C.ink}">Every message from the site is logged in <a href="${book.getUrl()}" style="color:${C.ink}">${esc_(BOOK)}</a>, and uploads are kept in <a href="${folder.getUrl()}" style="color:${C.ink}">${esc_(UPLOADS)}</a>.</p>`))});
 }
 
 
@@ -72,6 +77,11 @@ function doPost(e){
   if (missing.length) return json_({ok:false, error:'Please fill in ' + missing.map(k => (cfg.fields.find(f => f[0] === k) || [k, k])[1].toLowerCase()).join(', ') + '.'});
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return json_({ok:false, error:'That email address doesn’t look right.'});
   if (d.form === 'add-form' && !KINDS[v.kind]) v.kind = 'idea';
+  let up = null;
+  if (d.form === 'add-form' && d.file && d.file.data){
+    try { up = saveUpload_(d.file, v.title); }
+    catch (err) { return json_({ok:false, error:err.message || 'That file didn’t upload. Try again.'}); }
+  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -79,8 +89,8 @@ function doPost(e){
     const book = book_(), now = new Date();
     if (d.form === 'add-form'){
       const id = Utilities.getUuid().slice(0, 8), token = Utilities.getUuid().replace(/-/g, '');
-      book.getSheetByName('Orbit').appendRow([id, now, 'pending', v.kind, cell_(v.title), cell_(v.text), cell_(v.url), cell_(v.name), cell_(v.email), '', token]);
-      if (allowEmail_()) MailApp.sendEmail(orbitEmail_(Object.assign({id:id, token:token, received:now}, v), book.getUrl()));
+      book.getSheetByName('Orbit').appendRow([id, now, 'pending', v.kind, cell_(v.title), cell_(v.text), cell_(v.url), cell_(v.name), cell_(v.email), '', token, up ? up.id : '', up ? up.kind : '']);
+      if (allowEmail_()) MailApp.sendEmail(orbitEmail_(Object.assign({id:id, token:token, received:now, up:up}, v), book.getUrl()));
     } else {
       book.getSheetByName(cfg.tab).appendRow([now].concat(cfg.fields.map(f => cell_(list_(v[f[0]]).join('\n')))));
       if (allowEmail_()) MailApp.sendEmail(messageEmail_(cfg, v, now, book.getUrl()));
@@ -115,6 +125,10 @@ function decide(id, token, action){
     const sh = book_().getSheetByName('Orbit');
     sh.getRange(row.r, 3).setValue(action === 'approve' ? 'approved' : 'declined');
     if (action === 'approve') sh.getRange(row.r, 10).setValue(new Date());
+    if (row.file) try {
+      DriveApp.getFileById(row.file).setSharing(action === 'approve' ? DriveApp.Access.ANYONE_WITH_LINK : DriveApp.Access.PRIVATE,
+                                                action === 'approve' ? DriveApp.Permission.VIEW : DriveApp.Permission.NONE);
+    } catch (err) { console.error(err); }
     CacheService.getScriptCache().remove('orbit');
     return {status: action === 'approve' ? 'approved' : 'declined', title: row.title};
   } finally {
@@ -133,6 +147,7 @@ function approved_(){
     const href = /^https?:\/\//i.test(String(r[6]).trim()) ? String(r[6]).trim() : '';
     const e = {id:'v-' + r[0], cat:KINDS[r[3]] ? r[3] : 'idea', date:Utilities.formatDate(when, TZ, 'yyyy-MM-dd'), title:String(r[4]), text:String(r[5]), by:String(r[7] || '')};
     if (href) e.href = href;
+    if (r[11]) { e.file = String(r[11]); e.ftype = String(r[12] || ''); }
     return e;
   }).sort((a, b) => b.date.localeCompare(a.date));
   cache.put('orbit', JSON.stringify(out), 300);
@@ -146,7 +161,8 @@ function findOrbit_(id, token){
     const r = rows[i];
     if (String(r[0]) === String(id) && String(r[10]) === String(token))
       return {r:i + 1, id:r[0], received:r[1], status:String(r[2]).trim().toLowerCase() || 'pending', kind:KINDS[r[3]] ? r[3] : 'idea',
-              title:String(r[4]), text:String(r[5]), url:String(r[6] || ''), name:String(r[7] || ''), email:String(r[8] || '')};
+              title:String(r[4]), text:String(r[5]), url:String(r[6] || ''), name:String(r[7] || ''), email:String(r[8] || ''),
+              file:String(r[11] || ''), ftype:String(r[12] || '')};
   }
   return null;
 }
@@ -156,7 +172,14 @@ function findOrbit_(id, token){
 function entry_(id, token){
   const row = findOrbit_(id, token);
   if (!row) return {ok:false, error:'This link doesn’t match a submission.'};
-  return {ok:true, entry:{kind:row.kind, title:row.title, text:row.text, url:row.url, name:row.name, email:row.email, received:fmt_(row.received), status:row.status}};
+  const entry = {kind:row.kind, title:row.title, text:row.text, url:row.url, name:row.name, email:row.email, received:fmt_(row.received), status:row.status};
+  if (row.file) try {
+    const f = DriveApp.getFileById(row.file), m = {type:row.ftype, name:f.getName(), size:f.getSize(), preview:''};
+    if (row.ftype === 'image' && f.getSize() < 3e6) m.preview = 'data:' + f.getMimeType() + ';base64,' + Utilities.base64Encode(f.getBlob().getBytes());
+    else { const t = f.getThumbnail(); if (t) m.preview = 'data:image/png;base64,' + Utilities.base64Encode(t.getBytes()); }
+    entry.media = m;
+  } catch (err) { entry.media = {type:row.ftype, name:'', size:0, preview:''}; }
+  return {ok:true, entry:entry};
 }
 
 function page_(title, inner){
@@ -205,10 +228,14 @@ function orbitEmail_(o, sheetUrl){
     `<p style="margin:0 0 22px;font-family:${MONO};font-size:13px;line-height:1.5;color:${C.ink2}">From ${esc_(o.name)} · <a href="mailto:${esc_(o.email)}" style="color:${C.ink2};text-decoration:none">${esc_(o.email)}</a></p>`;
   const actions = `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:0 18px 0 0">${button_(yes, 'Approve')}</td>` +
     `<td><a href="${no}" style="font-family:${MONO};font-size:12px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:${C.ink2};text-decoration:none;border-bottom:1px solid ${C.rule};padding-bottom:4px">Decline</a></td></tr></table>` +
+    (o.up && o.up.kind !== 'image' ? `<p style="margin:0 0 18px;font-family:${MONO};font-size:12px;line-height:1.5;color:${C.ink}">Attached: ${esc_(o.up.name)} · ${(o.up.size / 1e6).toFixed(1)} MB — play it here before you approve.</p>` : '') +
     `<p style="margin:20px 0 0;font-family:${SANS};font-size:13px;line-height:1.55;color:${C.ink2}">Nothing goes up until you approve. To change the wording first, edit its row in the <a href="${sheetUrl}" style="color:${C.ink2}">Sheet</a>.</p>`;
   const plain = ['Put this on Orbit?', '', KINDS[o.kind].name + ': ' + o.title, o.text, o.url || '', '', 'From ' + o.name + ' <' + o.email + '>', '', 'Approve: ' + yes, 'Decline: ' + no].join('\n');
-  return {to:INBOX, replyTo:o.email, name:'care of TANNER', subject:'Add to Orbit? “' + o.title + '” — care of TANNER', body:plain,
-    htmlBody:shell_('Orbit — waiting', fmt_(o.received), block_(head + tile_(o)) + block_(actions, true), sheetUrl)};
+  const msg = {to:INBOX, replyTo:o.email, name:'care of TANNER', subject:'Add to Orbit? “' + o.title + '” — care of TANNER', body:plain,
+    htmlBody:shell_('Orbit — waiting', fmt_(o.received), block_(head + tile_(Object.assign({img: o.up && o.up.kind === 'image' ? 'cid:upload' : ''}, o))) + block_(actions, true), sheetUrl)};
+  if (o.up && o.up.kind === 'image') msg.inlineImages = {upload:o.up.blob};
+  else if (o.up) msg.attachments = [o.up.blob];
+  return msg;
 }
 
 /* the entry as it will look on Orbit: paper, 1px ink, the category dot */
@@ -216,6 +243,7 @@ function tile_(o){
   const k = KINDS[o.kind] || KINDS.idea;
   const link = o.url ? `<p style="margin:14px 0 0;font-family:${MONO};font-size:12px;line-height:1.4;word-break:break-all"><a href="${esc_(o.url)}" style="color:${C.ink}">${esc_(String(o.url).replace(/^https?:\/\/(www\.)?/i, ''))} ↗</a></p>` : '';
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;background:${C.paper};border:1px solid ${C.ink};border-radius:14px">` +
+    (o.img ? `<tr><td style="padding:0"><img src="${o.img}" alt="" width="100%" style="display:block;width:100%;height:auto;border-radius:13px 13px 0 0;border:0"></td></tr>` : '') +
     `<tr><td style="padding:18px 20px 20px">` +
     `<p style="margin:0 0 14px;font-family:${MONO};font-size:11px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:${C.ink2}"><span style="display:inline-block;width:8px;height:8px;border-radius:8px;background:${k.dot};vertical-align:0;margin-right:7px"></span>${k.name}</p>` +
     `<p style="margin:0 0 8px;font-family:${SANS};font-size:21px;line-height:1.2;font-weight:600;color:${C.ink}">${esc_(o.title)}</p>` +
@@ -265,15 +293,38 @@ function book_(){
     if (name === 'Orbit')
       sh.getRange(2, 3, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['pending', 'approved', 'declined'], true).build());
   });
+  const orb = book.getSheetByName('Orbit');   /* sheets made before uploads get the two new columns */
+  if (String(orb.getRange(1, 12).getValue()) !== 'File') orb.getRange(1, 12, 1, 2).setValues([['File', 'File type']]).setFontWeight('bold');
   const blank = book.getSheetByName('Sheet1');
   if (blank && book.getSheets().length > 1) book.deleteSheet(blank);
   return book;
 }
 
+function uploads_(){
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty('UPLOADS_ID');
+  if (id) try { return DriveApp.getFolderById(id); } catch (err) {}
+  const folder = DriveApp.createFolder(UPLOADS);
+  props.setProperty('UPLOADS_ID', folder.getId());
+  return folder;
+}
+
+/* a visitor's photo, clip or sound: saved private; shared only when approved */
+function saveUpload_(f, title){
+  const type = String(f.type || ''), kind = (type.match(/^(image|video|audio)\//) || [])[1];
+  if (!kind) throw new Error('That file isn’t a photo, clip or sound.');
+  const bytes = Utilities.base64Decode(String(f.data));
+  if (bytes.length > UPLOAD_MAX[kind]) throw new Error(kind === 'video' ? 'Clips can be up to 20 MB — try a shorter one.' : kind === 'audio' ? 'Sounds can be up to 10 MB.' : 'That photo is too big.');
+  const ext = ((String(f.name || '').match(/\.(\w{2,5})$/) || [])[1] || type.split('/')[1] || 'bin').toLowerCase();
+  const name = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HHmm') + ' — ' + String(title || 'upload').replace(/[\\/:*?"<>|]/g, '').slice(0, 60) + '.' + ext;
+  const blob = Utilities.newBlob(bytes, type, name);
+  const file = uploads_().createFile(blob);
+  return {id:file.getId(), kind:kind, name:name, size:bytes.length, blob:blob};
+}
+
 function clean_(d){
   const v = {};
   Object.keys(d).forEach(k => {
-    if (k.charAt(0) === '_' || k === 'form') return;
+    if (k.charAt(0) === '_' || k === 'form' || k === 'file') return;
     const cap = MAX[k] || 500;
     const one = x => String(x == null ? '' : x).replace(/\r\n?/g, '\n').trim().slice(0, cap);
     v[k] = Array.isArray(d[k]) ? d[k].map(one).filter(Boolean) : one(d[k]);

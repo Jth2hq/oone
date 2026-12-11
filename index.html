@@ -1140,6 +1140,35 @@ html:root .cvmore[open] > summary .lbl::after{content:" — close"}
 html:root .cvmore > summary .lbl::after{content:""}
 html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 @media (hover:hover) and (pointer:fine){ html:root .cvmore > summary:hover .lbl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em} }
+
+/* UPLOAD ── a native file input, its button drawn as the outlined pill */
+.form .upload input{padding:.55em .6em;font:400 var(--t-mono)/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2)}
+.form .upload input::file-selector-button{margin-right:1em;height:32px;padding:0 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--ink);
+  font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+/* ORBIT MEDIA ── a post's link can carry a photo, a clip or a sound. Same tiles, same rules:
+   clips loop silently in the tile and play with sound in the close-up; a sound plays in place from the tile. */
+#tiles > .tile.photo video{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#1d1c1a}
+#tiles > .tile.photo img.yt{aspect-ratio:16/9;object-fit:cover}
+#tiles > .tile.photo[class*=" m-"]{min-height:clamp(150px,14cqi,220px)}   /* a picture still loading never collapses its tile */
+.tile .meta .mk{display:inline-block;width:0;height:0;margin-left:.6em;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;opacity:.85}
+.tile .ap{flex-wrap:wrap;gap:10px 0}.tile .ap-bar{flex:0 0 100%;order:3;height:6px}.tile .ap-t{display:none}
+.ap{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;color:var(--ink)}
+.ap-b{flex:none;display:inline-flex;align-items:center;gap:.6em;height:30px;padding:0 13px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;
+  font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ap-b i{width:0;height:0;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.ap.on .ap-b i{width:7px;height:9px;border:0;border-left:2px solid currentColor;border-right:2px solid currentColor;box-sizing:border-box}
+.ap-bar{flex:1;min-width:24px;height:14px;position:relative;cursor:pointer}
+.ap-bar::before,.ap-fill{content:"";position:absolute;left:0;top:50%;height:1px;background:var(--rule);width:100%}
+.ap-fill{height:2px;margin-top:-.5px;background:currentColor;width:0}
+.ap-t{flex:none;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.04em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cu-media{position:relative;width:100%;aspect-ratio:16/9;border-radius:calc(clamp(10px,1cqi,16px) * .6);overflow:hidden;background:#1d1c1a}
+.cu-media.tall{aspect-ratio:4/5;max-height:64cqh;width:auto}
+.cu-media iframe,.cu-media video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d1c1a}
+.cu-media video{object-fit:contain}
+.cu-media.embed{aspect-ratio:auto;height:166px;background:none}
+.cu-media.embed.sp{height:152px}
+.cu-media.embed iframe{background:none}
+.cu-in .ap{margin-top:1.4em;max-width:420px}
 </style>
 </head>
 <body>
@@ -1550,6 +1579,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
             <label class="field"><span>Title</span><input name="title" required maxlength="80"></label>
             <label class="field"><span>Say it</span><textarea name="text" required maxlength="600"></textarea></label>
             <label class="field"><span>Link (optional) — a shop, a studio, a friend, a portfolio</span><input name="url" type="url" placeholder="https://"></label>
+            <label class="field upload"><span>A photo, clip or sound (optional) — clips up to 20 MB, sounds up to 10 MB</span><input name="upload" type="file" accept="image/*,video/*,audio/*"></label>
             <div class="row2">
               <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
               <label class="field"><span>Your email (not published)</span><input name="email" type="email" autocomplete="email" required></label>
@@ -2075,6 +2105,20 @@ function openProject(id){
 /* ── forms: the care of TANNER Google script (tools/forms.gs, running under careoftanner@gmail.com).
    It logs every message in a Sheet and emails it; Add to Orbit waits there for approval, and approved
    entries come back to Orbit from the same link. Until FORMS is filled in, messages go through FormSubmit. ── */
+const UPLOAD_MAX = {video:20, audio:10};   /* MB; photos are resized on the phone first, so any size works */
+async function readUpload(file){
+  const kind = (file.type.match(/^(image|video|audio)\//) || [])[1];
+  if (!kind) throw new Error('That file isn’t a photo, clip or sound.');
+  if (kind === 'image'){
+    const img = await createImageBitmap(file).catch(() => null);
+    if (img){ const k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return {name:file.name.replace(/\.\w+$/, '') + '.jpg', type:'image/jpeg', data:c.toDataURL('image/jpeg', .86).split(',')[1]}; }
+    if (file.size > 10e6) throw new Error('That photo is too big to send. Try a smaller one.');
+  } else if (file.size > UPLOAD_MAX[kind] * 1e6) throw new Error(kind === 'video' ? 'Clips can be up to 20 MB — try a shorter one.' : 'Sounds can be up to 10 MB.');
+  const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file); });
+  return {name:file.name, type:file.type, data};
+}
 const FORMS = 'https://script.google.com/macros/s/AKfycby46hwu8QYVtbdFl1rgEMEYDtZ6wDRnSxZiAInC9Z1xuEX08OzbXTZxiZ18yWoQLmqpOg/exec';                          /* the script's web-app link, ending in /exec */
 const INBOX = 'careoftanner@gmail.com';   /* every form on the site lands here. Never printed on the page. */
 document.querySelectorAll('form.form').forEach(form => form.addEventListener('submit', async e => {
@@ -2086,14 +2130,17 @@ document.querySelectorAll('form.form').forEach(form => form.addEventListener('su
   try{
     let j;
     if (FORMS){
-      new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = k in data ? [].concat(data[k], v) : v; });
+      new FormData(form).forEach((v, k) => { if (k !== '_honey' && !(v instanceof File)) data[k] = k in data ? [].concat(data[k], v) : v; });
       data.form = form.id;
+      const up = form.querySelector('input[type=file]')?.files?.[0];
+      if (up){ try { data.file = await readUpload(up); } catch (err){ status.className = 'status mono err'; status.textContent = err.message; return; }
+        status.textContent = 'Uploading…'; }
       const r = await fetch(FORMS, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});   /* plain text: no preflight */
       if (!r.ok) throw 0;
       j = await r.json();
       if (!j.ok){ status.className = 'status mono err'; status.textContent = j.error || 'Not sent — please try again.'; return; }
     } else {
-      new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = data[k] ? data[k] + ', ' + v : v; });
+      new FormData(form).forEach((v, k) => { if (k !== '_honey' && !(v instanceof File)) data[k] = data[k] ? data[k] + ', ' + v : v; });
       data._subject = form.dataset.subject; data._template = 'table'; data._captcha = 'false';
       const r = await fetch('https://formsubmit.co/ajax/' + INBOX, {method:'POST',
         headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
@@ -2113,22 +2160,73 @@ document.querySelectorAll('form.form').forEach(form => form.addEventListener('su
 const CATS = [['all','All'], ['idea','Ideas'], ['sensation','Sensations'], ['artifact','Artifacts'], ['link','In orbit']];
 const KDOT = {idea:'var(--lilac)', sensation:'var(--blue)', artifact:'var(--red)', link:'var(--char)'};
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+
+/* ORBIT MEDIA ── what a post's link holds. YouTube and Vimeo play as clips, SoundCloud and Spotify as sounds,
+   and a direct link to an image, video or audio file shows or plays itself. Anything else stays a plain link. */
+const MEDIA_EXT = {image:/\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i, video:/\.(mp4|webm|m4v|mov)(\?|#|$)/i, audio:/\.(mp3|m4a|aac|wav|ogg|oga)(\?|#|$)/i};
+function media(e){
+  if (e.file && /^[\w-]{20,}$/.test(e.file)){   /* uploaded to the studio's Drive, shared when approved */
+    const dl = `https://drive.google.com/uc?export=download&id=${e.file}`, th = `https://drive.google.com/thumbnail?id=${e.file}&sz=w1600`;
+    if (e.ftype === 'image') return {type:'image', src:th, thumb:th, up:1};
+    if (e.ftype === 'video') return {type:'video', src:dl, thumb:th, drive:e.file, up:1};
+    if (e.ftype === 'audio') return {type:'audio', src:dl, up:1};
+  }
+  if (!e.href || e.href === '#') return null;
+  let u; try { u = new URL(e.href, document.baseURI); } catch { return null; }
+  const h = u.hostname.replace(/^www\.|^m\./, ''), href = u.href;
+  let m;
+  if ((h === 'youtube.com' || h === 'youtube-nocookie.com') && (m = (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/) || [])[1])))
+    return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
+  if (h === 'youtu.be' && (m = u.pathname.slice(1, 12))) return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
+  if (h === 'vimeo.com' && (m = u.pathname.match(/^\/(\d+)/))) return {type:'vimeo', id:m[1], thumb:e.thumb};
+  if (h === 'open.spotify.com' && (m = u.pathname.match(/^\/(?:intl-\w+\/)?(track|album|playlist|episode|show)\/(\w+)/))) return {type:'spotify', kind:m[1], id:m[2], thumb:e.thumb};
+  if (h === 'soundcloud.com' && u.pathname.split('/').filter(Boolean).length >= 2) return {type:'soundcloud', src:href, thumb:e.thumb};
+  for (const k of ['image', 'video', 'audio']) if (MEDIA_EXT[k].test(u.pathname)) return {type:k, src:href, thumb: k === 'image' ? href : ''};
+  return null;
+}
+const MEDIA_MARK = {youtube:'clip', vimeo:'clip', video:'clip', soundcloud:'sound', spotify:'sound', audio:'sound'};
+/* Vimeo, Spotify and SoundCloud say where their cover image is; ask once, briefly, before drawing */
+const OEMBED = {vimeo:u => 'https://vimeo.com/api/oembed.json?url=', spotify:u => 'https://open.spotify.com/oembed?url=', soundcloud:u => 'https://soundcloud.com/oembed?format=json&url='};
+function withThumbs(list){
+  return Promise.all(list.map(e => { const md = media(e); if (!md || md.up || md.thumb || !OEMBED[md.type]) return e;
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 3500);
+    return fetch(OEMBED[md.type]() + encodeURIComponent(e.href), {signal: ctl.signal}).then(r => r.ok ? r.json() : {})
+      .then(j => { if (/^https:\/\//.test(j.thumbnail_url || '')) e.thumb = j.thumbnail_url; return e; }).catch(() => e).finally(() => clearTimeout(t)); }));
+}
+const apHtml = src => `<span class="ap" data-src="${esc(src)}"><span class="ap-b" role="button" tabindex="0" aria-label="Play"><i></i><span class="ap-l">Play</span></span>` +
+  `<span class="ap-bar" aria-hidden="true"><span class="ap-fill"></span></span><span class="ap-t">0:00</span></span>`;
+function cuMedia(md){
+  if (md.type === 'youtube') return `<div class="cu-media"><iframe src="https://www.youtube-nocookie.com/embed/${esc(md.id)}?autoplay=1&rel=0&playsinline=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  if (md.type === 'vimeo') return `<div class="cu-media"><iframe src="https://player.vimeo.com/video/${esc(md.id)}?autoplay=1&dnt=1&byline=0&portrait=0&title=0" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  if (md.type === 'video' && md.drive) return `<div class="cu-media tall"><iframe src="https://drive.google.com/file/d/${esc(md.drive)}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+  if (md.type === 'video') return `<div class="cu-media tall"><video src="${esc(md.src)}" controls playsinline autoplay></video></div>`;
+  if (md.type === 'image') return `<img src="${esc(md.src)}" alt="">`;
+  if (md.type === 'spotify') return `<div class="cu-media embed sp"><iframe src="https://open.spotify.com/embed/${esc(md.kind)}/${esc(md.id)}" title="Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+  if (md.type === 'soundcloud') return `<div class="cu-media embed"><iframe src="https://w.soundcloud.com/player/?url=${encodeURIComponent(md.src)}&color=%231c1a18&auto_play=true&hide_related=true&show_comments=false&show_reposts=false&visual=false" title="SoundCloud" allow="autoplay"></iframe></div>`;
+  return '';
+}
 function drawOrbit(){
 WORLD.sort((a, b) => b.date.localeCompare(a.date));
 { const notes = WORLD.filter(e => e.cat !== 'link'), links = WORLD.filter(e => e.cat === 'link'), mix = [];
   while (notes.length || links.length){ if (notes.length) mix.push(notes.shift()); if (notes.length) mix.push(notes.shift()); if (links.length) mix.push(links.shift()); }
   WORLD.splice(0, WORLD.length, ...mix); }
 $('#tiles').innerHTML = WORLD.map((e, i) => {
-  const pic = e.photo && PHOTOS[e.photo];
-  const meta = `<span class="meta"><span class="dot"></span>${e.cat === 'link' ? esc(e.kind || 'in orbit') : e.cat}</span>`;
+  const pic = e.photo && PHOTOS[e.photo], md = media(e), mk = md && MEDIA_MARK[md.type] ? `<span class="mk" title="${MEDIA_MARK[md.type]}"></span>` : '';
+  const meta = `<span class="meta"><span class="dot"></span>${e.cat === 'link' ? esc(e.kind || 'in orbit') : e.cat}${mk}</span>`;
   const tt = esc(e.title).replace(/\s+(\S+)$/, ' <span class="lw">$1</span>').replace(/^(\S+)$/, '<span class="lw">$1</span>');
   if (pic) return `<button class="tile photo ${e.cat}" data-cat="${e.cat}" data-i="${i}">` +
       `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 50vw, 25vw" alt="" loading="lazy" decoding="async">` +
       `<span class="cap">${meta}<span class="t">${tt}</span></span></button>`;
+  if (!pic && md && (md.thumb || md.type === 'video'))
+    return `<button class="tile photo ${e.cat} m-${md.type}" data-cat="${e.cat}" data-i="${i}">` +
+      (md.type === 'video' ? `<video src="${esc(md.src)}${md.up ? '' : '#t=0.1'}"${md.thumb ? ` poster="${esc(md.thumb)}"` : ''} muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+                           : `<img src="${esc(md.thumb)}"${md.type === 'youtube' ? ' class="yt"' : ''} alt="" loading="lazy" decoding="async">`) +
+      `<span class="cap">${meta}<span class="t">${tt}</span></span></button>`;
+  const ap = md && md.type === 'audio' ? apHtml(md.src) : '';
   if (e.cat === 'link')
-    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+    return `<button class="tile link" data-cat="link" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span>${ap}</button>`;
   const wide = e.text.length > 160 ? ' wide' : '';
-  return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span></button>`;
+  return `<button class="tile ${e.cat}${wide}" data-cat="${e.cat}" data-i="${i}">${meta}<span class="tb"><span class="t">${tt}</span><span class="p">${esc(e.text)}</span></span>${ap}</button>`;
 }).join('');
 document.querySelectorAll('#tiles .tile').forEach(t => t.querySelector('.dot').style.background = KDOT[t.dataset.cat]);
 const on = document.querySelector('#filters [aria-pressed=true]')?.dataset.cat || 'all';
@@ -2141,7 +2239,12 @@ $('#filters').innerHTML = CATS.map(([k, label]) => {
 $('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spit" href="https://culturalspit.com">` +
   `<span class="meta">Cultural Spit — Issue ${SEASON ? SEASON.issue + ' · ' + SEASON.name : '01'}</span><span class="tb"><span class="t">Play Cultural Spit <i class="arr ne" aria-hidden="true"></i></span><span class="p">From care of TANNER</span></span></a>`);
 if (on !== 'all') document.querySelectorAll('#tiles .tile').forEach(c => c.hidden = c.dataset.cat !== on);
+document.querySelectorAll('#tiles video').forEach(v => { vignettes.observe(v);
+  v.addEventListener('error', () => { const i = new Image(); i.alt = ''; i.src = v.poster; if (v.poster) v.replaceWith(i); }, {once:true}); });
 }
+/* clips in tiles play only while you can see them, and never for reduced motion */
+const vignettes = new IntersectionObserver(es => es.forEach(x => { const v = x.target;
+  if (x.isIntersecting && x.intersectionRatio > .3 && !matchMedia('(prefers-reduced-motion:reduce)').matches) v.play().catch(() => {}); else v.pause(); }), {threshold:[0, .3, .6]});
 $('#tiles').addEventListener('click', ev => {
   const t = ev.target.closest('button.tile'); if (!t) return;
   const e = WORLD[t.dataset.i];
@@ -2183,15 +2286,17 @@ function mason(){
 }
 let orbOpen = null;
 function closeup(t){
-  const cu = $('#closeup'), e = WORLD[t.dataset.i], pic = e.photo && PHOTOS[e.photo], live = e.href && e.href !== '#';
+  const cu = $('#closeup'), e = WORLD[t.dataset.i], pic = e.photo && PHOTOS[e.photo], md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type));
+  const vis = pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : md ? cuMedia(md) : '';
+  apStop();
   if (orbOpen) orbOpen.hidden = false;
   orbOpen = t; t.hidden = true;
   cu.dataset.k = e.cat;
   cu.innerHTML = `<button class="cu-x mono" type="button"><i class="arr w" aria-hidden="true"></i> Back to all</button>` +
-    `<div class="cu-in${pic ? ' has-pic' : ''}">` + (pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : '') +
+    `<div class="cu-in${vis ? ' has-pic' : ''}">` + vis +
     `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])}${e.cat === 'link' ? (e.kind ? ' — ' + esc(e.kind) : '') : ' — ' + fmtDate(e.date)}</p>` +
-    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` + (e.by ? `<p class="cu-meta mono">Sent by ${esc(e.by)}</p>` : '') +
-    (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') +
+    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` + (md && md.type === 'audio' ? apHtml(md.src) : '') + (e.by ? `<p class="cu-meta mono">Sent by ${esc(e.by)}</p>` : '') +
+    (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') +
     `</div></div><p class="cu-more mono">More in orbit</p>`;
   cu.hidden = false;
   cu.querySelector('.cu-x').onclick = closeClose;
@@ -2221,14 +2326,37 @@ const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.
   let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; t.dataset.fit = 1; } }) || (document.querySelector('#tiles .t[data-fit]') && mason());
 new ResizeObserver(() => requestAnimationFrame(fitTitles)).observe($('#tiles'));
 drawOrbit();
+/* SOUND ── one player for the whole site */
+const AP = new Audio(); AP.preload = 'none'; let apEl = null;
+const apFmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+function apPaint(){ if (!apEl) return; apEl.classList.toggle('on', !AP.paused);
+  apEl.querySelector('.ap-l').textContent = AP.paused ? 'Play' : apEl.closest('.tile') ? apFmt(AP.currentTime) : 'Pause';   /* a tile is narrow: its pill shows the time */
+  apEl.querySelector('.ap-fill').style.width = (AP.duration ? AP.currentTime / AP.duration * 100 : 0) + '%';
+  apEl.querySelector('.ap-t').textContent = apFmt(AP.currentTime) + (AP.duration ? ' / ' + apFmt(AP.duration) : ''); }
+function apStop(){ AP.pause(); if (apEl){ apEl.classList.remove('on'); apEl.querySelector('.ap-l').textContent = 'Play'; } }
+['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended'].forEach(k => AP.addEventListener(k, apPaint));
+function apUse(el){ if (apEl === el) return; apStop(); apEl = el; if (AP.src !== el.dataset.src) AP.src = el.dataset.src; }
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('.ap'); if (!a) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const bar = ev.target.closest('.ap-bar');
+  if (bar){ apUse(a); const r = bar.getBoundingClientRect(), go = () => { AP.currentTime = AP.duration * Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)); AP.play(); };
+    AP.duration ? go() : AP.addEventListener('loadedmetadata', go, {once:true}); if (!AP.duration) AP.load(); return; }
+  if (apEl === a && !AP.paused) AP.pause(); else { apUse(a); AP.play().catch(() => {}); }
+}, true);
+document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList?.contains('ap-b')){ ev.preventDefault(); ev.target.click(); } });
+
 /* VISITORS ── Add to Orbit entries that have been approved, read live from the forms script. Same tiles, same rules. */
 if (FORMS) fetch(FORMS + '?orbit').then(r => r.ok ? r.json() : []).then(list => {
   const have = new Set(WORLD.map(e => e.id)), add = (Array.isArray(list) ? list : []).filter(e => e && e.id && !have.has(e.id) && ORB_NAME[e.cat] && e.title && e.text);
   if (!add.length) return;
-  if (orbOpen) closeClose();
-  WORLD.push(...add.map(e => ({id:String(e.id), cat:e.cat, date:String(e.date || ''), title:String(e.title), text:String(e.text), by:String(e.by || ''),
-    ...(/^https?:\/\//i.test(e.href || '') ? {href:e.href} : {})})));
-  drawOrbit(); requestAnimationFrame(() => { fitTitles(); mason(); });
+  return withThumbs(add.map(e => ({id:String(e.id), cat:e.cat, date:String(e.date || ''), title:String(e.title), text:String(e.text), by:String(e.by || ''),
+    ...(e.file ? {file:String(e.file), ftype:String(e.ftype || '')} : {}),
+    ...(/^https?:\/\//i.test(e.href || '') ? {href:e.href} : {})}))).then(list => {
+    if (orbOpen) closeClose();
+    WORLD.push(...list);
+    drawOrbit(); requestAnimationFrame(() => { fitTitles(); mason(); });
+  });
 }).catch(() => {});
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

@@ -23,6 +23,7 @@ html,body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.5 var(--s
 .top img{width:116px;height:auto;display:block}
 .m{font:400 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
 .tile{border:1px solid var(--ink);border-radius:14px;padding:18px 20px 20px;background:var(--paper)}
+.tile .pv{display:block;width:calc(100% + 40px);margin:-18px -20px 16px;border-radius:13px 13px 0 0;max-height:60vh;object-fit:cover}
 .tile .k{display:flex;align-items:center;gap:8px;margin:0 0 14px}
 .tile .k i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .tile h1{margin:0 0 8px;font:600 21px/1.2 var(--sans)}
@@ -55,13 +56,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&l
 const say = text => { view.innerHTML = `<p class="msg">${esc(text)}</p>`; };
 
 function render(e){
-  const [kname, kc] = KINDS[e.kind] || KINDS.idea, live = /^https?:\/\//i.test(e.url || '');
+  const [kname, kc] = KINDS[e.kind] || KINDS.idea, live = /^https?:\/\//i.test(e.url || ''), m = e.media;
+  const pv = m && /^data:image\//.test(m.preview || '') ? `<img class="pv" src="${m.preview}" alt="">` : '';
+  const note = m && m.type !== 'image' ? `<p class="m by" style="margin-bottom:0">${m.type === 'video' ? 'Clip' : 'Sound'}${m.size ? ' · ' + (m.size / 1e6).toFixed(1) + ' MB' : ''}${'\u00a0'}— it’s attached to the email; play it there before you approve.</p>` : '';
   const approve = `<button class="${want === 'approve' ? 'b' : 'q'}" data-a="approve">Approve — put it on Orbit${want === 'approve' ? ' →' : ''}</button>`;
   const decline = `<button class="${want === 'decline' ? 'b' : 'q'}" data-a="decline">${e.status === 'approved' ? 'Take it down' : 'Decline'}${want === 'decline' ? ' →' : ''}</button>`;
   view.innerHTML =
     `<p class="m" id="st">${esc(LINE[e.status] || LINE.pending)}</p>` +
-    `<div class="tile" style="--c:${kc}"><p class="m k"><i></i>${esc(kname)}</p><h1>${esc(e.title)}</h1><p class="p">${esc(e.text)}</p>` +
-      (live ? `<a class="u" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.replace(/^https?:\/\/(www\.)?/i, ''))} ↗</a>` : '') + `</div>` +
+    `<div class="tile" style="--c:${kc}">${pv}<p class="m k"><i></i>${esc(kname)}</p><h1>${esc(e.title)}</h1><p class="p">${esc(e.text)}</p>` +
+      (live ? `<a class="u" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.replace(/^https?:\/\/(www\.)?/i, ''))} ↗</a>` : '') + `</div>` + note +
     `<p class="m by">From ${esc(e.name)} · ${esc(e.email)}${e.received ? ` · <span style="white-space:nowrap">${esc(e.received)}</span>` : ''}</p>` +
     `<div class="act" id="act">` + (want === 'decline' ? decline + approve : approve + decline) + `</div>` +
     `<p class="done" id="done" hidden></p>`;
