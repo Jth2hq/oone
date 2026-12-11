@@ -910,23 +910,35 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
 .tiles .tile.spit .t i{font-style:normal;color:var(--red)}
 .tiles .tile.spit .t{display:block;-webkit-line-clamp:unset;overflow:visible}
 .tiles .tile.spit .p{display:block;-webkit-line-clamp:unset;color:rgb(244 241 235/.75);margin-top:.6em}
-/* LOG ENTRY ── a partial pull-out, never the whole screen: up from the bottom on a phone, out from the right on a computer.
-   It sits flush to the frame's edge, takes the frame's corner radius on its free corners, and the room stays in view, stepped back. */
-#reel > #sheet-entry{place-items:end stretch}
-#reel > #sheet-entry .sheet,#reel > #sheet-entry[data-k] .sheet{height:auto;max-height:78%;border-radius:var(--r-in) var(--r-in) 0 0;box-shadow:0 -1px 0 var(--ink),0 -18px 50px -20px rgb(0 0 0/.35)!important;padding-top:14px}
-#reel > #sheet-entry .sheet::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--ink);opacity:.3;z-index:3}
-#reel > #sheet-entry .sheet-head{touch-action:none}
-#reel > #sheet-entry[data-k] .sheet-head{border-bottom:0}
-#reel > #sheet-entry[data-k=idea] .sheet{background:color-mix(in oklch,var(--lilac) 26%,var(--paper))!important}
-#reel > #sheet-entry[data-k=sensation] .sheet{background:color-mix(in oklch,var(--blue) 12%,var(--paper))!important}
-#reel > #sheet-entry[data-k=artifact] .sheet{background:color-mix(in oklch,var(--char) 10%,var(--paper))!important}
-#reel > #sheet-entry[data-k] .sheet-head{background:transparent!important}
-#reel > #sheet-entry #en-img{border-radius:calc(var(--r-in) * .6)!important}
-@media (min-width:641px){
-  #reel > #sheet-entry{--from:right;place-items:stretch end}
-  #reel > #sheet-entry .sheet,#reel > #sheet-entry[data-k] .sheet{width:min(560px,44%);height:100%;max-height:none;border-radius:var(--r-in) 0 0 var(--r-in);box-shadow:-1px 0 0 var(--ink),-18px 0 50px -20px rgb(0 0 0/.35)!important;padding-top:0}
-  #reel > #sheet-entry .sheet::before{display:none}
-}
+/* ORBIT MASONRY ── cards keep their own height; positions set by mason() */
+#tiles{display:block;position:relative;padding-bottom:0;margin-bottom:var(--block)}
+#tiles > .tile{position:absolute;left:0;top:0;margin:0;min-height:0;grid-row:auto;grid-column:auto}
+#tiles.ready > .tile{transition:left .55s cubic-bezier(.65,0,.35,1),top .55s cubic-bezier(.65,0,.35,1),transform .25s var(--ui)}
+#tiles > .tile[hidden]{display:none}
+#tiles > .tile:not(.photo):not(.spit){min-height:clamp(130px,11cqi,180px)}
+#tiles > .tile.photo{display:block}
+#tiles > .tile.photo img{position:relative;inset:auto;display:block;width:100%;height:auto}
+#tiles > .tile.photo .cap{position:absolute;left:0;right:0;bottom:0}
+#tiles > .tile.spit{min-height:clamp(180px,16cqi,260px);display:flex;flex-direction:column;justify-content:space-between}
+/* the close-up: inside the page, tinted by its category, the rest of Orbit continues below */
+.closeup{grid-column:1/-1;width:100%;scroll-margin-top:clamp(84px,9cqi,130px);margin:0 0 clamp(14px,1.6cqi,22px)}
+.closeup[hidden]{display:none}
+.closeup .cu-x{display:inline-block;margin:0 0 clamp(12px,1.4cqi,20px);text-transform:uppercase;letter-spacing:.09em;color:var(--ink);min-height:32px}
+.cu-in{display:grid;gap:clamp(18px,2.6cqi,48px);align-items:end;padding:clamp(18px,2.4cqi,36px);border-radius:clamp(10px,1cqi,16px);background:rgb(255 255 255/.6);box-shadow:inset 0 0 0 1px var(--rule)}
+.cu-in.has-pic{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.cu-in img{display:block;width:100%;height:auto;max-height:64cqh;object-fit:contain;object-position:left bottom;border-radius:calc(clamp(10px,1cqi,16px) * .6)}
+.closeup[data-k=idea] .cu-in{background:color-mix(in oklch,var(--lilac) 26%,var(--paper));box-shadow:none}
+.closeup[data-k=sensation] .cu-in{background:color-mix(in oklch,var(--blue) 12%,var(--paper));box-shadow:none}
+.closeup[data-k=artifact] .cu-in{background:color-mix(in oklch,var(--char) 10%,var(--paper));box-shadow:none}
+.closeup[data-k=link] .cu-in{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.closeup[data-k=idea] .dot{background:var(--lilac)}.closeup[data-k=sensation] .dot{background:var(--blue)}.closeup[data-k=artifact] .dot{background:var(--char)}.closeup[data-k=link] .dot{background:var(--red)}
+.cu-meta{display:flex;align-items:center;gap:.5em;margin:0 0 .8em;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+html .room .closeup h3{margin:0 0 .45em;font:800 clamp(28px,3.2cqi,54px)/.95 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+html .room .closeup .cu-p{margin:0;max-width:58ch;color:var(--ink)}
+.cu-go{display:inline-block;margin-top:1.2em;text-transform:uppercase;letter-spacing:.09em;color:var(--ink);text-decoration:none;box-shadow:inset 0 -1px 0 var(--red);padding-bottom:.35em}
+.cu-go.off{box-shadow:none;color:var(--ink-2)}
+.cu-more{margin:clamp(22px,2.6cqi,40px) 0 0;padding-top:clamp(12px,1.4cqi,20px);border-top:var(--hair) solid var(--ink);text-transform:uppercase;letter-spacing:.09em;color:var(--ink-2)}
+@media (max-width:640px){.cu-in.has-pic{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1136,6 +1148,7 @@ html .room .colophon .logo{display:block;height:2.2em;margin-bottom:.5em}
           <div class="toolbar">
             <nav class="filters" id="filters" aria-label="Filter the log"></nav>
           </div>
+          <section class="closeup" id="closeup" hidden aria-live="polite"></section>
           <div class="tiles" id="tiles"></div>
         </div>
 
@@ -1687,18 +1700,11 @@ const sheetOpen = () => !!openSheetEl;
    on close the page slides away and the room comes forward again. */
 const M_MS = 700, M_EASE = 'cubic-bezier(.76,0,.24,1)';
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-const roomNow = () => [...document.querySelectorAll('.room')].find(r => getComputedStyle(r).display !== 'none');
-const BACK = {transform:'scale(.93) translateY(-1.5%)', borderRadius:'18px', filter:'brightness(.85)'}, FRONT = {transform:'none', borderRadius:'0px', filter:'brightness(1)'};
 function stack(el, opening, done){
-  const sh = el.querySelector('.sheet'), room = roomNow();
-  const off = getComputedStyle(el).getPropertyValue('--from').trim() === 'right' ? 'translate3d(100%,0,0)' : 'translate3d(0,100%,0)';   /* log entries pull out from the right on a computer */
+  const sh = el.querySelector('.sheet');
+  const off = 'translate3d(0,100%,0)';
   const a = sh.animate([{transform: opening ? off : 'none'}, {transform: opening ? 'none' : off}], {duration: M_MS, easing: M_EASE});
   el.animate([{backgroundColor: `rgb(26 26 26/${opening ? 0 : .35})`}, {backgroundColor: `rgb(26 26 26/${opening ? .35 : 0})`}], {duration: M_MS, easing: 'ease'});
-  if (room){
-    const held = room.getAnimations().filter(x => x.effect.getComputedTiming().fill === 'forwards');
-    if (opening){ if (!held.length) room.animate([FRONT, BACK], {duration: M_MS, easing: M_EASE, fill: 'forwards'}); }   /* already back: one sheet replacing another */
-    else if (!document.querySelector('.sheet-wrap.open:not(#' + el.id + ')')){ held.forEach(x => x.cancel()); room.animate([BACK, FRONT], {duration: M_MS, easing: M_EASE}); }
-  }
   a.finished.then(() => done && done(), () => {});
 }
 function openSheet(id, focusSel){
@@ -1714,15 +1720,6 @@ function closeSheet(){
   const back = () => { if (openSheetEl !== el) el.classList.remove('open'); lastFocus?.focus?.({preventScroll:true, focusVisible:false}); };
   calm() ? back() : stack(el, false, back);
 }
-/* a log entry on a phone is a pull-up you can drag back down from its top edge */
-{ const w = $('#sheet-entry'), sh = w.querySelector('.sheet'); let y0 = null, dy = 0, t0 = 0;
-  sh.addEventListener('pointerdown', e => { if (innerWidth > 640 || e.pointerType === 'mouse' || e.clientY - sh.getBoundingClientRect().top > 56) return;
-    y0 = e.clientY; dy = 0; t0 = performance.now(); sh.style.transition = 'none'; sh.setPointerCapture(e.pointerId); });
-  sh.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translate3d(0,${dy}px,0)`; });
-  const end = () => { if (y0 === null) return; y0 = null; const v = dy / Math.max(1, performance.now() - t0);
-    if (dy > sh.offsetHeight * .22 || v > .6){ sh.style.transform = ''; closeSheet(); }
-    else sh.animate([{transform:`translate3d(0,${dy}px,0)`}, {transform:'none'}], {duration: 360, easing: M_EASE}).finished.then(() => sh.style.transform = '', () => {}); };
-  sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end); }
 document.querySelectorAll('.sheet-wrap').forEach(w => {
   w.addEventListener('click', e => { if (e.target === w || e.target.closest('.x') || e.target.closest('[data-close]')) closeSheet(); });
 });
@@ -1899,6 +1896,7 @@ $('#tiles').addEventListener('click', ev => {
   const t = ev.target.closest('button.tile'); if (!t) return;
   const e = WORLD[t.dataset.i];
   if (e.sheet){ openSheet(e.sheet, '#man-title'); return; }
+  closeup(t); return;
   const NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
   const sh = $('#sheet-entry'); sh.dataset.k = e.cat;
   $('#en-meta').textContent = `Orbit — ${NAME[e.cat]}`;
@@ -1912,6 +1910,55 @@ $('#tiles').addEventListener('click', ev => {
   openSheet('sheet-entry');
 });
 
+/* ORBIT ── Pinterest-style: a masonry of cards at their own heights, each dropped into the shortest column.
+   Tap one and it opens as a close-up at the top of Orbit, inside the page; the rest carry on below as "More in orbit". */
+const ORB_NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'};
+function mason(){
+  const g = $('#tiles'); if (!g || !g.clientWidth) return;
+  const W = g.clientWidth, gap = W <= 640 ? 10 : 14;
+  const n = W <= 640 ? 2 : Math.max(3, Math.floor((W + gap) / (240 + gap))), cw = (W - gap * (n - 1)) / n;
+  const cards = [...g.children].filter(c => c.classList.contains('tile') && !c.hidden);
+  const sw = n > 2 ? cw * 2 + gap : W;   /* Cultural Spit breaks the grid: two columns wide (the full row on a phone) */
+  cards.forEach(c => c.style.width = (c.classList.contains('spit') ? sw : cw) + 'px');
+  const hs = Array(n).fill(0);
+  cards.forEach(c => {
+    const h = c.offsetHeight;
+    if (c.classList.contains('spit')){ const k = n > 2 ? 2 : n; let best = 0, by = Infinity;
+      for (let i = 0; i + k <= n; i++){ const y = Math.max(...hs.slice(i, i + k)); if (y < by){ by = y; best = i; } }
+      c.style.left = best * (cw + gap) + 'px'; c.style.top = by + 'px'; for (let i = best; i < best + k; i++) hs[i] = by + h + gap; return; }
+    const i = hs.indexOf(Math.min(...hs));
+    c.style.left = i * (cw + gap) + 'px'; c.style.top = hs[i] + 'px'; hs[i] += h + gap;
+  });
+  g.style.height = Math.max(0, Math.max(...hs) - gap) + 'px';
+  requestAnimationFrame(() => g.classList.add('ready'));
+}
+let orbOpen = null;
+function closeup(t){
+  const cu = $('#closeup'), e = WORLD[t.dataset.i], pic = e.photo && PHOTOS[e.photo], live = e.href && e.href !== '#';
+  if (orbOpen) orbOpen.hidden = false;
+  orbOpen = t; t.hidden = true;
+  cu.dataset.k = e.cat;
+  cu.innerHTML = `<button class="cu-x mono" type="button">← All of Orbit</button>` +
+    `<div class="cu-in${pic ? ' has-pic' : ''}">` + (pic ? `<img srcset="${srcset(e.photo)}" sizes="(max-width:800px) 100vw, 60vw" alt="">` : '') +
+    `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])} — ${e.cat === 'link' ? esc(e.kind || '') : fmtDate(e.date)}</p>` +
+    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` +
+    (e.cat === 'link' ? (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href).hostname.replace(/^www\./, ''))} ↗</a>` : `<span class="cu-go mono off">Link coming soon</span>`) : '') +
+    `</div></div><p class="cu-more mono">More in orbit</p>`;
+  cu.hidden = false;
+  cu.querySelector('.cu-x').onclick = closeClose;
+  mason();
+  cu.animate([{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'none'}], {duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  cu.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+function closeClose(){
+  if (!orbOpen) return; const t = orbOpen; orbOpen = null;
+  $('#closeup').hidden = true; $('#closeup').innerHTML = ''; t.hidden = false; mason();
+  t.scrollIntoView({block:'center', behavior:'smooth'});
+}
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && orbOpen && !openSheetEl) closeClose(); });
+{ let w0 = 0; new ResizeObserver(([r]) => { const w = Math.round(r.contentRect.width); if (w !== w0){ w0 = w; $('#tiles').classList.remove('ready'); mason(); } }).observe($('#tiles')); }
+$('#tiles').addEventListener('load', mason, true);
+document.fonts?.ready.then(mason);
 /* a word never splits: a title whose longest word is wider than its tile steps down until it fits */
 const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
   let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; } });
@@ -1928,7 +1975,8 @@ $('#tiles').insertAdjacentHTML('afterbegin', `<a class="tile spit" data-cat="spi
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('#tiles .tile').forEach(c => c.hidden = b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat);
+  document.querySelectorAll('#tiles .tile').forEach(c => c.hidden = c === orbOpen || (b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat));
+  mason();
 });
 document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => $('#add').click());
 $('#add').onclick = () => { const k = document.querySelector('#add-form [name=kind]:checked'); $('#sheet-add').dataset.k = k ? k.value : 'idea'; openSheet('sheet-add', '#add-title'); };
