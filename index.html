@@ -1247,6 +1247,12 @@ html.night .room::after{background:radial-gradient(75% 70% at var(--bx,100%) var
 @keyframes mist-in{from{opacity:0;scale:.25}to{opacity:1;scale:1}}
 @keyframes mist-sway{from{scale:1}to{scale:1.12}}
 @media (prefers-reduced-motion:reduce){html.night .room::before,html.night .room::after{animation:mist-in 3s ease both}}
+/* TOP SHADE — the white logo and Night / Pause / Next stay white. When the top of a photograph is bright, a soft shade
+   gathers behind them, as strong as that photo needs; on dark photos, at night and on plain panels it isn't there. */
+.reel::after{content:"";position:absolute;inset:0 0 auto 0;height:clamp(120px,26%,240px);z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgb(14 13 12/.6),rgb(14 13 12/.32) 38%,rgb(14 13 12/.1) 70%,transparent);
+  opacity:var(--shade,0);transition:opacity 1.6s var(--breath)}
+html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:0}
 </style>
 </head>
 <body>
@@ -1952,12 +1958,28 @@ function show(i){
     at = to;
     posts[at].classList.add('on', 'tune-in');
     posts[at].removeAttribute('aria-hidden');
-    caption();
+    caption(); shade();
     busy = false;
   });
 }
+
+/* top shade: read how bright the visible top of the current photograph is, and set the shade to match */
+function shade(){
+  const reel = $('#reel'), img = posts[at]?.querySelector('img');
+  if (!reel || !img || !img.naturalWidth){ reel && reel.style.setProperty('--shade', 0); return; }
+  try {
+    const W = reel.clientWidth, H = reel.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(W / iw, H / ih);
+    const sx = (iw - W / k) / 2, sy = (ih - H / k) / 2, sw = W / k, sh = Math.min(H * .24, 240) / k;
+    const c = document.createElement('canvas'); c.width = 48; c.height = 16;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, sx, sy, sw, sh, 0, 0, 48, 16);
+    const d = g.getImageData(0, 0, 48, 16).data; let sum = 0, bright = 0;
+    for (let i = 0; i < d.length; i += 4){ const l = (.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255; sum += l; if (l > .72) bright++; }
+    const n = d.length / 4, mean = sum / n, v = Math.max((mean - .35) / .3, bright / n * 1.6);
+    reel.style.setProperty('--shade', Math.min(1, Math.max(0, v)).toFixed(2));
+  } catch (e) { reel.style.setProperty('--shade', .5); }   // can't read the photo: a light, safe shade
+}
 function schedule(){ clearTimeout(timer); if (!paused) timer = setTimeout(() => { show(at + 1); schedule(); }, HOLD + FADE); }
-caption();
+caption(); ready(at).then(shade); new ResizeObserver(() => shade()).observe($('#reel'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!document.documentElement.dataset.room) schedule(); });
 
 /* day is the spa, night is the club — set by the clock, or by hand */
