@@ -1219,6 +1219,20 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
    everything that scrolls under it, on iPhone too (where frosted pills and moving layers can otherwise paint over it) */
 .runhead,.sheet-head,.pj-bar{z-index:40!important;isolation:isolate;-webkit-transform:translateZ(0);transform:translateZ(0)}
 .sheet-head,.pj-bar,#sheet-entry[data-k] .sheet-head,#sheet-add[data-k] .sheet-head{background:var(--paper)!important}
+/* LANDSCAPE PHONE — a short screen: the statement sits high, the caption tucks above About, room titles size to the height and clear the pills */
+@media (orientation:landscape) and (max-height:500px){
+  .statement{place-content:start center;padding-top:calc(var(--m) + 40px)}
+  .statement .ln{font-size:clamp(15px,6.2vh,26px)}
+  .statement .spoken{font-size:clamp(20px,8.5vh,36px)}
+  html:root .hud .caption{top:auto!important;bottom:calc(clamp(34px,2.7cqi,42px) + 8px)!important;left:0;right:auto;max-width:44%;text-align:left!important;align-items:flex-start!important}
+  html:root .hud .caption .cap{font-size:13px}
+  html:root .caption .where > span{display:inline}
+  html:root .caption .where .w2::before{content:' · '}
+  html:root .room .opener{min-height:0;padding-top:16px;padding-bottom:calc(var(--m) + 60px)}
+  html:root .room .opener .part{margin-bottom:8px}
+  html:root .room .opener h1{font-size:clamp(36px,14vh,72px)}
+  html:root .room .opener .deck{margin-top:8px}
+}
 </style>
 </head>
 <body>
