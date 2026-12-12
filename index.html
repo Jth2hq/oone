@@ -247,7 +247,7 @@ button.chip{text-transform:uppercase;letter-spacing:.09em}
 .hud .caption{max-width:min(100%,46em)}
 .hud .caption{bottom:calc(clamp(34px,2.7cqi,42px) * 2)}   /* computer: one door-height of air between the label and About (the phone places it in placeCaption) */
 .caption .where > span{white-space:nowrap}
-.caption .where .w2::before{content:' · '}
+.caption .where .w2::before{content:'\a0· '}
 @container screen (max-width:640px){ .caption .where > span{display:block} .caption .where .w2::before{content:none} }
 @container screen (max-width:640px){ .hud .caption{left:0;right:0;max-width:none;align-items:center;text-align:center;padding-inline:0} }
 .door .dot{transition:transform .2s var(--ui)}
@@ -1227,31 +1227,26 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
   html:root .hud .caption{top:auto!important;bottom:calc(clamp(34px,2.7cqi,42px) + 8px)!important;left:0;right:auto;max-width:44%;text-align:left!important;align-items:flex-start!important}
   html:root .hud .caption .cap{font-size:13px}
   html:root .caption .where > span{display:inline}
-  html:root .caption .where .w2::before{content:' · '}
+  html:root .caption .where .w2::before{content:'\a0· '}
   html:root .room .opener{min-height:0;padding-top:16px;padding-bottom:calc(var(--m) + 60px)}
   html:root .room .opener .part{margin-bottom:8px}
   html:root .room .opener h1{font-size:clamp(36px,14vh,72px)}
   html:root .room .opener .deck{margin-top:8px}
 }
-/* NIGHT FOG — a coloured mist that drifts in from a different edge or corner on every visit, slowly, then wanders.
-   Each room its own colour; red turned down to sit level with the others. Night only; day untouched. */
-html.night #story{--h:var(--red);--fog:.55}
-html.night #practice{--h:var(--blue)}
-html.night #world{--h:oklch(.52 .19 295)}   /* lavender, deepened so it reads at night */
-html.night .room::before,html.night .room::after{opacity:0;mix-blend-mode:multiply;inset:-30%;will-change:transform,translate,opacity}
-html.night .room::before{background:
-    radial-gradient(48% 42% at var(--ax,40%) var(--ay,40%),color-mix(in oklch,var(--h) 11%,transparent),color-mix(in oklch,var(--h) 5%,transparent) 50%,transparent 85%),
-    radial-gradient(40% 36% at var(--bx,60%) var(--by,62%),color-mix(in oklch,var(--h) 7%,transparent),transparent 80%);
-  animation:fog-in-a 16s var(--breath) .8s both,fog-a 70s var(--breath) infinite alternate}
-html.night .room::after{background:
-    radial-gradient(44% 40% at var(--cx,35%) var(--cy,65%),color-mix(in oklch,var(--h) 8%,transparent),transparent 80%),
-    radial-gradient(38% 34% at var(--dx,68%) var(--dy,35%),color-mix(in oklch,var(--h) 6%,transparent),transparent 80%);
-  animation:fog-in-b 20s var(--breath) 4s both,fog-b 90s var(--breath) infinite alternate}
-@keyframes fog-in-a{from{opacity:0;translate:var(--sx,-30%) var(--sy,0%)}to{opacity:var(--fog,1);translate:0 0}}
-@keyframes fog-in-b{from{opacity:0;translate:var(--tx,30%) var(--ty,30%)}to{opacity:var(--fog,1);translate:0 0}}
-@keyframes fog-a{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,4%) scale(1.08)}100%{transform:translate(5%,-5%) scale(1.02)}}
-@keyframes fog-b{0%{transform:translate(0,0) scale(1.04)}50%{transform:translate(6%,-5%) scale(.96)}100%{transform:translate(-5%,6%) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){html.night .room::before,html.night .room::after{animation:fog-in-a 4s ease both;translate:none}}
+/* NIGHT MIST — a coloured mist that seeps in from the panel's inner edge (a side or a corner, new every visit),
+   spreads slowly inward and settles behind the content. One colour per room, all at the same lightness and chroma
+   so they read as equals. Night only; day untouched. */
+html.night #story{--h:oklch(.56 .14 25)}
+html.night #practice{--h:oklch(.56 .14 268)}
+html.night #world{--h:oklch(.56 .14 305)}
+html.night .room::before,html.night .room::after{inset:0;z-index:0;opacity:0;mix-blend-mode:multiply;transform:none;will-change:opacity,scale}
+html.night .room::before{background:radial-gradient(85% 75% at var(--ax,0%) var(--ay,40%),color-mix(in oklch,var(--h) 22%,transparent),color-mix(in oklch,var(--h) 10%,transparent) 40%,transparent 78%);
+  transform-origin:var(--ax,0%) var(--ay,40%);animation:mist-in 18s var(--breath) .8s both,mist-sway 40s var(--breath) 19s infinite alternate}
+html.night .room::after{background:radial-gradient(75% 70% at var(--bx,100%) var(--by,80%),color-mix(in oklch,var(--h) 16%,transparent),color-mix(in oklch,var(--h) 7%,transparent) 40%,transparent 75%);
+  transform-origin:var(--bx,100%) var(--by,80%);animation:mist-in 22s var(--breath) 5s both,mist-sway 52s var(--breath) 27s infinite alternate-reverse}
+@keyframes mist-in{from{opacity:0;scale:.25}to{opacity:1;scale:1}}
+@keyframes mist-sway{from{scale:1}to{scale:1.12}}
+@media (prefers-reduced-motion:reduce){html.night .room::before,html.night .room::after{animation:mist-in 3s ease both}}
 </style>
 </head>
 <body>
@@ -2523,16 +2518,29 @@ route();
   addEventListener('hashchange', () => { intent = 0; drag = null; bar.classList.remove('drag'); hide(); });
 })();
 
-/* night fog: every time a room opens, the mist picks a new edge or corner to drift in from, and new places to settle */
-{ const EDGES = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]], pick = a => a[Math.random() * a.length | 0],
-    pct = (lo, hi) => Math.round(lo + Math.random() * (hi - lo)) + '%';
-  const stir = () => { const r = document.documentElement.dataset.room, el = r && document.getElementById(r); if (!el) return;
-    const a = pick(EDGES); let b; do b = pick(EDGES); while (b === a);
-    const set = { '--sx': a[0] * 38 + '%', '--sy': a[1] * 38 + '%', '--tx': b[0] * 38 + '%', '--ty': b[1] * 38 + '%',
-      '--ax': pct(20, 80), '--ay': pct(20, 80), '--bx': pct(20, 80), '--by': pct(20, 80),
-      '--cx': pct(15, 85), '--cy': pct(15, 85), '--dx': pct(15, 85), '--dy': pct(15, 85) };
-    for (const k in set) el.style.setProperty(k, set[k]); };
+/* night mist: each time a room opens, two wisps pick a new point on the panel's inner edge (a side or a corner) to seep in from */
+{ const r = (lo, hi) => Math.round(lo + Math.random() * (hi - lo)),
+    edge = () => { const s = Math.random() * 4 | 0, t = r(8, 92) + '%', c = Math.random() < .3;
+      if (c) return [Math.random() < .5 ? '0%' : '100%', Math.random() < .5 ? '0%' : '100%'];
+      return [[t, '0%'], ['100%', t], [t, '100%'], ['0%', t]][s]; };
+  const stir = () => { const id = document.documentElement.dataset.room, el = id && document.getElementById(id); if (!el) return;
+    const a = edge(); let b; do b = edge(); while (b[0] === a[0] && b[1] === a[1]);
+    el.style.setProperty('--ax', a[0]); el.style.setProperty('--ay', a[1]); el.style.setProperty('--bx', b[0]); el.style.setProperty('--by', b[1]); };
   new MutationObserver(stir).observe(document.documentElement, { attributes: true, attributeFilter: ['data-room'] }); stir(); }
+/* no line ever starts with punctuation: a space before a dash or a middle dot becomes a non-breaking one,
+   and the logo holds on to any punctuation that follows it. Display only; the data underneath is untouched. */
+{ const SP = / (?=[—–·])/g;
+  const fixText = n => { if (SP.test(n.data)) { SP.lastIndex = 0; n.data = n.data.replace(SP, ' '); } SP.lastIndex = 0; };
+  const fixLogo = l => { const n = l.nextSibling; if (!n || n.nodeType !== 3 || !/^[:;,.!?’”)]/.test(n.data) || l.parentNode.classList.contains('nobr')) return;
+    const w = document.createElement('span'); w.className = 'nobr'; w.style.whiteSpace = 'nowrap';
+    l.before(w); w.append(l, n.data[0]); n.data = n.data.slice(1); };
+  const walk = root => { if (root.nodeType === 3) return fixText(root); if (root.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(root.tagName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest('script,style,textarea,[contenteditable]') ? 2 : 1 });
+    for (let n; (n = tw.nextNode());) fixText(n);
+    root.querySelectorAll && root.querySelectorAll('.logo').forEach(fixLogo); };
+  walk(document.body);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') fixText(m.target); else m.addedNodes.forEach(walk); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true }); }
 
 </script>
 </body>
