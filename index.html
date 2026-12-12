@@ -1233,6 +1233,25 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
   html:root .room .opener h1{font-size:clamp(36px,14vh,72px)}
   html:root .room .opener .deck{margin-top:8px}
 }
+/* NIGHT FOG — a coloured mist that drifts in from a different edge or corner on every visit, slowly, then wanders.
+   Each room its own colour; red turned down to sit level with the others. Night only; day untouched. */
+html.night #story{--h:var(--red);--fog:.55}
+html.night #practice{--h:var(--blue)}
+html.night #world{--h:oklch(.52 .19 295)}   /* lavender, deepened so it reads at night */
+html.night .room::before,html.night .room::after{opacity:0;mix-blend-mode:multiply;inset:-30%;will-change:transform,translate,opacity}
+html.night .room::before{background:
+    radial-gradient(48% 42% at var(--ax,40%) var(--ay,40%),color-mix(in oklch,var(--h) 11%,transparent),color-mix(in oklch,var(--h) 5%,transparent) 50%,transparent 85%),
+    radial-gradient(40% 36% at var(--bx,60%) var(--by,62%),color-mix(in oklch,var(--h) 7%,transparent),transparent 80%);
+  animation:fog-in-a 16s var(--breath) .8s both,fog-a 70s var(--breath) infinite alternate}
+html.night .room::after{background:
+    radial-gradient(44% 40% at var(--cx,35%) var(--cy,65%),color-mix(in oklch,var(--h) 8%,transparent),transparent 80%),
+    radial-gradient(38% 34% at var(--dx,68%) var(--dy,35%),color-mix(in oklch,var(--h) 6%,transparent),transparent 80%);
+  animation:fog-in-b 20s var(--breath) 4s both,fog-b 90s var(--breath) infinite alternate}
+@keyframes fog-in-a{from{opacity:0;translate:var(--sx,-30%) var(--sy,0%)}to{opacity:var(--fog,1);translate:0 0}}
+@keyframes fog-in-b{from{opacity:0;translate:var(--tx,30%) var(--ty,30%)}to{opacity:var(--fog,1);translate:0 0}}
+@keyframes fog-a{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,4%) scale(1.08)}100%{transform:translate(5%,-5%) scale(1.02)}}
+@keyframes fog-b{0%{transform:translate(0,0) scale(1.04)}50%{transform:translate(6%,-5%) scale(.96)}100%{transform:translate(-5%,6%) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){html.night .room::before,html.night .room::after{animation:fog-in-a 4s ease both;translate:none}}
 </style>
 </head>
 <body>
@@ -2503,6 +2522,18 @@ route();
   document.addEventListener('click', e => { if (e.target === bar) return; intent = 0; if (!drag) hide(); }, true);   // a click elsewhere opens or closes something: no bar
   addEventListener('hashchange', () => { intent = 0; drag = null; bar.classList.remove('drag'); hide(); });
 })();
+
+/* night fog: every time a room opens, the mist picks a new edge or corner to drift in from, and new places to settle */
+{ const EDGES = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]], pick = a => a[Math.random() * a.length | 0],
+    pct = (lo, hi) => Math.round(lo + Math.random() * (hi - lo)) + '%';
+  const stir = () => { const r = document.documentElement.dataset.room, el = r && document.getElementById(r); if (!el) return;
+    const a = pick(EDGES); let b; do b = pick(EDGES); while (b === a);
+    const set = { '--sx': a[0] * 38 + '%', '--sy': a[1] * 38 + '%', '--tx': b[0] * 38 + '%', '--ty': b[1] * 38 + '%',
+      '--ax': pct(20, 80), '--ay': pct(20, 80), '--bx': pct(20, 80), '--by': pct(20, 80),
+      '--cx': pct(15, 85), '--cy': pct(15, 85), '--dx': pct(15, 85), '--dy': pct(15, 85) };
+    for (const k in set) el.style.setProperty(k, set[k]); };
+  new MutationObserver(stir).observe(document.documentElement, { attributes: true, attributeFilter: ['data-room'] }); stir(); }
+
 </script>
 </body>
 </html>
