@@ -237,6 +237,11 @@ button.chip{text-transform:uppercase;letter-spacing:.09em}
 .caption .where{text-transform:uppercase;letter-spacing:.09em;opacity:.85}
 .hud .caption .cap{font:400 clamp(14px,1.05cqi,16px)/1.3 var(--sans);letter-spacing:0;opacity:1;overflow:visible;text-overflow:clip}
 .caption .where:empty{display:none}
+.hud .caption .where{line-height:1.5}
+.hud .caption{max-width:min(100%,46em)}
+.caption .where > span{white-space:nowrap}
+.caption .where .w2::before{content:' · '}
+@container screen (max-width:640px){ .caption .where > span{display:block} .caption .where .w2::before{content:none} }
 @container screen (max-width:640px){ .hud .caption{left:0;right:0;max-width:none;align-items:center;text-align:center;padding-inline:0} }
 .door .dot{transition:transform .2s var(--ui)}
 .door:hover .dot,.door:focus-visible .dot{transform:scale(1.6)}
@@ -1881,7 +1886,11 @@ function caption(){
   reel.classList.toggle('light', !p.photo && LIGHT.includes(p.field || 'bone'));
   $('#cap-text').textContent = p.cap;
   const vol = SEASON || SEASONS[0], ph = p.photo ? PHOTOS[p.photo] : {};
-  $('#cap-where').textContent = [vol && `Vol. ${vol.issue}`, vol && vol.theme, ph.place, ph.date].filter(Boolean).join(' · ');
+  /* placeholders until the real theme, place and date are filled in. Two halves: volume · theme, then place · date —
+     one line on a computer; on a phone each half takes its own line, so a dot never hangs at a line's end */
+  const w1 = [vol && `Vol. ${vol.issue}`, (vol && vol.theme) || 'Theme name'].filter(Boolean).join(' · ');
+  const w2 = p.photo ? [ph.place || 'City, Country', ph.date || 'Month YYYY'].join(' · ') : '';
+  $('#cap-where').innerHTML = `<span>${esc(w1)}</span>` + (w2 ? `<span class="w2">${esc(w2)}</span>` : '');
   placeCaption();
   $('.hud .caption').classList.toggle('go', !!(p.photo || p.project));
 }
