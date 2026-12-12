@@ -245,6 +245,7 @@ button.chip{text-transform:uppercase;letter-spacing:.09em}
 .caption .where:empty{display:none}
 .hud .caption .where{line-height:1.5}
 .hud .caption{max-width:min(100%,46em)}
+.hud .caption{bottom:calc(clamp(34px,2.7cqi,42px) * 2)}   /* computer: one door-height of air between the label and About (the phone places it in placeCaption) */
 .caption .where > span{white-space:nowrap}
 .caption .where .w2::before{content:' · '}
 @container screen (max-width:640px){ .caption .where > span{display:block} .caption .where .w2::before{content:none} }
