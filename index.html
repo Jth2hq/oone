@@ -223,6 +223,12 @@ button.chip{text-transform:uppercase;letter-spacing:.09em}
 .hud .home{top:0;left:0}
 .hud .home .logo{height:clamp(28px,3cqi,46px);vertical-align:0;filter:drop-shadow(0 1px 6px rgb(0 0 0/.4))}
 .hud .controls{top:0;right:0;display:flex;gap:8px}
+/* Night / Pause / Next: text only, like the label — no pill. Their padding stays, so the tap area is unchanged
+   and Next's last letter lines up with World's below. */
+.hud .controls .chip,.hud .controls .chip:hover,.reel.light .hud .controls .chip,.reel.light .hud .controls .chip:hover{background:none;box-shadow:none;border-radius:0}
+.hud .controls .chip{text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4),0 1px 10px rgb(0 0 0/.5)}
+.reel.light .hud .controls .chip{text-shadow:none}
+@media (hover:hover){ .hud .controls .chip:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em} }
 .hud .caption{left:0;bottom:calc(clamp(34px,2.7cqi,42px) + 8px);max-width:100%;margin:0}
 .caption .idx{flex:none}
 .caption .cap{overflow:hidden;text-overflow:ellipsis;opacity:.8}
