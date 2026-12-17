@@ -2111,7 +2111,9 @@ function route(){
 addEventListener('hashchange', route);
 document.querySelectorAll('.roomnav [data-go]').forEach(b => b.addEventListener('click', e => { if (b.dataset.go === showing) e.stopImmediatePropagation(); }, true));
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-go]').forEach(x => x.toggleAttribute('aria-current', x.dataset.go === b.dataset.go)); location.hash = b.dataset.go; });
-document.querySelectorAll('.home,.close,[data-landing]').forEach(a => a.addEventListener('click', e => {
+// The logo is a refresh: it loads the site fresh, on the landing, from wherever it's tapped.
+document.querySelectorAll('.home').forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.href = location.pathname; }));
+document.querySelectorAll('.close,[data-landing]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault(); history.pushState(null, '', location.pathname); route();
 }));
 addEventListener('popstate', route);
