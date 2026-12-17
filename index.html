@@ -1689,17 +1689,25 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
    to PHOTOS. To add a post to the reel: add a line to POSTS.            */
 
 /* Film photographs. Add place:'' and date:'' to any line and they show on the landing label, after the volume and theme.
+   red:1 means red sits behind the opening line, so the landing never opens on it (it still plays in order).
    title is the caption (left empty, none shows); alt describes the picture for screen readers and never shows. */
 const PHOTOS = {
   'loft-lamp': {title:'', alt:"Lamp, curtain and sofa at night", src:'loft-lamp'},
-  'loft-table': {title:'', alt:"Mirrored table, red book, candle", src:'loft-table'},
+  'loft-table': {title:'', alt:"Mirrored table, red book, candle", src:'loft-table', red:1},
   'loft-curtain': {title:'', alt:"Curtain, kitchen pegboard, lamp light", src:'loft-curtain'},
   'loft-bed': {title:'', alt:"Striped pillow on the bed, lamp behind", src:'loft-bed'},
   'loft-mirror': {title:'', alt:"Round wall mirror, bed reflected", src:'loft-mirror'},
   'loft-sofa': {title:'', alt:"Sofa, mirrored table, window light", src:'loft-sofa'},
-  'loft-red': {title:'', alt:"Sideboard in red light, candle sconce", src:'loft-red'},
+  'loft-red': {title:'', alt:"Sideboard in red light, candle sconce", src:'loft-red', red:1},
   'loft-window': {title:'', alt:"Bed under the window, sheer curtain", src:'loft-window'},
   'loft-dining': {title:'', alt:"Dining table, plant, lamp through the curtain", src:'loft-dining'},
+  /* big: also has a larger copy in img/2400, that many pixels wide, for computers */
+  'loft-through': {title:'', alt:"Looking past the curtains: dining table, lamp, bed and window", src:'loft-through', big:2400},
+  'loft-lamp-wide': {title:'', alt:"Curtain, lamp and sofa, red light behind", src:'loft-lamp-wide', big:2235},
+  'loft-red-curtain': {title:'', alt:"Red curtains, window beyond", src:'loft-red-curtain', big:2400, red:1},
+  'loft-red-room': {title:'', alt:"Mirror, candle sconce and sideboard in red light", src:'loft-red-room', big:2400, red:1},
+  'loft-mirror-wide': {title:'', alt:"Round wall mirror, glasses on a shelf", src:'loft-mirror-wide', big:2400},
+  'loft-sofa-wide': {title:'', alt:"Sofa, mirrored table, bed by the window", src:'loft-sofa-wide', big:1670},
   'leap': {title:"Ochre wall, mid-leap", src:'leap'},
   'clover-sneaker': {title:"Clover, sneaker", src:'clover-sneaker'},
   'minisuper': {title:"Minisúper, red awning", src:'minisuper'},
@@ -1766,12 +1774,14 @@ const POSTS = [
 const FIRST = 'counter-long';   // first in the reel's order (the reel opens on a random photograph and plays on in order)
 
 /* Seasons. The landing reel changes at each solstice / equinox; each season is one Cultural Spit issue.
-   photos: PHOTOS keys, in order; lead comes first. Each visit opens on a random one and plays on in order, on loop.
+   photos: PHOTOS keys, in order; lead comes first. wide: the order on a computer (left out, it plays photos). Each visit opens on a random one and plays on in order, on loop.
    Empty photos = every photograph; empty lead = FIRST. Add the next season as a new line.
    issue and theme go on the landing label's second line ("Vol. 01 · theme · place · date"). Until the first season starts, its photographs and label show. */
 const SEASONS = [
   {name:'Winter 26', from:'2026-12-21', issue:'01', theme:'', lead:'loft-lamp',
-   photos:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror', 'loft-sofa', 'loft-red', 'loft-window', 'loft-dining']},
+   photos:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror', 'loft-sofa', 'loft-red', 'loft-window', 'loft-dining'],
+   wide:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror-wide', 'loft-sofa-wide', 'loft-red', 'loft-window', 'loft-dining',
+         'loft-through', 'loft-lamp-wide', 'loft-red-curtain', 'loft-red-room']},
 ];
 const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).pop() || null;
 
@@ -1918,7 +1928,8 @@ const FIELDS = {bone:['#E8E4DC','#1A1A1A'], ink:['#1A1A1A','#EDEAE3'],
                 story:['var(--char)','#F1EEE8'], practice:['var(--blue)','#F3F1EC'], world:['var(--lilac)','#F3F1EC']};
 const LIGHT = ['bone'];   /* light fields take ink controls; the rest keep bone */
 const DOTS = {story:'var(--story)', practice:'var(--practice)', world:'var(--world)'};
-const srcset = k => `img/800/${PHOTOS[k].src}.webp 800w, img/1600/${PHOTOS[k].src}.webp 1600w`;
+const srcset = k => `img/800/${PHOTOS[k].src}.webp 800w, img/1600/${PHOTOS[k].src}.webp 1600w` + (PHOTOS[k].big ? `, img/2400/${PHOTOS[k].src}.webp ${PHOTOS[k].big}w` : '');
+const COMPUTER = matchMedia('(min-width:901px) and (min-height:501px) and (orientation:landscape)').matches;   /* never a phone, upright or turned */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── the reel ──────────────────────────────────────────────────────── */
@@ -1926,11 +1937,13 @@ const HOLD = 5400, FADE = 1600;   // one breath per post
 const feed = (() => {
   const season = SEASON || SEASONS[0];
   const lead = (season && PHOTOS[season.lead]) ? season.lead : FIRST;
-  const pool = (season && season.photos.length ? season.photos : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
+  const list = season && (COMPUTER && season.wide || season.photos) || [];
+  const pool = (list.length ? list : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
   const film = pool
     .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
   const order = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}].concat(film);
-  const start = Math.floor(Math.random() * order.length);   // a random way in, then the set order, on loop
+  const ways = order.map((p, i) => i).filter(i => !PHOTOS[order[i].photo].red);   // never open on red: the opening line would vanish into it
+  const start = ways.length ? ways[Math.floor(Math.random() * ways.length)] : 0;   // a random way in, then the set order, on loop
   return order.slice(start).concat(order.slice(0, start));
 })();
 
