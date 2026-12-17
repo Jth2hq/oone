@@ -1168,9 +1168,12 @@ html:root #practice .contents.cards li[data-n="more"][data-k]{margin-top:0}
 .pj-set-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2cqi,18px)}
 .pj-set-g figure{margin:0}
 .pj-set-g img{aspect-ratio:3/2;object-fit:cover}
-.pj-set-g img,.pj-hero img.ink{filter:url(#one-ink);transition:filter .4s var(--ui)}
-html.night .pj-set-g img,html.night .pj-hero img.ink{filter:url(#one-ink) brightness(.82)}
-@media (hover:hover){ .pj-set-g img:hover,.pj-hero img.ink:hover{filter:none} }
+.pj-set-g img,.pj-full img,.pj-hero img.ink{filter:url(#one-ink);transition:filter .4s var(--ui)}
+html.night .pj-set-g img,html.night .pj-full img,html.night .pj-hero img.ink{filter:url(#one-ink) brightness(.82)}
+/* red pen on paper: read the green and blue, so the pen prints as ink instead of mid-grey */
+.pj-full img[src*="type-sketch"],.pj-hero img.ink[src*="type-sketch"]{filter:url(#one-ink-pen)}
+html.night .pj-full img[src*="type-sketch"],html.night .pj-hero img.ink[src*="type-sketch"]{filter:url(#one-ink-pen) brightness(.82)}
+@media (hover:hover){ .pj-set-g img:hover,.pj-full img:hover,.pj-full img[src*="type-sketch"]:hover,.pj-hero img.ink:hover,.pj-hero img.ink[src*="type-sketch"]:hover{filter:none} }
 /* Where I can help gets the same caption under its hairline, so the tiles start as far down as the projects */
 html:root #practice .svc-cap{display:block;max-width:none;margin:0 0 var(--even);padding-top:var(--even);border-top:var(--hair) solid var(--ink);text-box:trim-both cap alphabetic;
   color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
@@ -1439,7 +1442,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
             <div class="body">
               <p class="intro">The same eye, at any scale.</p>
               <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects" hidden></div>
-              <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter><filter id="one-ink-pen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1.12 .48 0 -.36 0 1.12 .48 0 -.36 0 1.12 .48 0 -.36 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
               <ol class="contents cards" id="contents"></ol>
               <p class="pempty mono" id="pempty" hidden>Nothing filed under this yet.</p>
               <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p>
@@ -1788,9 +1791,10 @@ const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).po
 /* Projects. needs: any of the options in the contact form's "What do you need?" (exact wording),
    dims: '2D' | '3D' | '4D'. Both drive the filters above Selected work. */
 const PROJECTS = [
-  {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'My first go at designing a font, from drawing to OTF.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'I can hand draw, and I have ideas, but I’d never designed a font. The first study puts its curves on a 30 to 45 degree tilt: the obvious letters, like e and r, then the less obvious, like a lowercase h or b. The second breaks its datum lines dramatically, with a dot anchoring each long stem, like a heavier ink drop where the pen starts. Both are ideas I’d sat on for a while, believing I wasn’t the practitioner meant for the job. With AI turning my drawings into OTF files, drawing them out was enough.',
    spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
-   imgs:[['type-digital-01','study 01 — digital concept'],['type-sketch-01','study 01 — sketch'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
+   imgs:[['type-digital-01','study 01 — digital concept'],['type-sketch-01','study 01 — sketch'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']],
+   show:['type-sketch-01','type-digital-01','type-sketch-02','type-digital-02']},
   {id:'studies',dims:['4D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
@@ -2276,8 +2280,10 @@ function openProject(id){
   $('#pj-cat').textContent = [p.client, p.role, p.year].filter(Boolean).join('\u00a0/ ');
   const cov = p.imgs && p.imgs[0] && p.imgs[0][0], nx = SEQ[(i + 1) % SEQ.length];
   const wf = WF[p.id] || ['photo'];
-  $('#pj-hero').parentElement.innerHTML = p.sets && cov
-    ? `<img id="pj-hero" class="ink" src="img/1600/${cov}.webp" alt="">`
+  /* show: real pictures in place of the wireframe boxes, uncropped. The first is the opener, the rest follow the text. */
+  const alt = k => esc(((p.imgs || []).find(m => m[0] === k) || [])[1] || ''), open1 = p.show ? p.show[0] : p.sets && cov;
+  $('#pj-hero').parentElement.innerHTML = open1
+    ? `<img id="pj-hero" class="ink" src="img/1600/${open1}.webp" alt="${alt(open1)}">`
     : '<span id="pj-hero" class="wf-hero">' + wfBox(wf[0]) + '</span>';
   const pv = SEQ[(i - 1 + SEQ.length) % SEQ.length];
   const go = to => () => { const sh = $('.sheet.pj'); sh.classList.add('swap'); setTimeout(() => { openProject(to.id); sh.scrollTo({top:0}); requestAnimationFrame(() => sh.classList.remove('swap')); }, 320); };
@@ -2288,6 +2294,7 @@ function openProject(id){
   const rest = (p.imgs || []).slice(1);
   $('#pj-gal').innerHTML = (p.spec ? `<div class="spec"><div class="tester"><div class="tbar mono">${p.spec.map((f, k) => `<button type="button" class="tf" data-k="${k}" aria-pressed="${k === 0}">${esc(f.family)}</button>`).join('')}<input type="range" min="20" max="160" value="72" aria-label="Size"><a class="tdl" href="${p.spec[0].file}" download>Download .otf</a></div><div class="tarea" contenteditable="true" spellcheck="false" style="font-size:72px;font-family:'${p.spec[0].family}',var(--sans)">${SPEC[0]}</div></div><p class="s-abc tabc" style="font-family:'${p.spec[0].family}',var(--sans)">abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>` : '') + (p.sets
     ? p.sets.map(([name, ks]) => `<section class="pj-set"><p class="mono">${esc(name)}</p><div class="pj-set-g">${ks.map(k => `<figure><img src="img/1600/${k}.webp" alt="${esc((PHOTOS[k] || {}).title || '')}" loading="lazy" decoding="async"></figure>`).join('')}</div></section>`).join('')
+    : p.show ? p.show.slice(1).map(k => `<figure class="pj-full"><img src="img/1600/${k}.webp" alt="${alt(k)}" loading="lazy" decoding="async"></figure>`).join('')
     : wf.slice(1).map(k => `<figure>${wfBox(k)}</figure>`).join(''));
   if (p.doc) {
     $('#pj-gal').insertAdjacentHTML('beforeend', `<div class="pj-doc"><button class="btn-link" type="button" id="pj-doc">${esc(p.doc.label)} <i class="arr" aria-hidden="true"></i></button></div>`);
