@@ -1159,6 +1159,12 @@ html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ra
   html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ratio:4/3}
   html:root #practice .contents.cards li[data-n="5"]:is([data-k="1"],[data-k="2"]){margin-top:calc(var(--even) - var(--rg))}
 }
+/* a group of eight (2D): two by two on a phone; three across on a computer, the same size as a group of five */
+html:root #practice .contents.cards li[data-n="8"][data-k="1"]{margin-top:calc(var(--even) - var(--rg))}
+@container screen (min-width:600px){
+  html:root #practice .contents.cards li[data-n="8"]{grid-column:span 2}
+  html:root #practice .contents.cards li[data-n="8"][data-k="2"]{margin-top:calc(var(--even) - var(--rg))}
+}
 /* film: curated sets on the project page, two across; one ink until you point at one, like the cards */
 .pj-set p{margin:0 0 .9em;font:400 var(--t-mono)/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
 .pj-set-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2cqi,18px)}
@@ -1769,7 +1775,7 @@ const PROJECTS = [
   {id:'studies',dims:['3D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
-   imgs:[['mh-suite','']]},
+   imgs:[]},
   {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'E & A',tag:'Dinner menus, sealed in wax, with a surprise inside.',year:'2025',role:'Designer',client:'Wedding',desc:'Dinner menus, drink menus and matchboxes for two close friends in Brooklyn. The motif is a tulip, its lines cleaned up to feel more contemporary, with a bit of a bistro feel. Each dinner menu came in an envelope sealed in wax with a custom tulip stamp. Inside, at random, were temporary tattoos I drew. Guests opened their menus, the tattoos fell out, and people started putting them on before dinner.',
    imgs:[['fb-menu-tattoo','']]},
   {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'My 30th, “Big Baby Turns 30!”',tag:'A wine list, dinner menu, and self-serving reflection.',year:'2024–25',role:'Designer',client:'New Year’s Eve dinner',desc:'A New Year’s Eve dinner packet. Everyone was assigned a bottle, lightest to darkest: pét-nat, Riesling, orange, rosé, Lambrusco, Cab. The wine list follows the same order, its line weights going from light to dark. Guests introduced their bottle, took notes and ranked their favorites, then took the list home. Behind it: a dinner menu, a note to my friends, and a Venn diagram of things I say (dang, sheesh, rats) for looking back on the year.',
@@ -2121,9 +2127,9 @@ const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
 }));
 const pf = {dim:'all', need:null};
 const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
-/* SELECTED WORK ── one project per type, in the order of the Where I can help tags (plus Presentation); everything else is sent on request */
-const BEST = [['2D', ['cot', 'wtto', 'site', 'film', 'bcn']], ['3D', ['loft', 'reno', 'sink']], ['4D', ['dd139', 'cor', 'detroit']]];
-const TYPE = {cot:'Brand', wtto:'Print', site:'Web', film:'Film', bcn:'Presentation', loft:'Rooms', reno:'Renovation', sink:'Furniture', dd139:'Installs', cor:'Fit-outs', detroit:'Planning'};
+/* SELECTED WORK ── one project per type (Print has four), in the order of the Where I can help tags (plus Presentation); everything else is sent on request */
+const BEST = [['2D', ['cot', 'wtto', 'matildahunter', 'fungbet', 'bigbaby', 'site', 'film', 'bcn']], ['3D', ['loft', 'reno', 'sink']], ['4D', ['dd139', 'cor', 'detroit']]];
+const TYPE = {cot:'Brand', wtto:'Print', matildahunter:'Print', fungbet:'Print', bigbaby:'Print', site:'Web', film:'Film', bcn:'Presentation', loft:'Rooms', reno:'Renovation', sink:'Furniture', dd139:'Installs', cor:'Fit-outs', detroit:'Planning'};
 const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Space and object', '4D':'Time — things that unfold'};
 function renderWork(){
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
