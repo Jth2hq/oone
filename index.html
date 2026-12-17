@@ -1003,7 +1003,9 @@ html:root .tile,html:root .contents li,html:root .cv li,html:root .svc li,html:r
 html:root .room .svc.dims{grid-template-columns:minmax(0,1fr);row-gap:clamp(12px,1.4cqi,22px)}
 @container screen (min-width:600px){ html:root .room .svc.dims{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @container screen (min-width:1000px){ html:root .room .svc.dims{grid-template-columns:repeat(4,minmax(0,1fr))} }
-html:root .room .svc.dims > li{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:.8em;align-content:start}
+html:root .room .svc.dims > li{display:grid;row-gap:.8em;align-content:start}
+/* side by side, the tiles share rows: number, heading, up to four lines, tags on the last */
+@container screen (min-width:600px){ html:root .room .svc.dims > li{grid-template-rows:subgrid;grid-row:span 7} html:root .room .svc.dims > li > .tags{grid-row:7} }
 html:root .room .svc.dims .combos{display:contents}
 html:root .room .svc.dims h3{margin:0;padding-top:2em;align-self:end}
 html:root .room .svc.dims .tags{margin-top:0;padding-top:.6em;align-self:start}
@@ -1151,20 +1153,16 @@ html:root #practice .contents.cards .pc-grp{display:block;text-box:trim-both cap
 html:root #practice .contents.cards li[data-k="0"],html:root #practice .contents.cards li[data-n="2"][data-k="1"]{margin-top:calc(var(--even) - var(--rg))}
 @container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="3"][data-k]{margin-top:calc(var(--even) - var(--rg))} }
 html:root #practice .contents.cards .pc-grp span{margin-right:1.2em}
-/* a group of five (2D): on a phone the first runs full width, then two by two; on a computer three across, then two, all one size */
-html:root #practice .contents.cards li[data-n="5"][data-k="0"]{grid-column:1/-1}
-html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ratio:16/9}
-@container screen (min-width:600px){
-  html:root #practice .contents.cards li[data-n="5"],html:root #practice .contents.cards li[data-n="5"][data-k="0"]{grid-column:span 2}
-  html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ratio:4/3}
-  html:root #practice .contents.cards li[data-n="5"]:is([data-k="1"],[data-k="2"]){margin-top:calc(var(--even) - var(--rg))}
-}
-/* a group of seven (2D): on a phone the first runs full width, then two by two; three across on a computer, the same size as a group of five */
-html:root #practice .contents.cards li[data-n="7"][data-k="0"]{grid-column:1/-1}
-@container screen (min-width:600px){
-  html:root #practice .contents.cards li[data-n="7"],html:root #practice .contents.cards li[data-n="7"][data-k="0"]{grid-column:span 2}
-  html:root #practice .contents.cards li[data-n="7"]:is([data-k="1"],[data-k="2"]){margin-top:calc(var(--even) - var(--rg))}
-}
+/* one card per category: two by two. A category on its own runs full width on a phone and keeps the same size on a computer */
+html:root #practice .contents.cards li[data-n="4"][data-k="1"]{margin-top:calc(var(--even) - var(--rg))}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="1"]{grid-column:span 3} }
+/* See more: the CV's fold, one line per category; inside, two across on a phone, three on a computer */
+html:root #practice .contents.cards .pc-more{grid-column:1/-1;border:0}
+html:root #practice .contents.cards .pc-more .cvmore{margin:0}
+html:root #practice .contents.cards .pc-more .cvmore:not([open]) + .cvmore > summary{border-top:0}
+html:root #practice .contents.cards .pc-more .cvmore > .contents{padding:var(--even) 0 calc(var(--even) * 1.4);margin:0}
+html:root #practice .contents.cards li[data-n="more"][data-k]{margin-top:0}
+@container screen (min-width:600px){ html:root #practice .contents.cards li[data-n="more"]{grid-column:span 2} }
 /* film: curated sets on the project page, two across; one ink until you point at one, like the cards */
 .pj-set p{margin:0 0 .9em;font:400 var(--t-mono)/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
 .pj-set-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2cqi,18px)}
@@ -1423,8 +1421,8 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
               <ul class="svc scen dims">
                 <li><span class="num mono">1D</span><h3>Line — a second set of eyes.</h3><ul class="combos"><li><b>On anything here.</b> One conversation, on site or on a call.</li><li><b>A clear list.</b> You leave with the next steps to act on.</li><li><b>The first half hour.</b> Free, before anything is billed.</li></ul><span class="tags mono">Consult · On site · On a call</span></li>
                 <li><span class="num mono">2D</span><h3>Flat — on paper and on screen.</h3><ul class="combos"><li><b>Starting something.</b> A mark, colors and type, with cards to hand out.</li><li><b>A menu, a poster, a book.</b> One set, seen through the printer.</li><li><b>On film.</b> A portrait, a party or a place, developed and scanned.</li></ul><span class="tags mono">Brand · Print · Web · Film</span></li>
-                <li><span class="num mono">3D</span><h3>Space and object — things you walk into or hold.</h3><ul class="combos"><li><b>Just moved in.</b> Furniture, lighting, art and color: a plan to shop at your pace.</li><li><b>Renovating.</b> A plan your contractor can price; licensed work, flagged up front.</li><li><b>A piece that doesn’t exist yet.</b> A table, a shelf, a light, built with makers I trust.</li></ul><span class="tags mono">Rooms · Renovation · Furniture</span></li>
-                <li><span class="num mono">4D</span><h3>Time — things that unfold, move or change.</h3><ul class="combos"><li><b>Opening a shop or restaurant.</b> The room, the sign and the menu, to opening day.</li><li><b>An installation or display.</b> Designed, built and hung, then taken down.</li><li><b>A property in phases.</b> A plan that holds up as it changes.</li></ul><span class="tags mono">Installs · Fit-outs · Planning</span></li>
+                <li><span class="num mono">3D</span><h3>Object — things you hold.</h3><ul class="combos"><li><b>Just moved in.</b> Furniture, lighting, art and color: a plan to shop at your pace.</li><li><b>A piece that doesn’t exist yet.</b> A table, a shelf, a light, built with makers I trust.</li></ul><span class="tags mono">Furniture</span></li>
+                <li><span class="num mono">4D</span><h3>Space and time — things you walk into, that unfold or change.</h3><ul class="combos"><li><b>Renovating.</b> A plan your contractor can price; licensed work, flagged up front.</li><li><b>Opening a shop or restaurant.</b> The room, the sign and the menu, to opening day.</li><li><b>An installation or display.</b> Designed, built and hung, then taken down.</li><li><b>A property in phases.</b> A plan that holds up as it changes.</li></ul><span class="tags mono">Rooms · Renovation · Installs · Fit-outs · Planning</span></li>
               </ul>
             </div>
           </section>
@@ -1578,18 +1576,18 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
                 <label><input type="checkbox" name="needs" value="2D · A website"><span>A website</span></label>
                 <label><input type="checkbox" name="needs" value="2D · Photography"><span>Photography</span></label>
               </div>
-              <p class="dim mono"><b>3D</b> Space and object — things you walk into or hold</p>
+              <p class="dim mono"><b>3D</b> Object — things you hold</p>
               <div class="picks multi">
-                <label><input type="checkbox" name="needs" value="3D · A design for a new building or addition"><span>A design for a new building or addition</span></label>
-                <label><input type="checkbox" name="needs" value="3D · Renovation &amp; layout planning"><span>Renovation &amp; layout planning</span></label>
-                <label><input type="checkbox" name="needs" value="3D · Architectural drawings &amp; permits"><span>Architectural drawings &amp; permits</span></label>
                 <label><input type="checkbox" name="needs" value="3D · Furniture selection"><span>Furniture selection</span></label>
-                <label><input type="checkbox" name="needs" value="3D · Lighting, paint &amp; finishes"><span>Lighting, paint &amp; finishes</span></label>
-                <label><input type="checkbox" name="needs" value="3D · Decorating &amp; styling a room"><span>Decorating &amp; styling a room</span></label>
                 <label><input type="checkbox" name="needs" value="3D · A custom piece of furniture"><span>A custom piece of furniture</span></label>
               </div>
-              <p class="dim mono"><b>4D</b> Time — things that unfold, move or change</p>
+              <p class="dim mono"><b>4D</b> Space and time — things you walk into, that unfold or change</p>
               <div class="picks multi">
+                <label><input type="checkbox" name="needs" value="4D · A design for a new building or addition"><span>A design for a new building or addition</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Renovation &amp; layout planning"><span>Renovation &amp; layout planning</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Architectural drawings &amp; permits"><span>Architectural drawings &amp; permits</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Lighting, paint &amp; finishes"><span>Lighting, paint &amp; finishes</span></label>
+                <label><input type="checkbox" name="needs" value="4D · Decorating &amp; styling a room"><span>Decorating &amp; styling a room</span></label>
                 <label><input type="checkbox" name="needs" value="4D · An installation, display or event"><span>An installation, display or event</span></label>
                 <label><input type="checkbox" name="needs" value="4D · A shop or restaurant fit-out, opening to opening"><span>A shop or restaurant fit-out, opening to opening</span></label>
                 <label><input type="checkbox" name="needs" value="4D · Motion, video &amp; social content"><span>Motion, video &amp; social content</span></label>
@@ -1638,7 +1636,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
             </div>
             <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
             <div class="picks multi"><label><input type="checkbox" name="about" value="Full portfolio" id="hello-folio"><span>Send me the full portfolio</span></label><label><input type="checkbox" name="about" value="A project" id="hello-proj"><span>This is about a project</span></label></div>
-            <label class="field" id="hello-type" hidden><span>Project type</span><select name="project_type"><option value="">Choose one</option><optgroup label="2D"><option value="2D · A logo &amp; brand look">A logo &amp; brand look</option><option value="2D · Design for print — stationery, posters, books">Design for print — stationery, posters, books</option><option value="2D · A website">A website</option><option value="2D · Photography">Photography</option></optgroup><optgroup label="3D"><option value="3D · A design for a new building or addition">A design for a new building or addition</option><option value="3D · Renovation &amp; layout planning">Renovation &amp; layout planning</option><option value="3D · Architectural drawings &amp; permits">Architectural drawings &amp; permits</option><option value="3D · Furniture selection">Furniture selection</option><option value="3D · Lighting, paint &amp; finishes">Lighting, paint &amp; finishes</option><option value="3D · Decorating &amp; styling a room">Decorating &amp; styling a room</option><option value="3D · A custom piece of furniture">A custom piece of furniture</option></optgroup><optgroup label="4D"><option value="4D · An installation, display or event">An installation, display or event</option><option value="4D · A shop or restaurant fit-out, opening to opening">A shop or restaurant fit-out, opening to opening</option><option value="4D · Motion, video &amp; social content">Motion, video &amp; social content</option><option value="4D · Planning for a property or neighborhood, in phases">Planning for a property or neighborhood, in phases</option></optgroup><option value="Not sure yet">Not sure yet</option></select></label>
+            <label class="field" id="hello-type" hidden><span>Project type</span><select name="project_type"><option value="">Choose one</option><optgroup label="2D"><option value="2D · A logo &amp; brand look">A logo &amp; brand look</option><option value="2D · Design for print — stationery, posters, books">Design for print — stationery, posters, books</option><option value="2D · A website">A website</option><option value="2D · Photography">Photography</option></optgroup><optgroup label="3D"><option value="3D · Furniture selection">Furniture selection</option><option value="3D · A custom piece of furniture">A custom piece of furniture</option></optgroup><optgroup label="4D"><option value="4D · A design for a new building or addition">A design for a new building or addition</option><option value="4D · Renovation &amp; layout planning">Renovation &amp; layout planning</option><option value="4D · Architectural drawings &amp; permits">Architectural drawings &amp; permits</option><option value="4D · Lighting, paint &amp; finishes">Lighting, paint &amp; finishes</option><option value="4D · Decorating &amp; styling a room">Decorating &amp; styling a room</option><option value="4D · An installation, display or event">An installation, display or event</option><option value="4D · A shop or restaurant fit-out, opening to opening">A shop or restaurant fit-out, opening to opening</option><option value="4D · Motion, video &amp; social content">Motion, video &amp; social content</option><option value="4D · Planning for a property or neighborhood, in phases">Planning for a property or neighborhood, in phases</option></optgroup><option value="Not sure yet">Not sure yet</option></select></label>
             <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="cta-row"><button class="btn btn-act" type="submit">Send <i class="arr" aria-hidden="true"></i></button></p>
             <p class="status mono" aria-live="polite"></p>
@@ -1782,8 +1780,8 @@ const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).po
 const PROJECTS = [
   {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
-   imgs:[['type-sketch-01','study 01 — sketch'],['type-digital-01','study 01 — digital concept'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
-  {id:'studies',dims:['3D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['type-digital-01','study 01 — digital concept'],['type-sketch-01','study 01 — sketch'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']]},
+  {id:'studies',dims:['4D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
    imgs:[['mh-table','']]},
@@ -1791,30 +1789,30 @@ const PROJECTS = [
    imgs:[['ea-table','']]},
   {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'My 30th',tag:'A wine list, dinner menu, and self-serving reflection.',year:'2024–25',role:'Designer',client:'New Year’s Eve dinner',desc:'A New Year’s Eve dinner packet. Everyone was assigned a bottle, lightest to darkest: pét-nat, Riesling, orange, rosé, Lambrusco, Cab. The wine list follows the same order, its line weights going from light to dark. Guests introduced their bottle, took notes and ranked their favorites, then took the list home. Behind it: a dinner menu, a note to my friends, and a Venn diagram of things I say (dang, sheesh, rats) for looking back on the year.',
    imgs:[['nye-stack','']]},
-  {id:'troub',dims:['3D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
-  {id:'ranch',dims:['3D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
+  {id:'troub',dims:['4D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
+  {id:'ranch',dims:['4D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
   {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['wtto-book','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
-  {id:'bcn',dims:['3D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'bcn',dims:['4D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['bcn-frames','']]},
-  {id:'pantry',dims:['3D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'pantry',dims:['4D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['pfa-lawn','']]},
-  {id:'edge',dims:['3D'],needs:[],title:'Centering the Edge',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 7010: Foundation Studio III',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'edge',dims:['4D'],needs:[],title:'Centering the Edge',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 7010: Foundation Studio III',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['cte-towers','']]},
-  {id:'cityspace',dims:['3D'],needs:[],title:'Library as Cityspace',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 6020',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'cityspace',dims:['4D'],needs:[],title:'Library as Cityspace',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 6020',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['lac-street','']]},
-  {id:'pac',dims:['3D'],needs:[],title:'Performing Arts Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Renderings',client:'MGA Partners, Architects',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+  {id:'pac',dims:['4D'],needs:[],title:'Performing Arts Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Renderings',client:'MGA Partners, Architects',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['pac-exterior','']]},
-  {id:'dd139',dims:['4D'],needs:[],title:'Detroit Design 139',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2018',role:'Designer',client:'Exhibition',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
+  {id:'dd139',dims:['4D'],needs:[],title:'Detroit Design 139',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2018',role:'Designer',client:'Exhibition',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ddc-street','']]},
   {id:'detroit',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Design for the City',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2017–19',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
-   imgs:[['ddc-street','']]},
-  {id:'staging',dims:['3D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['ddc-exhibit','']]},
+  {id:'staging',dims:['4D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['stage-living','']]},
-  {id:'cor',dims:['3D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
+  {id:'cor',dims:['4D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
   {id:'cot',dims:['2D'],needs:['A logo & brand look','Design for print — stationery, posters, books','A website'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Brand, print and digital',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cot-mark','']]},
   {id:'film',dims:['2D'],needs:['Photography'],title:'Film',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Photographer',client:'35mm',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['leap','']],
    sets:[['Portraits',['window-light','dog-hay']],['Subjects in a void',['rotunda','platform','stelae','underpass','piazza-sphere','shoreline','lot-sedan','mirror-bulb']]]},
-  {id:'loft',dims:['3D'],needs:['Furniture selection','Decorating & styling a room'],title:'Bushwick Loft',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Home — moving in',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
-  {id:'reno',dims:['3D'],needs:['Renovation & layout planning'],title:'House Renovation',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Family',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
+  {id:'loft',dims:['4D'],needs:['Furniture selection','Decorating & styling a room'],title:'Bushwick Loft',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Home — moving in',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['loft-sofa','']]},
+  {id:'reno',dims:['4D'],needs:['Renovation & layout planning'],title:'House Renovation',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Family',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
   {id:'sink',dims:['3D'],needs:['A custom piece of furniture'],title:'Stone Sink',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Custom piece',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['studies-sink','']]},
 ];
 
@@ -2174,10 +2172,16 @@ const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
 }));
 const pf = {dim:'all', need:null};
 const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
-/* SELECTED WORK ── one project per type (Print has four), in the order of the Where I can help tags (plus Presentation); everything else is sent on request */
-const BEST = [['2D', ['cot', 'wtto', 'matildahunter', 'fungbet', 'bigbaby', 'film', 'bcn']], ['3D', ['loft', 'reno', 'sink']], ['4D', ['dd139', 'cor', 'detroit']]];
-const TYPE = {cot:'Brand, print, digital', wtto:'Print', matildahunter:'Print', fungbet:'Print', bigbaby:'Print', film:'Film', bcn:'Presentation', loft:'Rooms', reno:'Renovation', sink:'Furniture', dd139:'Installs', cor:'Fit-outs', detroit:'Planning'};
-const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Space and object', '4D':'Time — things that unfold'};
+/* SELECTED WORK ── 2D is flat, 3D is object scale, 4D is body scale. Each category shows its first project;
+   the rest fold behind "See more", like the CV. Anything not listed here is sent on request. */
+const WORK = [
+  ['2D', [['Brand', ['cot']], ['Print', ['wtto', 'matildahunter', 'fungbet', 'bigbaby']], ['Type', ['types']], ['Film', ['film']]]],
+  ['3D', [['Furniture', ['sink']]]],
+  ['4D', [['Academic', ['pantry', 'bcn', 'edge', 'cityspace']], ['Professional', ['cor', 'pac']], ['Rooms', ['staging', 'loft', 'reno']], ['Installs', ['dd139', 'detroit']]]]
+];
+const BEST = WORK.map(([d, cats]) => [d, cats.flatMap(c => c[1])]);
+const TYPE = {...Object.fromEntries(WORK.flatMap(([, cats]) => cats.flatMap(([name, ids]) => ids.map(id => [id, name])))), cot:'Brand, print, digital'};
+const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Object — things you hold', '4D':'Space and time — things you walk into'};
 function renderWork(){
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
   const list = BEST.flatMap(([d, ids]) => ids.map(id => byId[id]).filter(Boolean));
@@ -2190,9 +2194,12 @@ function renderWork(){
       `<span class="pc-pic">${pic}</span><span class="pc-m mono">${TYPE[p.id] || d}${p.year ? '\u00a0· ' + esc(p.year) : ''}</span><span class="pc-t">${esc(p.title)}</span>` +
       `</button></li>`;
   };
-  $('#contents').innerHTML = BEST.map(([d, ids]) =>
+  $('#contents').innerHTML = WORK.map(([d, cats]) =>
     `<li class="pc-grp mono" aria-hidden="true"><span>${d}</span>${esc(BEST_NAME[d])}</li>` +
-    ids.map(id => byId[id]).filter(Boolean).map((p, k, a) => card(p, d, a.length, k)).join('')).join('');
+    cats.map(([, ids], k) => card(byId[ids[0]], d, cats.length, k)).join('') +
+    (cats.some(c => c[1].length > 1) ? `<li class="pc-more">` + cats.filter(c => c[1].length > 1).map(([name, ids]) =>
+      `<details class="cvmore"><summary><span class="lbl">See more ${esc(name.toLowerCase())}</span><i class="pm" aria-hidden="true"></i></summary>` +
+      `<ol class="contents cards">${ids.slice(1).map((id, k) => card(byId[id], d, 'more', k)).join('')}</ol></details>`).join('') + `</li>` : '')).join('');
   $('#pempty').hidden = list.length > 0;
   const groups = NEEDS.filter(g => pf.dim === 'all' || g.dim === pf.dim);
   $('#pfilters').innerHTML =
