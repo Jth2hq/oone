@@ -1057,7 +1057,7 @@ html:root .contents.cards{list-style:none;margin:0;padding:0;border:0;columns:au
 html:root .contents.cards li{margin:0;padding:0;border:0;animation:none}
 html:root .contents.cards button{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;margin:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
 html:root .contents.cards .pc-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--linen)}
-html:root .contents.cards .pc-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:url(#one-ink);transition:filter .4s var(--ui)}
+html:root .contents.cards .pc-pic img{display:block;width:100%;height:100%;object-fit:contain;filter:url(#one-ink);transition:filter .4s var(--ui)}
 html:root .contents.cards .pc-pic .blank{display:grid;place-items:center;height:100%;color:var(--ink-2)}
 html:root .contents.cards .pc-m{display:block;margin:.95em 0 .35em;color:var(--ink-2)}
 html:root .contents.cards .pc-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -1159,11 +1159,11 @@ html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ra
   html:root #practice .contents.cards li[data-n="5"][data-k="0"] .pc-pic{aspect-ratio:4/3}
   html:root #practice .contents.cards li[data-n="5"]:is([data-k="1"],[data-k="2"]){margin-top:calc(var(--even) - var(--rg))}
 }
-/* a group of eight (2D): two by two on a phone; three across on a computer, the same size as a group of five */
-html:root #practice .contents.cards li[data-n="8"][data-k="1"]{margin-top:calc(var(--even) - var(--rg))}
+/* a group of seven (2D): on a phone the first runs full width, then two by two; three across on a computer, the same size as a group of five */
+html:root #practice .contents.cards li[data-n="7"][data-k="0"]{grid-column:1/-1}
 @container screen (min-width:600px){
-  html:root #practice .contents.cards li[data-n="8"]{grid-column:span 2}
-  html:root #practice .contents.cards li[data-n="8"][data-k="2"]{margin-top:calc(var(--even) - var(--rg))}
+  html:root #practice .contents.cards li[data-n="7"],html:root #practice .contents.cards li[data-n="7"][data-k="0"]{grid-column:span 2}
+  html:root #practice .contents.cards li[data-n="7"]:is([data-k="1"],[data-k="2"]){margin-top:calc(var(--even) - var(--rg))}
 }
 /* film: curated sets on the project page, two across; one ink until you point at one, like the cards */
 .pj-set p{margin:0 0 .9em;font:400 var(--t-mono)/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
@@ -1775,14 +1775,14 @@ const PROJECTS = [
   {id:'studies',dims:['3D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
-   imgs:[]},
+   imgs:[['mh-table','']]},
   {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'E & A',tag:'Dinner menus, sealed in wax, with a surprise inside.',year:'2025',role:'Designer',client:'Wedding',desc:'Dinner menus, drink menus and matchboxes for two close friends in Brooklyn. The motif is a tulip, its lines cleaned up to feel more contemporary, with a bit of a bistro feel. Each dinner menu came in an envelope sealed in wax with a custom tulip stamp. Inside, at random, were temporary tattoos I drew. Guests opened their menus, the tattoos fell out, and people started putting them on before dinner.',
-   imgs:[['fb-menu-tattoo','']]},
-  {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'My 30th, “Big Baby Turns 30!”',tag:'A wine list, dinner menu, and self-serving reflection.',year:'2024–25',role:'Designer',client:'New Year’s Eve dinner',desc:'A New Year’s Eve dinner packet. Everyone was assigned a bottle, lightest to darkest: pét-nat, Riesling, orange, rosé, Lambrusco, Cab. The wine list follows the same order, its line weights going from light to dark. Guests introduced their bottle, took notes and ranked their favorites, then took the list home. Behind it: a dinner menu, a note to my friends, and a Venn diagram of things I say (dang, sheesh, rats) for looking back on the year.',
+   imgs:[['ea-table','']]},
+  {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'My 30th',tag:'A wine list, dinner menu, and self-serving reflection.',year:'2024–25',role:'Designer',client:'New Year’s Eve dinner',desc:'A New Year’s Eve dinner packet. Everyone was assigned a bottle, lightest to darkest: pét-nat, Riesling, orange, rosé, Lambrusco, Cab. The wine list follows the same order, its line weights going from light to dark. Guests introduced their bottle, took notes and ranked their favorites, then took the list home. Behind it: a dinner menu, a note to my friends, and a Venn diagram of things I say (dang, sheesh, rats) for looking back on the year.',
    imgs:[['nye-stack','']]},
   {id:'troub',dims:['3D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
   {id:'ranch',dims:['3D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
-  {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['wtto-cover','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
+  {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['wtto-book','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
   {id:'bcn',dims:['3D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['bcn-frames','']]},
   {id:'pantry',dims:['3D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
@@ -1799,8 +1799,7 @@ const PROJECTS = [
   {id:'staging',dims:['3D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['stage-living','']]},
   {id:'cor',dims:['3D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
-  {id:'cot',dims:['2D'],needs:['A logo & brand look'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Studio identity',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cot-mark','']]},
-  {id:'site',dims:['2D'],needs:['A website'],title:'careoftanner.com',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Studio website',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
+  {id:'cot',dims:['2D'],needs:['A logo & brand look','Design for print — stationery, posters, books','A website'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Brand, print and digital',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cot-mark','']]},
   {id:'film',dims:['2D'],needs:['Photography'],title:'Film',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Photographer',client:'35mm',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['leap','']],
    sets:[['Portraits',['window-light','dog-hay']],['Subjects in a void',['rotunda','platform','stelae','underpass','piazza-sphere','shoreline','lot-sedan','mirror-bulb']]]},
   {id:'loft',dims:['3D'],needs:['Furniture selection','Decorating & styling a room'],title:'Bushwick Loft',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Home — moving in',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
@@ -1830,7 +1829,7 @@ const WF = {
   wtto:['flat','detail','flat'], bcn:['draw','model','plan'], pantry:['draw','model','plan'], edge:['draw','model','plan'], cityspace:['draw','model','plan'],
   pac:['render','render','plan'], dd139:['film','photo','clip'], detroit:['film','flat','photo'],
   staging:['photo','photo','detail'], cor:['photo','plan','detail'],
-  cot:['spec','flat','detail'], site:['clip','detail','detail'], film:['film','film','film'],
+  cot:['spec','flat','detail'], film:['film','film','film'],
   loft:['photo','flat','photo'], reno:['photo','flat','plan'], sink:['draw','detail','photo']
 };
 const wfBox = k => { const [m, st, r] = WF_T[k]; return `<span class="wf" style="aspect-ratio:${r.replace(':', '/')}"><span class="wf-m mono">${m}</span><span class="wf-s">${st}</span><span class="wf-r mono">${r}</span></span>`; };
@@ -2128,8 +2127,8 @@ const NEEDS = [...document.querySelectorAll('#contact-form .dim')].map(d => ({
 const pf = {dim:'all', need:null};
 const dimsOf = p => new Set([...(p.dims || []), ...NEEDS.filter(g => g.options.some(o => (p.needs || []).includes(o))).map(g => g.dim)]);
 /* SELECTED WORK ── one project per type (Print has four), in the order of the Where I can help tags (plus Presentation); everything else is sent on request */
-const BEST = [['2D', ['cot', 'wtto', 'matildahunter', 'fungbet', 'bigbaby', 'site', 'film', 'bcn']], ['3D', ['loft', 'reno', 'sink']], ['4D', ['dd139', 'cor', 'detroit']]];
-const TYPE = {cot:'Brand', wtto:'Print', matildahunter:'Print', fungbet:'Print', bigbaby:'Print', site:'Web', film:'Film', bcn:'Presentation', loft:'Rooms', reno:'Renovation', sink:'Furniture', dd139:'Installs', cor:'Fit-outs', detroit:'Planning'};
+const BEST = [['2D', ['cot', 'wtto', 'matildahunter', 'fungbet', 'bigbaby', 'film', 'bcn']], ['3D', ['loft', 'reno', 'sink']], ['4D', ['dd139', 'cor', 'detroit']]];
+const TYPE = {cot:'Brand, print, digital', wtto:'Print', matildahunter:'Print', fungbet:'Print', bigbaby:'Print', film:'Film', bcn:'Presentation', loft:'Rooms', reno:'Renovation', sink:'Furniture', dd139:'Installs', cor:'Fit-outs', detroit:'Planning'};
 const BEST_NAME = {'2D':'Flat — on paper and on screen', '3D':'Space and object', '4D':'Time — things that unfold'};
 function renderWork(){
   const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
