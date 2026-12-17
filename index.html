@@ -242,7 +242,7 @@ button.chip{text-transform:uppercase;letter-spacing:.09em}
 .reel.light .hud .caption{text-shadow:none}
 .caption .where{text-transform:uppercase;letter-spacing:.09em;opacity:.85}
 .hud .caption .cap{font:400 clamp(14px,1.05cqi,16px)/1.3 var(--sans);letter-spacing:0;opacity:1;overflow:visible;text-overflow:clip}
-.caption .where:empty{display:none}
+.caption .where:empty,.caption .cap:empty{display:none}
 .hud .caption .where{line-height:1.5}
 .hud .caption{max-width:min(100%,46em)}
 .hud .caption{bottom:calc(clamp(34px,2.7cqi,42px) * 2)}   /* computer: one door-height of air between the label and About (the phone places it in placeCaption) */
@@ -942,7 +942,7 @@ html .room .colophon button{white-space:nowrap}
 #tiles > .tile[hidden]{display:none!important}   /* photo tiles too: a filter hides them */
 #tiles > .tile:not(.photo):not(.spit){min-height:clamp(130px,11cqi,180px)}
 #tiles > .tile.photo{display:block}
-#tiles > .tile.photo img{position:relative;inset:auto;display:block;width:100%;height:auto}
+#tiles > .tile.photo img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:auto 3/2}   /* holds its place while it loads */
 #tiles > .tile.photo .cap{position:absolute;left:0;right:0;bottom:0}
 #tiles > .tile.spit{min-height:clamp(180px,16cqi,260px);display:flex;flex-direction:column;justify-content:space-between}
 /* the close-up: inside the page, tinted by its category, the rest of Orbit continues below */
@@ -951,7 +951,7 @@ html .room .colophon button{white-space:nowrap}
 .closeup .cu-x{display:inline-block;margin:0 0 clamp(12px,1.4cqi,20px);text-transform:uppercase;letter-spacing:.09em;color:var(--ink);min-height:32px}
 .cu-in{display:grid;gap:clamp(18px,2.6cqi,48px);align-items:end;padding:clamp(18px,2.4cqi,36px);border-radius:clamp(10px,1cqi,16px);background:rgb(255 255 255/.6);box-shadow:inset 0 0 0 1px var(--rule)}
 .cu-in.has-pic{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.cu-in img{display:block;width:100%;height:auto;max-height:64cqh;object-fit:contain;object-position:left bottom;border-radius:calc(clamp(10px,1cqi,16px) * .6)}
+.cu-in img{display:block;width:auto;max-width:100%;height:auto;max-height:64cqh;object-fit:contain;object-position:left bottom;border-radius:calc(clamp(10px,1cqi,16px) * .6)}
 .closeup[data-k=idea] .cu-in{background:color-mix(in oklch,var(--lilac) 26%,var(--paper));box-shadow:none}
 .closeup[data-k=sensation] .cu-in{background:color-mix(in oklch,var(--blue) 12%,var(--paper));box-shadow:none}
 .closeup[data-k=artifact] .cu-in{background:color-mix(in oklch,var(--char) 10%,var(--paper));box-shadow:none}
@@ -1690,8 +1690,18 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
    To add a photograph: export both widths with the same name, add a line
    to PHOTOS. To add a post to the reel: add a line to POSTS.            */
 
-/* Film photographs. Add place:'' and date:'' to any line and they show on the landing label, after the volume and theme. */
+/* Film photographs. Add place:'' and date:'' to any line and they show on the landing label, after the volume and theme.
+   title is the caption (left empty, none shows); alt describes the picture for screen readers and never shows. */
 const PHOTOS = {
+  'loft-lamp': {title:'', alt:"Lamp, curtain and sofa at night", src:'loft-lamp'},
+  'loft-table': {title:'', alt:"Mirrored table, red book, candle", src:'loft-table'},
+  'loft-curtain': {title:'', alt:"Curtain, kitchen pegboard, lamp light", src:'loft-curtain'},
+  'loft-bed': {title:'', alt:"Striped pillow on the bed, lamp behind", src:'loft-bed'},
+  'loft-mirror': {title:'', alt:"Round wall mirror, bed reflected", src:'loft-mirror'},
+  'loft-sofa': {title:'', alt:"Sofa, mirrored table, window light", src:'loft-sofa'},
+  'loft-red': {title:'', alt:"Sideboard in red light, candle sconce", src:'loft-red'},
+  'loft-window': {title:'', alt:"Bed under the window, sheer curtain", src:'loft-window'},
+  'loft-dining': {title:'', alt:"Dining table, plant, lamp through the curtain", src:'loft-dining'},
   'leap': {title:"Ochre wall, mid-leap", src:'leap'},
   'clover-sneaker': {title:"Clover, sneaker", src:'clover-sneaker'},
   'minisuper': {title:"Minisúper, red awning", src:'minisuper'},
@@ -1758,11 +1768,12 @@ const POSTS = [
 const FIRST = 'counter-long';   // first in the reel's order (the reel opens on a random photograph and plays on in order)
 
 /* Seasons. The landing reel changes at each solstice / equinox; each season is one Cultural Spit issue.
-   photos: 8 PHOTOS keys, in order; lead comes first. Each visit opens on a random one and plays on in order, on loop.
+   photos: PHOTOS keys, in order; lead comes first. Each visit opens on a random one and plays on in order, on loop.
    Empty photos = every photograph; empty lead = FIRST. Add the next season as a new line.
-   issue and theme go on the landing label's second line ("Vol. 01 · theme · place · date"). Until the first season starts, its label shows. */
+   issue and theme go on the landing label's second line ("Vol. 01 · theme · place · date"). Until the first season starts, its photographs and label show. */
 const SEASONS = [
-  {name:'Winter 26', from:'2026-12-21', issue:'01', theme:'', lead:'', photos:[]},
+  {name:'Winter 26', from:'2026-12-21', issue:'01', theme:'', lead:'loft-lamp',
+   photos:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror', 'loft-sofa', 'loft-red', 'loft-window', 'loft-dining']},
 ];
 const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).pop() || null;
 
@@ -1864,6 +1875,42 @@ const WORLD = [
   {id:'w08',cat:'link',date:'2026-09-30',title:'Veniam nostrud',text:'Lorem ipsum dolor sit amet.'},
   {id:'w13',cat:'link',date:'2026-08-18',title:'Ullamco nisi',text:'Lorem ipsum dolor sit amet.'},
   {id:'w14',cat:'link',date:'2026-08-10',title:'Commodo duis',text:'Lorem ipsum dolor sit amet.'},
+  /* film photographs: undated ones are spread evenly through World. Add date, title and text whenever. */
+  {id:'f01',cat:'artifact',date:'',title:"Ochre wall, mid-leap",text:'',photo:'leap'},
+  {id:'f02',cat:'artifact',date:'',title:"Clover, sneaker",text:'',photo:'clover-sneaker'},
+  {id:'f03',cat:'artifact',date:'',title:"Minisúper, red awning",text:'',photo:'minisuper'},
+  {id:'f04',cat:'artifact',date:'',title:"Rotunda, three figures",text:'',photo:'rotunda'},
+  {id:'f05',cat:'artifact',date:'',title:"Platform, pushchair",text:'',photo:'platform'},
+  {id:'f06',cat:'artifact',date:'',title:"Calla lilies",text:'',photo:'calla'},
+  {id:'f07',cat:'artifact',date:'',title:"Plaza, clipped trees",text:'',photo:'plaza-trees'},
+  {id:'f08',cat:'artifact',date:'',title:"Arcade, checkerboard",text:'',photo:'arcade'},
+  {id:'f09',cat:'artifact',date:'',title:"Stelae, corridor",text:'',photo:'stelae'},
+  {id:'f10',cat:'artifact',date:'',title:"Palm through glass",text:'',photo:'palm-glass'},
+  {id:'f11',cat:'artifact',date:'',title:"Breezeblock, blue tile",text:'',photo:'breezeblock'},
+  {id:'f12',cat:'artifact',date:'',title:"Shutters, balcony",text:'',photo:'shutters'},
+  {id:'f13',cat:'artifact',date:'',title:"Underpass, columns",text:'',photo:'underpass'},
+  {id:'f14',cat:'artifact',date:'',title:"Shoreline, foam",text:'',photo:'shoreline'},
+  {id:'f15',cat:'artifact',date:'',title:"Ferry deck, fog",text:'',photo:'ferry-deck'},
+  {id:'f16',cat:'artifact',date:'',title:"City square, wet stone",text:'',photo:'city-square'},
+  {id:'f17',cat:'artifact',date:'',title:"Conservatory, courtyard",text:'',photo:'conservatory'},
+  {id:'f18',cat:'artifact',date:'',title:"Philodendron, pink wall",text:'',photo:'philodendron'},
+  {id:'f19',cat:'artifact',date:'',title:"Festival, paper fan",text:'',photo:'festival-fan'},
+  {id:'f20',cat:'artifact',date:'',title:"Gerbera, white sill",text:'',photo:'gerbera'},
+  {id:'f21',cat:'artifact',date:'',title:"Window light, hand to brow",text:'',photo:'window-light'},
+  {id:'f22',cat:'artifact',date:'',title:"Mossy branches",text:'',photo:'mossy-branches'},
+  {id:'f23',cat:'artifact',date:'',title:"Lot, sedan, tall grass",text:'',photo:'lot-sedan'},
+  {id:'f24',cat:'artifact',date:'',title:"Boardwalk, flagged house",text:'',photo:'boardwalk-house'},
+  {id:'f25',cat:'artifact',date:'',title:"Pergola, wisteria",text:'',photo:'pergola'},
+  {id:'f26',cat:'artifact',date:'',title:"Barn, pines",text:'',photo:'barn-pines'},
+  {id:'f27',cat:'artifact',date:'',title:"Counter, long light",text:'',photo:'counter-long'},
+  {id:'f28',cat:'artifact',date:'',title:"Corridor, terrazzo",text:'',photo:'corridor'},
+  {id:'f29',cat:'artifact',date:'',title:"Bethesda, arches",text:'',photo:'bethesda'},
+  {id:'f30',cat:'artifact',date:'',title:"Land and sea",text:'',photo:'land-and-sea'},
+  {id:'f31',cat:'artifact',date:'',title:"Backboard, ivy",text:'',photo:'backboard-ivy'},
+  {id:'f32',cat:'artifact',date:'',title:"Jetty, gulls, fog",text:'',photo:'jetty-gulls'},
+  {id:'f33',cat:'artifact',date:'',title:"Spiral stair, dune grass",text:'',photo:'spiral-stair'},
+  {id:'f34',cat:'artifact',date:'',title:"Dog, hay, green bars",text:'',photo:'dog-hay'},
+  {id:'f35',cat:'artifact',date:'',title:"Mirror bulb, self-portrait",text:'',photo:'mirror-bulb'},
 ];
 
 /* ═══ ENGINE ═══════════════════════════════════════════════════════════ */
@@ -1879,8 +1926,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ── the reel ──────────────────────────────────────────────────────── */
 const HOLD = 5400, FADE = 1600;   // one breath per post
 const feed = (() => {
-  const lead = (SEASON && PHOTOS[SEASON.lead]) ? SEASON.lead : FIRST;
-  const pool = (SEASON && SEASON.photos.length ? SEASON.photos : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
+  const season = SEASON || SEASONS[0];
+  const lead = (season && PHOTOS[season.lead]) ? season.lead : FIRST;
+  const pool = (season && season.photos.length ? season.photos : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
   const film = pool
     .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
   const order = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}].concat(film);
@@ -1902,7 +1950,7 @@ function postEl(p, i){
   if (i) el.setAttribute('aria-hidden', 'true');
   if (!p.photo){ const [bg, fg] = FIELDS[p.field] || FIELDS.bone; el.style.cssText = `--pf:${bg};--pi:${fg}`; }
   el.innerHTML = (p.photo
-    ? `<img data-srcset="${srcset(p.photo)}" sizes="(min-aspect-ratio:3/4) 52vh, 100vw" alt="${esc(PHOTOS[p.photo].title)}" decoding="async">` : '')
+    ? `<img data-srcset="${srcset(p.photo)}" sizes="max(100vw, 67vh)" alt="${esc(PHOTOS[p.photo].alt || PHOTOS[p.photo].title)}" decoding="async">` : '')
     + typeHTML(p);
   return el;
 }
@@ -2341,9 +2389,11 @@ function cuMedia(md){
 }
 function drawOrbit(){
 WORLD.sort((a, b) => b.date.localeCompare(a.date));
-{ const notes = WORLD.filter(e => e.cat !== 'link'), links = WORLD.filter(e => e.cat === 'link'), mix = [];
+{ const loose = WORLD.filter(e => !e.date), notes = WORLD.filter(e => e.date && e.cat !== 'link'), links = WORLD.filter(e => e.date && e.cat === 'link'), mix = [];
   while (notes.length || links.length){ if (notes.length) mix.push(notes.shift()); if (notes.length) mix.push(notes.shift()); if (links.length) mix.push(links.shift()); }
-  WORLD.splice(0, WORLD.length, ...mix); }
+  const n = mix.length; let k = 0;   /* undated photographs sit evenly between the rest */
+  const all = mix.flatMap((e, i) => { const to = Math.round((i + 1) / n * loose.length), run = [e, ...loose.slice(k, to)]; k = to; return run; });
+  WORLD.splice(0, WORLD.length, ...all, ...loose.slice(k)); }
 $('#tiles').innerHTML = WORLD.map((e, i) => {
   const pic = e.photo && PHOTOS[e.photo], md = media(e), mk = md && MEDIA_MARK[md.type] ? `<span class="mk" title="${MEDIA_MARK[md.type]}"></span>` : '';
   const meta = `<span class="meta"><span class="dot"></span>${e.cat === 'link' ? esc(e.kind || 'in orbit') : e.cat}${mk}</span>`;
@@ -2428,8 +2478,8 @@ function closeup(t){
   cu.dataset.k = e.cat;
   cu.innerHTML = `<button class="cu-x mono" type="button"><i class="arr w" aria-hidden="true"></i> Back to all</button>` +
     `<div class="cu-in${vis ? ' has-pic' : ''}">` + vis +
-    `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])}${e.cat === 'link' ? (e.kind ? ' — ' + esc(e.kind) : '') : ' — ' + fmtDate(e.date)}</p>` +
-    `<h3>${esc(e.title)}</h3><p class="cu-p">${esc(e.text)}</p>` + (md && md.type === 'audio' ? apHtml(md.src) : '') + (e.by ? `<p class="cu-meta mono">Sent by ${esc(e.by)}</p>` : '') +
+    `<div class="cu-txt"><p class="cu-meta mono"><span class="dot"></span>${esc(ORB_NAME[e.cat])}${e.cat === 'link' ? (e.kind ? ' — ' + esc(e.kind) : '') : e.date ? ' — ' + fmtDate(e.date) : ''}</p>` +
+    `<h3>${esc(e.title)}</h3>` + (e.text ? `<p class="cu-p">${esc(e.text)}</p>` : '') + (md && md.type === 'audio' ? apHtml(md.src) : '') + (e.by ? `<p class="cu-meta mono">Sent by ${esc(e.by)}</p>` : '') +
     (live ? `<a class="cu-go mono" href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))} <i class="arr ne" aria-hidden="true"></i></a>` : '') +
     `</div></div><p class="cu-more mono">More in orbit</p>`;
   cu.hidden = false;
@@ -2455,9 +2505,9 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && orbOpen 
 { let w0 = 0; new ResizeObserver(([r]) => { const w = Math.round(r.contentRect.width); if (w !== w0){ w0 = w; $('#tiles').classList.remove('ready'); mason(); } }).observe($('#tiles')); }
 $('#tiles').addEventListener('load', mason, true);
 document.fonts?.ready.then(mason);
-/* a word never splits: a title whose longest word is wider than its tile steps down until it fits */
+/* a word never splits and a photograph's title is never cut off: it steps down until it fits */
 const fitTitles = () => document.querySelectorAll('#tiles .t').forEach(t => { t.style.fontSize = ''; if (!t.clientWidth) return;
-  let fs = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth + 1 && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; t.dataset.fit = 1; } }) || (document.querySelector('#tiles .t[data-fit]') && mason());
+  let fs = parseFloat(getComputedStyle(t).fontSize); while ((t.scrollWidth > t.clientWidth + 1 || (t.closest('.photo') && t.scrollHeight > t.clientHeight + 2)) && fs > 12){ fs -= .5; t.style.fontSize = fs + 'px'; t.dataset.fit = 1; } }) || (document.querySelector('#tiles .t[data-fit]') && mason());
 new ResizeObserver(() => requestAnimationFrame(fitTitles)).observe($('#tiles'));
 drawOrbit();
 /* SOUND ── one player for the whole site */
