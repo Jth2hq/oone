@@ -2618,7 +2618,7 @@ $('#mode').addEventListener('click', () => { dirty = true; });
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h) b.textContent = h[0]; });
 document.querySelectorAll('.form .dim').forEach(d => { const t = [...d.childNodes].filter(n => n.nodeType === 3).pop(), m = t && t.data.split(/\s+—\s+/); if (m && m.length === 2) t.data = m.join('\u00a0— '); });
 choose(); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
-{ const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall)$/.test(h) || pr >= 0){ takeHome(); pull.scrollTop = h === 'wall' ? END() : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0) setTimeout(() => openBook(pr), 60); } } say(); requestAnimationFrame(loop);
+{ const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall|help|index)$/.test(h) || pr >= 0){ takeHome(); const at_ = q => $(q).getBoundingClientRect().top - reel.getBoundingClientRect().top + pull.scrollTop - TT - 26; pull.scrollTop = h === 'wall' ? END() : h === 'help' ? at_('#contents .part:nth-child(2)') : h === 'index' ? at_('#index') : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0) setTimeout(() => openBook(pr), 60); } } say(); requestAnimationFrame(loop);
 
 
 /* scroll bar: one glass pill, the room buttons' finish, the same size on every page. It marks how far down you are, not how long the page is.
