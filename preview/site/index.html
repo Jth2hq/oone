@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="air">
+<html lang="en" class="air night">
 <head>
 <meta charset="UTF-8">
 <base href="/oone/">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="care of TANNER is a practice. Architecture, interiors, print and digital design by Josh Harrison, Brooklyn, NY — buildings, interiors, furniture, books and identity.">
-<meta name="theme-color" content="#E8E4DC">
+<meta name="theme-color" content="#0b0908">
 <title>care of TANNER</title>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
@@ -1308,14 +1308,14 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
    TYPE   room / section / title / text / label. White, always. */
 html:root{--mg:clamp(22px,max(min(9.4cqi,34px),5.2cqi),96px);--lg:clamp(32px,3.3cqi,48px);--nav:clamp(11.5px,.95cqi,13.5px);--hgt:clamp(38px,3.1cqi,46px);
   --h1:clamp(84px,8.6cqi,142px);--h2:clamp(44px,4.3cqi,68px);--h3:clamp(26px,2.1cqi,33px);--h4:clamp(16.5px,1.24cqi,19px);--lead:clamp(19.5px,1.56cqi,24px);--voice:clamp(40px,3.4cqi,54px);--read:clamp(16px,1.12cqi,17.5px);--sm:clamp(12.5px,1cqi,14.5px);--tag:clamp(11.5px,.92cqi,13.5px);
-  --fg:#fff;--ground:#100f0f;--card:#262321;--sh:0 0 0/.7;--pill:18 17 15;--ring:255 255 255}
+  --fg:#fff;--ground:#121010;--sh:0 0 0/.7;--pill:18 17 15;--ring:255 255 255}
 .hud,.reel > .roomnav{display:none!important}
 .lay{position:absolute;inset:0;pointer-events:none}
 .bd,.gl{z-index:2;visibility:hidden}
 .bd img,.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #wet{position:absolute;inset:0;width:100%;height:100%;z-index:2;visibility:hidden;pointer-events:none}
-html.night .post img,html.night .bd img{filter:brightness(.46) saturate(1.15) sepia(.08)}html.bright .post img,html.bright .bd img{filter:brightness(.63) saturate(1.08)}.post img,.bd img{transition:filter .9s var(--ui)}
-.gl{overflow:hidden}.gl img{filter:blur(38px) saturate(1.5) brightness(.66);transform:scale(1.25)}html.night .gl img{filter:blur(38px) saturate(1.4) sepia(.12) brightness(.40)}html.bright .gl img{filter:blur(38px) saturate(1.25) brightness(.62)}
+html:root .post img,html:root .bd img{filter:brightness(.51) saturate(1.1)}
+.gl{overflow:hidden}.gl img{filter:blur(38px) saturate(1.5) brightness(.66);transform:scale(1.25)}html:root .gl img{filter:blur(38px) saturate(1.35) sepia(.06) brightness(.50)}
 .glass .scan,.glass .tube{transition:opacity 2.4s var(--breath)}.reel.walk ~ .glass .scan,.reel.walk .glass .scan{opacity:0}.reel.walk .glass .grain{opacity:.26}.reel.walk .glass .tube{opacity:.3}
 .reel.quiet .statement{opacity:1}
 .tint{display:none}
@@ -1415,17 +1415,22 @@ html:root #reel > #sheet-project .sheet.pj{display:block;position:absolute;inset
 html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;margin:0;text-align:inherit;font:900 clamp(50px,4.5cqi,68px)/.88 var(--sans);font-stretch:75%;letter-spacing:-.028em;text-transform:uppercase;text-wrap:balance}
 .bk .tagl{font-size:var(--lead);line-height:1.42;margin-top:1.1em;text-wrap:balance}
 .bk .facts{display:grid;gap:.15em;margin-top:3em}.bk .blurb{margin-top:2em;text-wrap:pretty}.bk .down{margin-top:2.2em}
-.bk .pj-gal{display:grid;gap:clamp(60px,12cqh,130px);width:min(100% - var(--side)*1.4,980px);margin:0 auto;padding:6cqh 0 4cqh}.bk .pj-gal:empty{display:none}.bk .pj-gal img{display:block;width:auto;max-width:100%;max-height:74cqh;margin:0 auto}
+.bk .pj-gal{display:grid;gap:clamp(60px,12cqh,130px);width:min(100% - var(--side)*1.4,980px);margin:0 auto;padding:6cqh 0 calc(var(--b) + 8cqh)}.bk .pj-gal:empty{display:none}.bk .pj-gal img{display:block;width:auto;max-width:100%;max-height:74cqh;margin:0 auto}
 .bk .pj-set > p{margin-bottom:2em;text-align:center}.bk .pj-set-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6cqi,90px)}
 .bk :is(.tester,.spec){background:none;border:0;padding:0}.bk .tbar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;background:none;border:0;padding:0;color:#fff}.bk .tbar .tf{background:none;box-shadow:none;border-radius:0;padding:0;min-height:44px;color:#fff;cursor:pointer}.bk .tbar .tf[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.bk .tbar a{color:#fff}
 .bk :is(.tarea,.tarea:focus,.tabc){background:none;color:#fff;padding:.2em 0 .3em}
-.bk .along{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;width:min(100% - 48px,760px);margin:0 auto;padding:12cqh 0 calc(var(--b) + 12cqh)}.bk .along > :last-child{justify-self:end}
+/* the tools of whatever you are in always stand on the top line: the key in the World, these in a project */
+.pjkey{position:absolute;z-index:6;left:var(--mg);right:var(--mg);top:var(--mg);height:var(--lg);display:flex;justify-content:flex-end;align-items:center;gap:clamp(22px,3cqi,46px);pointer-events:none;white-space:nowrap}
+.pjkey button{position:relative;display:flex;align-items:center;gap:.8em;min-height:36px;font:400 var(--nav)/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#fff;cursor:pointer;pointer-events:auto}.pjkey button::after{content:"";position:absolute;inset:-6px -10px}
+html:root #reel > #sheet-project{inset:0!important}#sheet-project > .shut_{display:none}
+html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) - 14px),#000 calc(var(--t) + 12px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px));mask-image:linear-gradient(180deg,transparent calc(var(--t) - 14px),#000 calc(var(--t) + 12px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px))}
 @container screen (max-width:760px){
-  .bk .spread{display:block;padding:calc(var(--t) + 4cqh) var(--side) 0}.bk .pic{width:100%;display:grid;place-items:center;min-height:38cqh}.bk .pic img{max-height:42cqh;margin:0 auto}
+  .pjkey{top:calc(var(--mg) + var(--lg) + 14px);height:auto;justify-content:space-between;gap:0}.pjkey button{font-size:10.5px;letter-spacing:.04em}
+  .bk .spread{display:block;padding:calc(var(--t) + 62px) var(--side) 0}.bk .pic{width:100%;display:grid;place-items:center;min-height:38cqh}.bk .pic img{max-height:42cqh;margin:0 auto}
   .bk .words{width:100%}.bk .first{text-align:center;display:grid;justify-items:center;padding-top:44px}.bk .facts{margin-top:8cqh}.bk .blurb{margin-top:1.8em}
   html:root #reel > #sheet-project .bk h2{font-size:clamp(34px,11.6cqi,60px)}
+  html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) + 30px),#000 calc(var(--t) + 54px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px));mask-image:linear-gradient(180deg,transparent calc(var(--t) + 30px),#000 calc(var(--t) + 54px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px))}
   .bk .pj-gal{width:calc(100% - var(--mg)*2);padding:9cqh 0 0}.bk .pj-set-g{grid-template-columns:1fr;gap:60px}
-  .bk .along{grid-template-columns:1fr 1fr;row-gap:14px;padding-top:10cqh}.bk .along .all_{grid-row:1;grid-column:1/-1;justify-self:center}
 }
 
 /* ── the World ── a wall with no plan to it, and one plain card for everything that isn't a photograph. One size of title, one of text, one small word.
@@ -1443,27 +1448,28 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
 .tl img,.tl video{display:block;width:100%;height:100%;max-width:none;object-fit:cover;background:#1a1918;pointer-events:none}
 .told .meta{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .tl.home{cursor:inherit}
-.tl.note{--pd:18px;--rule_:rgb(255 255 255/.2);display:flex;flex-direction:column;align-items:stretch;padding:var(--pd);overflow:hidden;background-color:var(--card)}
-.tl .vb,.tl .at,.tl .cap{display:block;font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tl .vb{color:var(--kt)}
-.tl.note .t{display:block;margin-top:15px;font:900 24px/.94 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}
-.tl.note .p{display:block;margin-top:11px;font:400 14px/22px var(--sans);text-wrap:pretty}
+/* ONE STOCK ── whatever is words is printed on the same paper, cut to what it is. Photographs are photographs. What plays is something you press. */
+.tl.note{--pd:18px;display:flex;flex-direction:column;align-items:stretch;padding:var(--pd);overflow:hidden;background:var(--stock);color:var(--type)}.fd{--stock:#E9E5DD;--type:#1C1A18;background:radial-gradient(120% 85% at 50% 38%,#24211e,#171513 62%,var(--ground))}
+.tl .vb,.tl .at,.tl .cap{display:block;font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tl .vb{color:var(--ki)}
+.k-idea{--ki:#6A45C4}.k-sensation{--ki:#2F4BC6}.k-artifact{--ki:#1C1A18}.k-link,.k-spit{--ki:#C80F2C}
+.tl.note .t{display:block;margin-top:14px;font:900 24px/.94 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}
+.tl.note .p{display:block;margin-top:10px;font:400 14px/1.46 var(--sans);text-wrap:pretty}
 .tl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* read: ruled lines, and room for the next thought */
-.tl.idea .p{margin-top:9px;background:repeating-linear-gradient(180deg,transparent 0 21px,var(--rule_) 21px 22px)}.tl.idea .room_{flex:1 0 45px;background:repeating-linear-gradient(180deg,transparent 0 21px,var(--rule_) 21px 22px)}
-/* listen: a round button and the sound itself */
-.tl.song .sound{display:flex;align-items:center;gap:13px;margin:13px 0 14px;width:100%}.tl .sound .ap-b{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:none;color:#1a1613;cursor:pointer}
-.tl .sound .ap-b i{width:0;height:0;margin-left:3px;border:0;border-left:12px solid #1a1613;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}.tl .sound.on .ap-b i{width:11px;height:13px;margin:0;border:0;border-left:4px solid #1a1613;border-right:4px solid #1a1613;box-sizing:border-box}
-.tl .sound .ap-bar{container-type:inline-size;flex:1 1 auto;min-width:0;width:auto;height:40px;position:relative;order:0;cursor:inherit;background:none}.tl .sound .ap-bar::before{content:none}.tl .sound svg{display:block;width:100%;height:100%;overflow:visible}.tl .sound path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.tl .sound .ap-fill{position:absolute;inset:0 auto 0 0;top:0;width:0;height:100%;margin:0;background:none;overflow:hidden}.tl .sound .ap-fill::before{content:none}.tl .sound .ap-fill svg{width:100cqi}.tl .sound .ap-fill path{stroke:var(--k);stroke-width:2.6}.tl .sound.on .ap-bar > svg path{stroke:rgb(255 255 255/.55)}
-.tl .cap{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.35;letter-spacing:.06em}.tl .cap .ap-t{display:block;flex:none;font:inherit;letter-spacing:inherit;color:inherit;font-variant-numeric:tabular-nums}
+/* read: a page, upright, the words at the top and the rest of it still to write */
+.tl.idea .room_{flex:1 0 56px}
+/* listen: a pill, like everything else on the site you press. The dot from the key has become its play button */
+.tl.song{flex-direction:row;align-items:center;gap:13px;padding:11px 26px 11px 11px;border-radius:999px}.tl.song .vb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tl .sound{display:contents}.tl .sound .ap-b{order:0;position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:var(--k);box-shadow:none;color:#fff;cursor:pointer}
+.tl .sound .ap-b i{width:0;height:0;margin-left:4px;border:0;border-left:14px solid #fff;border-top:8.5px solid transparent;border-bottom:8.5px solid transparent}.tl .sound.on .ap-b i{width:12px;height:15px;margin:0;border:0;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.tl.song .line_{display:grid;flex:1 1 auto;min-width:0;gap:7px}.tl .ap-bar{container-type:inline-size;width:100%;height:24px;position:relative;order:0;cursor:inherit;background:none}.tl .ap-bar::before{content:none}.tl .ap-bar svg{display:block;width:100%;height:100%;overflow:visible}.tl .ap-bar path{fill:none;stroke:var(--type);stroke-width:1.8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tl .ap-fill{position:absolute;inset:0 auto 0 0;top:0;width:0;height:100%;margin:0;background:none;overflow:hidden}.tl .ap-fill::before{content:none}.tl .ap-fill svg{width:100cqi}.tl .ap-fill path{stroke:var(--k);stroke-width:2.6}.tl .on .ap-bar > svg path{stroke:rgb(28 26 24/.42)}
+.tl .cap{display:flex;justify-content:space-between;gap:12px;line-height:1.3;letter-spacing:.06em}.tl .cap .ap-t{display:block;flex:none;font:inherit;letter-spacing:inherit;color:inherit;font-variant-numeric:tabular-nums}
 /* watch: a screen */
-.tl.film .mv{position:absolute;inset:0}.tl.film .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 11 10/.5),rgb(12 11 10/.2) 45%,rgb(12 11 10/.66))}.tl.film :is(.vb,.cap){position:relative}.tl.film .cap{margin-top:auto;padding-bottom:13px}
-.tl.film .go_{position:absolute;left:50%;top:50%;width:0;height:0;translate:-38% -54%;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
-.tl.film .reel_{position:absolute;left:var(--pd);right:var(--pd);bottom:var(--pd);height:1px;background:rgb(255 255 255/.5)}.tl.film .reel_::before{content:"";position:absolute;left:0;top:-4px;width:2px;height:9px;background:#fff}
+.tl.film{background:#000;color:#fff;box-shadow:none}.tl.film .vb{color:var(--kt)}.tl.film .mv{position:absolute;inset:0}.tl.film .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 11 10/.5),rgb(12 11 10/.16) 45%,rgb(12 11 10/.62))}.tl.film :is(.vb,.cap){position:relative}.tl.film .cap{margin-top:auto}
+.tl.film .go_{position:absolute;left:50%;top:50%;width:0;height:0;translate:-38% -50%;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
 /* meet: a calling card */
-.tl.link .t{margin-top:auto;padding-top:22px}.tl.link .p{margin-top:6px}.tl .to_{position:absolute;right:var(--pd);top:var(--pd);width:13px;height:13px;margin-top:-1px}.tl .at{margin-top:13px;letter-spacing:.03em;text-transform:none}
-/* play: the paper, with its pages down the side */
-.tl.spit{padding-right:34px;background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.3) 0 1px,transparent 1px 4px);background-size:17px 100%;background-position:right top;background-repeat:no-repeat}.tl.spit .p{margin-top:10px}.tl.spit .at{margin-top:auto;padding-top:20px}
+.tl.link .t{margin-top:auto;padding-top:22px}.tl.link .p{margin-top:6px}.tl .to_{position:absolute;right:var(--pd);top:var(--pd);width:13px;height:13px;margin-top:-1px;background:var(--type)}.tl .at{margin-top:13px;letter-spacing:.03em;text-transform:none}
+.tl.spit .at{margin-top:auto;padding-top:20px;letter-spacing:.09em;text-transform:uppercase}
 
 .fd.near .tl:not(.now){opacity:.05}.fd.pulled:not(.near) .tl:not(.kin){opacity:.08}
 .fd::after{opacity:var(--fade,0);content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--ground) calc(var(--t) - 4px),color-mix(in srgb,var(--ground) 84%,transparent) calc(var(--t) + 34px),transparent calc(var(--t) + 100px)),linear-gradient(0deg,var(--ground) calc(var(--b) - 6px),color-mix(in srgb,var(--ground) 82%,transparent) calc(var(--b) + 30px),transparent calc(var(--b) + 100px))}
@@ -1477,7 +1483,7 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
 
 /* ── a second piece of glass ── every form, price list and project is the same page under one more, darker pane. No picture of its own. */
 html:root #reel > .sheet-wrap{--ink:#F6F3EE;--ink-2:#F6F3EE;--paper:transparent;--linen:transparent;--bone:transparent;--rule:color-mix(in srgb,var(--ink) 24%,transparent);--c:transparent;--c-ink:var(--ink);--acc-ink:var(--ink);--blue-ink:var(--ink);--weave:none;--m:var(--mg);--t-body:var(--read);--t-mono:var(--tag);--t-title:var(--h3);
-  color:var(--ink);inset:calc(var(--t) + 4px) 0 0!important;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.02) 130px),rgb(18 16 15/.38)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(.82);backdrop-filter:blur(26px) saturate(1.7) brightness(.82);border-radius:var(--r-in) var(--r-in) 0 0;box-shadow:inset 0 1px 0 rgb(255 255 255/.42),inset 0 0 0 1px rgb(255 255 255/.10),0 -24px 60px rgb(0 0 0/.34);opacity:1!important;will-change:transform;overflow:hidden}
+  color:var(--ink);inset:calc(var(--mg)*2 + var(--lg)*.854) 0 0!important;background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.02) 130px),rgb(18 16 15/.38)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(.82);backdrop-filter:blur(26px) saturate(1.7) brightness(.82);border-radius:var(--r-in) var(--r-in) 0 0;box-shadow:inset 0 1px 0 rgb(255 255 255/.42),inset 0 0 0 1px rgb(255 255 255/.10),0 -24px 60px rgb(0 0 0/.34);opacity:1!important;will-change:transform;overflow:hidden}
 .reel.deep .pg{opacity:.62}.fd .in{transition:opacity .45s var(--ui)}.reel.deep .fd .in{opacity:.7}.reel.reading .pg{opacity:0}
 html:root #reel > .sheet-wrap .sheet{background:none!important;color:var(--ink);scrollbar-width:none;box-shadow:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - var(--b) - 24px),transparent calc(100% - var(--b) + 6px));mask-image:linear-gradient(180deg,transparent 0,#000 34px,#000 calc(100% - var(--b) - 24px),transparent calc(100% - var(--b) + 6px))}
 html:root #reel > .sheet-wrap :is(.sheet-head,.pj-bar){display:none!important}
@@ -1561,15 +1567,9 @@ html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:r
 
 /* Close sits inside what it closes; Day and Night never leave the top */
 .shut_{position:absolute;z-index:3;right:var(--mg);top:clamp(20px,2.6cqh,28px);padding:0;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;cursor:pointer;white-space:nowrap}.shut_::after{content:"";position:absolute;inset:-16px -14px}
-#sheet-project > .shut_{top:calc(var(--t) + 6px)}
 html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(72px,10cqh,96px)!important}
-#shut{position:absolute;right:0;top:calc(100% + 18px)}
+#shut{position:relative}
 
-/* ── the light switch ── a small pill like the others. It never changes its name; where the knob sits and which way the fill goes say which state it is in */
-.sw{position:relative;flex:none;width:46px;height:26px;padding:0;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.45);transition:background .5s var(--ui),box-shadow .5s var(--ui)}
-.sw::after{content:"";position:absolute;inset:-12px -10px}.sw i{position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .55s cubic-bezier(.5,0,.12,1),background .5s var(--ui)}
-.sw[aria-checked=true]{background:rgb(255 255 255/.94);box-shadow:inset 0 0 0 1px #fff}.sw[aria-checked=true] i{transform:translateX(20px);background:#1a1613}
-.sw:focus-visible{outline:2px solid #fff;outline-offset:4px}
 /* people who ask their device for more get more */
 @media (prefers-contrast:more){.dr .bg,.light{background:rgb(12 10 9/.86)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.7)!important}.pg{--line:1px solid rgb(255 255 255/.7)}html:root #reel > .sheet-wrap:not(#sheet-project){background:rgb(16 14 13/.92)!important}}
 @media (prefers-reduced-transparency:reduce){html:root #reel > .sheet-wrap:not(#sheet-project){background:rgb(20 17 15/.97)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.dr .bg,.light{background:rgb(20 17 15/.92)!important}}
@@ -1587,7 +1587,20 @@ html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::
 
 .pg .tx > .face{margin-bottom:1.5em}.pg .tx > .sig{margin:0}.pg .tx > .sig + p{margin-top:1.1em!important}
 /* the key comes in with its own shade, so it reads over any photograph from the first moment */
+/* where there is room the key stands on the same line as the mark */
+@container screen (min-width:761px){.pullkey{top:var(--mg);height:var(--lg);justify-content:flex-end;align-items:center}}
 .pullkey{pointer-events:none}.pullkey button{pointer-events:auto}.pullkey::before{content:"";position:absolute;z-index:-1;left:calc(var(--mg)*-1);right:calc(var(--mg)*-1);top:calc((var(--mg) + var(--lg) + 14px)*-1);bottom:-58px;pointer-events:none;background:linear-gradient(180deg,rgb(16 15 15/.86),rgb(16 15 15/.74) 58%,rgb(16 15 15/.4) 80%,transparent)}
+html{background:#0b0908}
+
+/* what stays and what moves in a project: the words hold the middle of the page, the pictures go by beside them */
+.bk .spread{padding-block:calc(var(--t) + 12px) calc(var(--b) + 12px)}.bk .pics{display:grid;gap:clamp(36px,6cqh,64px);justify-self:end;width:min(100%,460px)}.bk .pics .pic{width:100%}@container screen (min-width:761px){.bk .pic img{max-height:min(62cqh,calc(100cqh - var(--t) - var(--b) - 26px))}}
+@container screen (min-width:761px){.bk .words{position:sticky;align-self:start}.bk .spread:has(.pic:nth-child(2)){align-items:start}.bk .spread:not(:has(.pic:nth-child(2))) .words{position:static;align-self:center}
+  .bk .words.tight .facts{margin-top:1.5em}.bk .words.tight .blurb{margin-top:1.2em;line-height:1.5}.bk .words.tight .tagl{margin-top:.7em}}
+@container screen (max-width:760px){.bk .spread{display:flex;flex-direction:column}.bk .pics{display:contents}.bk .pic:first-child{order:1}.bk .words{order:2}.bk .pic:nth-child(n+2){order:3;min-height:0;margin-top:26px}.bk .pic:nth-child(2){margin-top:9cqh}}
+/* his drawings are black ink on nothing: in white line here, since the page is dark */
+html:root #reel .bk img.draw{filter:invert(1) grayscale(1) brightness(1.25);mix-blend-mode:normal}
+html:root #reel .bk img[src*="care-of-tanner"]{filter:none}
+.reel.deep .pullkey{opacity:0;visibility:hidden;transition:opacity .4s var(--ui),visibility 0s .4s}
 </style>
 </head>
 <body>
@@ -1649,7 +1662,7 @@ html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::
 </article>
 <article class="leaf" id="world" aria-label="World"><button type="button" id="add" hidden aria-hidden="true" tabindex="-1">Add to Orbit</button>
   <section class="say opener" data-n="2"><h1 class="ln">World</h1><p class="deck ln">Notes, sightings, people.</p><p class="deck two ln">Worth knowing&nbsp;— add yours.</p><p class="offer ln"><button type="button" class="light" data-do="2">Add to Orbit</button></p></section>
-  <section class="s"><div class="hd"><h2>In orbit</h2></div>
+  <section class="s"><div class="hd"><h2>An orbit</h2></div>
     <div class="tx"><p class="mk">A network, hand-stitched by <span class="nobr"><span class="logo" role="img" aria-label="care of TANNER"></span>:</span> everything around the work that isn&rsquo;t the work. The ideas, sensations and artifacts that shape it, and the people who make the days better.</p>
       <p>Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p></div></section>
   <section class="s"><div class="hd"><h2>What&rsquo;s out there</h2></div><div class="tx"><p>Drag to look around, in any direction. Pinch to step back. Tap anything to come closer.</p><div id="kinds"><section class="grp part k-idea"><p class="num">Read</p><h3>Ideas</h3><p>Things I&rsquo;m thinking through.</p></section><section class="grp part k-artifact"><p class="num">Look</p><h3>Artifacts</h3><p>Film photographs and things made by hand.</p></section><section class="grp part k-sensation"><p class="num">Listen, watch</p><h3>Sensations</h3><p>Songs, clips and nights worth remembering.</p></section><section class="grp part k-link"><p class="num">Meet</p><h3>In orbit</h3><p>Friends and makers worth knowing&nbsp;— what they make, offer and do.</p></section></div></div></section>
@@ -1658,7 +1671,7 @@ html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::
 </article>
 <div id="wd"></div></div></div>
     <div class="told" aria-live="polite"></div><div class="pullkey" role="group" aria-label="Filter the log"></div>
-    <nav class="fr" aria-label="Site"><div class="top"><a class="home" href="#" aria-label="care of TANNER, back to the start"><span class="logo" aria-hidden="true"></span></a><button type="button" role="switch" class="sw" id="mode" aria-label="Brighter view" aria-checked="false" title="Brighter view"><i></i></button><button type="button" class="end" id="shut" hidden>Close ×</button></div>
+    <nav class="fr" aria-label="Site"><div class="top"><a class="home" href="#" aria-label="care of TANNER, back to the start"><span class="logo" aria-hidden="true"></span></a><button type="button" class="end" id="shut" hidden>Close ×</button></div>
       <p class="guide" aria-live="polite"></p>
       <div class="row"><button type="button" class="dr" aria-label="About"><span class="bg"></span><span class="lab"><i></i><b>About</b></span></button><button type="button" class="dr" aria-label="Studio"><span class="bg"></span><span class="lab"><i></i><b>Studio</b></span></button><button type="button" class="dr" aria-label="World"><span class="bg"></span><span class="lab"><i></i><b>World</b></span></button></div></nav>
     <!-- ═══ SHEETS — overlays, inside the glass ═══ -->
@@ -2181,13 +2194,7 @@ function schedule(){}
 caption(); ready(at).then(shade); new ResizeObserver(() => shade()).observe($('#reel'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!document.documentElement.dataset.room) schedule(); });
 
-/* ONE DESIGN, TWO LIGHT LEVELS ── a comfort setting, not a second look. Off is darker and warmer, for a dim room; on lifts the exposure a little, for daylight. White type in both.
-   It follows the phone's own light or dark setting until someone picks. */
-document.documentElement.classList.add('night');
-function setLight(on){ document.documentElement.classList.toggle('bright', on); document.querySelector('meta[name=theme-color]').content = on ? '#1d1a17' : '#0b0908'; $('#mode').setAttribute('aria-checked', on); }
-{ let saved = null; try { saved = localStorage.getItem('cot-bright'); } catch {} setLight(saved ? saved === '1' : matchMedia('(prefers-color-scheme: light)').matches); }
-$('#mode').onclick = () => { const on = !document.documentElement.classList.contains('bright'); setLight(on); try { localStorage.setItem('cot-bright', on ? '1' : '0'); } catch {} };
-
+/* ONE LIGHT ── there is no day and night to pick. The site is dark where it is close and intimate and opens up as you walk out towards the World (portal.js, sun()). */
 /* the breath: inhale (image), hold (statement), exhale (statement leaves) */
 
 
@@ -2292,17 +2299,20 @@ $('#index').innerHTML = ['2D', '3D', '4D'].map(d => { const l = BOOK.filter(x =>
 { const pk = $('.peek img'); let on = ''; $('#index').addEventListener('pointerover', e => { const b = e.target.closest('[data-page]'); if (!b || e.pointerType === 'touch') return; const k = pic1(BOOK[+b.dataset.page].p); if (k === on) return; on = k; pk.classList.remove('on'); setTimeout(() => { if (on !== k || !k) return; pk.onload = () => { if (on === k) pk.classList.add('on'); }; pk.className = DRAWN(k) ? 'draw' : ''; pk.src = `img/800/${k}.webp`; }, 260); }); $('#index').addEventListener('pointerleave', () => { on = ''; pk.classList.remove('on'); }); }
 let page = 0, resume = null;
 const bk = $('#bk'), sheetP = $('#sheet-project .sheet');
-function card_(n){ const {p} = BOOK[n], k = pic1(p), alt = k => esc(((p.imgs || []).find(m => m[0] === k) || [])[1] || ''), SPEC = 'A more considered world', rest = p.show ? p.show.slice(1) : (p.imgs || []).map(m => m[0]).filter(x => x !== k), im = (k, c = '') => `<img class="${DRAWN(k) ? 'draw' : ''}" src="img/1600/${k}.webp" alt="${c || alt(k)}" loading="lazy" decoding="async">`, A = '<i class="arr" aria-hidden="true"></i>', B = '<i class="arr w" aria-hidden="true"></i>';
-  return `<article class="spread${k ? '' : ' bare'}">${p.id === 'cot' ? '<figure class="pic mark_"><img src="brand/care-of-tanner-light.webp" alt="care of TANNER"></figure>' : k ? `<figure class="pic">${im(k)}</figure>` : ''}<div class="words"><div class="first"><h2 id="pj-title" tabindex="-1">${esc(p.title)}</h2><p class="tagl">${esc(p.tag)}</p></div>
+/* WHAT STAYS ── the tools stay on the top line and the words stay in the middle of the page. Only pictures move, and only when there is more than one. */
+function hold_(){ const t = bk.querySelector('.words'); if (!t) return; t.classList.remove('tight'); t.style.top = ''; { const q = bk.querySelector('.pics'); if (q) q.style.padding = ''; } if (phone) return; const room = H - TT - BB - 24; { const h = t.querySelector('h2'); h.style.fontSize = ''; if (t.offsetHeight > room) t.classList.add('tight'); for (let z = parseFloat(getComputedStyle(h).fontSize); t.offsetHeight > room && z > 32;) h.style.fontSize = (z -= 1) + 'px'; t.style.width = t.offsetHeight > room ? '100%' : ''; } t.style.top = Math.max(TT + 12, (H - t.offsetHeight) / 2) + 'px';
+  const l = bk.querySelectorAll('.pic'); if (l.length > 1){ const s = l[0].parentNode.style, cs = getComputedStyle(bk.querySelector('.spread')), off = (e, k) => Math.max(0, (H - e.offsetHeight) / 2 - parseFloat(cs[k])) + 'px'; s.paddingTop = off(l[0], 'paddingTop'); s.paddingBottom = off(l[l.length - 1], 'paddingBottom'); } }   /* the first picture starts in the middle, the last one ends there */
+function card_(n){ const {p} = BOOK[n], k = pic1(p), alt = k => esc(((p.imgs || []).find(m => m[0] === k) || [])[1] || ''), SPEC = 'A more considered world', rest = p.show ? p.show.slice(1) : (p.imgs || []).map(m => m[0]).filter(x => x !== k), im = (k, c = '') => `<img class="${DRAWN(k) ? 'draw' : ''}" src="img/1600/${k}.webp" alt="${c || alt(k)}" loading="lazy" decoding="async">`, A = '<i class="arr" aria-hidden="true"></i>';
+  return `<article class="spread${k || p.id === 'cot' ? '' : ' bare'}">${p.id === 'cot' ? '<figure class="pic mark_"><img src="brand/care-of-tanner-light.webp" alt="care of TANNER"></figure>' : k ? `<div class="pics"><figure class="pic">${im(k)}</figure>${(p.sets ? p.sets.flatMap(x => x[1]).filter(x => x !== k).map(x => im(x, esc((PHOTOS[x] || {}).title || ''))) : rest.map(x => im(x))).map(h => `<figure class="pic">${h}</figure>`).join('')}</div>` : ''}<div class="words"><div class="first"><h2 id="pj-title" tabindex="-1">${esc(p.title)}</h2><p class="tagl">${esc(p.tag)}</p></div>
       <p class="facts mono">${[TYPE[p.id], p.client && 'For ' + p.client, p.role, p.year].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</p><p class="blurb">${esc(p.desc)}</p>${p.doc ? `<p class="down"><button class="go" type="button" id="pj-doc">${esc(p.doc.label)} ${A}</button></p>` : ''}</div></article>
-    <div class="pj-gal" id="pj-gal">${p.spec ? `<div class="spec"><div class="tester"><div class="tbar mono">${p.spec.map((f, k) => `<button type="button" class="tf" data-k="${k}" aria-pressed="${k === 0}">${esc(f.family)}</button>`).join('')}<input type="range" min="20" max="160" value="${phone ? 40 : 72}" aria-label="Size"><a class="tdl" href="${p.spec[0].file}" download>Download .otf</a></div><div class="tarea" contenteditable="true" spellcheck="false" style="font-size:${phone ? 40 : 72}px;font-family:'${p.spec[0].family}',var(--sans)">${SPEC}</div></div><p class="s-abc tabc" style="font-family:'${p.spec[0].family}',var(--sans)">abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>` : ''}${p.sets ? p.sets.map(([name, ks]) => `<section class="pj-set"><p class="mono">${esc(name)}</p><div class="pj-set-g">${ks.map(k => `<figure>${im(k, esc((PHOTOS[k] || {}).title || ''))}</figure>`).join('')}</div></section>`).join('') : rest.map(k => `<figure>${im(k)}</figure>`).join('')}</div>
-    <nav class="along" aria-label="Projects"><button type="button" class="go" data-step="-1">${B} Previous</button><button type="button" class="go all_" data-step="0">All projects</button><button type="button" class="go" data-step="1">Next ${A}</button></nav>`; }
-function lay_(n){ page = n; bk.innerHTML = card_(n); sheetP.scrollTop = 0; const p = BOOK[n].p, ta = bk.querySelector('.tarea'), rng = bk.querySelector('.tester input'); if (rng) rng.oninput = () => { ta.style.fontSize = rng.value + 'px'; };
+    <div class="pj-gal" id="pj-gal">${p.spec ? `<div class="spec"><div class="tester"><div class="tbar mono">${p.spec.map((f, k) => `<button type="button" class="tf" data-k="${k}" aria-pressed="${k === 0}">${esc(f.family)}</button>`).join('')}<input type="range" min="20" max="160" value="${phone ? 40 : 72}" aria-label="Size"><a class="tdl" href="${p.spec[0].file}" download>Download .otf</a></div><div class="tarea" contenteditable="true" spellcheck="false" style="font-size:${phone ? 40 : 72}px;font-family:'${p.spec[0].family}',var(--sans)">${SPEC}</div></div><p class="s-abc tabc" style="font-family:'${p.spec[0].family}',var(--sans)">abcdefghijklmnopqrstuvwxyz<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p></div>` : ''}</div>`; }
+function lay_(n){ page = n; bk.innerHTML = card_(n); sheetP.scrollTop = 0; hold_(); bk.querySelectorAll('.pic img').forEach((i, k) => { if (!k) i.loading = 'eager'; i.addEventListener('load', hold_); }); const p = BOOK[n].p, ta = bk.querySelector('.tarea'), rng = bk.querySelector('.tester input'); if (rng) rng.oninput = () => { ta.style.fontSize = rng.value + 'px'; };
   bk.querySelectorAll('.tf').forEach(b => b.onclick = () => { const f = p.spec[+b.dataset.k]; ta.style.fontFamily = bk.querySelector('.tabc').style.fontFamily = `'${f.family}',var(--sans)`; bk.querySelector('.tdl').href = f.file; bk.querySelectorAll('.tf').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   const dc = $('#pj-doc'); if (dc) dc.onclick = () => { resume = n; process_(); }; [n + 1, n - 1].forEach(m => { const k = BOOK[m] && pic1(BOOK[m].p); if (k) new Image().src = `img/1600/${k}.webp`; }); }
 function process_(){ const p = PROJECTS.find(x => x.id === 'wtto'); $('#proc-title').textContent = p.doc.title; $('#proc-pages').innerHTML = `<h2 tabindex="-1">The making of a book</h2>` + Array.from({length: p.doc.pages}, (_, k) => `<img src="${p.doc.dir}/p${two(k + 1)}.webp" alt="Page ${k + 1}" loading="lazy" decoding="async" width="1632" height="1056">`).join(''); if (openSheetEl) closeSheet(); openSheet('sheet-process', 'h2'); }
 let turning = false; function step_(d){ if (turning) return; const n = (page + d + BOOK.length) % BOOK.length, o = calm() ? 1 : 420; turning = true; bk.animate([{opacity:1}, {opacity:0}], {duration:o, easing:'ease', fill:'forwards'}).finished.then(a => { lay_(n); bk.getAnimations().forEach(x => x.cancel()); bk.animate([{opacity:0}, {opacity:1}], {duration:o * 2.4, easing:'ease'}); turning = false; $('#pj-title').focus({preventScroll:true}); }); }
-bk.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) +b.dataset.step ? step_(+b.dataset.step) : closeSheet(); });
+{ const A = '<i class="arr" aria-hidden="true"></i>', B = '<i class="arr w" aria-hidden="true"></i>', k = document.createElement('nav'); k.className = 'pjkey'; k.setAttribute('aria-label', 'Projects'); k.innerHTML = `<button type="button" data-step="-1">${B}Previous</button><button type="button" data-step="0">All projects</button><button type="button" data-step="1">Next${A}</button>`; $('#sheet-project').prepend(k); }
+$('#sheet-project .pjkey').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) +b.dataset.step ? step_(+b.dataset.step) : closeSheet(); });
 $('#index').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b) openBook(+b.dataset.page); });
 function openBook(n){ if (openSheetEl) closeSheet(); lay_(n); openSheet('sheet-project'); }
 function openProject(id){ const n = BOOK.findIndex(x => x.p.id === id); if (n >= 0) openBook(n); }
@@ -2481,7 +2491,8 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {
 const pull = $('#pull'), pg = $('#pages'), bd = $('.bd'), gl = $('.gl'), fd = $('.fd'), inn = $('.fd .in'), fr = $('.fr'), guide = $('.guide'), keyb = $('.pullkey'), told = $('.told'), wd = $('#wd'), meet = $('.meet'), thread = $('.thread'), slot = $('.slot'), st = $('.statement'), spoken = $('.statement .spoken');
 const ROOM = ['story', 'practice', 'world'], LEAF = ROOM.map(id => document.getElementById(id)), OP = LEAF.map(l => l.querySelector('.opener')), LAMPS = OP.map(o => o.querySelector('.light')), ib = bd.firstElementChild, ig = gl.firstElementChild, ig2 = gl.lastElementChild;
 const Q = new URLSearchParams(location.search), keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
-const isNight = () => !document.documentElement.classList.contains('bright'); let nt = isNight() ? 1 : 0;
+/* THE LIGHT ── one site, one light, and it changes as you walk: low and warm at home, lifting through the work, open by the time you reach the World. 1 is darkest, 0 is brightest */
+let nt = .82, sun = .82; const dim_ = n => lerp(.74, .46, n), tone = n => `brightness(${dim_(n).toFixed(3)}) saturate(1.1)`;
 /* ═══ THE GLASS ═══ smooth, wet, always moving a little. The photograph you came in by hangs behind it, just out of reach, like a shape in fog. As you walk down
    the page a second photograph wells up through the first along the same slow swells, and comes into focus as the first thing on the wall. */
 const WET = (() => {
@@ -2536,7 +2547,7 @@ let W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME = ['About'
 function size(){ W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
   for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB]]) reel.style.setProperty(k, v + 'px');
   $('#sp').style.height = H * .9 + 'px'; wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT - 10}px,#000 ${TT + 30}px,#000 ${H - BB - 30}px,transparent ${H - BB + 4}px)`;
-  center_(); line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0 && !sheetOpen()) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); dirty = true; }
+  center_(); line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0 && !sheetOpen()) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); if (openSheetEl && openSheetEl.id === 'sheet-project') hold_(); dirty = true; }
 const END = () => pull.scrollHeight - pull.clientHeight;
 /* THE DATUM ── on a computer every heading stops when it is exactly in the middle of the frame, whatever its height, and lets go when the last line beside it reaches the same baseline */
 function center_(){ document.querySelectorAll('.pg .s > .hd').forEach(h => { h.style.top = phone ? '' : (pull.clientHeight - h.getBoundingClientRect().height) / 2 + 'px'; }); }
@@ -2551,10 +2562,11 @@ let wD = 0, wld_ = 0, came = 0; function paint(){
   { const w = ss(.12, .62, k); if (w !== meet.w_){ meet.w_ = w; meet.style.color = `rgb(${lerp(216, 255, w)} ${lerp(16, 255, w)} ${lerp(47, 255, w)})`; } }
   thick = ss(.015, .92, k) * (1 - ss(dT - H * .42, dT + H * .08, y)); drift = cl((y - H * 1.5) / (OP[2].offsetTop - H * 1.2)); drift = lerp(drift, drift * drift * (3 - 2 * drift), .5); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
   { const red = wld <= 0 && RED_(pair[on && drift > .5 ? 1 : 0]); if (red !== reel.red_){ reel.red_ = red; reel.classList.toggle('onred', red); } }
-  const soft_ = !WET || WET.lost || !WET.ready; const qf = wld_ > 0 ? 1 : thick; gl.style.opacity = soft_ ? qf : 0; if (soft_) ig2.style.opacity = drift; gl.style.visibility = soft_ && qf > .002 ? 'visible' : 'hidden'; fd.style.backgroundColor = soft_ ? `rgb(16 15 15/${(wD * .88).toFixed(3)})` : '';
+  const soft_ = !WET || WET.lost || !WET.ready; const qf = wld_ > 0 ? 0 : thick; gl.style.opacity = soft_ ? qf : 0; if (soft_) ig2.style.opacity = drift; gl.style.visibility = soft_ && qf > .002 ? 'visible' : 'hidden';
   fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = wld >= 1 && e > H; { const k = !mv && !now_ && y > dT - H * .2; if (k !== keyb.on_){ keyb.on_ = k; keyb.classList.toggle('on', k); } }
   if (arrived !== was){ fd.classList.toggle('live', arrived); vel = [0, 0]; came = performance.now(); if (arrived){ if (!out_){ cam = start(); out_ = true; } else cam = {...cam1}; put(); if (kin) nearKin(); } else { cam1 = {...cam}; if (now_) near_(null); if (kin) pullKind(kin); } say(); }
-  if (hm) hm.firstChild.style.filter = nt > .02 && wld < 1 ? `brightness(${lerp(lerp(1, .5, nt), 1, ss(0, 1, wld))})` : '';
+  sun = on ? lerp(.82, .3, ss(.12, .9, cl((y - OP[0].offsetTop) / (dT - H - OP[0].offsetTop)))) : .82; if (on && wld <= 0) ib.style.filter = tone(nt);
+  if (hm) hm.firstChild.style.filter = wld < 1 ? `brightness(${lerp(dim_(nt), 1, ss(0, .7, wld)).toFixed(3)}) saturate(${lerp(1.1, 1, wld).toFixed(3)})` : '';
   if (wld > 0 && !arrived && home){ const x = ss(0, 1, wld), z0 = W / home.w, c = cam1, z = Math.exp(lerp(Math.log(z0), Math.log(c.z), x)), m = (1 / z - 1 / z0) / (1 / c.z - 1 / z0 || 1); cam = {s:lerp(home.s, c.s, m), y:lerp(home.y - (H / 2 - RM.cy) / z0, c.y, m), z}; put(); }
   let h = -1; LEAF.forEach((l, n) => { if (y > l.offsetTop - H * .5) h = n; }); if (h >= 0) at0 = (y - LEAF[h].offsetTop) / LEAF[h].offsetHeight; if (h !== here){ here = h; document.title = h < 0 ? 'care of TANNER' : NAME[h] + ' — care of TANNER'; } foot();
 }
@@ -2580,15 +2592,15 @@ function offer(n){ const id = ACT[n], same = openSheetEl && openSheetEl.id === i
 const did = {drag:false}; function say(){ const open = !!(openSheetEl || now_), t = walked || open ? '' : 'Scroll to come in'; shut.hidden = !now_; guide.classList.toggle('on', !!t); if (t) guide.textContent = t; }
 
 /* ═══ THE WALL ═══ one flat wall, hung all over. It starts with the photograph you came in through and goes out from there in every direction: big things, small things,
-   nothing lined up, nothing crooked. Photographs are bare. Everything else is on the same dark card, at the same sizes, and says what to do with it in one small word at the top:
+   nothing lined up, nothing crooked. Photographs are bare. Words are on the same paper, at the same sizes, and says what to do with it in one small word at the top:
    the Studio counts in dimensions, the World in senses. After that each thing is made like what it is:
-     READ    an idea      words on ruled lines, with room left under them for the next thought
-     LISTEN  a song       its own sound, drawn, with a round play button. Never a cover
-     WATCH   a clip       a screen, the shape of one, with a play mark in the middle and time along the foot
+     READ    an idea      a page, with room left on it for the next thought
+     LISTEN  a song       a pill you press: the dot from the key is its play button, with its own sound drawn beside it. Never a cover
+     WATCH   a clip       a screen, the shape of one, with a play mark in the middle
      LOOK    an artifact  the photograph, bare
      LOOK    a thing      made by hand and sent in without a picture: a wall label
      MEET    a person     a calling card, with the arrow that takes you to them
-     PLAY    the paper    Cultural Spit, upright like an issue, with its pages showing down the side */
+     PLAY    the digest   Cultural Spit, the same paper, the shape of an issue */
 const CATS = [['idea', 'Ideas'], ['artifact', 'Artifacts'], ['sensation', 'Sensations'], ['link', 'In orbit']], ORB_NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'}, TALL = {calla:1325/2000};
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}), rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 let T = [], UP = [], home = null, RM = {x0:0, x1:1, rh:1, zw:.3, cy:0, av:1}, cam = {s:0, y:0, z:1}, cam1 = {...cam}, out_ = false, now_ = null, kin = null, fid = 0, flying = false, vel = [0, 0];
@@ -2600,14 +2612,14 @@ function fillField(){ WORLD.sort((a, b) => b.date.localeCompare(a.date)); rm.que
     b.type = 'button'; b.className = `tl ${as}${as === 'pic' ? '' : ' note'} k-${e.cat}`; b.setAttribute('aria-label', `${VERB[as]}: ${e.title}`);
     b.innerHTML = as === 'pic' ? pic ? `<img srcset="${srcset(e.photo)}" sizes="${innerWidth <= 760 ? '70vw' : '34vw'}" alt="" loading="lazy" decoding="async" draggable="false">` : `<img src="${esc(md.thumb)}" alt="" draggable="false">` : face(as, e, md);
     rm.append(b); return {el:b, e, as, ar: pic ? TALL[e.photo] || 1600/1061 : as === 'film' ? 16/9 : as === 'pic' ? 4/3 : 0}; });
-  const s = document.createElement('a'); s.className = 'tl note spit k-spit'; s.href = 'https://culturalspit.com'; s.draggable = false; s.innerHTML = `<span class="vb">Play</span><span class="t">Cultural Spit</span><span class="p">Issue ${SEASON ? SEASON.issue : '01'}<br>From care of\u00a0TANNER</span><span class="at">culturalspit.com</span>`; rm.append(s); T.push({el:s, as:'spit'}); }
+  const s = document.createElement('a'); s.className = 'tl note spit k-spit'; s.href = 'https://culturalspit.com'; s.draggable = false; s.innerHTML = `<span class="vb">Play</span><span class="t">Cultural Spit</span><span class="p">A weekly digest, from care of\u00a0TANNER</span><span class="at">Issue ${SEASON ? SEASON.issue : '01'}</span>`; rm.append(s); T.push({el:s, as:'spit'}); }
 const VERB = {idea:'Read', piece:'Look', song:'Listen', film:'Watch', pic:'Look', link:'Meet', spit:'Play'};
 /* a song's own line of sound: drawn from its title, so the same song always looks like itself */
 function wave(t){ let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 99991; const N = 46; let d = ''; for (let i = 0; i < N; i++){ const a = .5 + .5 * Math.sin(i * .31 + h), b = rnd(h + i), q = Math.sin(Math.PI * (i + .7) / (N + .4)), v = 2 + 17 * Math.pow(q, .45) * (.18 + .82 * a * (.35 + .65 * b)); d += `M${i * 4 + 1} ${(20 - v).toFixed(1)}V${(20 + v).toFixed(1)}`; } return `<svg viewBox="0 0 182 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; }
 const HOST = e => { if (!e.href || e.href === '#') return ''; try { return new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''); } catch { return ''; } };
 function face(as, e, md){ const ti = esc(e.title), vb = `<span class="vb">${VERB[as]}</span>`, say = e.text ? `<span class="p">${esc(e.text)}</span>` : '';
-  if (as === 'song'){ const w = wave(e.title), real = md && md.type === 'audio'; return `${vb}<span class="${real ? 'ap ' : ''}sound"${real ? ` data-src="${esc(md.src)}"` : ''}><span class="ap-b"${real ? ' role="button" tabindex="0" aria-label="Play"' : ''}><i></i><span class="ap-l vh">Play</span></span><span class="ap-bar">${w}<span class="ap-fill">${w}</span></span></span><span class="cap"><span>${ti}</span><span class="ap-t">${real ? '0:00' : ''}</span></span>`; }
-  if (as === 'film') return `${md && md.thumb ? `<span class="mv"><img src="${esc(md.thumb)}" alt="" draggable="false"></span>` : ''}${vb}<i class="go_"></i><span class="cap"><span>${ti}</span></span><i class="reel_"></i>`;
+  if (as === 'song'){ const w = wave(e.title), real = md && md.type === 'audio'; return `${vb}<span class="${real ? 'ap ' : ''}sound"${real ? ` data-src="${esc(md.src)}"` : ''}><span class="ap-b"${real ? ' role="button" tabindex="0" aria-label="Play"' : ''}><i></i><span class="ap-l vh">Play</span></span><span class="line_"><span class="ap-bar">${w}<span class="ap-fill">${w}</span></span><span class="cap"><span>${ti}</span><span class="ap-t">${real ? '0:00' : ''}</span></span></span></span>`; }
+  if (as === 'film') return `${md && md.thumb ? `<span class="mv"><img src="${esc(md.thumb)}" alt="" draggable="false"></span>` : ''}${vb}<i class="go_"></i><span class="cap"><span>${ti}</span></span>`;
   if (as === 'link') return `${vb}<i class="arr ne to_"></i><span class="t">${ti}</span>${say}${HOST(e) ? `<span class="at">${esc(HOST(e))}</span>` : ''}`;
   return `${vb}<span class="t">${ti}</span>${say}${as === 'idea' ? '<span class="room_"></span>' : ''}`; }
 /* HANGING ── every piece comes in towards the middle of its wall from any side and stops where it meets something. It tries sixty ways in and takes the one that sits closest
@@ -2623,11 +2635,11 @@ function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s =
   const x0 = Math.min(...up.map(o => o.x - o.w / 2)), x1 = Math.max(...up.map(o => o.x + o.w / 2)); /* the longest straight line of bare wall you could draw across it, either way */
   let run = 0; for (let y = Rh * .12; y < Rh * .88; y += 5){ let e = x0, m = 0; up.filter(o => Math.abs(o.y - y) < o.h / 2).sort((a, b) => a.x - b.x).forEach(o => { m = Math.max(m, o.x - o.w / 2 - e); e = Math.max(e, o.x + o.w / 2); }); run = Math.max(run, Math.max(m, x1 - e) / (x1 - x0)); } for (let x = x0 + (x1 - x0) * .12; x < x1 - (x1 - x0) * .12; x += 5){ let e = 0, m = 0; up.filter(o => Math.abs(o.x - x) < o.w / 2).sort((a, b) => a.y - b.y).forEach(o => { m = Math.max(m, o.y - o.h / 2 - e); e = Math.max(e, o.y + o.h / 2); }); run = Math.max(run, Math.max(m, Rh - e) / Rh); }
   return {up, x0, x1, bad:bad / up.length * .5 + (x1 - x0) / Rh / ax * .4 + run * 3}; }
-const best_ = (items, Rh, G, first, k, ax) => { let b = null; for (let q = 1; q <= 10; q++){ const t = hang(items, Rh, G, first, (q + k) * 7919, ax); if (!b || t.bad < b.bad) b = t; } return b; };
-function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.photo && o.e.photo === pair[1]); T.forEach(o => { o.el.style.display = o === twin ? 'none' : ''; }); const tp = TT + (phone ? 52 : 60), bt = BB + (phone ? 54 : 60), real = Math.max(H - tp - bt, 90), av = Math.max(real, 260), unit = phone ? Math.min(W * 1.5, 620) : Math.min(av, W * .46), G = phone ? 15 : 26, by = k => T.filter(o => o.as === k && o !== twin);
+const best_ = (items, Rh, G, first, k, ax) => { let b = null; for (let q = 1; q <= 16; q++){ const t = hang(items, Rh, G, first, (q + k) * 7919, ax); if (!b || t.bad < b.bad) b = t; } return b; };
+function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.photo && o.e.photo === pair[1]); T.forEach(o => { o.el.style.display = o === twin ? 'none' : ''; }); const tp = TT + (phone ? 52 : 14), bt = BB + (phone ? 54 : 60), real = Math.max(H - tp - bt, 90), av = Math.max(real, 260), unit = phone ? Math.min(W * 1.5, 620) : Math.min(av, W * .46), G = phone ? 15 : 26, by = k => T.filter(o => o.as === k && o !== twin);
   /* who goes up first, closest to the way in: one of each kind, then the rest, people furthest out but never in a clump; photographs all the way through */
   const N = [], a = by('idea'), s = by('song'), f = by('film').concat(by('piece')), p = by('link'), spit = by('spit')[0]; { const r = [s, p, a.slice(3), f, p.splice(Math.ceil(p.length / 2))]; N.push(a[0], s.shift(), p.shift(), f.shift(), spit, a[1], a[2]); while (r.some(l => l.length)) r.forEach(l => { if (l.length) N.push(l.shift()); }); } const Q_ = [], n_ = N.filter(Boolean), P = by('pic'), per = P.length / Math.max(1, n_.length); let k = 0; n_.forEach((o, i) => { const to = Math.round((i + .6) * per); while (k < to && P[k]) Q_.push(P[k++]); Q_.push(o); }); Q_.push(...P.slice(k));
-  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], WD = phone ? {idea:[178, 204], song:[214, 236], link:[204, 204], piece:[178, 204], spit:[188, 188]} : {idea:[224, 262], song:[276, 306], link:[262, 262], piece:[224, 262], spit:[208, 208]}; let pi = 0;
+  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], WD = phone ? {idea:[178, 204], song:[244, 260], link:[204, 204], piece:[178, 204], spit:[188, 188]} : {idea:[224, 248], song:[290, 312], link:[262, 262], piece:[224, 262], spit:[208, 208]}; let pi = 0;
   Q_.forEach((o, i) => { const r = rnd(i * 5 + 1); if (o.ar){ const q = SZ[pi++ % SZ.length] * (.92 + r * .16); o.h = unit * q * (phone ? .72 : 1) * (o.ar < 1 ? 1.45 : 1); if (o.as === 'film') o.h = Math.max(o.h, phone ? 120 : 156); o.w = o.h * o.ar; if (phone && o.w > W * .84){ o.w = W * .84; o.h = o.w / o.ar; } o.big = o.as === 'pic' && q > .26; o.tuck = o.as === 'pic' && q < .2; }
     else { const w = WD[o.as]; o.el.style.height = 'auto'; o.w = w[i % 2]; o.el.style.width = o.w + 'px'; const pd = parseFloat(getComputedStyle(o.el).paddingLeft), tw = Math.max(0, ...[...o.el.querySelectorAll('.t,.at')].map(c => c.scrollWidth)); if (tw + pd * 2 > o.w){ o.w = Math.ceil(tw + pd * 2 + 2); o.el.style.width = o.w + 'px'; }
       o.h = Math.max(Math.ceil(o.el.offsetHeight), o.as === 'link' ? Math.round(o.w / 1.66) : o.as === 'spit' ? Math.round(o.w * 1.36) : 0); o.big = o.tuck = false; } });
@@ -2644,7 +2656,7 @@ let to_ = cam; function fly(c, ms = 1700){ to_ = c; const a = {...cam}, t0 = per
 function near_(o){ if (now_){ now_.el.classList.remove('now'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
   o.el.classList.add('now'); const im = o.el.querySelector('img[srcset]'); if (im) im.sizes = '90vw'; const e = o.e, md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type)); if (md && /^(youtube|vimeo|video)$/.test(md.type)) o.el.insertAdjacentHTML('beforeend', cuMedia(md));
   told.innerHTML = (o.as === 'pic' || o.as === 'home' || o.as === 'film' ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && !/^(idea|link|piece)$/.test(o.as) ? `<p>${esc(e.text)}</p>` : '') + (md && /^(spotify|soundcloud)$/.test(md.type) ? cuMedia(md) : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : '');
-  const low = H < 440, top = low ? TT : TT + 48, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
+  const low = H < 440, top = low || !phone ? TT : TT + 20, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
 function pullKind(k){ kin = !k || kin === k ? null : k; fd.classList.toggle('pulled', !!kin); UP.forEach(o => o.el.classList.toggle('kin', !!kin && !!o.e && o.e.cat === kin)); keyb.classList.toggle('one', !!kin); keyb.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === kin));
   if (kin) arrived ? nearKin() : go(END, 1500); }   /* picked on the way in: it takes you the rest of the way */
 function nearKin(){ if (cam.z <= FAR()) return; const c = T.filter(o => o.e && o.e.cat === kin), d = o => Math.hypot(o.s - cam.s, o.y - cam.y), q = c.sort((a, b) => d(a) - d(b))[0]; if (q && (Math.abs(q.s - cam.s) > W * .34 / cam.z || Math.abs(q.y - cam.y) > RM.av * .36 / cam.z)) fly(bound({s:q.s, y:q.y, z:1}), 1900); }
@@ -2696,10 +2708,9 @@ fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); 
 let sy = 0, sd = 0, sAt = 0; pull.addEventListener('scroll', () => { dirty = true; const y = pull.scrollTop; if (Math.abs(y - sy) > .5) sd = y > sy ? 1 : -1; sy = y; sAt = performance.now(); }, {passive:true});
 /* you never stop halfway through the door: let go past the middle and it takes you the rest of the way; start back out and it takes you back to the words */
 function door_(n){ if (!walked || mv || g || fingers || openSheetEl || going === gid && going || n - sAt < 170 || !sAt) return; sAt = 0; if (arrived){ if (pull.scrollTop < END() - 1) go(END, 400); return; } if (wld_ <= 0) return; if (sd > 0 ? wld_ > .3 : wld_ > .8) go(END, 900); else if (sd < 0) leave(); }
-let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ door_(n); const dt = cl(n - pt || 16, 1, 80); pt = n; const nn = isNight() ? 1 : 0; if (Math.abs(nn - nt) > .002) dirty = true, nt += (nn - nt) * (1 - Math.exp(-dt / 900)); else nt = nn; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } if (q === null) q = wld_ > 0 ? 1 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (wld_ > 0) tS = 1; else if (wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, wD, n - busy_ < 900);
+let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ door_(n); const dt = cl(n - pt || 16, 1, 80); pt = n; if (Math.abs(sun - nt) > .002) dirty = true, nt += (sun - nt) * (1 - Math.exp(-dt / 420)); else nt = sun; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } const mv_ = q !== null; if (!mv_) q = wld_ > 0 ? 0 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (mv_ || wld_ > 0 || wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, 0, n - busy_ < 900);
   if (throw_ && !hold){ if (mv || arrived || Math.abs(throw_) < .3) throw_ = 0; else { pull.scrollTop -= throw_; throw_ *= Math.exp(-dt / 320); } }
   if (arrived && !g && !flying && Math.hypot(...vel) > .2){ const v = vel; vel = [v[0] * .945, v[1] * .945]; cam = bound({s:cam.s - v[0] / cam.z, y:cam.y - v[1] / cam.z, z:cam.z}); put(); } requestAnimationFrame(loop); }
-$('#mode').addEventListener('click', () => { dirty = true; });
 { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {root:pull, threshold:0, rootMargin:'0px 0px -10% 0px'}); document.querySelectorAll('.pg .say,.pg .s').forEach(x => io.observe(x)); }
 /* prices and the request form call things by name, the way the Studio does */
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h) b.textContent = h[0]; });
