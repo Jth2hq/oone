@@ -413,6 +413,10 @@ html.night .bd > div:first-child img,html.night .gl > div:first-child img{filter
 /* the doors and the three asks stay readable over any picture */
 .fd::after,.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(12 11 10/.6),transparent 16%,transparent 72%,rgb(12 11 10/.72) 88%,rgb(12 11 10/.86))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* scroll early and the logo, doors and asks are simply there */
+.reel.met .hud{animation:none;opacity:1}
+.reel.met:not(.walk) .hud .cue{animation:cue 2.6s var(--breath) infinite alternate}
 </style>
 </head>
 <body>
@@ -861,7 +865,7 @@ const layer = (key, full) => { const a = document.createElement('div'), b = docu
   if (key){ o.ia.srcset = `img/800/${key}.webp 800w, img/1600/${key}.webp 1600w`; o.ia.sizes = 'max(100vw,150vh)'; o.ib.src = `preview/schemes/b/${key}.webp`; } return o; };
 const home = layer(); const L = WORKS.map(w => { if (w.free && S !== 'c') return home; const o = layer(w.img); if (w.pos) o.ia.style.objectPosition = o.ib.style.objectPosition = w.pos; if (S === 'c') o.a.classList.add('half'); return o; });
 let homeKey = '';
-function takeHome(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const im = posts[at].querySelector('img'); home.ia.src = im.currentSrc || im.src; home.ib.src = S === 'a' ? (im.currentSrc || im.src) : `preview/schemes/b/${p.photo}.webp`; hm && (hm.src = im.currentSrc); }
+function takeHome(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const im = posts[at].querySelector('img'), src = im.complete && im.currentSrc || `img/1600/${p.photo}.webp`; home.ia.src = src; home.ib.src = S === 'a' ? src : `preview/schemes/b/${p.photo}.webp`; hm && (hm.src = src); }
 if (S === 'a') L.forEach((l, i) => { if (l !== home){ l.ib.srcset = l.ia.srcset; l.ib.sizes = l.ia.sizes; } });
 /* scheme markup */
 if (S === 'a'){ $('.wcap').innerHTML = WORKS.map(w => `<div><span class="nm">${w.t}</span><span class="r"><span class="kd">${w.k}</span>${w.p ? '<button type="button">Read</button>' : ''}</span></div>`).join(''); $('.obj').innerHTML = WORKS.map((w, i) => w.free ? `<img data-i="${i}" src="img/1600/${w.img}.webp" alt="">` : '').join(''); }
@@ -879,7 +883,7 @@ function size(){ W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; 
 let cur = -2;
 function paint(){
   const y = pull.scrollTop, k = y / H, aT = ab.offsetTop, wT = wk.offsetTop, dT = wd.offsetTop; const on = y > 1;
-  if (on !== walked){ walked = on; reel.classList.toggle('walk', on); if (on){ reel.classList.add('quiet'); clearTimeout(timer); takeHome(); } else schedule(); }
+  if (on !== walked){ walked = on; reel.classList.toggle('walk', on); if (on){ reel.classList.add('met'); reel.classList.add('quiet'); clearTimeout(timer); takeHome(); } else schedule(); }
   bd.style.visibility = on ? 'visible' : 'hidden';
   /* landing furniture gives way; nothing about it changes while you stand there */
   const gone = 1 - ss(.02, .22, k); ['.hud .controls', '.hud .caption', '.hud .cue'].forEach(q => { const e = $(q); if (!e) return; e.style.opacity = on ? gone : ''; e.style.pointerEvents = gone < .5 ? 'none' : ''; }); $('.statement').style.display = on && k > .3 ? 'none' : '';
@@ -917,7 +921,7 @@ document.querySelectorAll('.op').forEach((f, n) => f.addEventListener('click', (
 /* ── the field ── */
 const SHOTS = ['leap','calla','minisuper','rotunda','palm-glass','breezeblock','powder-room','festival-fan','counter-long','stelae','philodendron','kelp-rocks','window-light','arcade','ferry-deck','gorse-hill','corridor','mossy-branches','lot-sedan','city-square','underpass','shutters','gerbera','bethesda','conservatory','piazza-sphere','shoreline','pergola','platform','barn-pines','clover-sneaker','spiral-stair','checker-threshold','bouquet-park','dog-hay','jetty-gulls','land-and-sea','mirror-bulb','boardwalk-house','backboard-ivy'];
 const cam = {x:0, y:0, z:0}; let vx = 0, vy = 0, HS = .4, CW = 1, CH = 1, T = [], hm = null, fly = null, now_ = null;
-hm = new Image(); hm.alt = ''; hm.draggable = false; inn.append(hm); const els = SHOTS.map(k => { const i = new Image(); i.alt = ''; i.draggable = false; i.loading = 'lazy'; i.decoding = 'async'; i.srcset = srcset(k); i.sizes = innerWidth <= 760 ? '50vw' : '24vw'; i.dataset.k = k; inn.append(i); return i; });
+hm = new Image(); hm.alt = ''; hm.draggable = false; inn.append(hm); if (home.ia.src) hm.src = home.ia.src; const els = SHOTS.map(k => { const i = new Image(); i.alt = ''; i.draggable = false; i.loading = 'lazy'; i.decoding = 'async'; i.srcset = srcset(k); i.sizes = innerWidth <= 760 ? '50vw' : '24vw'; i.dataset.k = k; inn.append(i); return i; });
 function layField(){ HS = phone ? .5 : .3; const hw = W * HS, hh = H * HS, gap = phone ? W * .05 : W * .022, pat = phone ? [null, .62, .46, .56, .4] : [null, .25, .18, .28, .16, .22, .26, .19]; const cols = []; let x = 0;
   pat.forEach((p, n) => { const w = p ? p * W : hw; cols.push({x, w, h:0, l:[]}); x += w + gap; }); CW = x; cols[0].l.push({e:hm, w:hw, h:hh}); cols[0].h = hh + gap;
   els.forEach(e => { const c = cols.reduce((a, c) => c.h < a.h ? c : a), ar = e.dataset.k === 'calla' ? 1325/2000 : 1.508, o = {e, w:c.w, h:c.w / ar}; c.l.push(o); c.h += o.h + gap; }); CH = Math.max(...cols.map(c => c.h), H * 1.7); T = [];
