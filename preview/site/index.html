@@ -1766,7 +1766,7 @@ html:root #reel > .sheet-wrap .form ::placeholder{color:rgb(246 243 238/.68)}
   .pg .idx .peek{justify-content:center}.pg .idx .peek img{object-position:center top}}
 
 /* ═══ COMING IN ═══ slower, and each room holds still for a while once it has arrived: you go on scrolling, the light goes on moving, the words stay to be read. */
-.track_{height:calc(100cqh + var(--dwell,0px))}.track_ > .opener{position:sticky;top:0}
+.track_{height:calc(100cqh + var(--dwell,0px))}.track_ > .opener{position:sticky;top:0}.leaf{scroll-margin-top:calc(var(--shown,0px)*-1)}
 .pg .track_ > .opener .ln{animation:none!important;transition:none!important}.pg .track_ > .opener .one .slot{opacity:1}
 .thread{display:block}.thread::before{content:"";display:block;height:var(--s,0px)}
 </style>
@@ -2779,7 +2779,7 @@ let RR = 24; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLe
   /* what scrolls is gone well before it reaches the mark or the pills: AIR is the clear space it leaves, SOFT is how softly it goes */
   AIR = H < 440 ? 0 : phone ? 10 : 14; SOFT = H < 440 ? 18 : phone ? 28 : 36;
   for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB], ['--hold', TT + AIR + SOFT + 6]]) reel.style.setProperty(k, v + 'px');
-  $('#sp').style.height = H * RUN + 'px'; reel.style.setProperty('--dwell', Math.round(H * DWELL) + 'px'); wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT + AIR}px,#000 ${TT + AIR + SOFT}px,#000 ${H - BB - AIR - SOFT}px,transparent ${H - BB - AIR}px)`;
+  $('#sp').style.height = H * RUN + 'px'; reel.style.setProperty('--dwell', Math.round(H * DWELL) + 'px'); reel.style.setProperty('--shown', Math.round(H * SHOWN) + 'px'); wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT + AIR}px,#000 ${TT + AIR + SOFT}px,#000 ${H - BB - AIR - SOFT}px,transparent ${H - BB - AIR}px)`;
   doors_(); center_(); line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); if (bookOn) hold_(); if (lookOn){ rest_(); lk.querySelectorAll('img').forEach(fit_); lk.scrollLeft = L_.n * lk.clientWidth; } dirty = true; }
 const END = () => pull.scrollHeight - pull.clientHeight;
 /* the same for every heading: it starts level with its words, waits at the top of the page while they go by, and leaves with the last line of them */
