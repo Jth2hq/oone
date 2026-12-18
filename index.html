@@ -1304,7 +1304,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
    FRAME  top: the mark, day or night. Foot: three rooms, always there. The one you are in becomes what you can do in it.
    COLOUR the photograph's own light, everywhere. Colour as a code is kept for the World, where there are kinds of things to tell apart.
    TYPE   room / section / title / text / label. White, always. */
-html:root{--mg:clamp(22px,max(min(9.4cqi,34px),5.2cqi),96px);--lg:clamp(32px,3.3cqi,48px);--nav:clamp(11.5px,.95cqi,13.5px);--hgt:clamp(38px,3.1cqi,46px);
+html:root{--mg:clamp(15px,max(min(6.27cqi,22.7px),3.47cqi),64px);--lg:clamp(32px,3.3cqi,48px);--nav:clamp(11.5px,.95cqi,13.5px);--hgt:clamp(38px,3.1cqi,46px);
   --h1:clamp(84px,8.6cqi,142px);--h2:clamp(44px,4.3cqi,68px);--h3:clamp(26px,2.1cqi,33px);--h4:clamp(16.5px,1.24cqi,19px);--lead:clamp(19.5px,1.56cqi,24px);--voice:clamp(40px,3.4cqi,54px);--read:clamp(16px,1.12cqi,17.5px);--sm:clamp(12.5px,1cqi,14.5px);--tag:clamp(11.5px,.92cqi,13.5px);
   --fg:#fff;--ground:#121010;--sh:0 0 0/.7;--pill:18 17 15;--ring:255 255 255}
 .hud,.reel > .roomnav{display:none!important}
@@ -1421,13 +1421,13 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
 .pjkey{position:absolute;z-index:6;left:var(--mg);right:var(--mg);top:var(--mg);height:var(--lg);display:flex;justify-content:flex-end;align-items:center;gap:clamp(22px,3cqi,46px);pointer-events:none;white-space:nowrap}
 .pjkey button{position:relative;display:flex;align-items:center;gap:.8em;min-height:36px;font:400 var(--nav)/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#fff;cursor:pointer;pointer-events:auto}.pjkey button::after{content:"";position:absolute;inset:-6px -10px}
 html:root #reel > #sheet-project{inset:0!important}#sheet-project > .shut_{display:none}
-html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) - 14px),#000 calc(var(--t) + 12px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px));mask-image:linear-gradient(180deg,transparent calc(var(--t) - 14px),#000 calc(var(--t) + 12px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px))}
+html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) + 6px),#000 calc(var(--t) + 30px),#000 calc(100% - var(--b) - 30px),transparent calc(100% - var(--b) - 6px));mask-image:linear-gradient(180deg,transparent calc(var(--t) + 6px),#000 calc(var(--t) + 30px),#000 calc(100% - var(--b) - 30px),transparent calc(100% - var(--b) - 6px))}
 @container screen (max-width:760px){
   .pjkey{top:calc(var(--mg) + var(--lg) + 14px);height:auto;justify-content:space-between;gap:0}.pjkey button{font-size:10.5px;letter-spacing:.04em}
-  .bk .spread{display:block;padding:calc(var(--t) + 62px) var(--side) 0}.bk .pic{width:100%;display:grid;place-items:center;min-height:38cqh}.bk .pic img{max-height:42cqh;margin:0 auto}
+  .bk .spread{display:block;padding:calc(var(--t) + 74px) var(--side) 0}.bk .pic{width:100%;display:grid;place-items:center;min-height:38cqh}.bk .pic img{max-height:42cqh;margin:0 auto}
   .bk .words{width:100%}.bk .first{text-align:center;display:grid;justify-items:center;padding-top:44px}.bk .facts{margin-top:8cqh}.bk .blurb{margin-top:1.8em}
   html:root #reel > #sheet-project .bk h2{font-size:clamp(34px,11.6cqi,60px)}
-  html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) + 30px),#000 calc(var(--t) + 54px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px));mask-image:linear-gradient(180deg,transparent calc(var(--t) + 30px),#000 calc(var(--t) + 54px),#000 calc(100% - var(--b) - 6px),transparent calc(100% - var(--b) + 8px))}
+  html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t) + 36px),#000 calc(var(--t) + 62px),#000 calc(100% - var(--b) - 38px),transparent calc(100% - var(--b) - 10px));mask-image:linear-gradient(180deg,transparent calc(var(--t) + 36px),#000 calc(var(--t) + 62px),#000 calc(100% - var(--b) - 38px),transparent calc(100% - var(--b) - 10px))}
   .bk .pj-gal{width:calc(100% - var(--mg)*2);padding:9cqh 0 0}.bk .pj-set-g{grid-template-columns:1fr;gap:60px}
 }
 
@@ -1553,7 +1553,7 @@ html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:r
    and it leaves with the last line of them. Beside two paragraphs that is hardly anything; beside the project list it is the whole way down. */
 @container screen (min-width:761px){
   .pg .s{align-items:start}.pg .s > .hd{width:min(100%,400px)}.pg .s > .hd h2{text-box:trim-both cap alphabetic}.pg .s > .tx{padding-top:0}.pg .s > .tx > :first-child,.pg .s > .tx > .cr > li:first-child > .for{text-box:trim-start cap alphabetic}
-  .pg .s > .hd{position:sticky;align-self:start;top:calc(var(--t) + 34px)}.pg .s > .tx > :last-child{margin-bottom:0}
+  .pg .s > .hd{position:sticky;align-self:start;top:var(--hold,calc(var(--t) + 50px))}.pg .s > .tx > :last-child{margin-bottom:0}
   .pg .idx .peek{position:absolute;left:0;right:0;top:calc(100% + 38px);margin:0;height:min(34cqh,290px);align-items:flex-start}.pg .peek img{object-position:left top}
 }
 
@@ -1586,7 +1586,7 @@ html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::
 html{background:#0b0908}
 
 /* what stays and what moves in a project: the words hold the middle of the page, the pictures go by beside them */
-@container screen (min-width:761px){.bk .spread{padding-block:calc(var(--t) + 12px) calc(var(--b) + 12px)}}.bk .pics{display:grid;gap:clamp(36px,6cqh,64px);justify-self:end;width:min(100%,460px)}.bk .pics .pic{width:100%}@container screen (min-width:761px){.bk .pic img{max-height:min(62cqh,calc(100cqh - var(--t) - var(--b) - 26px))}}
+@container screen (min-width:761px){.bk .spread{padding-block:calc(var(--t) + 30px) calc(var(--b) + 30px)}}.bk .pics{display:grid;gap:clamp(36px,6cqh,64px);justify-self:end;width:min(100%,460px)}.bk .pics .pic{width:100%}@container screen (min-width:761px){.bk .pic img{max-height:min(62cqh,calc(100cqh - var(--t) - var(--b) - 62px))}}
 @container screen (min-width:761px){.bk .words{position:static;align-self:center}
   .bk .words.tight .facts{margin-top:1.5em}.bk .words.tight .blurb{margin-top:1.2em;line-height:1.5}.bk .words.tight .tagl{margin-top:.7em}}
 @container screen (max-width:760px){.bk .spread{display:flex;flex-direction:column}.bk .pics{display:contents}.bk .pic:first-child{order:1}.bk .words{order:2}.bk .pic:nth-child(n+2){order:3;min-height:0;margin-top:26px}.bk .pic:nth-child(2){margin-top:9cqh}}
@@ -1617,7 +1617,7 @@ html:root #reel > .sheet-wrap:not(.open){visibility:hidden;pointer-events:none}h
 
 #pull.bare_{-webkit-mask-image:none!important;mask-image:none!important}
 /* on a phone a project scrolls: its last line always comes clear of the pills */
-@media (max-width:760px){#sheet-project .sheet{padding-bottom:0!important}#bk{padding-bottom:calc(var(--b) + 26px)!important}}
+@media (max-width:760px){#sheet-project .sheet{padding-bottom:0!important}#bk{padding-bottom:calc(var(--b) + 46px)!important}}
 
 /* ═══ ONE SCALE FOR EVERY SHEET ═══ a sheet is a page inside a page, so its type is a step quieter than the room it opens over: title, part, item, words. Three sizes of heading, the same on every sheet,
    the same space under each, and nothing ever wider than its column. */
@@ -1631,7 +1631,7 @@ html:root #reel > .sheet-wrap .m-group h3,html:root #reel > .sheet-wrap .m-group
 /* ═══ EXPAND ═══ */
 .bk .under{position:absolute;left:0;right:0;top:calc(100% + 14px);display:flex;align-items:center;min-height:24px}.bk .pics{position:relative}.bk .one_ .under{left:auto;right:0;margin-left:auto}.bk .under .count{position:relative;inset:auto;margin:0 0 0 -8px;gap:8px;justify-content:flex-start}.bk .under .count span{min-width:5em}
 .grow{position:relative;margin-left:auto;padding:0;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;cursor:pointer;white-space:nowrap}.grow i{font-style:normal;margin-left:.7em}.grow::after{content:"";position:absolute;inset:-14px -12px}.bk .one_ .pic{cursor:zoom-in}
-@container screen (min-width:761px){.bk .one_ .pic img{max-height:min(62cqh,calc(100cqh - var(--t) - var(--b) - 92px))}}@container screen (max-width:760px){.bk .under{position:static;margin-top:14px;order:1;width:100%}.bk .one_ .under{margin-inline:auto}}
+@container screen (min-width:761px){.bk .one_ .pic img{max-height:min(62cqh,calc(100cqh - var(--t) - var(--b) - 118px))}}@container screen (max-width:760px){.bk .under{position:static;margin-top:14px;order:1;width:100%}.bk .one_ .under{margin-inline:auto}}
 #look{position:absolute;inset:0;z-index:11;visibility:hidden;pointer-events:none;overflow:hidden;border-radius:inherit}#look.on{visibility:visible;pointer-events:auto}#look .wall_{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 38%,#24211e,#171513 62%,var(--ground));opacity:0;transition:opacity .42s var(--ui)}#look.lit .wall_{opacity:1}
 #look .lk{position:absolute;inset:0;display:flex;overflow:auto hidden;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;cursor:pointer}#look .lk::-webkit-scrollbar{display:none}#look.zoomed .lk{overflow:hidden;touch-action:none;cursor:grab}#look.zoomed .lk:active{cursor:grabbing}
 #look figure{position:relative;flex:0 0 100%;height:100%;margin:0;box-sizing:border-box;display:grid;place-items:center;padding:var(--t) 0 calc(var(--b) + 34px);scroll-snap-align:center;scroll-snap-stop:always}#look figure:only-child{padding-bottom:calc(var(--b) + 6px)}#look figure.now{z-index:1}#look img{display:block;max-width:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none;will-change:transform}html:root #reel #look img.draw{filter:invert(1) grayscale(1) brightness(1.25)}
@@ -1650,7 +1650,7 @@ html:root #reel > .sheet-wrap:not(#sheet-project){--g:0px;inset:calc(var(--mg)*2
 .sheet-wrap:not(#sheet-project)::after{padding:1px;bottom:auto;height:calc(var(--r-in) + 26px);padding-bottom:0;background:linear-gradient(180deg,rgb(255 255 255/.62),rgb(255 255 255/.30) 9px,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .sheet-wrap:not(#sheet-project) > *{z-index:1}.reel.deep :is(#pull,#bk){opacity:.38}
 /* inside it: one margin, the same on every side, that nothing crosses. Close has the top of it, the pills have the bottom */
-html:root #reel > .sheet-wrap:not(#sheet-project){--in:calc(var(--mg) - var(--g));--pt:max(var(--in),60px);--pb:calc(var(--b) + 14px - var(--g));--c1:clamp(236px,27cqi,372px);--cg:clamp(44px,5.4cqi,84px)}
+html:root #reel > .sheet-wrap:not(#sheet-project){--in:calc(var(--mg) - var(--g));--pt:68px;--pb:calc(var(--b) + 16px);--c1:clamp(236px,27cqi,372px);--cg:clamp(44px,5.4cqi,84px)}
 html:root #reel > .sheet-wrap:not(#sheet-project) > .sheet{position:absolute;inset:var(--pt) 0 var(--pb);width:auto;height:auto;max-height:none;padding:0;overflow:hidden auto;border-radius:0;--ft:0px;--fb:38px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
 html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{max-width:none!important;margin:0;padding:0 var(--in)!important}
 .shut_{right:calc(var(--mg) - var(--g,0px))}html:root #reel > .sheet-wrap .side_ > h2{text-box:trim-both cap alphabetic}
@@ -1669,7 +1669,7 @@ html:root #reel > .sheet-wrap .act_ .send{display:grid;gap:8px}html:root #reel >
   html:root #reel > .sheet-wrap .vows{margin-top:-.55em}#sheet-process .main_ img{display:block;width:100%;height:auto}#sheet-process .main_ img + img{margin-top:18px}
 }
 @container screen (max-width:760px){
-  html:root #reel > .sheet-wrap:not(#sheet-project){--pt:58px;--pb:calc(var(--b) + 10px - var(--g))}
+  html:root #reel > .sheet-wrap:not(#sheet-project){--pt:62px;--pb:calc(var(--b) + 12px)}
   .sheet-body > .side_{margin-bottom:32px}.sheet-body > .act_{margin-top:30px!important;padding-bottom:26px}.sheet-body > .main_{padding-bottom:30px}.sheet-body > .main_:has(+ .act_),.sheet-body:has(> .act_) > form{padding-bottom:0}
 }
 @media (prefers-contrast:more){.sheet-wrap:not(#sheet-project)::before{background:rgb(16 14 13/.92)}}@media (prefers-reduced-transparency:reduce){.sheet-wrap:not(#sheet-project)::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(20 17 15/.97)}}
@@ -1691,6 +1691,10 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
 .drop_{height:0;overflow:hidden;overflow:clip;visibility:hidden}.drop_.open{height:auto;overflow:visible;visibility:visible}.drop_ .cr{margin:0}#cv-rest > div{padding-top:clamp(26px,2.4cqi,36px)}.drop_ .s > *{opacity:1!important;transition:none!important}
 .more_ .arr{transition:rotate .5s var(--arrive),translate .3s var(--ui)}.more_[aria-expanded=true] .arr{rotate:-90deg;translate:none!important}#pull{overflow-anchor:none}
 .pg .cr .x{display:block!important}
+
+/* one margin for everything that floats: the little glasses end on it too, not their words */
+@container screen (min-width:761px){.pullkey{right:calc(var(--mg) + 18px)!important}}@container screen (max-width:760px){.pullkey{left:calc(var(--mg) + 13px);right:calc(var(--mg) + 13px)}.pullkey::before{inset:-1px -13px}}
+.fr #shut{margin-right:16px}
 </style>
 </head>
 <body>
@@ -2315,7 +2319,7 @@ const slip_ = (c, l) => { const d = document.createElement('div'); d.className =
 document.querySelectorAll('.sheet-wrap:not(#sheet-project,#sheet-entry,#sheet-process) .sheet-body').forEach(b => { const h = b.querySelector('h2'), f = b.querySelector('form'), p = h.nextElementSibling; slip_('side_', p.matches('p') ? [h, p] : [h]); const act = f ? [...f.querySelectorAll('.tally,.send')] : [...b.querySelectorAll(':scope > .cta-row')]; if (act.length){ const d = slip_('act_', act); b.append(d); if (f) d.querySelectorAll('button,input').forEach(x => x.setAttribute('form', f.id)); }
   if (!f) slip_('main_', [...b.children].filter(x => !x.matches('.side_,.act_'))); });
 /* words never run to the edge of the glass: they go out softly inside its margin, and only where there is more to come */
-function edge_(sh){ const a = sh.scrollTop, z = sh.scrollHeight - sh.clientHeight - a; sh.style.setProperty('--ft', Math.min(26, a) + 'px'); sh.style.setProperty('--fb', Math.min(38, Math.max(0, z)) + 'px'); }
+function edge_(sh){ const a = sh.scrollTop, z = sh.scrollHeight - sh.clientHeight - a; sh.style.setProperty('--ft', Math.min(30, a) + 'px'); sh.style.setProperty('--fb', Math.min(38, Math.max(0, z)) + 'px'); }
 function set_(el){ const s = el.querySelector('.side_'), sh = el.querySelector('.sheet'); if (s) sh.style.setProperty('--sd', s.offsetHeight + 'px'); edge_(sh); }
 let slab_ = null;   /* the sheet that is up, or on its way up or down: the glass behind bends where it is */
 const tiles_ = [...document.querySelectorAll('.sheet-wrap:not(#sheet-project)')], still_ = el => [el, el.querySelector('.sheet')].forEach(x => x.getAnimations().forEach(a => a.cancel()));
@@ -2386,7 +2390,7 @@ $('#index').innerHTML = ['2D', '3D', '4D'].map(d => { const l = BOOK.filter(x =>
 let page = 0, bookOn = false;
 const bk = $('#bk'), sheetP = $('#sheet-project .sheet');
 /* WHAT STAYS ── the tools stay on the top line, the words stay in the middle of the page, and the picture stays beside them. */
-function hold_(){ const t = bk.querySelector('.words'); if (!t) return; t.classList.remove('tight'); const room = H - TT - BB - 24, s = bk.querySelector('.strip'); if (s){ const i = s.querySelector('img'), w = s.clientWidth, a = i.naturalWidth ? i.naturalWidth / i.naturalHeight : 1.5; s.style.height = Math.round(Math.min(phone ? H * .46 : Math.min(H * .62, room - 84), Math.max(w * .78, w / a))) + 'px'; s.scrollLeft = pic_ * w; }
+function hold_(){ const t = bk.querySelector('.words'); if (!t) return; t.classList.remove('tight'); const room = H - TT - BB - 60, s = bk.querySelector('.strip'); if (s){ const i = s.querySelector('img'), w = s.clientWidth, a = i.naturalWidth ? i.naturalWidth / i.naturalHeight : 1.5; s.style.height = Math.round(Math.min(phone ? H * .46 : Math.min(H * .62, room - 60), Math.max(w * .78, w / a))) + 'px'; s.scrollLeft = pic_ * w; }
   { const u = bk.querySelector('.one_ .under'), i = bk.querySelector('.one_ img'); if (u && i.offsetWidth) u.style.width = i.offsetWidth + 'px'; }
   if (phone) return; const h = t.querySelector('h2'); h.style.fontSize = ''; if (t.offsetHeight > room) t.classList.add('tight'); for (let z = parseFloat(getComputedStyle(h).fontSize); t.offsetHeight > room && z > 32;) h.style.fontSize = (z -= 1) + 'px'; t.style.width = t.offsetHeight > room ? '100%' : ''; }
 /* MORE THAN ONE PICTURE ── they sit side by side in the one place. Swipe on a screen you touch; with a mouse, drag it or click. A small line under the picture says where you are and how to move:
@@ -2678,16 +2682,18 @@ let homeKey = '', hm = null, pair = [], way = -1; const wideOf = k => COMPUTER &
 function choose(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const was = pair[1]; if (JOURNEY[0] === p.photo) pair = [p.photo, JOURNEY[1]]; else { const o = WAY_OUT.map(wideOf).filter(k => k !== p.photo); pair = [p.photo, o[Math.floor(Math.random() * o.length)]]; } if (was && was !== pair[1]) build(); }
 function takeHome(){ choose(); if (ig.dataset.k !== pair.join()){ ig.dataset.k = pair.join(); ig.src = `img/800/${pair[0]}.webp`; ig2.src = `img/800/${pair[1]}.webp`; if (WET) WET.set(pair); way = -1; } door(0); }
 function door(n){ if (way === n || !pair.length) return; way = n; const im = posts[at].querySelector('img'), k = pair[n], src = !n && im.complete && im.currentSrc || `img/1600/${k}.webp`; ib.src = src; if (hm) hm.firstChild.src = `img/1600/${pair[1]}.webp`; }
-let W = 1, H = 1, M = 16, TT = 80, BB = 70, phone = false, dirty = true, walked = false, arrived = false, meetY = 0, here = -2, thick = 0, drift = 0, mv = null;
+let AIR = 14, SOFT = 36, W = 1, H = 1, M = 16, TT = 80, BB = 70, phone = false, dirty = true, walked = false, arrived = false, meetY = 0, here = -2, thick = 0, drift = 0, mv = null;
 let W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME = ['About', 'Studio', 'World'], DO = ['Get in touch', 'Start a project', 'Add to Orbit'], ACT = ['sheet-hello', 'sheet-contact', 'sheet-add'], shut = $('#shut');
 let RR = 24; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLeftRadius) || 24; W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
-  for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB]]) reel.style.setProperty(k, v + 'px');
-  $('#sp').style.height = H * .9 + 'px'; wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT - 10}px,#000 ${TT + 30}px,#000 ${H - BB - 30}px,transparent ${H - BB + 4}px)`;
+  /* what scrolls is gone well before it reaches the mark or the pills: AIR is the clear space it leaves, SOFT is how softly it goes */
+  AIR = H < 440 ? 0 : phone ? 10 : 14; SOFT = H < 440 ? 18 : phone ? 28 : 36;
+  for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB], ['--hold', TT + AIR + SOFT + 6]]) reel.style.setProperty(k, v + 'px');
+  $('#sp').style.height = H * .9 + 'px'; wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT + AIR}px,#000 ${TT + AIR + SOFT}px,#000 ${H - BB - AIR - SOFT}px,transparent ${H - BB - AIR}px)`;
   doors_(); center_(); line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); if (bookOn) hold_(); if (lookOn){ rest_(); lk.querySelectorAll('img').forEach(fit_); lk.scrollLeft = L_.n * lk.clientWidth; } dirty = true; }
 const END = () => pull.scrollHeight - pull.clientHeight;
 /* the same for every heading: it starts level with its words, waits at the top of the page while they go by, and leaves with the last line of them */
 function doors_(){ const s = reel.style, D = OP.map(o => o.querySelector('.deck')); slot.style.fontSize = getComputedStyle(spoken).fontSize; s.setProperty('--one', Math.ceil(slot.offsetHeight * 1.06) + 'px'); s.setProperty('--dk', '0px'); s.setProperty('--dk', Math.ceil(Math.max(...D.map(d => d.getBoundingClientRect().height))) + 'px');
-  const r = q => OP[0].querySelector(q).getBoundingClientRect(), tall = r('.offer').bottom - r('h1').top; s.setProperty('--ot', Math.max((H - tall) / 2, TT + 34) + 'px'); }
+  const r = q => OP[0].querySelector(q).getBoundingClientRect(), tall = r('.offer').bottom - r('h1').top; s.setProperty('--ot', Math.max((H - tall) / 2, TT + AIR + SOFT) + 'px'); }
 function center_(){ document.querySelectorAll('.pg .s > .hd').forEach(h => { const t = h.parentNode.querySelector('.tx'); h.style.marginBottom = ''; if (phone || !t) return; let low = 0; const w = document.createTreeWalker(t, 4); for (let n; (n = w.nextNode());){ const e = n.parentNode; if (!n.data.trim() || e.closest('.acts,[hidden],.drop_:not(.open)') || !e.offsetParent) continue; const g = document.createRange(); g.selectNodeContents(n); const b = g.getBoundingClientRect(); low = Math.max(low, b.bottom - parseFloat(getComputedStyle(e).fontSize) * .24); } if (low) h.style.marginBottom = Math.max(0, t.getBoundingClientRect().bottom - low) + 'px'; }); }
 /* "Let's meet in the middle": it waits where you read it until About comes up to it, then they go on together */
 function line_(){ const r = reel.getBoundingClientRect(); meet.style.fontSize = slot.style.fontSize = getComputedStyle(spoken).fontSize; const ss_ = spoken.style, was = [ss_.animation, ss_.transform]; ss_.animation = ss_.transform = 'none'; meetY = spoken.getBoundingClientRect().top - r.top; [ss_.animation, ss_.transform] = was; const s = slot.getBoundingClientRect().top - r.top + pull.scrollTop; thread.style.height = s + slot.offsetHeight + 'px'; meet.style.bottom = H - meetY - slot.offsetHeight + 'px'; }
@@ -2867,8 +2873,8 @@ addEventListener('keydown', e => { if (lookOn && !sheetOpen()) return keys_(e); 
 fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); if (o && o.el.matches(':focus-visible') && !now_) fly(bound({s:o.s, y:o.y, z:1}), 1100); });
 /* SEE MORE ── the CV. It opens downwards from the button, so nothing you are looking at moves; if the button is low on the page it comes up a little to show you what opened. */
 { const b = $('#cv-more'), D = [...document.querySelectorAll('.drop_')], w = b.querySelector('span'), hd = $('#cv > .hd'); let on = false, run = 0, m0 = ''; b.onclick = () => { on = !on; const id = ++run; if (on) m0 = hd.style.marginBottom; else if (m0) hd.style.marginBottom = m0; b.setAttribute('aria-expanded', on); w.textContent = on ? 'See less' : 'See more';
-    const done = () => { D.forEach(d => { d.style.cssText = ''; d.classList.toggle('open', on); }); center_(); dirty = true; }, ms = on ? 820 : 560; const A = D.map(d => { const in_ = d.firstElementChild, h0 = d.getBoundingClientRect().height, h1 = on ? in_.offsetHeight : 0; d.inert = !on; [d, in_].forEach(e => e.getAnimations().forEach(a => a.cancel())); return [d, in_, h0, h1]; }); if (reduced) return done();
-    A.forEach(([d, in_, h0, h1]) => { d.classList.remove('open'); d.style.cssText = 'visibility:visible;will-change:height'; d.animate([{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:ms, easing:'cubic-bezier(.3,.7,.15,1)', fill:'forwards'}); in_.animate(on ? [{opacity:0}, {opacity:1}] : [{opacity:1}, {opacity:0}], {duration:on ? 700 : 300, delay:on ? 120 : 0, easing:'ease', fill:'both'}); });
+    const done = () => { D.forEach(d => { d.style.cssText = ''; d.classList.toggle('open', on); }); center_(); dirty = true; }, ms = on ? 900 : 620; const A = D.map(d => { const in_ = d.firstElementChild, h0 = d.getBoundingClientRect().height, h1 = on ? in_.getBoundingClientRect().height : 0; d.inert = !on; [d, in_].forEach(e => e.getAnimations().forEach(a => a.cancel())); return [d, in_, h0, h1]; }); if (reduced) return done();
+    A.forEach(([d, in_, h0, h1]) => { d.classList.remove('open'); d.style.cssText = 'visibility:visible;will-change:height'; d.animate([{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:ms, easing:'cubic-bezier(.46,.03,.16,1)', fill:'forwards'}); in_.animate(on ? [{opacity:0}, {opacity:1}] : [{opacity:1}, {opacity:0}], {duration:on ? 700 : 300, delay:on ? 120 : 0, easing:'ease', fill:'both'}); });
     setTimeout(() => { if (id !== run) return; done(); A.forEach(([d, in_]) => [d, in_].forEach(e => e.getAnimations().forEach(a => a.cancel()))); }, ms + 30); if (on){ const y = b.getBoundingClientRect().top - reel.getBoundingClientRect().top; if (y > H * .5) go(pull.scrollTop + y - H * .4, 900); } }; }
 let sy = 0, sd = 0, sAt = 0; pull.addEventListener('scroll', () => { dirty = true; const y = pull.scrollTop; if (Math.abs(y - sy) > .5) sd = y > sy ? 1 : -1; sy = y; sAt = performance.now(); }, {passive:true});
 /* you never stop halfway through the door: once the words have gone it takes you the rest of the way; start back out and it takes you back to the words */
@@ -2884,7 +2890,7 @@ let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); func
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h) b.textContent = h[0]; });
 document.querySelectorAll('.form .dim').forEach(d => { const t = [...d.childNodes].filter(n => n.nodeType === 3).pop(), m = t && t.data.split(/\s+—\s+/); if (m && m.length === 2) t.data = m.join('\u00a0— '); });
 choose(); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
-{ const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall|help|index)$/.test(h) || pr >= 0){ takeHome(); const at_ = q => $(q).getBoundingClientRect().top - reel.getBoundingClientRect().top + pull.scrollTop - TT - 26; pull.scrollTop = h === 'wall' ? END() : h === 'help' ? at_('#contents .part:nth-child(2)') : h === 'index' ? at_('#index') : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0){ shown_(true); lay_(pr); } } } say(); requestAnimationFrame(loop);
+{ const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall|help|index)$/.test(h) || pr >= 0){ takeHome(); const at_ = q => $(q).getBoundingClientRect().top - reel.getBoundingClientRect().top + pull.scrollTop - TT - AIR - SOFT - 8; pull.scrollTop = h === 'wall' ? END() : h === 'help' ? at_('#contents .part:nth-child(2)') : h === 'index' ? at_('#index') : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0){ shown_(true); lay_(pr); } } } say(); requestAnimationFrame(loop);
 
 
 /* scroll bar: one glass pill, the room buttons' finish, the same size on every page. It marks how far down you are, not how long the page is.
