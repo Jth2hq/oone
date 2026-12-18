@@ -565,7 +565,8 @@ html.night .contents.wall .lab{color:var(--lilac);border-color:var(--lilac)}
 .pj-doc{margin-top:clamp(18px,2cqi,28px)}
 .pj-gal{display:grid;gap:clamp(14px,1.6cqi,24px);margin-top:clamp(24px,3cqi,44px)}
 .pj-gal figure{margin:0}
-.pj-gal img{display:block;width:100%;height:auto;border-radius:6px;background:#eceae5}
+.pj-gal img{display:block;width:100%;height:auto;border-radius:6px}
+.pj-gal img[src*="/float-"]{border-radius:0}
 .pj-gal figcaption{margin-top:.6em;color:var(--ink-2);font-size:.82em}
 
 /* 15 MOTION ── a room wipes across the glass from its door ──────────────── */
@@ -732,9 +733,11 @@ html.night .roomnav .chip{background:#26231f;color:var(--osd);box-shadow:inset 0
 .sheet.pj h2:focus{outline:none}
 .pj-cat{margin:1.1em 0 0;text-transform:uppercase;letter-spacing:.09em}
 .pj-say{margin:0;max-width:36ch;font-size:var(--t-lede);line-height:1.3}
-.pj-hero{margin:0 calc(-1 * var(--m));height:clamp(300px,62cqh,820px);background:var(--linen)}
+.pj-hero{margin:0 calc(-1 * var(--m));height:clamp(300px,62cqh,820px);background:none}
 .pj-hero img{display:block;width:100%;height:100%;object-fit:cover}
 .sheet.pj .pj-hero{background:transparent;height:auto}
+.sheet.pj .pj-hero img[src*="/float-"]{box-sizing:border-box;height:auto;padding:clamp(12px,2cqi,32px) var(--m);object-fit:contain;object-position:left}
+.pj-full + .pj-full{margin-top:clamp(20px,3cqi,48px)}
 .wf-hero{display:block;padding:clamp(16px,2cqi,32px) var(--m)}
 .wf{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5em;width:100%;box-sizing:border-box;padding:1em;border:1px solid var(--ink);border-radius:6px;text-align:center;color:var(--ink);background:linear-gradient(to top right,transparent calc(50% - .5px),var(--rule) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),var(--rule) 50%,transparent calc(50% + .5px))}
 .wf-m{font-size:var(--t-mono);text-transform:uppercase;letter-spacing:.09em;background:var(--paper);padding:.2em .5em}
@@ -1058,8 +1061,10 @@ html:root .contents.cards{list-style:none;margin:0;padding:0;border:0;columns:au
 @container screen (min-width:900px){ html:root .contents.cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
 html:root .contents.cards li{margin:0;padding:0;border:0;animation:none}
 html:root .contents.cards button{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;margin:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
-html:root .contents.cards .pc-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--linen)}
-html:root .contents.cards .pc-pic img{display:block;width:100%;height:100%;object-fit:contain;filter:url(#one-ink);transition:filter .4s var(--ui)}
+/* no fill behind a picture that doesn't fill its frame, or isn't a rectangle: the page shows through.
+   Pictures stand on one line, just above their labels. Objects (float-*.webp) are cut out of their paper. */
+html:root .contents.cards .pc-pic{display:block;aspect-ratio:4/3;overflow:hidden;background:none}
+html:root .contents.cards .pc-pic img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom;filter:url(#one-ink);transition:filter .4s var(--ui)}
 html:root .contents.cards .pc-pic .blank{display:grid;place-items:center;height:100%;color:var(--ink-2)}
 html:root .contents.cards .pc-m{display:block;margin:.95em 0 .35em;color:var(--ink-2)}
 html:root .contents.cards .pc-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -1128,6 +1133,7 @@ html:root .tarea:focus{background:#fff}
   html.air #reel > .sheet-wrap:not(#sheet-project) .sheet-body{max-width:calc(1080px + var(--m) * 2)}
   html.air .sheet.pj h2{font-size:clamp(44px,5.6cqi,96px)}
   html.air .pj-hero{margin:0;height:clamp(300px,54cqh,720px)}
+  html.air .sheet.pj .pj-hero img[src*="/float-"]{padding-inline:0}
 }
 
 /* 26 SELECTED WORK + FULL CV ── two of the best per dimension, one row each; the rest of the CV folds away */
@@ -1170,10 +1176,7 @@ html:root #practice .contents.cards li[data-n="more"][data-k]{margin-top:0}
 .pj-set-g img{aspect-ratio:3/2;object-fit:cover}
 .pj-set-g img,.pj-full img,.pj-hero img.ink{filter:url(#one-ink);transition:filter .4s var(--ui)}
 html.night .pj-set-g img,html.night .pj-full img,html.night .pj-hero img.ink{filter:url(#one-ink) brightness(.82)}
-/* red pen on paper: read the green and blue, so the pen prints as ink instead of mid-grey */
-.pj-full img[src*="type-sketch"],.pj-hero img.ink[src*="type-sketch"]{filter:url(#one-ink-pen)}
-html.night .pj-full img[src*="type-sketch"],html.night .pj-hero img.ink[src*="type-sketch"]{filter:url(#one-ink-pen) brightness(.82)}
-@media (hover:hover){ .pj-set-g img:hover,.pj-full img:hover,.pj-full img[src*="type-sketch"]:hover,.pj-hero img.ink:hover,.pj-hero img.ink[src*="type-sketch"]:hover{filter:none} }
+@media (hover:hover){ .pj-set-g img:hover,.pj-full img:hover,.pj-hero img.ink:hover{filter:none} }
 /* Where I can help gets the same caption under its hairline, so the tiles start as far down as the projects */
 html:root #practice .svc-cap{display:block;max-width:none;margin:0 0 var(--even);padding-top:var(--even);border-top:var(--hair) solid var(--ink);text-box:trim-both cap alphabetic;
   color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em}
@@ -1442,7 +1445,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
             <div class="body">
               <p class="intro">The same eye, at any scale.</p>
               <div class="pfilters" id="pfilters" role="group" aria-label="Filter projects" hidden></div>
-              <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter><filter id="one-ink-pen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1.12 .48 0 -.36 0 1.12 .48 0 -.36 0 1.12 .48 0 -.36 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="one-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.11 0.957"/><feFuncG type="table" tableValues="0.102 0.945"/><feFuncB type="table" tableValues="0.094 0.922"/></feComponentTransfer></filter></svg>
               <ol class="contents cards" id="contents"></ol>
               <p class="pempty mono" id="pempty" hidden>Nothing filed under this yet.</p>
               <p class="cta-row"><button class="btn btn-act" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p>
@@ -1793,8 +1796,8 @@ const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).po
 const PROJECTS = [
   {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'My first go at designing a font, from drawing to OTF.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'I can hand draw, and I have ideas, but I’d never designed a font. The first study puts its curves on a 30 to 45 degree tilt: the obvious letters, like e and r, then the less obvious, like a lowercase h or b. The second breaks its datum lines dramatically, with a dot anchoring each long stem, like a heavier ink drop where the pen starts. Both are ideas I’d sat on for a while, believing I wasn’t the practitioner meant for the job. With AI turning my drawings into OTF files, drawing them out was enough.',
    spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
-   imgs:[['type-digital-01','study 01 — digital concept'],['type-sketch-01','study 01 — sketch'],['type-sketch-02','study 02 — sketch'],['type-digital-02','study 02 — digital concept']],
-   show:['type-sketch-01','type-digital-01','type-sketch-02','type-digital-02']},
+   imgs:[['float-type-drawing','both studies — the drawing'],['float-type-01','study 01 — digital concept'],['float-type-notebook','study 01 — notebook'],['float-type-02','study 02 — digital concept']],
+   show:['float-type-drawing','float-type-01','float-type-notebook','float-type-02']},
   {id:'studies',dims:['4D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
   {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
@@ -1805,13 +1808,13 @@ const PROJECTS = [
    imgs:[['nye-stack','']]},
   {id:'troub',dims:['4D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
   {id:'ranch',dims:['4D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
-  {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['wtto-book','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
+  {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-wtto','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
   {id:'bcn',dims:['4D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['bcn-frames','']]},
   {id:'pantry',dims:['4D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['pfa-lawn','']]},
   {id:'edge',dims:['4D'],needs:[],title:'Centering the Edge',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 7010: Foundation Studio III',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
-   imgs:[['cte-towers','']]},
+   imgs:[['float-towers','']]},
   {id:'cityspace',dims:['4D'],needs:[],title:'Library as Cityspace',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 6020',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['lac-street','']]},
   {id:'pac',dims:['4D'],needs:[],title:'Performing Arts Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Renderings',client:'MGA Partners, Architects',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
@@ -1822,12 +1825,12 @@ const PROJECTS = [
   {id:'staging',dims:['4D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
    imgs:[['stage-living','']]},
   {id:'cor',dims:['4D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
-  {id:'cot',dims:['2D'],needs:['A logo & brand look','Design for print — stationery, posters, books','A website'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Brand, print and digital',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cot-mark','']]},
+  {id:'cot',dims:['2D'],needs:['A logo & brand look','Design for print — stationery, posters, books','A website'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Brand, print and digital',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-cot','']]},
   {id:'film',dims:['2D'],needs:['Photography'],title:'Film',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Photographer',client:'35mm',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['leap','']],
    sets:[['Portraits',['window-light','dog-hay']],['Subjects in a void',['rotunda','platform','stelae','underpass','piazza-sphere','shoreline','lot-sedan','mirror-bulb']]]},
   {id:'loft',dims:['4D'],needs:['Furniture selection','Decorating & styling a room'],title:'Bushwick Loft',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Home — moving in',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['loft-sofa','']]},
   {id:'reno',dims:['4D'],needs:['Renovation & layout planning'],title:'House Renovation',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Family',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
-  {id:'sink',dims:['3D'],needs:['A custom piece of furniture'],title:'Stone Sink',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Custom piece',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['studies-sink','']]},
+  {id:'sink',dims:['3D'],needs:['A custom piece of furniture'],title:'Stone Sink',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Custom piece',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-sink','']]},
 ];
 
 /* Image plan — wireframes until the real images go in. One look across the site:
