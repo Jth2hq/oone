@@ -302,8 +302,8 @@ html:root .door:hover .dot,html:root .door:focus-visible .dot{transform:none}
   opacity:var(--shade,0);transition:opacity 1.6s var(--breath)}
 html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:0}
 @keyframes breathe{from{transform:none}to{transform:scale(1.06) translate(1.5%,-1%)}}   /* the colour drifts; its strength stays put */
-/* ═══ 08 ROOMS ── three places in one world. The landing is the front window; behind each door is a room with one thing to do.
-   ABOUT   the curtain   part it in the middle
+/* ═══ 08 ROOMS ── three places in one world. The landing is the front window; behind each door is its own room.
+   ABOUT   one photograph, with his credits meeting in the middle
    STUDIO  the scale     one line, from a film negative to a city
    WORLD   the thread    pull it, and it stitches through everything of a kind
    What never changes: the logo, the controls and the doors sit exactly where the landing has them, and every room opens
@@ -358,29 +358,19 @@ html[data-room=practice]:not(.night) .roomnav .chip[aria-current]{background:#1C
 .foot button{font:inherit;color:inherit;min-height:32px}
 .foot > span{display:flex;align-items:center;min-height:32px}
 
-/* ── ABOUT ── the curtain ─────────────────────────────────────────────── */
+/* ── ABOUT ── one photograph ──────────────────────────────────────────── */
 #story{background:#08090b}
 #story .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 40%}
 @container (min-width:761px) and (min-aspect-ratio:13/10){ #story .still{width:128%;height:128%;top:-5%;max-width:none;object-position:0 30%} }
 #story .veil{position:absolute;inset:0;background:#08090b;opacity:var(--veil,0)}
 #story .fall{position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 9 11/.55),transparent 24%,transparent 45%,rgb(8 9 11/.78) 88%)}
-#curtain{position:absolute;inset:0;width:100%;height:100%}
-#story.no-gl #curtain{display:none}
-.cloth{display:none}
-#story.no-gl .cloth{display:block;position:absolute;top:0;bottom:0;width:50.2%;background:url(img/curtain-red.webp) 0 0/auto 100%;transform:scaleX(calc(1 - .86*var(--open,0)))}
-#story .cloth.l{left:0;transform-origin:0 50%}
-#story .cloth.r{right:0;transform-origin:100% 50%}
 html.night #story .still{filter:brightness(.62) saturate(1.1) contrast(1.05)}
 /* words fade out before they reach the logo or the doors, the way credits leave a screen */
 #story .room-scroll{-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--top) - 6px),#000 calc(var(--top) + 54px),#000 calc(100% - var(--foot) - 70px),transparent calc(100% - var(--foot) - 8px));
   mask-image:linear-gradient(180deg,transparent calc(var(--top) - 6px),#000 calc(var(--top) + 54px),#000 calc(100% - var(--foot) - 70px),transparent calc(100% - var(--foot) - 8px))}
 .act{position:relative;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 var(--m)}
-.act.draw{display:block;align-content:normal;height:200cqh;padding:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.act.draw.held{cursor:grabbing}
-.act.draw .pin{position:sticky;top:0;height:100cqh;display:grid;place-content:center;justify-items:center}
-.act.draw .say{opacity:calc(1 - var(--open,0)*3.2);text-shadow:0 1px 22px rgb(0 0 0/.45)}
-.act.name{height:72cqh;margin-top:-72cqh;align-content:end;pointer-events:none;padding-bottom:calc(var(--foot) + 8cqh);text-shadow:0 1px 22px rgb(0 0 0/.5)}
-.act.name .full{margin:.7em 0 0;color:rgb(246 243 238/.8)}
+.act.open{height:100cqh;align-content:end;padding-bottom:calc(var(--foot) + 8cqh);text-shadow:0 1px 22px rgb(0 0 0/.5)}
+.act.name .full{margin:0;color:var(--fg-2);font-size:var(--t-read)}
 .act.tale{min-height:74cqh;gap:clamp(18px,2cqi,30px)}
 .act.tale p{margin:0;max-width:27em;font-size:var(--t-tale);line-height:1.36;letter-spacing:-.008em;text-wrap:balance}
 .act.tale .logo{height:2.05em;vertical-align:-.36em;margin-right:.12em}
@@ -696,24 +686,17 @@ html[data-room=story] .glass .tube,html[data-room=world] .glass .tube{opacity:1}
       <button class="chip door door-world" data-go="world">World</button>
     </nav>
 
-    <!-- ═══ THE ROOMS ═══ the curtain, the scale, the thread -->
+    <!-- ═══ THE ROOMS ═══ About, Studio, World -->
     <article class="room" id="story" aria-label="About">
       <div class="stage" aria-hidden="true">
         <img class="still" src="img/1600/supper.webp" srcset="img/800/supper.webp 800w, img/1600/supper.webp 1600w" sizes="max(100vw,150vh)" alt="" decoding="async">
         <div class="fall"></div>
         <div class="veil"></div>
-        <canvas id="curtain"></canvas>
-        <div class="cloth l"></div><div class="cloth r"></div>
       </div>
       <div class="room-scroll" tabindex="-1">
         <h1 class="vh">About</h1>
-        <section class="act draw" id="draw">
-          <div class="pin"><p class="say">Let&rsquo;s meet in the middle.<br>Between you and me.</p></div>
-        </section>
-        <section class="act name">
-          <p class="say">By middle name, I&rsquo;m Tanner.</p>
-          <p class="full">Joshua Tanner Harrison</p>
-        </section>
+        <section class="act open"><p class="say">Let&rsquo;s meet in the middle.<br>Between you and me.</p></section>
+        <section class="act tale name"><p class="say">By middle name, I&rsquo;m Tanner.</p><p class="full">Joshua Tanner Harrison</p></section>
         <section class="act tale"><p><span class="logo on-dark" role="img" aria-label="care of TANNER"></span> is a design practice and a namesake&nbsp;— architecture, interiors, objects, print and digital work, made with care for the people who use them.</p></section>
         <section class="act tale"><p><b>TANNER</b> is my middle name, and &ldquo;care of&rdquo; means looked after by. Bring me a table, a room, a menu or an invitation, and it&rsquo;s taken care of. When a friend takes the lead, it&rsquo;ll be care of them.</p></section>
         <section class="act tale"><p>People, places, projects, objects, culture. The work lives in the <button type="button" class="in" data-go="practice">Studio</button>; the friends, makers and things that surround it live in the <button type="button" class="in" data-go="world">World</button>. Good ideas, better company&nbsp;— the same ideas in different places.</p></section>
@@ -1553,112 +1536,12 @@ function openProject(id){
   openSheet('sheet-project');
 }
 
-/* ═══ ABOUT ── the curtain ═════════════════════════════════════════════
-   Josh's own red curtain (img/curtain-red.webp, from loft-red-curtain), hung in two halves. One number drives it: how far
-   you've scrolled. Dragging it open, tapping it and scrolling all move that same number, so they never disagree. */
+/* ═══ ABOUT ── one photograph, and the words come up over it. It dims as you read. */
 const ABOUT = (() => {
-  const room = $('#story'), sc = room.querySelector('.room-scroll'), draw = $('#draw'), cv = $('#curtain');
-  const live = () => document.documentElement.dataset.room === 'story';
-  let H = 1, W = 1, dpr = 1, gl = null, U = {}, tex = false, raf = 0, hover = 0, hx = 0, cx = 0, held = null;
-  const run = () => Math.max(1, H);                                   // one panel of scroll opens it fully
-  const open = () => Math.min(1, Math.max(0, sc.scrollTop / run()));
-  /* the cloth has weight: the rail moves first, the hem follows */
-  const node = [0, 0, 0].map(() => ({p:0, v:0}));
-  const stiff = [190, 105, 58], damp = [24, 15.5, 10.5];
-  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-  const FS = `precision highp float;
-uniform vec2 R;uniform vec3 O;uniform float T,N,P,C;uniform sampler2D X;
-float at(float y){float a=1.-y;return (1.-a)*(1.-2.*a)*O.x+4.*a*(1.-a)*O.y+a*(2.*a-1.)*O.z;}
-void main(){
-  vec2 q=gl_FragCoord.xy/R;float y=1.-q.y;                       // y: 0 rail, 1 hem
-  float a=y;float o=(1.-a)*(1.-2.*a)*O.x+4.*a*(1.-a)*O.y+a*(2.*a-1.)*O.z;
-  float side=step(C,q.x);
-  float half_=mix(C,1.-C,side);
-  float h=mix(q.x/C,(1.-q.x)/(1.-C),side);                       // 0 at the wall, 1 in the middle
-  float wav=.0035*sin(y*9.+T*.9+side*2.)*(.35+o)+.006*sin(y*3.1-T*.55+side*1.3)*(.25+o)*y;
-  float E=1.-.865*o-.006+wav;
-  float px=(E-h)*half_*R.x;
-  float cover=smoothstep(-1.,1.,px);
-  float f=clamp(h/max(E,.02),0.,1.);
-  float reps=half_*R.x/(.4133*R.y*1.06);
-  float u=f*reps+side*.43;
-  float bend=(1.-E)*.03*sin(f*26.+side)*sin(y*2.4+T*.4);
-  float m=abs(mod(u+bend,2.)-1.);
-  vec3 c=texture2D(X,vec2(m*.985+.0075,y*.97+.015)).rgb;
-  float k=clamp(1.-E,0.,1.);                                     // how gathered it is
-  float fold=.5+.5*sin(f*reps*20.+side*2.+.5*sin(y*2.2));
-  c*=mix(1.,.34+.92*fold,k*.72);
-  c*=1.-.5*smoothstep(26.,0.,px)*(.35+.65*o);                    // the edge turns away from the light
-  c+=vec3(.10,.018,.016)*smoothstep(9.,2.,px)*smoothstep(0.,2.,px);
-  c*=mix(.36,1.,smoothstep(-.02,.30,y))*mix(1.,.5,smoothstep(.74,1.04,y));   // sinks into shadow behind the logo and the doors
-  c*=mix(1.,.9,smoothstep(.2,1.,abs(q.x-.5)*2.));
-  c*=mix(1.,.5,N);
-  float sh=.62*exp(-max(-px,0.)/(R.x*.018+10.*P))*(.25+.75*smoothstep(0.,.12,o));
-  gl_FragColor=vec4(c*cover,cover+(1.-cover)*sh);
-}`;
-  function init(){
-    gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power'});
-    if (!gl){ room.classList.add('no-gl'); return; }
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
-    try {
-      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-      for (const n of ['R','O','T','N','P','C']) U[n] = gl.getUniformLocation(pr, n);
-    } catch (e) { gl = null; room.classList.add('no-gl'); return; }
-    const im = new Image(); im.decoding = 'async'; im.src = 'img/curtain-red.webp';
-    im.decode().then(() => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-      tex = true; wake(); }).catch(() => room.classList.add('no-gl'));
-    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; room.classList.add('no-gl'); });
-  }
-  function size(){ if (!room.clientWidth) return; W = room.clientWidth; H = room.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.75);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); wake(); }
-  let t0 = 0, last = 0;
-  function frame(now){
-    raf = 0; if (!live()) return;
-    const dt = Math.min(.033, (now - (last || now)) / 1000); last = now;
-    const o = open(), e = o * o * (3 - 2 * o) * .35 + o * .65;
-    room.style.setProperty('--open', o.toFixed(4));
-    room.style.setProperty('--veil', (Math.min(1, Math.max(0, (sc.scrollTop - run() * 1.02) / (H * .55))) * .86).toFixed(3));
-    const slit = o < .02 ? .012 + (reduced ? 0 : .004 * Math.sin(now / 1500)) : .012, goal = e + (1 - e) * (slit + hover * .05);
-    let moving = false;
-    node.forEach((n, i) => { if (reduced){ n.p = goal; return; }
-      for (let s = 0; s < 2; s++){ n.v += ((goal - n.p) * stiff[i] - n.v * damp[i]) * dt / 2; n.p += n.v * dt / 2; } if (Math.abs(n.v) > .0004 || Math.abs(goal - n.p) > .0004) moving = true; });
-    cx += (hx - cx) * .08;
-    const shown = sc.scrollTop < H * 2.1;
-    cv.style.visibility = shown ? '' : 'hidden';
-    if (gl && tex && shown){
-      gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.R, cv.width, cv.height);
-      gl.uniform3f(U.O, node[0].p, node[1].p, node[2].p); gl.uniform1f(U.T, reduced ? 0 : now / 1000 % 1000); gl.uniform1f(U.P, dpr);
-      gl.uniform1f(U.C, .5 + cx * .02 * (1 - o)); gl.uniform1f(U.N, document.documentElement.classList.contains('night') ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    if (shown && !reduced || moving) wake();
-  }
-  function wake(){ if (!raf && live()) raf = requestAnimationFrame(frame); }
-  /* glide: one eased scroll, dropped the moment a hand takes over */
-  let gl0 = 0;
-  function glide(to, ms){ const a = sc.scrollTop, b = to, t1 = performance.now(), id = ++gl0; if (reduced){ sc.scrollTop = b; return; }
-    const step = t => { if (id !== gl0) return; const k = Math.min(1, (t - t1) / ms), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; sc.scrollTop = a + (b - a) * e; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  ['wheel','touchstart'].forEach(k => sc.addEventListener(k, () => { gl0++; }, {passive:true}));
-  sc.addEventListener('scroll', wake, {passive:true});
-  draw.addEventListener('pointermove', e => { const R = room.getBoundingClientRect(), x = (e.clientX - R.left) / R.width * 2 - 1;
-    if (e.pointerType === 'mouse' && !held){ hover = Math.max(0, 1 - Math.abs(x) * 2.2); hx = x; }
-    if (!held) return;
-    const d = Math.abs(e.clientX - held.x) / (R.width * .42);
-    if (Math.abs(e.clientX - held.x) > 6 || held.on){ held.on = true; sc.scrollTop = Math.max(0, Math.min(1, held.o + (held.o > .5 ? -d : d))) * run(); } });
-  draw.addEventListener('pointerleave', () => { hover = 0; hx = 0; });
-  draw.addEventListener('pointerdown', e => { if (e.button) return; gl0++; held = {x:e.clientX, y:e.clientY, o:open(), on:false, t:sc.scrollTop}; if (e.pointerType === 'mouse'){ draw.setPointerCapture(e.pointerId); e.preventDefault(); } draw.classList.add('held'); });
-  const let_go = e => { if (!held) return; const h = held; held = null; draw.classList.remove('held'); const o = open();
-    if (h.on) glide((h.o > .5 ? o > .8 : o > .16) ? run() : 0, 900);
-    else if (e.type === 'pointerup' && Math.abs(e.clientY - h.y) < 6 && Math.abs(sc.scrollTop - h.t) < 4) glide(h.o < .5 ? run() : run() * 1.75, h.o < .5 ? 1700 : 1100); };
-  draw.addEventListener('pointerup', let_go); draw.addEventListener('pointercancel', let_go);
-  sc.addEventListener('keydown', e => { if (e.target === sc && (e.key === 'Enter' || e.key === ' ') && open() < .5){ e.preventDefault(); glide(run(), 1700); } });
-  let begun = false;
-  new ResizeObserver(size).observe(room);
-  return {enter(){ if (!begun){ begun = true; init(); } node.forEach(n => { n.p = 0; n.v = 0; }); last = 0; size(); wake(); }};
+  const room = $('#story'), sc = room.querySelector('.room-scroll');
+  const dim = () => room.style.setProperty('--veil', (Math.min(1, Math.max(0, sc.scrollTop / (room.clientHeight * .6 || 1))) * .86).toFixed(3));
+  sc.addEventListener('scroll', dim, {passive:true});
+  return {enter: dim};
 })();
 
 /* ═══ STUDIO ── the scale ══════════════════════════════════════════════
