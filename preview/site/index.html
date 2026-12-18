@@ -1306,7 +1306,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
    FRAME  top: the mark, day or night. Foot: three rooms, always there. The one you are in becomes what you can do in it.
    COLOUR the photograph's own light, everywhere. Colour as a code is kept for the World, where there are kinds of things to tell apart.
    TYPE   room / section / title / text / label. White, always. */
-html:root{--w:#fff;--h1:clamp(84px,9.4cqi,148px);--h2:clamp(50px,5.2cqi,80px);--h3:clamp(31px,2.6cqi,40px);--h4:clamp(20px,1.55cqi,23px);--lead:clamp(21px,1.8cqi,27px);--voice:clamp(42px,3.6cqi,56px);--read:clamp(16px,1.12cqi,17px);--tag:clamp(11px,.9cqi,13px)}
+html:root{--w:#fff;--h1:clamp(84px,9.4cqi,148px);--h2:clamp(50px,5cqi,76px);--h3:clamp(31px,2.6cqi,40px);--h4:clamp(20px,1.55cqi,23px);--lead:clamp(21px,1.8cqi,27px);--voice:clamp(42px,3.6cqi,56px);--read:clamp(16px,1.12cqi,17px);--tag:clamp(11px,.9cqi,13px)}
 .hud,.reel > .roomnav{display:none!important}
 .lay{position:absolute;inset:0;pointer-events:none}
 .bd,.gl{z-index:2;visibility:hidden}
@@ -1389,7 +1389,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .pg .sig{font:400 clamp(38px,3.1cqi,46px)/1 var(--script);font-synthesis:none}.pg .sig + p{margin-top:1.2em!important}
 .pg .give{margin:0;padding:0;list-style:none;display:grid;gap:2.3em}.pg .give b{display:block;font:600 var(--h4)/1.25 var(--sans);letter-spacing:-.012em;margin-bottom:.3em}
 .pg .keys_ b{display:flex;align-items:center;gap:.6em}
-.pg .part{min-height:92cqh;align-content:center;padding-block:10cqh}.pg .part h2{font-size:clamp(66px,7.4cqi,116px);line-height:.84;letter-spacing:-.028em}
+.pg .part{min-height:92cqh;align-content:center;padding-block:10cqh}.pg .part h2{font-size:clamp(60px,6.8cqi,104px);line-height:.84;letter-spacing:-.028em}
 /* the index */
 .pg .idx .hd{position:sticky;top:calc(var(--t) + 6cqh)}.pg .idx .tx{padding-top:.4em}
 .pg .peek{margin-top:40px;height:min(38cqh,320px);display:flex;justify-content:flex-end}.pg .peek img{max-width:100%;height:100%;object-fit:contain;object-position:right top;opacity:0;transition:opacity .9s var(--breath)}.pg .peek img.on{opacity:1}.draw{filter:invert(1) grayscale(1);mix-blend-mode:screen}
@@ -1409,7 +1409,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
   .pg .s:not(.credits){grid-template-columns:minmax(0,1fr);padding-block:15cqh}.pg .hd,.pg .tx{width:100%;text-align:left;justify-self:start}
   .pg .hd + .tx{padding-top:38px}.pg .part{min-height:104cqh}.pg .part .hd + .tx{padding-top:56px}.pg .credits{padding:15cqh 24px;--gap:30px}
   .pg .idx .hd{position:static}.pg .peek{display:none}.pg .idx .hd + .tx{padding-top:64px}.pg .grp button{padding:.46em 0}.pg .grp + .grp{margin-top:4.4em}.pg .grp button span{display:none}
-  .pg .beat h2{font-size:clamp(38px,12.6cqi,62px)}.pg .face + *{margin-top:0}.pg .sig{font-size:40px}
+  .pg .beat h2{font-size:clamp(32px,11.4cqi,62px)}.pg .face + *{margin-top:0}.pg .sig{font-size:40px}
 }
 
 /* ── a project ── the same light, the room's words put away. Its picture, then its words. */
@@ -1421,7 +1421,7 @@ html:root #reel > #sheet-project .sheet.pj{display:block;position:absolute;inset
 .bk .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);min-height:100cqh;box-sizing:border-box;padding:calc(var(--t) + 5cqh) var(--side) calc(var(--b) + 5cqh);align-items:center}
 .bk .pic{justify-self:end;width:min(100%,460px)}.bk .pic img{display:block;width:auto;max-width:100%;max-height:62cqh;margin-left:auto}
 .bk .words{width:min(100%,400px)}.bk .bare{grid-template-columns:minmax(0,1fr);justify-items:center}.bk .mark_{min-height:0}.bk .mark_ img{width:min(100%,340px)}
-html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;margin:0;text-align:inherit;font:900 clamp(58px,6.4cqi,98px)/.86 var(--sans);font-stretch:75%;letter-spacing:-.028em;text-transform:uppercase;text-wrap:balance}
+html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;margin:0;text-align:inherit;font:900 clamp(50px,4.5cqi,68px)/.88 var(--sans);font-stretch:75%;letter-spacing:-.028em;text-transform:uppercase;text-wrap:balance}
 .bk .tagl{font-size:var(--lead);line-height:1.42;margin-top:1.1em;text-wrap:balance}
 .bk .facts{display:grid;gap:.15em;margin-top:3em}.bk .blurb{margin-top:2em;text-wrap:pretty}.bk .down{margin-top:2.2em}
 .bk .pj-gal{display:grid;gap:clamp(60px,12cqh,130px);width:min(100% - var(--side)*1.4,980px);margin:0 auto;padding:6cqh 0 4cqh}.bk .pj-gal:empty{display:none}.bk .pj-gal img{display:block;width:auto;max-width:100%;max-height:74cqh;margin:0 auto}
@@ -1432,7 +1432,7 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
 @container screen (max-width:760px){
   .bk .spread{display:block;padding:calc(var(--t) + 4cqh) var(--side) 0}.bk .pic{width:100%;display:grid;place-items:center;min-height:38cqh}.bk .pic img{max-height:42cqh;margin:0 auto}
   .bk .words{width:100%}.bk .first{text-align:center;display:grid;justify-items:center;padding-top:44px}.bk .facts{margin-top:15cqh}.bk .blurb{margin-top:1.8em}
-  html:root #reel > #sheet-project .bk h2{font-size:clamp(50px,15cqi,60px)}
+  html:root #reel > #sheet-project .bk h2{font-size:clamp(34px,11.6cqi,60px)}
   .bk .pj-gal{width:calc(100% - 60px);padding:13cqh 0 0}.bk .pj-set-g{grid-template-columns:1fr;gap:60px}
   .bk .along{grid-template-columns:1fr 1fr;row-gap:14px;padding-top:15cqh}.bk .along .all_{grid-row:1;grid-column:1/-1;justify-self:center}
 }
@@ -1510,7 +1510,9 @@ html:root #reel > .sheet-wrap .field > span{font:600 var(--h4)/1.25 var(--sans)!
 html:root #reel > .sheet-wrap .picks span{font-size:var(--read)!important}
 html:root #reel > .sheet-wrap .m-group h3,html:root #reel > .sheet-wrap .m-group h3 b{font:800 var(--h2)/.92 var(--sans)!important;font-stretch:75%!important;letter-spacing:-.02em!important;color:#fff!important}html:root #reel > .sheet-wrap .m-group{margin-top:4.5em}
 html:root #reel > .sheet-wrap .m-svc h4{font:600 var(--h4)/1.25 var(--sans)!important;font-stretch:100%!important;text-transform:none!important;letter-spacing:-.012em!important}
-@container screen (max-width:352px){.pg,.bk,.sheet-wrap{--h1:66px;--h2:40px;--h3:27px;--lead:19px;--voice:36px;--side:34px}.pg .part h2{font-size:54px}.cup{gap:28px}html:root #reel > #sheet-project .bk h2{font-size:42px}html:root #reel > .sheet-wrap .sheet-body > h2{font-size:46px!important}}
+/* his typeface is wide: on a phone every size is set from the width of the longest word it has to hold */
+@container screen (max-width:560px){.pg,.bk,.sheet-wrap{--h1:min(84px,20.6cqi);--h2:min(50px,12cqi);--h3:min(31px,8.2cqi);--h4:min(21px,6cqi);--lead:min(21px,5.9cqi);--voice:min(42px,12cqi)}.pg .part h2{font-size:min(64px,16cqi)}html:root #reel > .sheet-wrap .sheet-body > h2{font-size:min(58px,13.4cqi)!important}}
+@container screen (max-width:352px){.pg,.bk,.sheet-wrap{--side:34px}.cup{gap:28px}}
 html:root #reel > .sheet-wrap .form .dim b{display:none}
 @container screen (max-height:440px){.told{left:54%;right:calc(var(--m) + 10px);top:50%;bottom:auto!important;translate:0 -50%;justify-items:start;text-align:left}}
 </style>
@@ -1571,7 +1573,7 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
   <section class="s idx" id="projects"><div class="hd"><h2>Selected work</h2><p class="sub">The same eye, at any scale.</p><figure class="peek" aria-hidden="true"><img alt=""></figure></div><nav class="tx" aria-label="Project index" id="index"></nav></section>
   <section class="say"><h2 class="ln">Where I can help</h2><p class="deck ln">By hand and by eye. No project is too small to ask about.</p><p class="offer ln"><button type="button" class="go" data-sheet="sheet-prices">See prices <i class="arr" aria-hidden="true"></i></button></p></section>
   <div id="contents"></div>
-  <section class="say beat" data-n="1"><h2 class="ln">Design is<br>a negotiation.</h2><p class="mono ln who">care of TANNER</p></section>
+  <section class="say beat" data-n="1"><h2 class="ln">Design is a<br>negotiation.</h2><p class="mono ln who">care of TANNER</p></section>
   <section class="s"><div class="hd"><h2>In context</h2></div><div class="tx"><p>No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p><p>That field lives in the World. Notes, sightings, people&nbsp;— worth knowing.</p><p class="acts"><button type="button" class="go" data-room-go="world">Enter World <i class="arr" aria-hidden="true"></i></button><button type="button" class="go" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p></div></section>
 </article>
 <article class="leaf" id="world" aria-label="World"><button type="button" id="add" hidden aria-hidden="true" tabindex="-1">Add to Orbit</button>
