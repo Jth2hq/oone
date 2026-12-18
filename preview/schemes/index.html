@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="air">
+<head>
+<meta charset="UTF-8">
+<base href="/oone/">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="care of TANNER is a practice. Architecture, interiors, print and digital design by Josh Harrison, Brooklyn, NY — buildings, interiors, furniture, books and identity.">
+<meta name="theme-color" content="#E8E4DC">
+<title>care of TANNER</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ohy2syh.css">
+<link rel="preload" href="fonts/lipstick.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="brand/care-of-tanner-light.webp">
+<link rel="icon" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/favicon.png">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   care of TANNER — Issue 01, Autumn/Winter 2026
+
+   You are looking at a screen. Everything lives inside it, set in from the
+   glass by ONE margin (--m). Anything that indents or offsets does so
+   inside that margin, never across it.
+
+   Every size inside the screen is a share of the screen (cqi), so a desk
+   reads with the same boldness as a phone: the same things take the same
+   proportion of the glass.
+
+   THE KEY.  ● charcoal brown: story, the person
+             ● cobalt: practice, the work
+             ● lilac:  world — a note, never more than a tenth of a screen
+             ● red:    the accent — a voice, a number, the night light.
+                       Red is never a room; it runs through all of them.
+
+   01 TOKENS  02 BASE  03 DEVICE  04 GLASS  05 REEL  06 STATEMENT
+   07 ON-SCREEN CONTROLS  08 ROOMS + BLOOM  09 PAGE  10 MOMENT
+   11 PRACTICE  12 CONTACT  13 WORLD  14 SHEETS  15 MOTION  16 NARROW
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 01 TOKENS ───────────────────────────────────────────────────────────── */
+@font-face{font-family:"lipstick";src:url(fonts/lipstick.woff2) format("woff2");font-display:swap}
+:root{
+  /* The loft: wall white, linen sheers, painted brick, stainless, a brass edge */
+  --bone:#E8E4DC; --paper:#F4F1EB; --linen:#EAE4D9; --ink:#1C1A18; --ink-2:#5E5A54; --rule:rgb(28 26 24/.16); --hair:.5px;
+  --brass:#B39260; --steel:#C9CAC6;
+  --osd:#F6F3EE;
+
+  --red:   #D8102F;                   /* the "care of" red — lifted from the logo */
+  --blue:  #3A55C9;                   /* cobalt, softened — the loft's blue light */
+  --char:  oklch(.36 .022 50);        /* ≈ #453B34 — walnut gone charcoal: worn, desaturated */
+  --lilac: #9479D2;                   /* soft lavender — the loft's purple light; takes white text */
+  --blue-ink:oklch(.45 .17 262);      /* blue as text on paper (AA) */
+  --lilac-ink:#6A45C4;
+
+  --story:var(--char); --practice:var(--blue); --world:var(--lilac);
+  --cherry:var(--red);
+
+  --sans:"early-sans-variable","early-sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"config-mono-vf",ui-monospace,"SF Mono",monospace;
+  --script:"lipstick",Georgia,serif;
+
+  /* the device (window-relative) */
+  --wall:clamp(10px,2.2vw,32px);
+  --reveal:5px;                         /* steel edge: 5 · shadow line: 2 · hairline: 1 */
+  --gap:2px;
+  --radius:clamp(16px,1.9vw,28px);
+  --r-in:calc(var(--radius) - var(--reveal));
+
+  /* inside the screen (screen-relative — resolved where used) */
+  --m:clamp(16px,2.4cqi,36px);          /* THE margin */
+  --gutter:clamp(12px,1.6cqi,28px);
+  --block:clamp(36px,5cqi,80px);        /* space between sections */
+  --t-mono:clamp(11px,.78cqi,12.5px);
+  --t-body:clamp(16px,1.12cqi,18px);
+  --t-lede:clamp(19px,1.75cqi,27px);
+  --t-h2:clamp(24px,2.4cqi,38px);
+  --t-h3:clamp(18px,1.45cqi,23px);
+  --t-hero:clamp(44px,5.8cqi,92px);
+
+  --breath:cubic-bezier(.37,0,.63,1);
+  --arrive:cubic-bezier(.22,1,.36,1);
+  --ui:cubic-bezier(.4,0,.2,1);
+}
+
+/* 02 BASE ─────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+html{background:var(--bone);color:var(--ink);-webkit-text-size-adjust:100%;hanging-punctuation:first}
+body{margin:0;font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* night: the wall around the frame falls to the deepest night sky */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2.4s var(--breath);
+  background:radial-gradient(120% 85% at 50% 0%,#0E0D12 0%,#09090C 50%,#060607 100%)}
+html.night body::before{opacity:1}
+html.night .frame{background:
+    repeating-linear-gradient(90deg,rgb(255 255 255/.04) 0 1px,rgb(0 0 0/.05) 1px 2px,transparent 2px 4px),
+    linear-gradient(180deg,#77787a 0%,#5c5d61 47%,#6c6d71 53%,#4e4f53 100%);
+  box-shadow:0 1px 2px rgb(0 0 0/.5),0 3px 10px -4px rgb(0 0 0/.55)}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:4px;border-radius:2px}
+h1,h2,h3,.ln,.deck,.lede,.moment p{text-wrap:balance}
+p,li{text-wrap:pretty}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:var(--t-mono);line-height:1.4;letter-spacing:.04em}
+.dot{display:inline-block;width:.62em;height:.62em;min-width:7px;min-height:7px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+
+/* The logo is always the drawn mark, cropped to its ink so its edge IS the margin. */
+.logo{display:inline-block;aspect-ratio:975/449;height:2.1em;vertical-align:-.34em;
+  background:url(brand/care-of-tanner.webp) center/contain no-repeat}
+.logo.on-dark{background-image:url(brand/care-of-tanner-light.webp)}
+.home{display:block;line-height:0}
+
+/* 03 DEVICE ── plaster, steel reveal, shadow gap ───────────────────────── */
+.device{position:fixed;inset:0;
+  padding:max(var(--wall),env(safe-area-inset-top)) max(var(--wall),env(safe-area-inset-right))
+          max(var(--wall),env(safe-area-inset-bottom)) max(var(--wall),env(safe-area-inset-left))}
+.frame{height:100%;padding:var(--reveal);border-radius:var(--radius);
+  background:
+    repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 1px,rgb(0 0 0/.035) 1px 2px,transparent 2px 4px),
+    linear-gradient(180deg,#dcdcd8 0%,#bfc0bc 47%,#d2d3cf 53%,#acada9 100%);
+  box-shadow:0 1px 2px rgb(26 26 26/.12),0 3px 10px -4px rgb(26 26 26/.14)}
+.reel{position:relative;height:100%;overflow:hidden;overflow:clip;background:#1d1c1a;border-radius:var(--r-in);
+  isolation:isolate;box-shadow:0 0 0 var(--gap) #2a2926;container:screen/size}
+
+/* 04 GLASS ── painted once; the grain holds still ────────────────────────── */
+.glass{position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:inherit;overflow:hidden}
+.glass .scan{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,rgb(0 0 0/.16) 0 1px,transparent 1px 3px)}
+.glass .grain{position:absolute;inset:-24px;opacity:.38;mix-blend-mode:overlay;
+  background:url(brand/grain.png)}
+.glass .tube{position:absolute;inset:0;
+  background:radial-gradient(110% 110% at 50% 50%,transparent 60%,rgb(0 0 0/.4) 100%),
+             transparent;
+  box-shadow:none}
+.glass .band{position:absolute;left:0;right:0;top:0;height:14%;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(180deg,transparent,rgb(255 255 255/.10) 40%,rgb(216 16 47/.10) 55%,transparent)}
+.glass .band{display:none}
+@keyframes band{0%{opacity:1;transform:translateY(-100%)}100%{opacity:0;transform:translateY(780%)}}
+html[data-room] .glass .scan{opacity:.14}
+html[data-room] .glass .grain{opacity:.2}
+html[data-room] .glass .tube{opacity:.4}
+
+/* 05 REEL ─────────────────────────────────────────────────────────────── */
+.post{position:absolute;inset:0;z-index:1;margin:0;opacity:0;pointer-events:none;transition:opacity .01s linear 1.6s}
+.post.on{opacity:1;z-index:2;pointer-events:auto;transition:opacity 1.6s cubic-bezier(.45,0,.55,1)}
+.post.first{transition-duration:2s;transition-delay:.2s}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post.panel{background:var(--pf,var(--bone));color:var(--pi,var(--ink))}
+.post:not(.panel){color:var(--osd)}
+to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* post type sits inside the margin, clear of the control rows */
+.pt{position:absolute;inset:calc(var(--m) + clamp(48px,4.6cqi,70px)) var(--m) calc(var(--m) + clamp(90px,7cqi,110px));display:flex;flex-direction:column;
+  opacity:0;transition:opacity 1.6s var(--breath) .4s}
+.reel.quiet .post.on .pt{opacity:1}
+.post:not(.panel) .pt{text-shadow:0 1px 18px rgb(0 0 0/.35)}
+.pt.tr{align-items:flex-end;text-align:right}
+.pt.ml{justify-content:center}
+.pt.bl{justify-content:flex-end}
+.pt.c{align-items:center;justify-content:center;text-align:center}
+.pt-stack{font:400 clamp(12px,1.05cqi,16px)/1.6 var(--mono);letter-spacing:.06em}
+.pt-display,.pt-title{font:800 clamp(32px,4.8cqi,80px)/.92 var(--sans);font-stretch:75%;letter-spacing:-.015em}
+.pt-title{font-weight:500;font-stretch:100%}
+.pt-script,.pt-hand,.statement .spoken{font-synthesis:none}
+.pt-script{font:400 clamp(40px,6cqi,100px)/1 var(--script);color:var(--red);transform:rotate(-5deg)}
+.pt-hand{font:400 clamp(36px,5.2cqi,88px)/1.05 var(--script);transform:rotate(-5deg)}
+.pt-list{width:min(24em,100%);font:400 clamp(18px,1.9cqi,30px)/1.25 var(--sans)}
+.pt-list span{display:block;padding:.26em 0 .16em;border-bottom:var(--hair) solid currentColor}
+.pt .open{margin-top:1.4em;font:400 var(--t-mono)/1 var(--mono);letter-spacing:.04em;
+  border-bottom:var(--hair) solid currentColor;padding-bottom:3px;align-self:flex-start}
+.pt.c .open{align-self:center}
+
+/* 06 STATEMENT ── one breath ──────────────────────────────────────────── */
+.atmos{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.atmos > *{position:absolute;pointer-events:none}
+/* Day is the spa, night is the club: the photograph dims at night, the blooms do the rest. */
+.post img{transition:filter 2.4s var(--breath)}
+html:not(.night) .post img{filter:none}
+html.night .post img{filter:brightness(.46) saturate(1.2) contrast(1.1)}
+/* BLOOMS — color at each door, breathing. Soft light by day, lit by night. */
+.lamp{inset:-20%;mix-blend-mode:color;opacity:.11;animation:breathe 11s var(--breath) infinite alternate}
+.lamp.b-story{background:radial-gradient(70% 85% at 0% 100%,rgb(255 186 110/.85),color-mix(in oklch,rgb(255 186 110/.85) 55%,transparent) 30%,color-mix(in oklch,rgb(255 186 110/.85) 22%,transparent) 58%,color-mix(in oklch,rgb(255 186 110/.85) 6%,transparent) 82%,transparent 100%)}   /* the lamp, through linen */
+.lamp.b-day{background:radial-gradient(80% 70% at 85% 0%,rgb(255 252 244/.8),color-mix(in oklch,rgb(255 252 244/.8) 55%,transparent) 30%,color-mix(in oklch,rgb(255 252 244/.8) 22%,transparent) 58%,color-mix(in oklch,rgb(255 252 244/.8) 6%,transparent) 82%,transparent 100%);animation-delay:-5.2s} /* the window */
+html.night .lamp.b-story{background:radial-gradient(80% 95% at 0% 100%,color-mix(in oklch,var(--red) 85%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 85%,transparent) 6%,transparent) 82%,transparent 100%)}
+html.night .lamp.b-day{background:radial-gradient(95% 80% at 50% 0%,color-mix(in oklch,var(--red) 40%,transparent),color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--red) 40%,transparent) 6%,transparent) 82%,transparent 100%)} /* the red gel */
+.lamp.b-practice{background:radial-gradient(75% 85% at 100% 100%,color-mix(in oklch,var(--blue) 80%,transparent),color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--blue) 80%,transparent) 6%,transparent) 82%,transparent 100%);animation-delay:-3.7s}
+.lamp.b-world{background:radial-gradient(65% 65% at 50% 100%,color-mix(in oklch,var(--lilac) 80%,transparent),color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 55%,transparent) 30%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 22%,transparent) 58%,color-mix(in oklch,color-mix(in oklch,var(--lilac) 80%,transparent) 6%,transparent) 82%,transparent 100%);animation-delay:-7.3s}
+html.night .lamp{mix-blend-mode:color;opacity:.13}
+.statement{position:absolute;inset:0;z-index:3;margin:0;display:grid;place-content:center;padding:0 var(--m);
+  text-align:center;color:var(--osd);pointer-events:none;
+  background:radial-gradient(95% 85% at 50% 50%,rgb(20 18 16/.42),transparent 75%);
+  transition:opacity 2.2s var(--breath)}
+.statement .ln{display:block;font:500 clamp(21px,2.9cqi,46px)/1.16 var(--sans);letter-spacing:-.015em;
+  opacity:0;transform:translateY(.25em);text-shadow:0 1px 22px rgb(0 0 0/.32);
+  animation:line 1.2s var(--arrive) forwards}
+.statement .ln:nth-child(1){animation-delay:1.6s}
+.statement .ln:nth-child(2){animation-delay:2.1s}
+.statement .ln:nth-child(3){animation-delay:2.6s}
+.statement .spoken{margin-top:.5em;font:400 clamp(32px,4.4cqi,72px)/1 var(--script);letter-spacing:0;
+  color:var(--red);text-shadow:0 1px 16px rgb(0 0 0/.25);animation-delay:3.4s}
+/* the logo takes only TANNER's cap height in the line box, so the three lines sit at equal spacing;
+   the red "care of" and its slash pierce above and below without pushing anything */
+.statement .logo{display:inline-block;height:2.05em;vertical-align:baseline;margin:-1.032em .12em -.301em 0}
+@keyframes line{to{opacity:1;transform:none}}
+.reel.quiet .statement{opacity:0}
+
+/* 07 ON-SCREEN CONTROLS ── every control sits exactly on the margin ─────── */
+.hud{position:absolute;inset:var(--m);z-index:4;pointer-events:none;color:var(--osd);
+  opacity:0;animation:exhale 1s var(--arrive) 4.5s forwards}
+.hud > *{position:absolute;pointer-events:auto}
+@keyframes exhale{to{opacity:1}}
+.chip{display:flex;align-items:center;gap:.7em;height:clamp(34px,2.7cqi,42px);padding:0 1.1em;border-radius:999px;
+  background:rgb(18 17 15/.42);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);
+  font:400 clamp(11px,.82cqi,13px)/1 var(--mono);letter-spacing:.04em;color:var(--osd);white-space:nowrap;
+  text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4);transition:background .2s var(--ui)}
+.chip:hover{background:rgb(18 17 15/.62)}
+.reel.light .hud{color:var(--ink)}
+.reel.light .chip{background:rgb(255 255 255/.6);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);text-shadow:none}
+.reel.light .chip:hover{background:#fff}
+.reel.light .hud .home .logo{background-image:url(brand/care-of-tanner.webp);filter:none}
+button.chip{text-transform:uppercase;letter-spacing:.09em}
+.door:hover,.door:focus-visible{background:rgb(18 17 15/.72)}
+.hud .home{top:0;left:0}
+.hud .home .logo{height:clamp(28px,3cqi,46px);vertical-align:0;filter:drop-shadow(0 1px 6px rgb(0 0 0/.4))}
+.hud .controls{top:0;right:0;display:flex;gap:8px}
+/* Night / Pause / Next: text only, like the label — no pill. Their padding stays, so the tap area is unchanged
+   and Next's last letter lines up with World's below. */
+.hud .controls .chip,.hud .controls .chip:hover,.reel.light .hud .controls .chip,.reel.light .hud .controls .chip:hover{background:none;box-shadow:none;border-radius:0}
+.hud .controls .chip{text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4),0 1px 10px rgb(0 0 0/.5)}
+.reel.light .hud .controls .chip{text-shadow:none}
+@media (hover:hover){ .hud .controls .chip:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em} }
+.hud .caption{left:0;bottom:calc(clamp(34px,2.7cqi,42px) + 8px);max-width:100%;margin:0}
+.caption .idx{flex:none}
+.caption .cap{overflow:hidden;text-overflow:ellipsis;opacity:.8}
+/* the landing label: text only, like a gallery label — the caption, then volume · theme · place · date.
+   No glass, no shape. On a computer its left edge sits on the same line as the word About below it;
+   on a phone it is centred, in the lower half of the space between the spoken line and the doors (placed by placeCaption()). */
+.hud .caption{height:auto;flex-direction:column;align-items:flex-start;gap:.5em;max-width:min(100%,360px);
+  padding-block:0;padding-right:0;background:none;box-shadow:none;border-radius:0;white-space:normal;
+  text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4),0 1px 10px rgb(0 0 0/.5)}
+.hud .caption:hover,.reel.light .hud .caption,.reel.light .hud .caption:hover{background:none;box-shadow:none}
+.reel.light .hud .caption{text-shadow:none}
+.caption .where{text-transform:uppercase;letter-spacing:.09em;opacity:.85}
+.hud .caption .cap{font:400 clamp(14px,1.05cqi,16px)/1.3 var(--sans);letter-spacing:0;opacity:1;overflow:visible;text-overflow:clip}
+.caption .where:empty,.caption .cap:empty{display:none}
+.hud .caption .where{line-height:1.5}
+.hud .caption{max-width:min(100%,46em)}
+.hud .caption{bottom:calc(clamp(34px,2.7cqi,42px) * 2)}   /* computer: one door-height of air between the label and About (the phone places it in placeCaption) */
+.caption .where > span{white-space:nowrap}
+.caption .where .w2::before{content:'\a0· '}
+@container screen (max-width:640px){ .caption .where > span{display:block} .caption .where .w2::before{content:none} }
+@container screen (max-width:640px){ .hud .caption{left:0;right:0;max-width:none;align-items:center;text-align:center;padding-inline:0} }
+.door .dot{transition:transform .2s var(--ui)}
+.door:hover .dot,.door:focus-visible .dot{transform:scale(1.6)}
+.door-story{left:0;bottom:0;--c:var(--story)}
+.door-practice{bottom:0;left:50%;translate:-50% 0;--c:var(--practice)}
+.door-world{right:0;bottom:0;--c:var(--world)}
+html[data-room] .post,html[data-room] .statement,html[data-room] .hud{visibility:hidden}
+html.shutting .post,html.shutting .statement,html.shutting .hud{visibility:visible}
+html[data-room] .hud .door{visibility:hidden}   /* the room's own set takes over at once: never two sets on top of each other */
+/* rooms keep the landing's pills, in the same places, so the way around never changes */
+.roomnav{position:absolute;inset:auto var(--m) var(--m);z-index:9;pointer-events:none;display:none;height:0}
+html[data-room] .roomnav{display:block}
+.roomnav > *{position:absolute;bottom:0;pointer-events:auto}
+.roomnav .chip{background:rgb(28 26 24/.8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),0 6px 20px -8px rgb(0 0 0/.35);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.roomnav .chip:hover{background:rgb(28 26 24/.92)}
+.room-scroll{scroll-padding-bottom:120px}
+.backpage{padding-bottom:calc(var(--block) + 72px)!important}
+
+/* ── the landing: rules that sat further down the old sheet, unchanged ── */
+html,body{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){ :root{--reveal:3px;--gap:1px} }
+.arr{display:inline-block;flex:none;width:1.15em;height:.72em;vertical-align:.04em;background:currentColor;font-style:normal;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16.6M12 1l4.6 4.5L12 10' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16.6M12 1l4.6 4.5L12 10' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat}
+.arr.w{transform:scaleX(-1)}
+.arr.ne{width:.66em;height:.66em;vertical-align:.08em;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 10 10 1M3.4 1H10v6.6' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 10 10 1M3.4 1H10v6.6' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E")}
+.hud .caption.go{cursor:pointer;pointer-events:auto}
+@media (hover:hover){ .hud .caption.go:hover .cap{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em} }
+.door:hover,.door:focus-visible{background:rgb(18 17 15/.55)}
+.door[aria-current],.door:active,.roomnav .chip[aria-current],.roomnav .chip:active{background:rgb(18 17 15/.72)!important;color:#F4F1EB!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+html.night .door[aria-current],html.night .door:active{background:rgb(244 241 235/.72)!important;color:#1C1A18!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)!important}
+.door,.roomnav .chip{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+html:root .door:hover .dot,html:root .door:focus-visible .dot{transform:none}
+@container screen (max-width:720px){ .chip{padding:0 .9em;gap:.55em} .door [aria-hidden]{display:none} }
+@media (orientation:landscape) and (max-height:500px){
+  .statement{place-content:start center;padding-top:calc(var(--m) + 40px)}
+  .statement .ln{font-size:clamp(15px,6.2vh,26px)}
+  .statement .spoken{font-size:clamp(20px,8.5vh,36px)}
+  html:root .hud .caption{top:auto!important;bottom:calc(clamp(34px,2.7cqi,42px) + 8px)!important;left:0;right:auto;max-width:44%;text-align:left!important;align-items:flex-start!important}
+  html:root .hud .caption .cap{font-size:13px}
+  html:root .caption .where > span{display:inline}
+  html:root .caption .where .w2::before{content:'\a0· '}
+}
+.reel::after{content:"";position:absolute;inset:0 0 auto 0;height:clamp(120px,26%,240px);z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgb(14 13 12/.6),rgb(14 13 12/.32) 38%,rgb(14 13 12/.1) 70%,transparent);
+  opacity:var(--shade,0);transition:opacity 1.6s var(--breath)}
+html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:0}
+@keyframes breathe{from{transform:none}to{transform:scale(1.06) translate(1.5%,-1%)}}   /* the colour drifts; its strength stays put */
+/* ── THE SCHEMES ── the landing, untouched, then one portal all the way through ── */
+.lay{position:absolute;inset:0;pointer-events:none}
+.bd{z-index:2;visibility:hidden}
+.bd > div,.gl > div{position:absolute;inset:0;overflow:hidden;opacity:0}
+.bd img,.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd .z,.gl .z{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+html.night .bd img,html.night .gl img{filter:brightness(.5) saturate(1.15)}
+.gl{z-index:2;visibility:hidden}
+.gl::after{content:"";position:absolute;inset:0;z-index:5;background:rgb(14 13 12/var(--dim,.5))}
+/* the glass has an edge: one lit line, and the thickness just inside it */
+.edge{z-index:2;visibility:hidden}
+.edge i{position:absolute;display:block}
+.edge .h{left:0;right:0;height:7px;border-top:1px solid rgb(255 255 255/.5);background:linear-gradient(180deg,rgb(255 255 255/.16),transparent)}
+.edge .h.b{transform:scaleY(-1);opacity:.6}
+.edge .v{top:0;bottom:0;width:7px;border-right:1px solid rgb(255 255 255/.5);background:linear-gradient(270deg,rgb(255 255 255/.16),transparent)}
+#pull{position:absolute;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;color:var(--osd);font:400 clamp(16px,1.2cqi,19px)/1.5 var(--sans)}
+#pull::-webkit-scrollbar{display:none}
+#pull .inn{position:relative}
+.statement{z-index:3;transition:opacity 2.2s var(--breath)}
+/* what stays on the portal at every moment: logo, doors, and over each door the one thing you can do there */
+.hud .asks{inset:auto 0 calc(clamp(34px,2.7cqi,42px) + 10px) 0;height:30px;pointer-events:none!important;opacity:0}
+.hud .asks button{position:absolute;bottom:0;height:30px;display:flex;align-items:center;pointer-events:auto;font:400 clamp(11px,.82cqi,13px)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--osd);white-space:nowrap;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.hud .asks button:nth-child(1){left:.2em}.hud .asks button:nth-child(2){left:50%;translate:-50% 0}.hud .asks button:nth-child(3){right:.2em}
+.hud .asks.on{opacity:1}
+.hud .cue{left:50%;translate:-50% 0;bottom:calc(clamp(34px,2.7cqi,42px) + 14px);font:400 clamp(11px,.82cqi,13px)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 10px rgb(0 0 0/.6);pointer-events:none!important;animation:cuein 1.4s var(--breath) 5.4s both,cue 2.6s var(--breath) 5.4s infinite alternate}
+@keyframes cuein{from{opacity:0}to{opacity:1}}
+@keyframes cue{from{transform:translateY(-5px)}to{transform:translateY(3px)}}
+.reel.walk .hud .door[aria-current]{background:rgb(246 243 238/.9)!important;color:#1C1A18!important;box-shadow:none!important}
+@media (hover:hover){.hud .asks button:hover,.nm:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}}
+.reel.walk .hud .cue{animation:none;opacity:0;transition:opacity .3s}
+/* words */
+.lede{margin:0;font:500 clamp(21px,2.3cqi,36px)/1.26 var(--sans);letter-spacing:-.015em;text-wrap:balance}
+.lede .logo{height:2.05em;vertical-align:-.36em;margin:-.5em .12em -.3em 0}
+.roll{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,1.7cqi,26px)}
+.roll li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(16px,2cqi,32px);font-size:clamp(15.5px,1.45cqi,22px);line-height:1.25;letter-spacing:-.006em}
+.roll .did{text-align:right;color:rgb(246 243 238/.8);text-wrap:balance}.roll .for{font-weight:500}
+.roll small{display:block;margin-top:.25em;font:400 clamp(13.5px,1.08cqi,17px)/1.35 var(--sans);letter-spacing:0;color:rgb(246 243 238/.74)}
+.nm{font:500 clamp(24px,2.9cqi,46px)/1.12 var(--sans);letter-spacing:-.02em;text-align:left}
+.kd{display:block;margin-top:.3em;color:rgb(246 243 238/.74)}
+.ab{display:grid;align-content:center;box-sizing:border-box}
+/* A ── glass across the middle, the photograph left alone above and below. It draws back when there is something to look at. */
+[data-s=a] .ab{min-height:calc(100cqh - var(--t) - var(--b));padding:40px var(--m);justify-items:center;text-align:center;gap:clamp(40px,6cqh,72px)}
+[data-s=a] .ab .lede{max-width:25em}
+[data-s=a] .ab .roll{text-align:left;width:min(100%,860px)}
+.wcap{z-index:4;color:var(--osd);font:400 clamp(15px,1.1cqi,18px)/1.4 var(--sans)}
+.wcap > div{position:absolute;left:var(--m);right:var(--m);opacity:0;transition:opacity .35s var(--ui);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2em 2em}
+.wcap > div.on{opacity:1}.wcap .kd{margin:0}
+.wcap button{pointer-events:auto;font:inherit;color:inherit;min-height:36px;margin:-8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.wcap > div:not(.on) button{pointer-events:none}
+.wcap .r{display:flex;gap:1.4em;align-items:baseline}
+.read{z-index:4;display:grid;align-content:center;box-sizing:border-box;padding:calc(var(--t) + 10px) var(--m) calc(var(--b) + 10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;color:var(--osd)}
+.read.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s .35s}
+.read > div{width:min(100%,39em);margin:auto;display:grid;gap:.9em;font:400 clamp(16.5px,1.5cqi,22px)/1.5 var(--sans)}
+.read .nm{font-size:clamp(27px,3.2cqi,50px)}.read p{margin:0;max-width:60ch}
+.read button{justify-self:start;font:inherit;color:inherit;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.big{position:absolute;z-index:5;overflow:hidden;cursor:zoom-out;transition:left .75s var(--arrive),top .75s var(--arrive),width .75s var(--arrive),height .75s var(--arrive)}
+.big img{width:100%;height:100%;object-fit:cover;display:block}
+.obj{z-index:3}
+.obj img{position:absolute;left:50%;top:calc((var(--t) + 100cqh - var(--b) - 92px)/2);translate:-50% -50%;max-width:min(80%,760px);max-height:calc(100cqh - var(--t) - var(--b) - 132px);opacity:0;transition:opacity .45s var(--ui)}
+.obj img.on{opacity:1}
+/* B ── glass over everything, with clear openings cut in it */
+[data-s=b] .ab{min-height:100cqh;padding:calc(var(--t) + 20px) var(--m) 40px;gap:clamp(36px,5cqh,64px);align-content:center}
+[data-s=b] .ab .lede{max-width:23em}
+[data-s=b] .ab .roll{width:100%}
+@container screen (min-width:761px){[data-s=b] .ab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,6cqi,110px)}}
+.op{cursor:zoom-in;position:relative;margin:0;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);background:#0d0c0c}
+.op img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.op::after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 1px 0 0 rgb(255 255 255/.28),inset 0 10px 22px -12px rgb(0 0 0/.75),inset 10px 0 22px -14px rgb(0 0 0/.6)}
+.cut{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(10px,1.6cqi,28px);row-gap:clamp(56px,11cqh,130px);padding:10cqh var(--m) 24cqh}
+.cut article{display:grid;gap:14px;align-content:start}
+.cut .nm{font-size:clamp(19px,1.7cqi,27px)}
+.cut .kd{margin-top:.15em;font-size:.94em}
+.cut article:nth-child(1){grid-column:1/8}.cut article:nth-child(2){grid-column:9/13;margin-top:24cqh}.cut article:nth-child(3){grid-column:3/7}.cut article:nth-child(4){grid-column:8/13;margin-top:-12cqh}.cut article:nth-child(5){grid-column:1/6}.cut article:nth-child(6){grid-column:6/13;margin-top:18cqh}.cut article:nth-child(7){grid-column:2/9}
+@container screen (max-width:760px){.cut{row-gap:64px}.cut article:nth-child(n){margin-top:0}.cut article:nth-child(1){grid-column:1/13}.cut article:nth-child(2){grid-column:5/13}.cut article:nth-child(3){grid-column:1/8}.cut article:nth-child(4){grid-column:1/13}.cut article:nth-child(5){grid-column:4/13}.cut article:nth-child(6){grid-column:1/13}.cut article:nth-child(7){grid-column:1/11}}
+/* C ── glass on one half for the words, the other half always clear */
+[data-s=c] .ab{box-sizing:border-box;width:50%;min-height:100cqh;padding:calc(var(--t) + 10px) clamp(24px,3cqi,56px) 40px var(--m);gap:clamp(30px,5cqh,60px)}
+[data-s=c] .roll li{font-size:clamp(15.5px,1.3cqi,20px)}
+[data-s=c] .roll{gap:clamp(14px,1.5cqi,22px)}
+.idx{z-index:4;color:var(--osd)}
+.idx ul{position:absolute;left:var(--m);top:50%;translate:0 -50%;width:calc(50% - var(--m) - 24px);list-style:none;margin:0;padding:0;display:grid;gap:.1em;pointer-events:auto}
+.idx .nm{display:block;width:100%;padding:.12em 0;opacity:.58;transition:opacity .35s var(--ui)}
+.idx .kd{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .45s var(--arrive),opacity .3s;opacity:0;font:400 clamp(15px,1.1cqi,18px)/1.4 var(--sans);letter-spacing:0}
+.idx .kd b{overflow:hidden;font-weight:400;display:block;max-width:34em}
+.idx li.on .nm{opacity:1}.idx li.on .kd{grid-template-rows:1fr;opacity:1;padding-bottom:.5em}
+@container screen (max-width:760px){
+  [data-s=c] .ab{width:100%;min-height:calc(100cqh - var(--half));padding:calc(var(--half) + 26px) var(--m) 30px;align-content:start}
+  .idx ul{width:auto;right:var(--m);top:calc(var(--half) + 18px);translate:none}
+  .idx .nm{font-size:clamp(19px,5.4cqi,23px)}
+}
+/* World ── the portal steps back and turns out to be one picture among many. No edges. */
+.fd{z-index:2;visibility:hidden;background:#100f0e;overflow:hidden;touch-action:none;pointer-events:none}
+.fd.live{pointer-events:auto;z-index:4;cursor:grab}
+.fd .in{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.fd img{max-width:none;position:absolute;left:0;top:0;display:block;object-fit:cover;background:#1a1918;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:opacity .5s var(--ui)}
+html.night .fd img{filter:brightness(.6) saturate(1.1)}
+.fd.near img:not(.now){opacity:.16}
+.ttl{z-index:5;left:var(--m);right:var(--m);top:auto;bottom:calc(var(--b) + 12px);height:auto;text-align:center;opacity:0;transition:opacity .4s var(--ui);color:var(--osd);font:500 clamp(19px,1.9cqi,30px)/1.2 var(--sans);letter-spacing:-.015em;text-shadow:0 1px 14px rgb(0 0 0/.8)}
+.ttl.on{opacity:1}
+.shade2{z-index:3;background:linear-gradient(180deg,rgb(12 11 10/.5),transparent 17%,transparent 78%,rgb(12 11 10/.62));opacity:0}
+.hud{z-index:6}
+/* only for this preview */
+.pick{transition:opacity .3s;position:absolute;z-index:7;left:50%;translate:-50% 0;top:var(--m);display:flex;gap:2px;height:clamp(34px,2.7cqi,42px);align-items:center}
+.pick button{width:34px;height:34px;font:500 15px/1 var(--sans);color:var(--osd);opacity:.5;text-shadow:0 1px 8px rgb(0 0 0/.7)}
+.pick button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
+
+/* C: a project's photograph sits in the clear half, so what matters in it is never behind the glass */
+@container screen (min-width:761px){[data-s=c] .bd .half .z{left:var(--half)}}
+@container screen (max-width:760px){[data-s=c] .bd .half .z{bottom:calc(100% - var(--half))}}
+
+/* the doors and the three asks stay readable over any picture */
+.fd::after,.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(12 11 10/.55),transparent 16%,transparent 74%,rgb(12 11 10/.8))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="device">
+ <div class="frame">
+  <div class="reel" id="reel" aria-label="care of TANNER">
+
+    <!-- the reel's posts are written in here, before the statement -->
+    <div class="atmos" aria-hidden="true">
+      <div class="lamp b-day"></div><div class="lamp b-story"></div><div class="lamp b-practice"></div><div class="lamp b-world"></div>
+    </div>
+    <h1 class="statement">
+      <span class="ln"><span class="logo on-dark" role="img" aria-label="care of TANNER"></span> is a practice.</span>
+      <span class="ln">Design is a negotiation.</span>
+      <span class="ln">By middle name, I&rsquo;m Tanner.</span>
+      <span class="ln spoken">Let&rsquo;s meet in the middle.</span>
+    </h1>
+
+    <!-- ON-SCREEN CONTROLS (landing only) -->
+    <nav class="hud" aria-label="Site">
+      <a class="home" href="#" aria-label="care of TANNER, home"><span class="logo on-dark" aria-hidden="true"></span></a>
+      <div class="controls">
+        <button class="chip" id="mode" aria-label="Switch to night">Night</button>
+        <button class="chip" id="pause" aria-pressed="false">Pause</button>
+        <button class="chip" id="next" aria-label="Next post">Next <i class="arr" aria-hidden="true"></i></button>
+      </div>
+      <button class="chip door door-story" data-go="story">About</button>
+      <button class="chip door door-practice" data-go="practice">Studio</button>
+      <button class="chip door door-world" data-go="world">World</button>
+      <p class="chip caption" aria-live="polite"><span class="cap" id="cap-text"></span><span class="where" id="cap-where"></span></p>
+      <span class="cue" aria-hidden="true">Scroll</span>
+      <div class="asks"><button type="button">Get in touch</button><button type="button">Start a project</button><button type="button">Add to Orbit</button></div>
+    </nav>
+
+
+    <div class="lay bd" aria-hidden="true"></div><div class="lay gl" aria-hidden="true"></div>
+    <div class="lay edge" aria-hidden="true"><i class="h"></i><i class="h b"></i><i class="v"></i></div>
+    <div class="lay fd"><div class="in"></div></div><div class="lay shade2" aria-hidden="true"></div>
+    <div class="lay obj" aria-hidden="true"></div><div class="lay wcap" aria-hidden="true"></div>
+    <div id="pull" tabindex="0"><div class="inn"><div id="sp"></div>
+      <section class="ab" id="ab"><p class="lede"><span class="logo on-dark" role="img" aria-label="care of TANNER"></span> is a design practice and a namesake&nbsp;— architecture, interiors, objects, print and digital work, made with care for the people who use them.</p><ol class="roll"><li><span class="did">Project Manager, Store Design<small>2026 –</small></span><span class="for">Ralph Lauren<small>New York</small></span></li><li><span class="did">Designer<small>2024–26</small></span><span class="for">Wesley Moon Inc.<small>New York</small></span></li><li><span class="did">Designer<small>2023–24</small></span><span class="for">Hart Howerton<small>New York</small></span></li><li><span class="did">Architecture Coordinator<small>2017–20</small></span><span class="for">Bedrock Detroit<small>Detroit</small></span></li><li><span class="did">Master of Architecture<small>2020–22</small></span><span class="for">University of Virginia<small></small></span></li></ol></section>
+      <section id="wk"></section><section id="wd"></section></div></div>
+    <div class="lay idx"></div><div class="lay read"></div><div class="lay ttl" aria-live="polite"></div>
+    <div class="pick" aria-label="Scheme"><button data-k="a">A</button><button data-k="b">B</button><button data-k="c">C</button></div>
+    <div class="glass" aria-hidden="true"><div class="scan"></div><div class="grain"></div><div class="tube"></div></div>
+  </div>
+ </div>
+</div>
+<script>
+/* ═══ CONTENT — edit here, nothing below needs touching ════════════════
+   Images live in img/800 and img/1600 as .webp (photos/ keeps the masters).
+   To add a photograph: export both widths with the same name, add a line
+   to PHOTOS. To add a post to the reel: add a line to POSTS.            */
+
+/* Film photographs. Add place:'' and date:'' to any line and they show on the landing label, after the volume and theme.
+   red:1 means red sits behind the opening line, so the landing never opens on it (it still plays in order).
+   title is the caption (left empty, none shows); alt describes the picture for screen readers and never shows. */
+const PHOTOS = {
+  'loft-lamp': {title:'', alt:"Lamp, curtain and sofa at night", src:'loft-lamp'},
+  'loft-table': {title:'', alt:"Mirrored table, red book, candle", src:'loft-table', red:1},
+  'loft-curtain': {title:'', alt:"Curtain, kitchen pegboard, lamp light", src:'loft-curtain'},
+  'loft-bed': {title:'', alt:"Striped pillow on the bed, lamp behind", src:'loft-bed'},
+  'loft-mirror': {title:'', alt:"Round wall mirror, bed reflected", src:'loft-mirror'},
+  'loft-sofa': {title:'', alt:"Sofa, mirrored table, window light", src:'loft-sofa'},
+  'loft-red': {title:'', alt:"Sideboard in red light, candle sconce", src:'loft-red', red:1},
+  'loft-window': {title:'', alt:"Bed under the window, sheer curtain", src:'loft-window'},
+  'loft-dining': {title:'', alt:"Dining table, plant, lamp through the curtain", src:'loft-dining'},
+  /* big: also has a larger copy in img/2400, that many pixels wide, for computers */
+  'loft-through': {title:'', alt:"Looking past the curtains: dining table, lamp, bed and window", src:'loft-through', big:2400},
+  'loft-lamp-wide': {title:'', alt:"Curtain, lamp and sofa, red light behind", src:'loft-lamp-wide', big:2235},
+  'loft-red-curtain': {title:'', alt:"Red curtains, window beyond", src:'loft-red-curtain', big:2400, red:1},
+  'loft-red-room': {title:'', alt:"Mirror, candle sconce and sideboard in red light", src:'loft-red-room', big:2400, red:1},
+  'loft-mirror-wide': {title:'', alt:"Round wall mirror, glasses on a shelf", src:'loft-mirror-wide', big:2400},
+  'loft-sofa-wide': {title:'', alt:"Sofa, mirrored table, bed by the window", src:'loft-sofa-wide', big:1670},
+  'leap': {title:"Ochre wall, mid-leap", src:'leap'},
+  'clover-sneaker': {title:"Clover, sneaker", src:'clover-sneaker'},
+  'minisuper': {title:"Minisúper, red awning", src:'minisuper'},
+  'rotunda': {title:"Rotunda, three figures", src:'rotunda'},
+  'platform': {title:"Platform, pushchair", src:'platform'},
+  'calla': {title:"Calla lilies", src:'calla'},
+  'plaza-trees': {title:"Plaza, clipped trees", src:'plaza-trees'},
+  'arcade': {title:"Arcade, checkerboard", src:'arcade'},
+  'stelae': {title:"Stelae, corridor", src:'stelae'},
+  'palm-glass': {title:"Palm through glass", src:'palm-glass'},
+  'breezeblock': {title:"Breezeblock, blue tile", src:'breezeblock'},
+  'shutters': {title:"Shutters, balcony", src:'shutters'},
+  'underpass': {title:"Underpass, columns", src:'underpass'},
+  'shoreline': {title:"Shoreline, foam", src:'shoreline'},
+  'piazza-sphere': {title:"Piazza, mirrored sphere", src:'piazza-sphere'},
+  'ferry-deck': {title:"Ferry deck, fog", src:'ferry-deck'},
+  'city-square': {title:"City square, wet stone", src:'city-square'},
+  'gorse-hill': {title:"Arthur's Seat, gorse", src:'gorse-hill'},
+  'conservatory': {title:"Conservatory, courtyard", src:'conservatory'},
+  'philodendron': {title:"Philodendron, pink wall", src:'philodendron'},
+  'festival-fan': {title:"Festival, paper fan", src:'festival-fan'},
+  'gerbera': {title:"Gerbera, white sill", src:'gerbera'},
+  'window-light': {title:"Window light, hand to brow", src:'window-light'},
+  'mossy-branches': {title:"Mossy branches", src:'mossy-branches'},
+  'lot-sedan': {title:"Lot, sedan, tall grass", src:'lot-sedan'},
+  'boardwalk-house': {title:"Boardwalk, flagged house", src:'boardwalk-house'},
+  'pergola': {title:"Pergola, wisteria", src:'pergola'},
+  'barn-pines': {title:"Barn, pines", src:'barn-pines'},
+  'counter-long': {title:"Counter, long light", src:'counter-long'},
+  'checker-threshold': {title:"Checkerboard threshold", src:'checker-threshold'},
+  'bouquet-park': {title:"Bouquet, bare park", src:'bouquet-park'},
+  'kelp-rocks': {title:"Kelp rocks, surf", src:'kelp-rocks'},
+  'corridor': {title:"Corridor, terrazzo", src:'corridor'},
+  'bethesda': {title:"Bethesda, arches", src:'bethesda'},
+  'land-and-sea': {title:"Land and sea", src:'land-and-sea'},
+  'powder-room': {title:"Powder Room, scarlet", src:'powder-room'},
+  'backboard-ivy': {title:"Backboard, ivy", src:'backboard-ivy'},
+  'jetty-gulls': {title:"Jetty, gulls, fog", src:'jetty-gulls'},
+  'spiral-stair': {title:"Spiral stair, dune grass", src:'spiral-stair'},
+  'dog-hay': {title:"Dog, hay, green bars", src:'dog-hay'},
+  'mirror-bulb': {title:"Mirror bulb, self-portrait", src:'mirror-bulb'}
+};
+
+/* The reel is the Instagram grid. Designed posts are interleaved with the
+   film archive — one post, then three photographs.
+     f      plain | stack | display | title | script | hand | list
+     photo  a PHOTOS key         field  bone | ink | story | practice | world
+     zone   story | practice | world  (the dot)
+     pos    tr | ml | bl | c      project  a PROJECTS id (adds "Open project") */
+const POSTS = [
+  {f:'stack',   photo:'leap',  text:'People\nPlaces\nProjects\nProgress', pos:'tr', idx:'P-002', zone:'world', cap:'Good people, better culture — Brooklyn, NY'},
+  {f:'hand',    field:'world',   text:'A more\nconsidered\nworld.', idx:'N-003', zone:'world', cap:'Notes from the studio'},
+  {f:'title',   field:'bone',    text:'Ideas\nSpaces\nObjects\nPeople', pos:'ml', idx:'002', zone:'story', cap:'care of TANNER — Brooklyn'},
+  {f:'display', photo:'corridor', text:'Same ideas,\ndifferent places', idx:'P-004', zone:'world', cap:'On the move'},
+  {f:'stack',   photo:'checker-threshold', text:'Objects\nSpaces\nSystems\nfor a brighter everyday', pos:'bl', idx:'O-005', zone:'practice', cap:'Studio, Brooklyn'},
+  {f:'display', field:'practice', text:'Troubadour\nClub', idx:'TNR-03', zone:'practice', cap:'Hart Howerton — 2023', project:'troub'},
+  {f:'script',  photo:'festival-fan', text:'Good ideas,\nbetter company.', idx:'P-006', zone:'world', cap:'Late night, New York — 01:26'},
+  {f:'display', field:'ink',     text:'Covert\nRanch', idx:'TNR-04', zone:'practice', cap:'Hart Howerton — 2023', project:'ranch'},
+  {f:'list',    field:'bone',    text:'People\nPlaces\nProjects\nObjects\nCulture\nA brighter everyday', idx:'012', zone:'story', cap:'Index'},
+  {f:'display', field:'story',   text:'When Time\nTakes Over', idx:'TNR-05', zone:'practice', cap:'UVA thesis — 2022', project:'wtto'},
+  {f:'stack',   field:'bone',    text:'People\nSpaces\nMusic\nRepeat', pos:'c', idx:'N-007', zone:'world', cap:'Milan — 22:47'},
+  {f:'display', field:'practice', text:'COR Wellness\nCenter', idx:'TNR-06', zone:'practice', cap:'Bedrock Detroit — 2020', project:'cor'},
+];
+const FIRST = 'counter-long';   // first in the reel's order (the reel opens on a random photograph and plays on in order)
+
+/* Seasons. The landing reel changes at each solstice / equinox; each season is one Cultural Spit issue.
+   photos: PHOTOS keys, in order; lead comes first. wide: the order on a computer (left out, it plays photos). Each visit opens on a random one and plays on in order, on loop.
+   Empty photos = every photograph; empty lead = FIRST. Add the next season as a new line.
+   issue and theme go on the landing label's second line ("Vol. 01 · theme · place · date"). Until the first season starts, its photographs and label show. */
+const SEASONS = [
+  {name:'Winter 26', from:'2026-12-21', issue:'01', theme:'', lead:'loft-lamp',
+   photos:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror', 'loft-sofa', 'loft-red', 'loft-window', 'loft-dining'],
+   wide:['loft-lamp', 'loft-table', 'loft-curtain', 'loft-bed', 'loft-mirror-wide', 'loft-sofa-wide', 'loft-red', 'loft-window', 'loft-dining',
+         'loft-through', 'loft-lamp-wide', 'loft-red-curtain', 'loft-red-room']},
+];
+const SEASON = SEASONS.filter(x => new Date(x.from + 'T00:00') <= new Date()).pop() || null;
+
+/* Projects. needs: any of the options in the contact form's "What do you need?" (exact wording),
+   dims: '2D' | '3D' | '4D'. Both drive the filters above Selected work. */
+const PROJECTS = [
+  {id:'types',dims:['2D'],needs:[],title:'Type Studies',tag:'My first go at designing a font, from drawing to OTF.',year:'2026',role:'Type design',client:'Two alphabets, drawn by hand',desc:'I can hand draw, and I have ideas, but I’d never designed a font. The first study puts its curves on a 30 to 45 degree tilt: the obvious letters, like e and r, then the less obvious, like a lowercase h or b. The second breaks its datum lines dramatically, with a dot anchoring each long stem, like a heavier ink drop where the pen starts. Both are ideas I’d sat on for a while, believing I wasn’t the practitioner meant for the job. With AI turning my drawings into OTF files, drawing them out was enough.',
+   spec:[{family:'Type Study 01',file:'fonts/TypeStudy01-Regular.otf'},{family:'Type Study 02',file:'fonts/TypeStudy02-Regular.otf'}],
+   imgs:[['float-type-drawing','both studies — the drawing'],['float-type-01','study 01 — digital concept'],['float-type-notebook','study 01 — notebook'],['float-type-02','study 02 — digital concept']],
+   show:['float-type-drawing','float-type-01','float-type-notebook','float-type-02']},
+  {id:'studies',dims:['4D'],needs:[],title:'Cellar Spa',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Designer',client:'Interior architecture',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['studies-elevations',''],['studies-sink',''],['studies-mosaic',''],['studies-niche','']]},
+  {id:'matildahunter',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'M & H',tag:'Printed matter for my oldest friend’s Philadelphia wedding.',year:'2026',role:'Designer',client:'Wedding print suite',desc:'A suite of wedding ephemera: place cards, table signs, a seating chart, dinner and drink menus, and match boxes. Each piece engages with why they love their city, their home and each other: Jerome (their dog) on the match box, font pairings that nod to their favorite Philly restaurants, and a color palette that modernizes what they’d done to date. The seating chart is SEPTA-inspired, with the dance floor at city center.',
+   imgs:[['mh-table','']]},
+  {id:'fungbet',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'E & A',tag:'Dinner menus, sealed in wax, with a surprise inside.',year:'2025',role:'Designer',client:'Wedding',desc:'Dinner menus, drink menus and matchboxes for two close friends in Brooklyn. The motif is a tulip, its lines cleaned up to feel more contemporary, with a bit of a bistro feel. Each dinner menu came in an envelope sealed in wax with a custom tulip stamp. Inside, at random, were temporary tattoos I drew. Guests opened their menus, the tattoos fell out, and people started putting them on before dinner.',
+   imgs:[['ea-table','']]},
+  {id:'bigbaby',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'My 30th',tag:'A wine list, dinner menu, and self-serving reflection.',year:'2024–25',role:'Designer',client:'New Year’s Eve dinner',desc:'A New Year’s Eve dinner packet. Everyone was assigned a bottle, lightest to darkest: pét-nat, Riesling, orange, rosé, Lambrusco, Cab. The wine list follows the same order, its line weights going from light to dark. Guests introduced their bottle, took notes and ranked their favorites, then took the list home. Behind it: a dinner menu, a note to my friends, and a Venn diagram of things I say (dang, sheesh, rats) for looking back on the year.',
+   imgs:[['nye-stack','']]},
+  {id:'troub',dims:['4D'],needs:[],title:'Troubadour Club',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['troub-elevation','']]},
+  {id:'ranch',dims:['4D'],needs:[],title:'Covert Ranch',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2023',role:'Designer',client:'Hart Howerton',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ranch-section','']]},
+  {id:'wtto',dims:['2D'],needs:['Design for print — stationery, posters, books'],title:'When Time Takes Over',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022–23',role:'Author',client:'UVA',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-wtto','']],doc:{label:'Click to view process',dir:'docs/wtto-process',pages:53,title:'When Time Takes Over — the making of, lecture at CU Denver, November 2022'}},
+  {id:'bcn',dims:['4D'],needs:[],title:'The Meeting Line',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 8010: Barcelona',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['bcn-frames','']]},
+  {id:'pantry',dims:['4D'],needs:[],title:'Pantry for the Arts',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2022',role:'Author',client:'UVA — ARCH 7020: Foundation Studio IV',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['pfa-lawn','']]},
+  {id:'edge',dims:['4D'],needs:[],title:'Centering the Edge',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 7010: Foundation Studio III',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['float-towers','']]},
+  {id:'cityspace',dims:['4D'],needs:[],title:'Library as Cityspace',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Author',client:'UVA — ARCH 6020',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['lac-street','']]},
+  {id:'pac',dims:['4D'],needs:[],title:'Performing Arts Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2021',role:'Renderings',client:'MGA Partners, Architects',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['pac-exterior','']]},
+  {id:'dd139',dims:['4D'],needs:[],title:'Detroit Design 139',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2018',role:'Designer',client:'Exhibition',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['ddc-street','']]},
+  {id:'detroit',dims:['2D','4D'],needs:['Design for print — stationery, posters, books'],title:'Design for the City',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2017–19',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['ddc-exhibit','']]},
+  {id:'staging',dims:['4D'],needs:[],title:'Staging',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2019–20',role:'Designer',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+   imgs:[['stage-living','']]},
+  {id:'cor',dims:['4D'],needs:[],title:'COR Wellness Center',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2020',role:'Coordinator',client:'Bedrock Detroit',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['cor-lobby','']]},
+  {id:'cot',dims:['2D'],needs:['A logo & brand look','Design for print — stationery, posters, books','A website'],title:'care of TANNER',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Brand, print and digital',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-cot','']]},
+  {id:'film',dims:['2D'],needs:['Photography'],title:'Film',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'Ongoing',role:'Photographer',client:'35mm',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['leap','']],
+   sets:[['Portraits',['window-light','dog-hay']],['Subjects in a void',['rotunda','platform','stelae','underpass','piazza-sphere','shoreline','lot-sedan','mirror-bulb']]]},
+  {id:'loft',dims:['4D'],needs:['Furniture selection','Decorating & styling a room'],title:'Bushwick Loft',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'2026',role:'Designer',client:'Home — moving in',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['loft-sofa','']]},
+  {id:'reno',dims:['4D'],needs:['Renovation & layout planning'],title:'House Renovation',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Family',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.'},
+  {id:'sink',dims:['3D'],needs:['A custom piece of furniture'],title:'Stone Sink',tag:'Lorem ipsum dolor sit amet, consectetur adipiscing.',year:'',role:'Designer',client:'Custom piece',desc:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',imgs:[['float-sink','']]},
+];
+
+/* Image plan — wireframes until the real images go in. One look across the site:
+   photographs carry the landing reel's film grade; drawings are ink on paper; print is shot flat on paper. */
+const WF_T = {
+  photo:  ['Photograph', 'color film grade · daylight · level verticals', '3:2'],
+  film:   ['Film photograph', '35mm · same grade as the landing reel', '3:2'],
+  draw:   ['Drawing', 'ink linework on paper · one weight', '3:2'],
+  plan:   ['Plan or section', 'ink on paper · one weight · no color fills', '3:2'],
+  model:  ['Model photo', 'white model on paper ground · soft side light', '3:2'],
+  render: ['Rendering', 'paper-toned · no sky gradient · matches the photographs', '16:9'],
+  flat:   ['Flat lay', 'overhead on paper ground · even light', '4:5'],
+  detail: ['Detail', 'close crop · paper texture visible', '1:1'],
+  scan:   ['Scan', 'pencil on paper · high contrast', '3:2'],
+  spec:   ['Specimen', 'black type on paper ground', '3:2'],
+  clip:   ['Clip', '10-second loop · no sound · same film grade', '16:9']
+};
+const WF = {
+  types:['scan','spec','detail'], studies:['draw','detail','photo'],
+  matildahunter:['flat','detail','film'], fungbet:['flat','detail','film'], bigbaby:['flat','detail','film'],
+  troub:['photo','photo','plan'], ranch:['photo','photo','plan'],
+  wtto:['flat','detail','flat'], bcn:['draw','model','plan'], pantry:['draw','model','plan'], edge:['draw','model','plan'], cityspace:['draw','model','plan'],
+  pac:['render','render','plan'], dd139:['film','photo','clip'], detroit:['film','flat','photo'],
+  staging:['photo','photo','detail'], cor:['photo','plan','detail'],
+  cot:['spec','flat','detail'], film:['film','film','film'],
+  loft:['photo','flat','photo'], reno:['photo','flat','plan'], sink:['draw','detail','photo']
+};
+const wfBox = k => { const [m, st, r] = WF_T[k]; return `<span class="wf" style="aspect-ratio:${r.replace(':', '/')}"><span class="wf-m mono">${m}</span><span class="wf-s">${st}</span><span class="wf-r mono">${r}</span></span>`; };
+
+/* World: notes and links in one feed, newest first.
+     cat   idea | artifact | sensation | link
+     link  href (use '#' for "soon"), kind (the source line), price (for sale) */
+const WORLD = [
+  {id:'l1',cat:'idea',date:'2026-05-12',title:'Lorem ipsum',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p1',cat:'artifact',date:'2026-05-02',title:'Consectetur adipiscing',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'piazza-sphere'},
+  {id:'l2',cat:'sensation',date:'2026-04-28',title:'Sed do',text:'Lorem ipsum dolor sit amet.'},
+  {id:'l3',cat:'idea',date:'2026-04-10',title:'Tempor incididunt',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p2',cat:'artifact',date:'2026-04-04',title:'Ut labore et dolore',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'kelp-rocks'},
+  {id:'l4',cat:'sensation',date:'2026-03-22',title:'Magna aliqua',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p3',cat:'artifact',date:'2026-03-12',title:'Quis nostrud',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'checker-threshold'},
+  {id:'l5',cat:'idea',date:'2026-03-08',title:'Ullamco laboris',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p4',cat:'artifact',date:'2026-02-22',title:'Nisi ut aliquip',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'gorse-hill'},
+  {id:'l6',cat:'sensation',date:'2026-02-14',title:'Ex ea',text:'Lorem ipsum dolor sit amet.'},
+  {id:'l7',cat:'sensation',date:'2026-02-02',title:'Duis aute',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p5',cat:'artifact',date:'2025-12-20',title:'Reprehenderit voluptate',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'bouquet-park'},
+  {id:'l8',cat:'sensation',date:'2026-01-15',title:'Velit esse',text:'Lorem ipsum dolor sit amet.'},
+  {id:'p6',cat:'artifact',date:'2025-11-22',title:'Excepteur sint',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'powder-room'},
+  {id:'l9',cat:'idea',date:'2025-12-04',title:'Occaecat cupidatat',text:'Lorem ipsum dolor sit amet.'},
+  {id:'l10',cat:'sensation',date:'2025-11-15',title:'Non proident',text:'Lorem ipsum dolor sit amet.'},
+  {id:'l11',cat:'sensation',date:'2025-10-30',title:'Sunt in',text:'Lorem ipsum dolor sit amet.'},
+  {id:'l12',cat:'idea',date:'2025-09-22',title:'Deserunt mollit',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w03',cat:'link',date:'2026-11-02',title:'Lorem ipsum',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w04',cat:'link',date:'2026-10-28',title:'Dolor sit',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w05',cat:'link',date:'2026-10-20',title:'Amet elit',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w06',cat:'link',date:'2026-10-14',title:'Sed tempor',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w07',cat:'link',date:'2026-10-06',title:'Magna aliqua',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w08',cat:'link',date:'2026-09-30',title:'Veniam nostrud',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w13',cat:'link',date:'2026-08-18',title:'Ullamco nisi',text:'Lorem ipsum dolor sit amet.'},
+  {id:'w14',cat:'link',date:'2026-08-10',title:'Commodo duis',text:'Lorem ipsum dolor sit amet.'},
+  /* film photographs: undated ones are spread evenly through World. Add date, title and text whenever. */
+  {id:'f01',cat:'artifact',date:'',title:"Ochre wall, mid-leap",text:'',photo:'leap'},
+  {id:'f02',cat:'artifact',date:'',title:"Clover, sneaker",text:'',photo:'clover-sneaker'},
+  {id:'f03',cat:'artifact',date:'',title:"Minisúper, red awning",text:'',photo:'minisuper'},
+  {id:'f04',cat:'artifact',date:'',title:"Rotunda, three figures",text:'',photo:'rotunda'},
+  {id:'f05',cat:'artifact',date:'',title:"Platform, pushchair",text:'',photo:'platform'},
+  {id:'f06',cat:'artifact',date:'',title:"Calla lilies",text:'',photo:'calla'},
+  {id:'f07',cat:'artifact',date:'',title:"Plaza, clipped trees",text:'',photo:'plaza-trees'},
+  {id:'f08',cat:'artifact',date:'',title:"Arcade, checkerboard",text:'',photo:'arcade'},
+  {id:'f09',cat:'artifact',date:'',title:"Stelae, corridor",text:'',photo:'stelae'},
+  {id:'f10',cat:'artifact',date:'',title:"Palm through glass",text:'',photo:'palm-glass'},
+  {id:'f11',cat:'artifact',date:'',title:"Breezeblock, blue tile",text:'',photo:'breezeblock'},
+  {id:'f12',cat:'artifact',date:'',title:"Shutters, balcony",text:'',photo:'shutters'},
+  {id:'f13',cat:'artifact',date:'',title:"Underpass, columns",text:'',photo:'underpass'},
+  {id:'f14',cat:'artifact',date:'',title:"Shoreline, foam",text:'',photo:'shoreline'},
+  {id:'f15',cat:'artifact',date:'',title:"Ferry deck, fog",text:'',photo:'ferry-deck'},
+  {id:'f16',cat:'artifact',date:'',title:"City square, wet stone",text:'',photo:'city-square'},
+  {id:'f17',cat:'artifact',date:'',title:"Conservatory, courtyard",text:'',photo:'conservatory'},
+  {id:'f18',cat:'artifact',date:'',title:"Philodendron, pink wall",text:'',photo:'philodendron'},
+  {id:'f19',cat:'artifact',date:'',title:"Festival, paper fan",text:'',photo:'festival-fan'},
+  {id:'f20',cat:'artifact',date:'',title:"Gerbera, white sill",text:'',photo:'gerbera'},
+  {id:'f21',cat:'artifact',date:'',title:"Window light, hand to brow",text:'',photo:'window-light'},
+  {id:'f22',cat:'artifact',date:'',title:"Mossy branches",text:'',photo:'mossy-branches'},
+  {id:'f23',cat:'artifact',date:'',title:"Lot, sedan, tall grass",text:'',photo:'lot-sedan'},
+  {id:'f24',cat:'artifact',date:'',title:"Boardwalk, flagged house",text:'',photo:'boardwalk-house'},
+  {id:'f25',cat:'artifact',date:'',title:"Pergola, wisteria",text:'',photo:'pergola'},
+  {id:'f26',cat:'artifact',date:'',title:"Barn, pines",text:'',photo:'barn-pines'},
+  {id:'f27',cat:'artifact',date:'',title:"Counter, long light",text:'',photo:'counter-long'},
+  {id:'f28',cat:'artifact',date:'',title:"Corridor, terrazzo",text:'',photo:'corridor'},
+  {id:'f29',cat:'artifact',date:'',title:"Bethesda, arches",text:'',photo:'bethesda'},
+  {id:'f30',cat:'artifact',date:'',title:"Land and sea",text:'',photo:'land-and-sea'},
+  {id:'f31',cat:'artifact',date:'',title:"Backboard, ivy",text:'',photo:'backboard-ivy'},
+  {id:'f32',cat:'artifact',date:'',title:"Jetty, gulls, fog",text:'',photo:'jetty-gulls'},
+  {id:'f33',cat:'artifact',date:'',title:"Spiral stair, dune grass",text:'',photo:'spiral-stair'},
+  {id:'f34',cat:'artifact',date:'',title:"Dog, hay, green bars",text:'',photo:'dog-hay'},
+  {id:'f35',cat:'artifact',date:'',title:"Mirror bulb, self-portrait",text:'',photo:'mirror-bulb'},
+];
+
+/* ═══ ENGINE ═══════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIELDS = {bone:['#E8E4DC','#1A1A1A'], ink:['#1A1A1A','#EDEAE3'],
+                story:['var(--char)','#F1EEE8'], practice:['var(--blue)','#F3F1EC'], world:['var(--lilac)','#F3F1EC']};
+const LIGHT = ['bone'];   /* light fields take ink controls; the rest keep bone */
+const DOTS = {story:'var(--story)', practice:'var(--practice)', world:'var(--world)'};
+const srcset = k => `img/800/${PHOTOS[k].src}.webp 800w, img/1600/${PHOTOS[k].src}.webp 1600w` + (PHOTOS[k].big ? `, img/2400/${PHOTOS[k].src}.webp ${PHOTOS[k].big}w` : '');
+const COMPUTER = matchMedia('(min-width:901px) and (min-height:501px) and (orientation:landscape)').matches;   /* never a phone, upright or turned */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── the reel ──────────────────────────────────────────────────────── */
+const HOLD = 5400, FADE = 1600;   // one breath per post
+const feed = (() => {
+  const season = SEASON || SEASONS[0];
+  const lead = (season && PHOTOS[season.lead]) ? season.lead : FIRST;
+  const list = season && (COMPUTER && season.wide || season.photos) || [];
+  const pool = (list.length ? list : Object.keys(PHOTOS)).filter(k => PHOTOS[k] && k !== lead);
+  const film = pool
+    .map((k, i) => ({f:'plain', photo:k, idx:'F-' + String(i + 1).padStart(2, '0'), zone:'world', cap:PHOTOS[k].title}));
+  const order = [{f:'plain', photo:lead, idx:'001', zone:'story', cap:PHOTOS[lead].title}].concat(film);
+  const ways = order.map((p, i) => i).filter(i => !PHOTOS[order[i].photo].red);   // never open on red: the opening line would vanish into it
+  const start = ways.length ? ways[Math.floor(Math.random() * ways.length)] : 0;   // a random way in, then the set order, on loop
+  return order.slice(start).concat(order.slice(0, start));
+})();
+
+function typeHTML(p){
+  if (p.f === 'plain') return '';
+  const lines = esc(p.text).split('\n');
+  const inner = p.f === 'list' ? lines.map(l => `<span>${l}</span>`).join('') : lines.join('<br>');
+  const pos = p.pos || ({stack:'tr', list:'c', script:'c', hand:'c'})[p.f] || 'ml';
+  const open = p.project ? `<button class="open" data-project="${p.project}">Open project</button>` : '';
+  return `<div class="pt ${pos}"><div class="pt-${p.f}">${inner}</div>${open}</div>`;
+}
+function postEl(p, i){
+  const el = document.createElement('figure');
+  el.className = 'post' + (p.photo ? '' : ' panel') + (i === 0 ? ' first' : '');
+  if (i) el.setAttribute('aria-hidden', 'true');
+  if (!p.photo){ const [bg, fg] = FIELDS[p.field] || FIELDS.bone; el.style.cssText = `--pf:${bg};--pi:${fg}`; }
+  el.innerHTML = (p.photo
+    ? `<img data-srcset="${srcset(p.photo)}" sizes="max(100vw, 67vh)" alt="${esc(PHOTOS[p.photo].alt || PHOTOS[p.photo].title)}" decoding="async">` : '')
+    + typeHTML(p);
+  return el;
+}
+const reel = $('#reel'), anchor = reel.querySelector('.statement');
+const posts = feed.map((p, i) => reel.insertBefore(postEl(p, i), anchor));
+function ready(i){ const img = posts[i]?.querySelector('img'); return img && img.decode ? img.decode().catch(() => {}) : Promise.resolve(); }
+function load(i){ const img = posts[i]?.querySelector('img[data-srcset]'); if (img){ img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); } }
+posts[0].querySelector('img')?.setAttribute('fetchpriority', 'high'); load(0); load(1);
+/* inhale: the first photograph fades up once it is decoded */
+ready(0).then(() => requestAnimationFrame(() => posts[0].classList.add('on')));
+
+let at = 0, timer = null, paused = reduced;
+/* phone: the centred label sits in the middle of the lower half of the space between "Let's meet in the middle"
+   and the top of the doors (three quarters of the way down).
+   offsetTop ignores the lines' arrival animation, so it measures where the line lands. */
+function placeCaption(){
+  const cap = $('.hud .caption'), hud = $('.hud'), st = $('.statement'), sp = $('.statement .spoken'), door = $('.hud .door-practice');
+  if (!cap || getComputedStyle(cap).textAlign !== 'center'){ if (cap){ cap.style.top = ''; cap.style.bottom = ''; } return; }
+  const lineBottom = st.getBoundingClientRect().top + sp.offsetTop + sp.offsetHeight, doorTop = door.getBoundingClientRect().top;
+  cap.style.bottom = 'auto';
+  cap.style.top = Math.round(lineBottom + (doorTop - lineBottom) * .75 - cap.offsetHeight / 2 - hud.getBoundingClientRect().top) + 'px';
+}
+new ResizeObserver(() => placeCaption()).observe($('#reel'));
+document.fonts && document.fonts.ready.then(() => placeCaption());
+function caption(){
+  const p = feed[at];
+  reel.classList.toggle('light', !p.photo && LIGHT.includes(p.field || 'bone'));
+  $('#cap-text').textContent = p.cap;
+  const vol = SEASON || SEASONS[0], ph = p.photo ? PHOTOS[p.photo] : {};
+  /* placeholders until the real theme, place and date are filled in. Two halves: volume · theme, then place · date —
+     one line on a computer; on a phone each half takes its own line, so a dot never hangs at a line's end */
+  const w1 = [vol && `Vol. ${vol.issue}`, (vol && vol.theme) || 'Theme name'].filter(Boolean).join(' · ');
+  const w2 = p.photo ? [ph.place || 'City, Country', ph.date || 'Month YYYY'].join(' · ') : '';
+  $('#cap-where').innerHTML = `<span>${esc(w1)}</span>` + (w2 ? `<span class="w2">${esc(w2)}</span>` : '');
+  placeCaption();
+  $('.hud .caption').classList.toggle('go', !!(p.photo || p.project));
+}
+let busy = false;
+function show(i){
+  if (busy) return; busy = true;
+  const to = (i + posts.length) % posts.length;
+  load(to); load(to + 1);
+  ready(to).then(() => {                       // never fade to an undecoded image
+    posts[at].classList.remove('on', 'first', 'tune-in');
+    posts[at].setAttribute('aria-hidden', 'true');
+    at = to;
+    posts[at].classList.add('on', 'tune-in');
+    posts[at].removeAttribute('aria-hidden');
+    caption(); shade();
+    busy = false;
+  });
+}
+
+/* top shade: read how bright the visible top of the current photograph is, and set the shade to match */
+function shade(){
+  const reel = $('#reel'), img = posts[at]?.querySelector('img');
+  if (!reel || !img || !img.naturalWidth){ reel && reel.style.setProperty('--shade', 0); return; }
+  try {
+    const W = reel.clientWidth, H = reel.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(W / iw, H / ih);
+    const sx = (iw - W / k) / 2, sy = (ih - H / k) / 2, sw = W / k, sh = Math.min(H * .24, 240) / k;
+    const c = document.createElement('canvas'); c.width = 48; c.height = 16;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, sx, sy, sw, sh, 0, 0, 48, 16);
+    const d = g.getImageData(0, 0, 48, 16).data; let sum = 0, bright = 0;
+    for (let i = 0; i < d.length; i += 4){ const l = (.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255; sum += l; if (l > .72) bright++; }
+    const n = d.length / 4, mean = sum / n, v = Math.max((mean - .35) / .3, bright / n * 1.6);
+    reel.style.setProperty('--shade', Math.min(1, Math.max(0, v)).toFixed(2));
+  } catch (e) { reel.style.setProperty('--shade', .5); }   // can't read the photo: a light, safe shade
+}
+function schedule(){ clearTimeout(timer); if (!paused) timer = setTimeout(() => { show(at + 1); schedule(); }, HOLD + FADE); }
+caption(); ready(at).then(shade); new ResizeObserver(() => shade()).observe($('#reel'));
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!document.documentElement.dataset.room) schedule(); });
+
+/* day is the spa, night is the club — set by the clock, or by hand */
+function setMode(night){
+  document.documentElement.classList.toggle('night', night);
+  document.querySelector('meta[name=theme-color]').content = night ? '#0A0A0D' : '#E8E4DC';
+  $('#mode').textContent = night ? 'Day' : 'Night';
+  $('#mode').setAttribute('aria-label', night ? 'Switch to day' : 'Switch to night');
+}
+{ let saved = null; try{ saved = localStorage.getItem('cot-mode'); }catch{}
+  const h = new Date().getHours();
+  setMode(saved ? saved === 'night' : (h >= 19 || h < 6)); }
+$('#mode').onclick = () => { const n = !document.documentElement.classList.contains('night'); setMode(n);
+  try{ localStorage.setItem('cot-mode', n ? 'night' : 'day'); }catch{} };
+
+/* the breath: inhale (image), hold (statement), exhale (statement leaves) */
+setTimeout(() => { reel.classList.add('quiet'); schedule(); }, reduced ? 0 : 11000);
+
+$('#next').onclick = () => { reel.classList.add('quiet'); show(at + 1); schedule(); };
+$('#pause').onclick = e => {
+  paused = !paused;
+  e.currentTarget.textContent = paused ? 'Play' : 'Pause';
+  e.currentTarget.setAttribute('aria-pressed', paused);
+  schedule();
+};
+if (reduced){ $('#pause').textContent = 'Play'; $('#pause').setAttribute('aria-pressed', 'true'); }
+reel.addEventListener('click', e => {
+  const b = e.target.closest('.open'); if (b) openProject(b.dataset.project);
+});
+
+/* ═══ THE SCHEMES ═══ one portal. The landing engine above is the live site's, untouched. */
+const WORKS = [
+  {t:'My 30th', id:'bigbaby', k:'Print, 2024–25', img:'nye-stack', ar:1512/2016, pos:'50% 4%'},
+  {t:'Pantry for the Arts', id:'pantry', k:'Academic, 2022', img:'pfa-lawn', ar:1600/1101},
+  {t:'When Time Takes Over', id:'wtto', k:'Print, 2022–23', img:'wtto-cover', ar:1600/2473, free:1},
+  {t:'Library as Cityspace', id:'cityspace', k:'Academic, 2021', img:'lac-street', ar:1600/1035},
+  {t:'Type Studies', id:'types', k:'Type, 2026', img:'type-notebook', ar:1600/1070},
+  {t:'Design for the City', k:'Installs, 2017–19', img:'ddc-exhibit', ar:1549/724},
+  {t:'The Meeting Line', id:'bcn', k:'Academic, 2021', img:'bcn-frames', ar:1440/932},
+];
+/* his own words only: entries that are still placeholder text stay without any */
+WORKS.forEach(w => { const p = PROJECTS.find(q => q.id === w.id || q.title === w.t); w.p = p && !/^Lorem/.test(p.desc) ? p : null; });
+const S = new URLSearchParams(location.search).get('s') || 'a', cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
+reel.dataset.s = S; const pull = $('#pull'), bd = $('.bd'), gl = $('.gl'), edge = $('.edge'), fd = $('.fd'), inn = $('.fd .in'), hud = $('.hud');
+const wk = $('#wk'), wd = $('#wd'), ab = $('#ab');
+const layer = (key, full) => { const a = document.createElement('div'), b = document.createElement('div'); a.innerHTML = `<div class="z"><img alt="" decoding="async"></div>`; b.innerHTML = a.innerHTML; bd.append(a); gl.append(b); const o = {a, b, ia:a.querySelector('img'), ib:b.querySelector('img'), za:a.firstChild, zb:b.firstChild};
+  if (key){ o.ia.srcset = `img/800/${key}.webp 800w, img/1600/${key}.webp 1600w`; o.ia.sizes = 'max(100vw,150vh)'; o.ib.src = `preview/schemes/b/${key}.webp`; } return o; };
+const home = layer(); const L = WORKS.map(w => { if (w.free && S !== 'c') return home; const o = layer(w.img); if (w.pos) o.ia.style.objectPosition = o.ib.style.objectPosition = w.pos; if (S === 'c') o.a.classList.add('half'); return o; });
+let homeKey = '';
+function takeHome(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const im = posts[at].querySelector('img'); home.ia.src = im.currentSrc || im.src; home.ib.src = S === 'a' ? (im.currentSrc || im.src) : `preview/schemes/b/${p.photo}.webp`; hm && (hm.src = im.currentSrc); }
+if (S === 'a') L.forEach((l, i) => { if (l !== home){ l.ib.srcset = l.ia.srcset; l.ib.sizes = l.ia.sizes; } });
+/* scheme markup */
+if (S === 'a'){ $('.wcap').innerHTML = WORKS.map(w => `<div><span class="nm">${w.t}</span><span class="r"><span class="kd">${w.k}</span>${w.p ? '<button type="button">Read</button>' : ''}</span></div>`).join(''); $('.obj').innerHTML = WORKS.map((w, i) => w.free ? `<img data-i="${i}" src="img/1600/${w.img}.webp" alt="">` : '').join(''); }
+if (S === 'b') wk.innerHTML = `<div class="cut">` + WORKS.map(w => `<article><figure class="op" style="aspect-ratio:${w.ar}"><img src="img/1600/${w.img}.webp" alt="" decoding="async"></figure><div><span class="nm">${w.t}</span><span class="kd">${w.k}</span></div></article>`).join('') + `</div>`;
+if (S === 'c'){ $('.idx').innerHTML = `<ul>` + WORKS.map((w, i) => `<li data-i="${i}"><button type="button" class="nm">${w.t}</button><span class="kd"><b>${w.k}${w.p ? '<br>' + w.p.tag : ''}</b></span></li>`).join('') + `</ul>`; }
+document.querySelectorAll('.pick button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.k === S); b.onclick = () => { const at_ = pull.scrollTop / Math.max(1, pull.scrollHeight - H); try { sessionStorage.setItem('at', at_); } catch {} location.search = '?s=' + b.dataset.k; }; });
+
+let W = 1, H = 1, M = 16, TT = 80, BB = 110, phone = false, half = 0, seg = 1, dirty = true, walked = false;
+function size(){ W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = hud.getBoundingClientRect().left - r.left; const door = $('.door-story').offsetHeight, lg = $('.hud .home').offsetHeight;
+  TT = M + lg + (phone ? 16 : 22); BB = M + door + 10 + 30 + (phone ? 12 : 18); half = Math.round(phone ? H * .43 : W * .5);
+  reel.style.setProperty('--t', TT + 'px'); reel.style.setProperty('--b', BB + 'px'); reel.style.setProperty('--half', half + 'px');
+  $('#sp').style.height = H * (S === 'a' ? 1.3 : 1.15) + 'px'; seg = H * .62; if (S !== 'b') wk.style.height = seg * WORKS.length + H * .5 + 'px'; wd.style.height = H * 2.1 + 'px';
+  const f = S === 'c' && phone ? half + 4 : TT - 8, g = S === 'c' && !phone ? TT - 8 : f; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${g}px,#000 ${g + 30}px,#000 ${H - BB - 26}px,transparent ${H - BB + 2}px)`;
+  layField(); dirty = true; }
+let cur = -2;
+function paint(){
+  const y = pull.scrollTop, k = y / H, aT = ab.offsetTop, wT = wk.offsetTop, dT = wd.offsetTop; const on = y > 1;
+  if (on !== walked){ walked = on; reel.classList.toggle('walk', on); if (on){ reel.classList.add('quiet'); clearTimeout(timer); takeHome(); } else schedule(); }
+  bd.style.visibility = on ? 'visible' : 'hidden';
+  /* landing furniture gives way; nothing about it changes while you stand there */
+  const gone = 1 - ss(.02, .22, k); ['.hud .controls', '.hud .caption', '.hud .cue'].forEach(q => { const e = $(q); if (!e) return; e.style.opacity = on ? gone : ''; e.style.pointerEvents = gone < .5 ? 'none' : ''; }); $('.statement').style.display = on && k > .3 ? 'none' : '';
+  $('.pick').style.opacity = ss(.2, .4, k); $('.pick').style.visibility = k < .22 ? 'hidden' : 'visible'; const asks = $('.hud .asks'), av = ss(.35, .7, k); asks.style.opacity = av; asks.style.visibility = av < .02 ? 'hidden' : 'visible';
+  const zoom = lerp(1, phone ? 1.3 : 1.22, ss(0, 1.25, k)), glass = ss(.28, 1.05, k), w0 = (y - wT + H * .5) / seg, i = cl(Math.floor((y - wT + H * .35) / seg), 0, WORKS.length - 1), inW = y > wT - H * .42 && y < dT - H * .55, wld = cl((y - dT + H * .15) / (H * 1.1));
+  const act = S !== 'b' && inW ? i : -1;
+  if (act !== cur){ cur = act; const l = act < 0 ? home : L[act]; [home, ...new Set(L)].forEach(q => { const v = q === l; for (const e of [q.a, q.b]){ e.style.transition = 'opacity .55s cubic-bezier(.45,0,.55,1)'; e.style.opacity = v ? 1 : 0; e.style.zIndex = v ? 2 : 1; } });
+    document.querySelectorAll('.wcap > div').forEach((e, n) => e.classList.toggle('on', n === act)); document.querySelectorAll('.idx li').forEach((e, n) => e.classList.toggle('on', n === act)); document.querySelectorAll('.obj img').forEach(e => e.classList.toggle('on', +e.dataset.i === act)); goal = act >= 0 && !WORKS[act].free ? 1 : 0; if (reading) read(null); }
+  home.za.style.transform = `scale(${zoom})`; home.zb.style.transform = `scale(${zoom * (S === 'a' ? 1.09 : 1.04)})`; L.forEach((l, n) => { if (l === home) return; const t = cl((y - wT + H * .35) / seg - n, 0, 1); l.za.style.transform = `scale(${1 + t * .05})`; l.zb.style.transform = `scale(${(1 + t * .05) * 1.09})`; });
+  /* where the glass is */
+  const aim = reading ? 0 : goal; open += (aim - open) * .16; if (Math.abs(aim - open) < .002) open = aim; else dirty = true;
+  let t = 0, b = 0, l = 0, r = 0; const out = 1 - wld * 3;
+  if (S === 'a'){ const capH = phone ? 86 : 92, mid = (TT + H - BB) / 2; t = lerp(mid, TT, glass); b = lerp(H - mid, BB, glass); t = lerp(t, H - BB - capH, open); gl.style.setProperty('--dim', .56); $('.wcap').style.setProperty('opacity', 1); document.querySelectorAll('.wcap > div').forEach(e => { e.style.top = open > .5 || WORKS[act]?.free ? H - BB - capH + (phone ? 14 : 24) + 'px' : H - BB - capH + 20 + 'px'; }); }
+  if (S === 'b'){ gl.style.setProperty('--dim', .46); }
+  if (S === 'c'){ gl.style.setProperty('--dim', .5); if (phone) t = lerp(H, half, glass); else r = lerp(W, W - half, glass); }
+  gl.style.visibility = edge.style.visibility = glass > .001 && out > 0 ? 'visible' : 'hidden'; gl.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px)`; gl.style.opacity = (S === 'b' ? glass : 1) * cl(out); edge.style.opacity = cl(out);
+  const [e1, e2, e3] = edge.children; e1.style.display = S === 'a' || (S === 'c' && phone) ? '' : 'none'; e2.style.display = S === 'a' ? '' : 'none'; e3.style.display = S === 'c' && !phone ? '' : 'none'; e1.style.transform = `translateY(${t}px)`; e2.style.top = H - b - 7 + 'px'; e3.style.left = W - r - 7 + 'px';
+  $('.idx').style.opacity = S === 'c' ? ss(wT - H * .55, wT - H * .4, y) * (1 - ss(dT - H * .7, dT - H * .55, y)) : 0; $('.idx').style.visibility = $('.idx').style.opacity < .02 ? 'hidden' : 'visible';
+  if (S === 'b') document.querySelectorAll('.op img').forEach(m => { const q = m.parentElement.getBoundingClientRect(); m.style.transform = `translateY(${cl((q.top + q.height / 2 - H / 2) / H, -1, 1) * -7}%)`; });
+  $('.obj').style.left = S === 'c' && !phone ? '50%' : 0; $('.obj').style.bottom = S === 'c' && phone ? H - half + 'px' : 0;
+  $('.shade2').style.opacity = ss(.2, .8, k);
+  /* World: step back until the portal is one picture in the field */
+  fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = wld >= .999; if (arrived !== was){ fd.classList.toggle('live', arrived); vx = vy = 0; if (arrived) field(0); else { cam.x = cam.y = 0; if (now_) near_(null); } }
+  if (wld > 0 && !arrived) field(lerp(Math.log(zoom / HS), 0, ss(0, 1, wld)));
+  const here = wld > .35 ? 2 : y > wT - H * .5 ? 1 : k > .55 ? 0 : -1; document.querySelectorAll('.hud .door').forEach((d, n) => d.toggleAttribute('aria-current', n === here));
+}
+let open = 0, goal = 0, arrived = false, reading = null;
+/* A: raise the glass to read, lower it to look */
+function read(w){ reading = w; const r = $('.read'); if (w) r.innerHTML = `<div><span class="nm">${w.t}</span><p>${w.p.desc}</p><button type="button">Back to the picture</button></div>`; r.classList.toggle('on', !!w); $('.wcap').style.visibility = w ? 'hidden' : ''; dirty = true; }
+$('.wcap').addEventListener('click', e => { if (e.target.closest('button')) read(WORKS[cur]); }); $('.read').addEventListener('click', () => read(null)); $('.read').addEventListener('wheel', () => read(null), {passive:true});
+/* B: an opening widens until it is the whole portal */
+document.querySelectorAll('.op').forEach((f, n) => f.addEventListener('click', () => { const R = reel.getBoundingClientRect(), q = f.getBoundingClientRect(), b = document.createElement('div'), set = (l, t, w, h) => Object.assign(b.style, {left:l + 'px', top:t + 'px', width:w + 'px', height:h + 'px'}), from = () => { const q = f.getBoundingClientRect(); set(q.left - R.left, q.top - R.top, q.width, q.height); };
+  b.className = 'big'; b.innerHTML = `<img alt="${WORKS[n].t}" src="img/1600/${WORKS[n].img}.webp">`; b.firstChild.style.objectPosition = WORKS[n].pos || ''; from(); $('.hud').before(b); b.offsetWidth; set(0, 0, W, H); const shut = () => { from(); setTimeout(() => b.remove(), 760); }; b.onclick = shut; b.addEventListener('wheel', shut, {passive:true, once:true}); window.big_ = b; }));
+/* ── the field ── */
+const SHOTS = ['leap','calla','minisuper','rotunda','palm-glass','breezeblock','powder-room','festival-fan','counter-long','stelae','philodendron','kelp-rocks','window-light','arcade','ferry-deck','gorse-hill','corridor','mossy-branches','lot-sedan','city-square','underpass','shutters','gerbera','bethesda','conservatory','piazza-sphere','shoreline','pergola','platform','barn-pines','clover-sneaker','spiral-stair','checker-threshold','bouquet-park','dog-hay','jetty-gulls','land-and-sea','mirror-bulb','boardwalk-house','backboard-ivy'];
+const cam = {x:0, y:0, z:0}; let vx = 0, vy = 0, HS = .4, CW = 1, CH = 1, T = [], hm = null, fly = null, now_ = null;
+hm = new Image(); hm.alt = ''; hm.draggable = false; inn.append(hm); const els = SHOTS.map(k => { const i = new Image(); i.alt = ''; i.draggable = false; i.loading = 'lazy'; i.decoding = 'async'; i.srcset = srcset(k); i.sizes = innerWidth <= 760 ? '50vw' : '24vw'; i.dataset.k = k; inn.append(i); return i; });
+function layField(){ HS = phone ? .5 : .3; const hw = W * HS, hh = H * HS, gap = phone ? W * .05 : W * .022, pat = phone ? [null, .62, .46, .56, .4] : [null, .25, .18, .28, .16, .22, .26, .19]; const cols = []; let x = 0;
+  pat.forEach((p, n) => { const w = p ? p * W : hw; cols.push({x, w, h:0, l:[]}); x += w + gap; }); CW = x; cols[0].l.push({e:hm, w:hw, h:hh}); cols[0].h = hh + gap;
+  els.forEach(e => { const c = cols.reduce((a, c) => c.h < a.h ? c : a), ar = e.dataset.k === 'calla' ? 1325/2000 : 1.508, o = {e, w:c.w, h:c.w / ar}; c.l.push(o); c.h += o.h + gap; }); CH = Math.max(...cols.map(c => c.h), H * 1.7); T = [];
+  cols.forEach((c, n) => { const air = (CH - c.l.reduce((s, o) => s + o.h, 0)) / c.l.length; let y = n ? n * .618 % 1 * CH : 0; c.l.forEach(o => { o.x = c.x + c.w / 2 - cols[0].w / 2; o.y = y + (n ? o.h / 2 : 0); y += o.h + air; o.e.style.width = o.w + 'px'; o.e.style.height = o.h + 'px'; T.push(o); }); let acc = 0; if (!n){ y = 0; c.l.forEach((o, q) => { if (!q){ o.y = 0; acc = o.h / 2 + air; } else { o.y = acc + o.h / 2; acc += o.h + air; } }); } }); field(cam.z); }
+function field(lz){ cam.z = lz; const z = Math.exp(lz); inn.style.transform = `translate3d(${W / 2 - cam.x * z}px,${H / 2 - cam.y * z}px,0) scale(${z})`; T.forEach(o => { const px = o.x + CW * Math.round((cam.x - o.x) / CW), py = o.y + CH * Math.round((cam.y - o.y) / CH); if (px !== o.px || py !== o.py){ o.px = px; o.py = py; o.e.style.transform = `translate3d(${px - o.w / 2}px,${py - o.h / 2}px,0)`; } const s = Math.abs(px - cam.x) < W / 2 / z + o.w && Math.abs(py - cam.y) < H / 2 / z + o.h; if (s !== o.s){ o.s = s; o.e.style.visibility = s ? '' : 'hidden'; } }); }
+function near_(o){ if (now_) now_.e.classList.remove('now'); now_ = o; fd.classList.toggle('near', !!o); $('.ttl').classList.toggle('on', !!o); if (o){ o.e.classList.add('now'); o.e.sizes = '90vw'; $('.ttl').textContent = (PHOTOS[o.e.dataset.k] || {}).title || ''; const z = Math.min((phone ? W - 2 * M : W * .58) / o.w, (H - TT - BB - 60) / o.h); fly = {a:{...cam}, b:{x:o.px, y:o.py + ((H - BB - 44 + TT) / 2 - H / 2) * -1 / z, z:Math.log(z)}, t:performance.now()}; } else if (arrived) fly = {a:{...cam}, b:{x:cam.x, y:cam.y, z:0}, t:performance.now()}; }
+let hold = null, moved = false;
+fd.addEventListener('pointerdown', e => { hold = {id:e.pointerId, x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, t:performance.now()}; moved = false; vx = vy = 0; });
+addEventListener('pointermove', e => { if (!hold || e.pointerId !== hold.id) return; if (!moved && Math.hypot(e.clientX - hold.sx, e.clientY - hold.sy) < 7) return; if (!moved){ moved = true; if (now_) near_(null); } const z = Math.exp(cam.z), dx = (e.clientX - hold.x) / z, dy = (e.clientY - hold.y) / z, n = performance.now(), dt = Math.max(8, n - hold.t); hold.x = e.clientX; hold.y = e.clientY; hold.t = n; cam.x -= dx; cam.y -= dy; if (fly){ fly.a.x -= dx; fly.b.x -= dx; fly.a.y -= dy; fly.b.y -= dy; } vx = vx * .6 - dx / dt * 16.7 * .4; vy = vy * .6 - dy / dt * 16.7 * .4; });
+const up = e => { if (!hold || e.pointerId !== hold.id) return; if (performance.now() - hold.t > 90) vx = vy = 0; hold = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+fd.addEventListener('click', e => { if (moved) return; const o = T.find(q => q.e === e.target); o && o !== now_ && o.e !== hm ? near_(o) : near_(null); });
+fd.addEventListener('wheel', e => { e.preventDefault(); if (now_) near_(null); cam.x += e.deltaX; cam.y += e.deltaY; }, {passive:false});
+/* ── moving about ── */
+function home_(then){ if (!arrived) return then(); near_(null); vx = vy = 0; fly = {a:{...cam}, b:{x:CW * Math.round(cam.x / CW), y:CH * Math.round(cam.y / CH), z:0}, t:performance.now()}; setTimeout(() => { cam.x = cam.y = 0; fly = null; field(0); then(); }, reduced ? 10 : 870); }
+let gid = 0; function go(to){ const a = pull.scrollTop, t0 = performance.now(), ms = reduced ? 1 : cl(Math.abs(to - a) / H * 420, 800, 2400), id = ++gid; const f = t => { if (id !== gid) return; const k = cl((t - t0) / ms), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; pull.scrollTop = a + (to - a) * e; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+['wheel','touchstart'].forEach(k => pull.addEventListener(k, () => gid++, {passive:true}));
+const DOORS = [() => ab.offsetTop - (S === 'a' ? TT : 0), () => S === 'b' ? wk.offsetTop + H * .02 : wk.offsetTop, () => pull.scrollHeight - H]; document.querySelectorAll('.hud .door').forEach((d, n) => d.onclick = () => { window.big_ && big_.isConnected && big_.click(); if (arrived && n === 2) return near_(null); home_(() => go(DOORS[n]())); });
+document.querySelectorAll('.idx li').forEach(li => li.firstChild.onclick = () => go(wk.offsetTop - H * .35 + seg * (+li.dataset.i + .5)));
+$('.hud .home').addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); home_(() => go(0)); });
+pull.addEventListener('scroll', () => { dirty = true; }, {passive:true});
+function loop(){ if (dirty){ dirty = false; paint(); } if (arrived){ if (fly){ const k = cl((performance.now() - fly.t) / (reduced ? 1 : 850)), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; cam.x = lerp(fly.a.x, fly.b.x, e); cam.y = lerp(fly.a.y, fly.b.y, e); cam.z = lerp(fly.a.z, fly.b.z, e); if (k >= 1) fly = null; } else if (!hold){ cam.x += vx; cam.y += vy; vx *= .94; vy *= .94; } field(cam.z); } requestAnimationFrame(loop); }
+new ResizeObserver(size).observe(reel); size(); try { const a = +sessionStorage.getItem('at'); if (a > .01) { takeHome(); pull.scrollTop = a * (pull.scrollHeight - H); } sessionStorage.removeItem('at'); } catch {} loop();
+</script>
+</body></html>
