@@ -1314,8 +1314,8 @@ html:root{--mg:clamp(22px,max(min(9.4cqi,34px),5.2cqi),96px);--lg:clamp(32px,3.3
 .bd,.gl{z-index:2;visibility:hidden}
 .bd img,.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #wet{position:absolute;inset:0;width:100%;height:100%;z-index:2;visibility:hidden;pointer-events:none}
-html.night .bd img{filter:brightness(.5) saturate(1.15)}
-.gl{overflow:hidden}.gl img{filter:blur(38px) saturate(1.5) brightness(.66);transform:scale(1.25)}html.night .gl img{filter:blur(38px) saturate(1.4) brightness(.42)}
+html.night .post img,html.night .bd img{filter:brightness(.46) saturate(1.15) sepia(.08)}html.bright .post img,html.bright .bd img{filter:brightness(.63) saturate(1.08)}.post img,.bd img{transition:filter .9s var(--ui)}
+.gl{overflow:hidden}.gl img{filter:blur(38px) saturate(1.5) brightness(.66);transform:scale(1.25)}html.night .gl img{filter:blur(38px) saturate(1.4) sepia(.12) brightness(.40)}html.bright .gl img{filter:blur(38px) saturate(1.25) brightness(.62)}
 .glass .scan,.glass .tube{transition:opacity 2.4s var(--breath)}.reel.walk ~ .glass .scan,.reel.walk .glass .scan{opacity:0}.reel.walk .glass .grain{opacity:.26}.reel.walk .glass .tube{opacity:.3}
 .reel.quiet .statement{opacity:1}
 .tint{display:none}
@@ -1349,7 +1349,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 @container screen (max-width:352px){.pg .go{white-space:normal}.fr{font-size:10.5px;letter-spacing:.02em}.dr{padding:0 1em}}
 
 /* ── type ── */
-.pg{--side:var(--mg);position:absolute;inset:0;z-index:3;color:var(--fg);font:400 var(--read)/1.62 var(--sans);transition:opacity .9s var(--breath),color .7s var(--ui)}
+.pg{--side:var(--mg);position:absolute;inset:0;z-index:3;color:var(--fg);font:400 var(--read)/1.62 var(--sans);transition:opacity .35s var(--ui)}
 .pg .room-scroll{position:absolute;inset:0;height:auto}
 .leaf[hidden],#wd[hidden]{display:none}
 .pg :is(h1,h2,h3,h4,p,figure){margin:0}
@@ -1358,7 +1358,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .pg h3{font:800 var(--h3)/.96 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}
 /* four voices. CAPS hold things up: room, section, group. SANS explains: the first thing said is said larger. SCRIPT is him, talking. MONO is fact: what, where, when. */
 .pg .voice{font:400 var(--voice)/1 var(--script);font-synthesis:none;margin-top:.75em}.pg .say .voice + .offer{margin-top:calc(var(--lead)*2.4)}
-.pg .s:not(.credits) .tx > p:first-child,.pg .mid_ .sig + p{font-size:var(--lead);line-height:1.42;letter-spacing:-.008em}.pg .tx > p:first-child + p{margin-top:1.8em}
+.pg .s .tx > p:first-child,.pg .sig + p{font-size:var(--lead);line-height:1.42;letter-spacing:-.008em}.pg .tx > p:first-child + p{margin-top:1.8em}
 .pg p,.pg li{text-wrap:pretty}.pg b{font-weight:600}
 .pg .mono{font:400 var(--tag)/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .pg .sub{font-size:var(--lead);line-height:1.42;margin-top:.9em}
@@ -1372,9 +1372,9 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .op{position:relative;display:block;overflow:hidden}.op img{display:block;width:100%;height:auto}
 
 /* SPOKEN ── centred, a line at a time */
-.pg .say{display:grid;justify-items:center;align-content:center;text-align:center;box-sizing:border-box;padding:calc(var(--t) + 30px) var(--side) calc(var(--b) + 30px);min-height:74cqh}.pg .opener{min-height:100cqh}.pg .beat{min-height:70cqh}
+.pg .say{display:grid;justify-items:center;align-content:center;text-align:center;box-sizing:border-box;padding:calc(var(--t) + 30px) var(--side) calc(var(--b) + 30px);min-height:56cqh}.pg .opener{min-height:88cqh}.pg .beat{min-height:48cqh}
 .pg .say .deck{color:inherit;font-family:var(--sans);letter-spacing:-.008em;font-size:var(--lead);line-height:1.42;margin-top:1.3em;max-width:22em;text-wrap:balance}
-.pg .say .offer{margin-top:calc(var(--lead)*3.1)}
+.pg .say .offer{margin-top:calc(var(--lead)*2.2)}
 .pg .say.beat{padding-inline:20px}
 .pg .beat h2{font-size:clamp(54px,7cqi,112px);line-height:.86;letter-spacing:-.026em}.pg .beat .who{margin-top:2.6em}
 .pg .opener .deck .logo{margin-right:.16em}
@@ -1382,16 +1382,13 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .say.on .ln{animation:line 2.2s var(--arrive) forwards}.say.on .ln ~ .ln{animation-delay:.9s}.say.on .ln ~ .ln ~ .ln{animation-delay:1.8s}
 .s > *{opacity:0;transition:opacity 2.4s var(--breath)}.s.on > *{opacity:1}.s.on > * + *{transition-delay:.7s}
 @media (prefers-reduced-motion:reduce){.say .ln{opacity:1;transform:none;animation:none!important}.s > *{opacity:1;transition:none}}
-.cup{display:flex;gap:44px}.cup button{display:inline-flex;align-items:center;gap:12px;min-height:48px;font:800 var(--h3)/1 var(--sans)!important;font-stretch:75%!important;text-transform:uppercase}
-.cup button::before{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:box-shadow 1.2s var(--breath)}.cup button[aria-pressed=true]::before{box-shadow:inset 0 0 0 6px currentColor}
 
 /* WRITTEN ── a heading and its words either side of the middle, with room around both */
-.pg .s{--gap:clamp(48px,5.6cqi,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);padding:11cqh var(--side);align-items:start}
+.pg .s{--gap:clamp(48px,5.6cqi,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);padding:7cqh var(--side);align-items:start}
 .pg .hd{text-align:right;justify-self:end;width:min(100%,400px)}.pg .tx{width:min(100%,400px);padding-top:.5em}
-.pg .tx p + p{margin-top:1.4em}.pg .mid_{align-self:center;padding-top:0}.pg .mid_ h2{margin-bottom:.5em}
+.pg .tx p + p{margin-top:1.4em}
 .pg .sig{font:400 clamp(38px,3.1cqi,46px)/1 var(--script);font-synthesis:none}.pg .sig + p{margin-top:1.2em!important}
 .pg .give{margin:0;padding:0;list-style:none;display:grid;gap:2.3em}.pg .give b{display:block;font:800 var(--h4)/1.15 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.004em;margin-bottom:.35em}
-.pg .keys_ b{display:flex;align-items:center;gap:.6em}
 /* the index */
 .pg .idx .tx{padding-top:.4em}
 .pg .peek{margin-top:40px;height:min(38cqh,320px);display:flex;justify-content:flex-end}.pg .peek img{max-width:100%;height:100%;object-fit:contain;object-position:right top;opacity:0;transition:opacity .9s var(--breath)}.pg .peek img.on{opacity:1}.draw{filter:invert(1) grayscale(1);mix-blend-mode:screen}
@@ -1399,19 +1396,10 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .pg .grp button{display:flex;align-items:baseline;gap:1.2em;width:100%;padding:.4em 0;font:400 var(--sm)/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance}
 .pg .grp button span{margin-left:auto;font:400 var(--tag)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.pg .grp button{transition:translate .5s var(--arrive)}.pg .grp button:hover{translate:10px 0}}
-/* credits */
-.pg .credits{display:block}.pg .credits > h2,.pg .credits .rest h2{text-align:center}.pg .credits .rest h2,.pg .credits .cr + h2{margin-top:2.6em}
-.pg .cr{margin:3em auto 0;padding:0;list-style:none;display:grid;gap:2.2em}
-.pg .cr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--gap)*.6);line-height:1.42}
-.pg .cr .did{text-align:right;text-wrap:balance;justify-self:end}.pg .cr li > span{width:min(100%,400px)}.pg .cr .for{font:800 var(--h4)/1.18 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.004em}.pg .cr .for i{font-style:normal}
-.pg .cr :is(.did,.did small,.for small:not(.x)){font:400 var(--sm)/1.5 var(--mono)!important;letter-spacing:.06em;text-transform:uppercase}.pg .cr .for small.x{font:400 var(--read)/1.5 var(--sans);text-transform:none;letter-spacing:0;margin-top:.7em}.pg .cr{gap:1.9em!important}
-.pg .cr small{display:block;margin-top:.3em;font-size:1em;font-weight:400;line-height:1.5;text-wrap:pretty}.pg .cr .did small.yr{font:400 var(--tag)/1.6 var(--mono);letter-spacing:.06em}
-.pg .cr .x{display:none}.pg .all .cr .x{display:block}
-.pg .credits > .go{display:flex;width:max-content;margin:3.4em auto 0}.pg .credits .rest[hidden]{display:none}
 @container screen (max-width:760px){
-  .pg .s:not(.credits){grid-template-columns:minmax(0,1fr);padding-block:9cqh}.pg .hd,.pg .tx{width:100%;text-align:left;justify-self:start}
-  .pg .hd + .tx{padding-top:38px}.pg .part .hd + .tx{padding-top:22px}.pg .part{padding-block:3.4cqh}.pg .credits{padding:9cqh var(--side);--gap:26px}
-  .pg .idx .hd{position:static}.pg .peek{display:none}.pg .idx .hd + .tx{padding-top:64px}.pg .grp button{padding:.46em 0}.pg .grp + .grp{margin-top:3.2em}
+  .pg .s{grid-template-columns:minmax(0,1fr);padding-block:5.6cqh}.pg .hd,.pg .tx{width:100%;text-align:left;justify-self:start}
+  .pg .hd + .tx{padding-top:24px}.pg .part .hd + .tx{padding-top:22px}.pg .part{padding-block:3.4cqh}
+  .pg .idx .hd{position:static}.pg .peek{display:none}.pg .idx .hd + .tx{padding-top:40px}.pg .grp button{padding:.46em 0}.pg .grp + .grp{margin-top:3.2em}
   .pg .beat h2{font-size:clamp(32px,11.4cqi,62px)}.pg .face + *{margin-top:0}.pg .sig{font-size:40px}
 }
 
@@ -1440,9 +1428,9 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
   .bk .along{grid-template-columns:1fr 1fr;row-gap:14px;padding-top:10cqh}.bk .along .all_{grid-row:1;grid-column:1/-1;justify-self:center}
 }
 
-/* ── the World ── a wall with no plan to it. Every kind of thing keeps its own voice, so nothing needs a box:
-   an idea is handwriting, a photograph is a photograph, a song is its title and how long it runs, a film moves, a person is a name. */
-.k-idea{--k:#A88CFF}.k-sensation{--k:#5F82FF}.k-artifact{--k:var(--fg)}.k-link{--k:#F02347}
+/* ── the World ── a wall with no plan to it, and one plain card for everything that isn't a photograph. One size of title, one of text, one small word.
+   Colour only says which kind: the dot in the key at the top, and that small word everywhere else. */
+.k-idea{--k:#A88CFF;--kt:#BBA6FF}.k-sensation{--k:#5F82FF;--kt:#8FA8FF}.k-artifact{--k:#fff;--kt:#fff}.k-link,.k-spit{--k:#F02347;--kt:#ff6b7c}
 .dot{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k)}
 
 .fd{z-index:2;visibility:hidden;overflow:hidden;touch-action:none}
@@ -1453,22 +1441,34 @@ html:root #reel > #sheet-project .bk h2{display:block;width:auto;max-width:none;
 .tl{position:absolute;left:0;top:0;display:block;box-sizing:border-box;padding:0;margin:0;background:none;border:0;text-align:left;color:var(--fg);text-decoration:none;cursor:pointer;transition:opacity 1.2s var(--breath);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .tl.home,.tl.word{cursor:inherit}
 .tl img,.tl video{display:block;width:100%;height:100%;max-width:none;object-fit:cover;background:#1a1918;pointer-events:none}
-.tl .lb,.told .meta{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-/* words are on card: plain, dark, the same card for every kind */
-.tl.note{--pd:clamp(16px,1.5cqi,22px);display:flex;flex-direction:column;align-items:flex-start;padding:var(--pd);overflow:hidden;background:var(--card);transition:background .7s var(--ui)}
-.tl.note .t{display:block;text-wrap:balance}.tl.note .p{display:block;margin-top:.8em;font:400 14px/1.45 var(--sans);text-wrap:pretty}.tl.note .lb{margin-top:auto;padding-top:1.3em}
-.tl.idea .t{font:400 var(--z)/1 var(--script);font-synthesis:none}
-.tl.song .t,.tl.spit .t{font:900 var(--z)/.88 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em}
-.tl.film .t{position:relative;font:900 clamp(25px,2.2cqi,34px)/.88 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.015em}.tl.film .lb{position:relative}
-.tl .lb{display:flex;align-items:center;gap:.7em}
-.tl.link .t{font:800 var(--z)/.96 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em}
-.tl.word .t{font:500 var(--z)/1.42 var(--sans);letter-spacing:-.01em;text-wrap:pretty}.tl.word .logo{height:2.05em;vertical-align:baseline;margin:-.5em .12em -.299em -.1em;background-image:url(brand/care-of-tanner-light.webp)}
-.tl.film .mv{position:absolute;inset:0}.tl.film .mv::after{content:"";position:absolute;inset:0;background:rgb(12 11 10/.4)}
+.told .meta{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tl.home{cursor:inherit}
+.tl.note{--pd:18px;--rule_:rgb(255 255 255/.2);display:flex;flex-direction:column;align-items:stretch;padding:var(--pd);overflow:hidden;background-color:var(--card)}
+.tl .vb,.tl .at,.tl .cap{display:block;font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tl .vb{color:var(--kt)}
+.tl.note .t{display:block;margin-top:15px;font:900 24px/.94 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}
+.tl.note .p{display:block;margin-top:11px;font:400 14px/22px var(--sans);text-wrap:pretty}
+.tl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* read: ruled lines, and room for the next thought */
+.tl.idea .p{margin-top:9px;background:repeating-linear-gradient(180deg,transparent 0 21px,var(--rule_) 21px 22px)}.tl.idea .room_{flex:1 0 45px;background:repeating-linear-gradient(180deg,transparent 0 21px,var(--rule_) 21px 22px)}
+/* listen: a round button and the sound itself */
+.tl.song .sound{display:flex;align-items:center;gap:13px;margin:13px 0 14px;width:100%}.tl .sound .ap-b{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:none;color:#1a1613;cursor:pointer}
+.tl .sound .ap-b i{width:0;height:0;margin-left:3px;border:0;border-left:12px solid #1a1613;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}.tl .sound.on .ap-b i{width:11px;height:13px;margin:0;border:0;border-left:4px solid #1a1613;border-right:4px solid #1a1613;box-sizing:border-box}
+.tl .sound .ap-bar{container-type:inline-size;flex:1 1 auto;min-width:0;width:auto;height:40px;position:relative;order:0;cursor:inherit;background:none}.tl .sound .ap-bar::before{content:none}.tl .sound svg{display:block;width:100%;height:100%;overflow:visible}.tl .sound path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tl .sound .ap-fill{position:absolute;inset:0 auto 0 0;top:0;width:0;height:100%;margin:0;background:none;overflow:hidden}.tl .sound .ap-fill::before{content:none}.tl .sound .ap-fill svg{width:100cqi}.tl .sound .ap-fill path{stroke:var(--k);stroke-width:2.6}.tl .sound.on .ap-bar > svg path{stroke:rgb(255 255 255/.55)}
+.tl .cap{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.35;letter-spacing:.06em}.tl .cap .ap-t{display:block;flex:none;font:inherit;letter-spacing:inherit;color:inherit;font-variant-numeric:tabular-nums}
+/* watch: a screen */
+.tl.film .mv{position:absolute;inset:0}.tl.film .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 11 10/.5),rgb(12 11 10/.2) 45%,rgb(12 11 10/.66))}.tl.film :is(.vb,.cap){position:relative}.tl.film .cap{margin-top:auto;padding-bottom:13px}
+.tl.film .go_{position:absolute;left:50%;top:50%;width:0;height:0;translate:-38% -54%;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.tl.film .reel_{position:absolute;left:var(--pd);right:var(--pd);bottom:var(--pd);height:1px;background:rgb(255 255 255/.5)}.tl.film .reel_::before{content:"";position:absolute;left:0;top:-4px;width:2px;height:9px;background:#fff}
+/* meet: a calling card */
+.tl.link .t{margin-top:auto;padding-top:22px}.tl.link .p{margin-top:6px}.tl .to_{position:absolute;right:var(--pd);top:var(--pd);width:13px;height:13px;margin-top:-1px}.tl .at{margin-top:13px;letter-spacing:.03em;text-transform:none}
+/* play: the paper, with its pages down the side */
+.tl.spit{padding-right:34px;background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.3) 0 1px,transparent 1px 4px);background-size:17px 100%;background-position:right top;background-repeat:no-repeat}.tl.spit .p{margin-top:10px}.tl.spit .at{margin-top:auto;padding-top:20px}
 
 .fd.near .tl:not(.now){opacity:.05}.fd.pulled:not(.near) .tl:not(.kin){opacity:.08}
 .fd::after{opacity:var(--fade,0);content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--ground) calc(var(--t) - 4px),color-mix(in srgb,var(--ground) 84%,transparent) calc(var(--t) + 34px),transparent calc(var(--t) + 100px)),linear-gradient(0deg,var(--ground) calc(var(--b) - 6px),color-mix(in srgb,var(--ground) 82%,transparent) calc(var(--b) + 30px),transparent calc(var(--b) + 100px))}
 .pullkey{position:absolute;z-index:6;left:var(--mg);right:var(--mg);top:calc(var(--mg) + var(--lg) + 14px);display:flex;justify-content:center;gap:clamp(7px,1cqi,12px);opacity:0;visibility:hidden;transition:opacity 1s var(--breath),visibility 0s 1s;white-space:nowrap}
-.pullkey.on{opacity:1;visibility:visible;transition:opacity 1.6s var(--breath)}
+.pullkey.on{opacity:1;visibility:visible;transition:opacity .5s var(--ui)}.pullkey.on button{animation:key_ .9s var(--arrive) backwards}.pullkey.on button:nth-child(2){animation-delay:.11s}.pullkey.on button:nth-child(3){animation-delay:.22s}.pullkey.on button:nth-child(4){animation-delay:.33s}@keyframes key_{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.pullkey.on button{animation:none}}
 .pullkey{gap:clamp(16px,2.6cqi,42px)}.pullkey button{position:relative;display:flex;align-items:center;gap:.6em;min-height:36px;font:400 var(--nav)/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--fg);cursor:pointer;transition:opacity .5s var(--breath)}.pullkey button::after{content:"";position:absolute;inset:-5px -8px}.pullkey.one button[aria-pressed=false]{opacity:.4}
 .told{position:absolute;z-index:5;left:var(--mg);right:var(--mg);bottom:calc(var(--b) + 24px);display:grid;justify-items:center;text-align:center;gap:.5em;pointer-events:none;opacity:0;transition:opacity .4s var(--ui);color:var(--fg);font:400 var(--read)/1.5 var(--sans)}
 .told.on{opacity:1;transition:opacity 1.2s var(--breath) .4s}.told h3{margin:0;font:800 var(--h3)/1.06 var(--sans);font-stretch:75%;text-transform:uppercase}.told p{margin:0;max-width:30em}.told a{pointer-events:auto;color:inherit}
@@ -1515,7 +1515,7 @@ html:root #reel > .sheet-wrap .m-group h3,html:root #reel > .sheet-wrap .m-group
 html:root #reel > .sheet-wrap .m-svc h4{font:800 var(--h4)/1.2 var(--sans)!important;font-stretch:75%!important;text-transform:uppercase!important;letter-spacing:.004em!important}
 /* his typeface is wide: on a phone every size is set from the width of the longest word it has to hold */
 @container screen (max-width:560px){.pg,.bk,.sheet-wrap{--h1:min(74px,19.6cqi);--h2:min(42px,11.2cqi);--h3:min(26px,7.4cqi);--lead:min(19.5px,5.6cqi);--voice:min(38px,11cqi)}html:root #reel > .sheet-wrap .sheet-body > h2{font-size:min(58px,13.4cqi)!important}}
-@container screen (max-width:352px){.pg,.bk,.sheet-wrap{}.cup{gap:28px}}
+@container screen (max-width:352px){.pg,.bk,.sheet-wrap{}}
 html:root #reel > .sheet-wrap .form .dim b{display:none}
 @container screen (max-height:440px){.told{left:54%;right:var(--mg);top:50%;bottom:auto!important;translate:0 -50%;justify-items:start;text-align:left}}
 .reel.sky .glass .tube
@@ -1525,61 +1525,69 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
    Bold runs straight into plain. Lipstick is only ever the mark and "Let's meet in the middle". */
 .pg{--line:1px solid rgb(var(--ring)/.3)}
 .pg .hd{text-align:left}.pg .peek{justify-content:flex-start}.pg .peek img{object-position:left top}
-.pg .say .deck.two{margin-top:0}.pg .say .deck + .offer{margin-top:calc(var(--lead)*2.4)}.pg .sig{font:400 var(--sm)/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.tl.idea .t{font:500 calc(var(--z)*.72)/1.02 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.005em}
-.pg #contents{margin-top:clamp(56px,5cqi,76px)}.pg .grp + .grp{margin-top:clamp(64px,5.2cqi,88px)}.pg .part{padding:0}
+.pg .say .deck.two{margin-top:0}.pg .say .deck + .offer{margin-top:calc(var(--lead)*1.9)}.pg .sig{font:400 var(--sm)/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+
+.pg #contents{margin-top:clamp(40px,3.4cqi,52px)}.pg .grp + .grp{margin-top:clamp(44px,3.7cqi,60px)}.pg .part{padding:0}
 .pg .grp .num{margin:0 0 1.35em;font:400 var(--sm)/1 var(--mono);letter-spacing:.09em;color:#ff6b7c}
 .pg .grp h3{margin:0;font:900 clamp(24px,1.9cqi,29px)/1 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;text-wrap:balance}.pg #index .tail{display:none}
 .pg .give{gap:0}.pg .grp :is(.give,.list){margin-top:1.15em}
 .pg .give li{border-top:var(--line);padding:.74em 0 .82em;line-height:1.5;text-wrap:pretty}.pg .give:not(.grp .give) li:first-child{border-top:0;padding-top:0}
-.pg .give b{display:inline;font:700 1em/1.5 var(--sans);font-stretch:100%;text-transform:none;letter-spacing:0;margin:0}.pg .give b i:not(.dot){font-style:normal}.pg .keys_ b{display:inline}.pg .keys_ .dot{margin-right:.6em;vertical-align:.06em}
+.pg .give b{display:inline;font:700 1em/1.5 var(--sans);font-stretch:100%;text-transform:none;letter-spacing:0;margin:0}.pg .give b i{font-style:normal}
 .pg .grp button{position:relative;padding:.88em 0 .8em;border-top:var(--line);white-space:nowrap}.pg .grp button span{display:block;white-space:normal;text-align:right;line-height:1.35;text-wrap:balance;min-width:0}
 @container screen (max-width:560px){.pg .grp button{gap:10px;letter-spacing:.035em}.pg .grp button span{font-size:10.5px;letter-spacing:.02em}}
-.pg .acts.after{margin-top:clamp(40px,3.4cqi,56px)}
+.pg .acts.after{margin-top:clamp(30px,2.6cqi,40px)}
 /* the line, held by the browser */
 .thread{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;visibility:hidden}.reel.walk .thread{visibility:visible}.thread .meet{position:sticky;top:auto;left:auto;right:auto;visibility:inherit;will-change:auto}
 /* only the small numbers go white over a red room. The red in the mark is never anything but red */
-.pg .grp .num{transition:color .9s var(--ui)}.reel.onred .pg .grp .num{color:#fff}
+.pg .grp .num{transition:color .9s var(--ui)}.reel.onred .pg .grp:not(.k-idea,.k-sensation) .num{color:#fff}
+.pg :is(#kinds,#index){margin-top:clamp(40px,3.4cqi,52px)}.pg #kinds .grp{--c_:var(--kt)}.pg #kinds .grp .num{color:var(--kt);text-transform:uppercase}.pg #kinds .grp + .grp{margin-top:clamp(32px,2.7cqi,42px)}.pg #kinds .grp h3 + p{margin:.55em 0 0}
 /* pills: the glass is its own layer, so it can ease to a new width while the word changes */
 .dr{background:none!important;box-shadow:none}.dr .bg{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui)}.dr .lab{position:relative;display:flex;align-items:center}.dr u{display:inline-block;text-decoration:none}.dr .gone{position:absolute;top:0;bottom:0;display:flex;align-items:center;white-space:pre;pointer-events:none}.dr .gone i{display:block!important;margin:0!important}
 @media (hover:hover) and (pointer:fine){.dr:hover .bg{background:rgb(var(--pill)/.82)}}
 html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:root #reel > .sheet-wrap .form .dim{font-size:calc(var(--h3)*.86)!important;line-height:.98!important;margin-top:2em}html:root #reel > .sheet-wrap .form legend{font-size:calc(var(--h3)*1.26)!important}
 
-/* ═══ THE DATUM ═══ as on the live site. On a computer the heading comes to the middle of the page and holds there while what it names goes by beside it. When the last line arrives the
-   two land on one baseline, and go on together. */
+/* ═══ THE DATUM ═══ on a computer every heading stops when it is exactly in the middle of the frame (the place is measured, so a one-line and a two-line heading both sit dead centre).
+   Everything else goes by on its right. When the last line arrives the two land on one baseline and go on together. */
 @container screen (min-width:761px){
-  .pg .s:not(.credits){align-items:stretch}
-  .pg .s:not(.credits) > .hd{position:sticky;align-self:start;top:calc(50cqh - var(--h2)*.9);width:min(100%,400px)}
-  .pg .s:not(.credits) > .hd h2{text-box:trim-end cap alphabetic}.pg .s:not(.credits) > .hd .sub{text-box:trim-end cap alphabetic}
-  .pg .s:not(.credits) > .hd:has(.face){top:calc(50cqh - 150px)}
-  .pg .s:not(.credits) > .tx{align-self:end;padding-top:0}.pg .s:not(.credits) > .tx > :last-child{margin-bottom:0}
-  .pg .s:not(.credits) > .tx > p:last-child:not(.acts),.pg .s:not(.credits) > .tx .give:last-child > li:last-child{text-box:trim-end cap alphabetic;padding-bottom:0}
-  .pg .s:not(.credits) > .tx > .acts:last-child{display:flex;align-items:flex-end;line-height:1;min-height:0}.pg .tx > .acts:last-child .go{display:block;min-height:0;padding-block:0;line-height:1;text-box:trim-end cap alphabetic}
+  .pg .s{align-items:stretch}
+  .pg .s > .hd{position:sticky;align-self:start;top:46cqh;width:min(100%,400px)}
+  .pg .s > .hd h2{text-box:trim-both cap alphabetic}
+  .pg .s > .tx{align-self:end;padding-top:0}.pg .s > .tx > :last-child{margin-bottom:0}
+  .pg .s > .tx > p:last-child:not(.acts),.pg .s > .tx #kinds:last-child > .grp:last-child > p:last-child,.pg .s > .tx > .cr:last-child > li:last-child > span:last-child{text-box:trim-end cap alphabetic;padding-bottom:0}
+  .pg .s > .tx > .acts:last-child{display:flex;align-items:flex-end;line-height:1;min-height:0}.pg .tx > .acts:last-child .go{display:block;min-height:0;padding-block:0;line-height:1;text-box:trim-end cap alphabetic}
   .pg .idx .peek{position:absolute;left:0;right:0;bottom:calc(100% + 34px);margin:0;height:min(27cqh,250px);align-items:flex-end}.pg .peek img{object-position:left bottom}
 }
-.pg .hand{padding-block:13cqh 2cqh;min-height:0}.pg .seat{min-height:72cqh}
 
-/* ═══ DAY ═══ the same walk with the light turned inside out: ink where there was white, glass that is bright where it was dark. The light carries all the way through the World: its colour, dark type, start to finish. */
-.reel.lit{--fg:#1a1613;--pill:255 253 250;--ring:26 22 19;--card:rgb(255 252 247/.8);--sh:74 40 14/.34}
-.reel.lit .fr .top{text-shadow:none}.reel.lit :is(.fr,.pg) .logo{background-image:url(brand/care-of-tanner.webp);filter:none}
-.reel.lit .pg .grp .num{color:#c40d31}.reel.lit .dr .bg,.reel.lit .light{background:rgb(var(--pill)/.55)}
-html:root #reel.lit > .sheet-wrap:not(#sheet-project){--ink:#1a1613;--ink-2:#1a1613;background:linear-gradient(180deg,rgb(255 255 255/.5),rgb(255 255 255/.12) 130px),rgb(250 246 240/.42)!important;-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.08);backdrop-filter:blur(26px) saturate(1.5) brightness(1.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(255 255 255/.35),0 -24px 60px rgb(60 40 20/.16)}
-html:root #reel.lit > .sheet-wrap select option{color:#1a1613}
-html:root #reel.lit > #sheet-project{color:#1a1613}.reel.lit .bk :is(.tbar,.tarea,.tarea:focus,.tabc){color:#1a1613}.reel.lit .draw{filter:grayscale(1);mix-blend-mode:multiply}
+
 /* Close sits inside what it closes; Day and Night never leave the top */
 .shut_{position:absolute;z-index:3;right:var(--mg);top:clamp(20px,2.6cqh,28px);padding:0;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;cursor:pointer;white-space:nowrap}.shut_::after{content:"";position:absolute;inset:-16px -14px}
 #sheet-project > .shut_{top:calc(var(--t) + 6px)}
 html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(72px,10cqh,96px)!important}
 #shut{position:absolute;right:0;top:calc(100% + 18px)}
-.reel.lit .glass .tube,.reel.lit ~ .glass .tube{opacity:0!important}.reel.lit .glass .grain,.reel.lit ~ .glass .grain{opacity:.15!important}
-.reel.lit::after{opacity:0!important}.reel::after{transition:opacity .8s var(--ui)}
-/* the wall by day hangs straight on the light; pieces fade out under the header and the pills instead of into black */
-.reel.lit .fd::after{display:none}.reel.lit .fd{--o:rgb(0 0 0/calc(1 - var(--fade,0)));-webkit-mask-image:linear-gradient(180deg,var(--o) calc(var(--t) + 2px),#000 calc(var(--t) + 92px),#000 calc(100% - var(--b) - 84px),var(--o) calc(100% - var(--b) + 2px));mask-image:linear-gradient(180deg,var(--o) calc(var(--t) + 2px),#000 calc(var(--t) + 92px),#000 calc(100% - var(--b) - 84px),var(--o) calc(100% - var(--b) + 2px))}
-.reel.lit .tl .logo{background-image:url(brand/care-of-tanner.webp)}.reel.lit .tl.note{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.reel.lit .k-idea{--k:#7a54f0}.reel.lit .k-sensation{--k:#2f5bf0}.reel.lit .k-link{--k:#d9113a}
-/* passing through the second photograph, the header sits on a breath of light so dark type still reads */
-.fr::before{content:"";position:absolute;z-index:-1;left:calc(var(--mg)*-1);right:calc(var(--mg)*-1);top:calc(var(--mg)*-1);height:calc(var(--t) + 70px);background:linear-gradient(180deg,rgb(255 250 243/.78),rgb(255 250 243/.5) 55%,transparent);opacity:0;transition:opacity .6s var(--ui);pointer-events:none}.reel.thr .fr::before{opacity:1}
-.reel.thr .dr .bg{background:rgb(var(--pill)/.8)}
+
+/* ── the light switch ── a small pill like the others. It never changes its name; where the knob sits and which way the fill goes say which state it is in */
+.sw{position:relative;flex:none;width:46px;height:26px;padding:0;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.45);transition:background .5s var(--ui),box-shadow .5s var(--ui)}
+.sw::after{content:"";position:absolute;inset:-12px -10px}.sw i{position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .55s cubic-bezier(.5,0,.12,1),background .5s var(--ui)}
+.sw[aria-checked=true]{background:rgb(255 255 255/.94);box-shadow:inset 0 0 0 1px #fff}.sw[aria-checked=true] i{transform:translateX(20px);background:#1a1613}
+.sw:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* people who ask their device for more get more */
+@media (prefers-contrast:more){.dr .bg,.light{background:rgb(12 10 9/.86)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.7)!important}.pg{--line:1px solid rgb(255 255 255/.7)}html:root #reel > .sheet-wrap:not(#sheet-project){background:rgb(16 14 13/.92)!important}}
+@media (prefers-reduced-transparency:reduce){html:root #reel > .sheet-wrap:not(#sheet-project){background:rgb(20 17 15/.97)!important;-webkit-backdrop-filter:none;backdrop-filter:none}.dr .bg,.light{background:rgb(20 17 15/.92)!important}}
+
+/* ── experience ── the same rows as everything else on the site: what it was, when, then what he did there */
+.pg .cr{margin:0;padding:0;list-style:none}.pg .cr li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:baseline;border-top:var(--line);padding:.95em 0 1em}.pg .cr li:first-child{border-top:0;padding-top:0}
+.pg .cr .for{font:800 var(--h4)/1.18 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.004em;text-wrap:balance}.pg .cr .for i{font-style:normal}.pg .cr .yr{font:400 var(--tag)/1 var(--mono);letter-spacing:.06em;white-space:nowrap}
+.pg .cr .did{grid-column:1/-1;margin-top:.5em;font:400 var(--sm)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty}.pg .cr .did + .did{margin-top:0}.pg .cr .x{display:none;grid-column:1/-1;margin-top:.55em;font:400 var(--read)/1.5 var(--sans);text-wrap:pretty}.pg #story.all .cr .x{display:block}
+@container screen (min-width:761px){.pg .cr:last-child li:last-child{padding-bottom:0}.pg .s.rest[hidden]{display:none}}.pg .s[hidden]{display:none}
+
+/* ── Add to Orbit ── each kind keeps the colour it has in the key, filled in. The one you pick gets a ring. */
+html:root #reel > .sheet-wrap #add-form .picks input[value=idea] + span{--k:#A88CFF}html:root #reel > .sheet-wrap #add-form .picks input[value=sensation] + span{--k:#5F82FF}html:root #reel > .sheet-wrap #add-form .picks input[value=artifact] + span{--k:#fff}html:root #reel > .sheet-wrap #add-form .picks input[value=link] + span{--k:#F02347}
+html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span{padding-left:27px}html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{width:11px;height:11px;top:.76em;background:var(--k)!important;box-shadow:none}
+html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::before{outline:1.5px solid #fff;outline-offset:3px}
+
+.pg .tx > .face{margin-bottom:1.5em}.pg .tx > .sig{margin:0}.pg .tx > .sig + p{margin-top:1.1em!important}
+/* the key comes in with its own shade, so it reads over any photograph from the first moment */
+.pullkey{pointer-events:none}.pullkey button{pointer-events:auto}.pullkey::before{content:"";position:absolute;z-index:-1;left:calc(var(--mg)*-1);right:calc(var(--mg)*-1);top:calc((var(--mg) + var(--lg) + 14px)*-1);bottom:-58px;pointer-events:none;background:linear-gradient(180deg,rgb(16 15 15/.86),rgb(16 15 15/.74) 58%,rgb(16 15 15/.4) 80%,transparent)}
 </style>
 </head>
 <body>
@@ -1619,26 +1627,24 @@ html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(
     <div class="pg" id="pages"><div class="room-scroll" id="pull" tabindex="-1"><div class="thread" aria-hidden="true"><p class="meet">Let&rsquo;s meet in the middle.</p></div><div id="sp"></div>
 <article class="leaf" id="story" aria-label="About">
   <section class="say opener" data-n="0"><p class="slot" aria-hidden="true">Let&rsquo;s meet in the middle.</p><h1 class="ln">About</h1><p class="deck ln"><span class="logo" role="img" aria-label="care of TANNER"></span> is a design practice and a namesake&nbsp;— architecture, interiors, objects, print and digital work, made with care for the people who use them.</p><p class="offer ln"><button type="button" class="light" data-do="0">Get in touch</button></p></section>
-  <section class="say seat" data-n="0"><h2 class="ln">Have a seat.</h2><p class="deck ln">Coffee or wine? By day I&rsquo;ll pour you a coffee. By night, a wine. Tap either one to change the light.</p><p class="offer cup ln"><button type="button" data-drink="day">Coffee</button><button type="button" data-drink="night">Wine</button></p></section>
   <section class="s"><div class="hd"><h2>The story</h2></div>
     <div class="tx"><p><b>TANNER</b> is my middle name, and &ldquo;care of&rdquo; means looked after by. Bring me a table, a room, a menu or an invitation, and it&rsquo;s taken care of. When a friend takes the lead, it&rsquo;ll be care of them.</p>
       <p>People, places, projects, objects, culture. The work lives in the <em>Studio</em>; the friends, makers and things that surround it live in the <em>World</em>. Good ideas, better company&nbsp;— the same ideas in different places.</p></div></section>
   <section class="say beat" data-n="0"><h2 class="ln">By middle name,<br>I&rsquo;m Tanner.</h2><p class="mono ln who">Joshua Tanner Harrison</p></section>
-  <section class="s"><div class="hd"><figure class="op face"><img src="img/800/supper.webp" srcset="img/800/supper.webp 800w, img/1600/supper.webp 1600w" sizes="(max-width:760px) 72vw, 30vw" alt="Josh Harrison at supper, laughing, in a teal room" width="1600" height="1061" decoding="async"></figure></div>
-    <div class="tx mid_"><h2>The author</h2><p class="sig">Josh Harrison</p><p>Brooklyn-based designer working across buildings, interiors, furniture, print, brands and photography. It&rsquo;s all just storytelling.</p></div></section>
-  <section class="s credits" id="cv"><h2>Experience</h2><ol class="cr"><li><span class="did">Project Manager, Store Design<small class="yr">2026 –</small></span><span class="for">Ralph Lauren<small>New York</small><small class="x">Global retail-design documentation: fixture, hardware, finish and image packages, held to one standard across teams and vendors.</small></span></li><li><span class="did">Designer<small class="yr">2024–26</small></span><span class="for">Wesley Moon Inc.<small>New York</small><small class="x">High-end residential interiors through Design Development: millwork, stone and mosaic, coordinated with vendors and fabricators.</small></span></li><li><span class="did">Designer<small class="yr">2023–24</small></span><span class="for">Hart Howerton<small>New York</small><small class="x">Residential and hospitality interiors from concept through construction documents.</small></span></li><li><span class="did">Architecture Coordinator<small class="yr">2017–20</small></span><span class="for">Bedrock Detroit<small>Detroit</small><small class="x">Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</small></span></li><li><span class="did">Fellow<small class="yr">2017–19</small></span><span class="for">Venture for America<small>Detroit</small><small class="x">National fellowship that led to a role at Bedrock Detroit.</small></span></li></ol><h2>Education</h2><ol class="cr"><li><span class="did">Master of Architecture<small class="yr">2020–22</small></span><span class="for">University of Virginia</span></li><li><span class="did">Bachelor of Science in Architecture<small>Design Thinking</small><span style="display:block;margin-top:.7em">Bachelor of Arts in American Studies<small>Visual + Popular Culture</small></span><small class="yr">2013–17</small></span><span class="for">University of Virginia</span></li></ol><button type="button" class="go" id="cvall" aria-expanded="false">See full CV <i class="arr" aria-hidden="true"></i></button><div class="rest" hidden><h2>More experience</h2><ol class="cr"><li><span class="did">Extern + Summer Designer<small class="yr">2022</small></span><span class="for">Hart Howerton<small>San Francisco</small><small class="x">Winter externship on resort and residential planning that led back for the summer as a designer.</small></span></li><li><span class="did">Architectural Intern<small class="yr">2021</small></span><span class="for">MGA Partners<small>Philadelphia</small><small class="x">Renderings and design support for cultural and academic buildings, including a performing arts center.</small></span></li><li><span class="did">Extern<small class="yr">2017</small></span><span class="for">Gensler<small>Washington, DC</small><small class="x">Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</small></span></li><li><span class="did">Extern<small class="yr">2016</small></span><span class="for">National Building Museum<small>Washington, DC</small><small class="x">Winter externship supporting exhibitions and public programs on architecture and design.</small></span></li></ol><h2>Academic in nature</h2><ol class="cr"><li><span class="did">Lecture, Design Research Methods<small class="yr">2022</small></span><span class="for">University of Colorado Denver<small class="x">The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</small></span></li><li><span class="did">Raven Society<small class="yr">2022</small></span><span class="for">University of Virginia<small class="x">UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</small></span></li><li><span class="did">Bevin + Vito Cetta Endowed Scholarship<small class="yr">2022</small></span><span class="for">University of Virginia<small class="x">School of Architecture award supporting a graduate student’s final year.</small></span></li><li><span class="did">Student Instructor<small class="yr">2016, 2020–22</small></span><span class="for">University of Virginia<small class="x">Foundation studios, architectural theory + computer-aided design.</small></span></li><li><span class="did">Peter L. Page Grant<small class="yr">2021</small></span><span class="for">University of Virginia<small class="x">Awarded by the Serpentine Society, UVA’s LGBTQ+ alumni association, for academic achievement, financial need and commitment to the LGBTQ+ community.</small></span></li><li><span class="did">Exhibition + Publication, Detroit Design 139<small class="yr">2017–19</small></span><span class="for">Bedrock Detroit<small class="x">Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</small></span></li><li><span class="did">21 Society<small class="yr">2017</small></span><span class="for">University of Virginia<small class="x">One of 21 fourth-years recognized at year’s end for quietly serving the University.</small></span></li><li><span class="did">Orientation Leader<small class="yr">2016</small></span><span class="for">University of Virginia<small class="x">Guided incoming first-year and transfer students.</small></span></li><li><span class="did">Director of Operations, rADical<small class="yr">2015–17</small></span><span class="for">University of Virginia<small class="x">Student-run branding agency: client design work as a designer, then recruiting and onboarding.</small></span></li></ol></div></section>
+  <section class="s"><div class="hd"><h2>The author</h2></div>
+    <div class="tx"><figure class="op face"><img src="img/800/supper.webp" srcset="img/800/supper.webp 800w, img/1600/supper.webp 1600w" sizes="(max-width:760px) 72vw, 30vw" alt="Josh Harrison at supper, laughing, in a teal room" width="1600" height="1061" decoding="async"></figure><p class="sig">Josh Harrison</p><p>Brooklyn-based designer working across buildings, interiors, furniture, print, brands and photography. It&rsquo;s all just storytelling.</p></div></section>
+  <section id="cv" class="s cv_"><div class="hd"><h2>Experience</h2></div><div class="tx"><ol class="cr"><li><span class="for">Ralph Lauren</span><span class="yr">2026 –</span><span class="did">Project Manager, Store Design</span><span class="did">New York</span><span class="x">Global retail-design documentation: fixture, hardware, finish and image packages, held to one standard across teams and vendors.</span></li><li><span class="for">Wesley Moon Inc.</span><span class="yr">2024–26</span><span class="did">Designer</span><span class="did">New York</span><span class="x">High-end residential interiors through Design Development: millwork, stone and mosaic, coordinated with vendors and fabricators.</span></li><li><span class="for">Hart Howerton</span><span class="yr">2023–24</span><span class="did">Designer</span><span class="did">New York</span><span class="x">Residential and hospitality interiors from concept through construction documents.</span></li><li><span class="for">Bedrock Detroit</span><span class="yr">2017–20</span><span class="did">Architecture Coordinator</span><span class="did">Detroit</span><span class="x">Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</span></li><li><span class="for">Venture for America</span><span class="yr">2017–19</span><span class="did">Fellow</span><span class="did">Detroit</span><span class="x">National fellowship that led to a role at Bedrock Detroit.</span></li></ol></div></section><section class="s cv_"><div class="hd"><h2>Education</h2></div><div class="tx"><ol class="cr"><li><span class="for">University of Virginia</span><span class="yr">2020–22</span><span class="did">Master of Architecture</span></li><li><span class="for">University of Virginia</span><span class="yr">2013–17</span><span class="did">Bachelor of Science in Architecture<br>Design Thinking</span><span class="did">Bachelor of Arts in American Studies<br>Visual + Popular Culture</span></li></ol><p class="acts after"><button type="button" class="go" id="cvall" aria-expanded="false">See full CV <i class="arr" aria-hidden="true"></i></button></p></div></section><section hidden class="s cv_ rest"><div class="hd"><h2>More experience</h2></div><div class="tx"><ol class="cr"><li><span class="for">Hart Howerton</span><span class="yr">2022</span><span class="did">Extern + Summer Designer</span><span class="did">San Francisco</span><span class="x">Winter externship on resort and residential planning that led back for the summer as a designer.</span></li><li><span class="for">MGA Partners</span><span class="yr">2021</span><span class="did">Architectural Intern</span><span class="did">Philadelphia</span><span class="x">Renderings and design support for cultural and academic buildings, including a performing arts center.</span></li><li><span class="for">Gensler</span><span class="yr">2017</span><span class="did">Extern</span><span class="did">Washington, DC</span><span class="x">Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</span></li><li><span class="for">National Building Museum</span><span class="yr">2016</span><span class="did">Extern</span><span class="did">Washington, DC</span><span class="x">Winter externship supporting exhibitions and public programs on architecture and design.</span></li></ol></div></section><section hidden class="s cv_ rest"><div class="hd"><h2>Academic in nature</h2></div><div class="tx"><ol class="cr"><li><span class="for">Lecture, Design Research Methods</span><span class="yr">2022</span><span class="did">University of Colorado Denver</span><span class="x">The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</span></li><li><span class="for">Raven Society</span><span class="yr">2022</span><span class="did">University of Virginia</span><span class="x">UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</span></li><li><span class="for">Bevin + Vito Cetta Endowed Scholarship</span><span class="yr">2022</span><span class="did">University of Virginia</span><span class="x">School of Architecture award supporting a graduate student’s final year.</span></li><li><span class="for">Student Instructor</span><span class="yr">2016, 2020–22</span><span class="did">University of Virginia</span><span class="x">Foundation studios, architectural theory + computer-aided design.</span></li><li><span class="for">Peter L. Page Grant</span><span class="yr">2021</span><span class="did">University of Virginia</span><span class="x">Awarded by the Serpentine Society, UVA’s LGBTQ+ alumni association, for academic achievement, financial need and commitment to the LGBTQ+ community.</span></li><li><span class="for">Exhibition + Publication, Detroit Design 139</span><span class="yr">2017–19</span><span class="did">Bedrock Detroit</span><span class="x">Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</span></li><li><span class="for">21 Society</span><span class="yr">2017</span><span class="did">University of Virginia</span><span class="x">One of 21 fourth-years recognized at year’s end for quietly serving the University.</span></li><li><span class="for">Orientation Leader</span><span class="yr">2016</span><span class="did">University of Virginia</span><span class="x">Guided incoming first-year and transfer students.</span></li><li><span class="for">Director of Operations, rADical</span><span class="yr">2015–17</span><span class="did">University of Virginia</span><span class="x">Student-run branding agency: client design work as a designer, then recruiting and onboarding.</span></li></ol></div></section>
   <section class="s"><div class="hd"><h2>In action</h2></div><div class="tx"><p class="mk"><span class="logo start" role="img" aria-label="care of TANNER"></span> is a meditation on finding the root, the middle, the stitch, the self.</p><p>The thread, not the trend. I start with what&rsquo;s already there and follow how things relate, decision after decision.</p></div></section>
 </article>
 <article class="leaf" id="practice" aria-label="Studio">
-  <section class="say opener" data-n="1"><h1 class="ln">Studio</h1><p class="deck ln">One practice, every scale.</p><p class="deck two ln">Bring your <span data-pour="coffee|wine">wine</span>. What are we making?</p><p class="offer ln"><button type="button" class="light" data-do="1">Start a project</button></p></section>
+  <section class="say opener" data-n="1"><h1 class="ln">Studio</h1><p class="deck ln">One practice, every scale.</p><p class="deck two ln">What are we making?</p><p class="offer ln"><button type="button" class="light" data-do="1">Start a project</button></p></section>
   <section class="s"><div class="hd"><h2>A practice</h2></div>
     <div class="tx"><p class="mk"><span class="logo start" role="img" aria-label="care of TANNER"></span> looks for the thread&nbsp;— architecture and interiors, objects, print and digital, worked as one landscape.</p>
       <p>A building, a room, a chair, a book, a website: each is a set of decisions about how someone will feel when they meet it. I take on work at any scale, from choosing the right lamp to seeing a building from first sketch through construction, and keep the same eye on every piece.</p>
       <p>Every project is a negotiation&nbsp;— between a client and a place, a budget and a wish, two materials meeting at an edge. The work is to find the middle and detail it well.</p></div></section>
   <section class="s"><div class="hd"><h2>Where I can help</h2></div><div class="tx"><p>By hand and by eye. No project is too small to ask about.</p><div id="contents"></div><p class="acts after"><button type="button" class="go" data-sheet="sheet-prices">See prices <i class="arr" aria-hidden="true"></i></button></p></div></section>
   <section class="say beat" data-n="1"><h2 class="ln">Design is a<br>negotiation.</h2><p class="mono ln who">care of TANNER</p></section>
-  <section class="say hand" data-n="1"><p class="deck ln">Let me hand you something to read.</p></section>
-  <section class="s idx" id="projects"><div class="hd"><h2>Selected work</h2><p class="sub">The same eye, at any scale.</p><figure class="peek" aria-hidden="true"><img alt=""></figure></div><div class="tx"><nav aria-label="Project index" id="index"></nav><p class="acts after"><button type="button" class="go" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p></div></section>
+  <section class="s idx" id="projects"><div class="hd"><h2>Selected work</h2><figure class="peek" aria-hidden="true"><img alt=""></figure></div><div class="tx"><p>The same eye, at any scale.</p><nav aria-label="Project index" id="index"></nav><p class="acts after"><button type="button" class="go" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p></div></section>
   <section class="s"><div class="hd"><h2>In context</h2></div><div class="tx"><p>No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p><p>That field lives in the World. Notes, sightings, people&nbsp;— worth knowing.</p></div></section>
 </article>
 <article class="leaf" id="world" aria-label="World"><button type="button" id="add" hidden aria-hidden="true" tabindex="-1">Add to Orbit</button>
@@ -1646,14 +1652,13 @@ html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(
   <section class="s"><div class="hd"><h2>In orbit</h2></div>
     <div class="tx"><p class="mk">A network, hand-stitched by <span class="nobr"><span class="logo" role="img" aria-label="care of TANNER"></span>:</span> everything around the work that isn&rsquo;t the work. The ideas, sensations and artifacts that shape it, and the people who make the days better.</p>
       <p>Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p></div></section>
-  <section class="s"><div class="hd"><h2>What&rsquo;s out there</h2></div>
-    <ul class="give keys_ tx"><li class="k-idea"><b><i class="dot"></i>Ideas.</b> Things I&rsquo;m thinking through.</li><li class="k-artifact"><b><i class="dot"></i>Artifacts.</b> Film photographs and things made by hand.</li><li class="k-sensation"><b><i class="dot"></i>Sensations.</b> Songs, clips and nights worth remembering.</li><li class="k-link"><b><i class="dot"></i>In orbit.</b> Friends and makers worth knowing&nbsp;— what they make, offer and do.</li></ul></section>
-  <section class="s"><div class="hd"><h2>Stay a while</h2></div>
-    <div class="tx"><p>Another <span data-pour="cup|glass">glass</span>? There&rsquo;s plenty here to watch, read and listen to.</p><ul class="give"><li><b>Drag.</b> To look around, in any direction.</li><li><b>Pinch.</b> To step back and see the whole wall.</li><li><b>Tap.</b> Anything, to come closer.</li><li><b>Scroll back up.</b> To leave the way you came in.</li></ul></div></section>
+  <section class="s"><div class="hd"><h2>What&rsquo;s out there</h2></div><div class="tx"><p>Drag to look around, in any direction. Pinch to step back. Tap anything to come closer.</p><div id="kinds"><section class="grp part k-idea"><p class="num">Read</p><h3>Ideas</h3><p>Things I&rsquo;m thinking through.</p></section><section class="grp part k-artifact"><p class="num">Look</p><h3>Artifacts</h3><p>Film photographs and things made by hand.</p></section><section class="grp part k-sensation"><p class="num">Listen, watch</p><h3>Sensations</h3><p>Songs, clips and nights worth remembering.</p></section><section class="grp part k-link"><p class="num">Meet</p><h3>In orbit</h3><p>Friends and makers worth knowing&nbsp;— what they make, offer and do.</p></section></div></div></section>
+  <section class="s" id="intro"><div class="hd"><h2>In total</h2></div>
+    <div class="tx"><p class="mk"><span class="logo start" role="img" aria-label="care of TANNER"></span> is a world in itself, in orbit with the one it&rsquo;s shaped by: a conversation pit for world-building in a post-digital landscape.</p><p>Let&rsquo;s meet in the middle.</p></div></section>
 </article>
 <div id="wd"></div></div></div>
     <div class="told" aria-live="polite"></div><div class="pullkey" role="group" aria-label="Filter the log"></div>
-    <nav class="fr" aria-label="Site"><div class="top"><a class="home" href="#" aria-label="care of TANNER, back to the start"><span class="logo" aria-hidden="true"></span></a><button type="button" class="end" id="mode" aria-label="Switch to night">Night</button><button type="button" class="end" id="shut" hidden>Close ×</button></div>
+    <nav class="fr" aria-label="Site"><div class="top"><a class="home" href="#" aria-label="care of TANNER, back to the start"><span class="logo" aria-hidden="true"></span></a><button type="button" role="switch" class="sw" id="mode" aria-label="Brighter view" aria-checked="false" title="Brighter view"><i></i></button><button type="button" class="end" id="shut" hidden>Close ×</button></div>
       <p class="guide" aria-live="polite"></p>
       <div class="row"><button type="button" class="dr" aria-label="About"><span class="bg"></span><span class="lab"><i></i><b>About</b></span></button><button type="button" class="dr" aria-label="Studio"><span class="bg"></span><span class="lab"><i></i><b>Studio</b></span></button><button type="button" class="dr" aria-label="World"><span class="bg"></span><span class="lab"><i></i><b>World</b></span></button></div></nav>
     <!-- ═══ SHEETS — overlays, inside the glass ═══ -->
@@ -2067,16 +2072,15 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── the reel ──────────────────────────────────────────────────────── */
 const HOLD = 5400, FADE = 1600;   // one breath per post
-/* WAYS IN AND OUT ── the photograph you come in by, and the one it turns into on the way to the World */
-const WAYS = [['rooms', [['loft-lamp', 'powder-room'], ['loft-window', 'loft-red-room'], ['loft-dining', 'loft-mirror'], ['loft-bed', 'loft-red-curtain']]],
-  ['out', [['loft-lamp', 'shoreline'], ['loft-window', 'jetty-gulls'], ['loft-dining', 'gorse-hill'], ['loft-sofa', 'spiral-stair']]],
-  ['light', [['loft-lamp', 'leap'], ['loft-window', 'conservatory'], ['loft-sofa', 'shutters'], ['loft-mirror', 'loft-red-room']]],
-  ['shape', [['loft-curtain', 'stelae'], ['loft-mirror', 'mirror-bulb'], ['loft-window', 'breezeblock'], ['loft-table', 'bethesda']]],
-  ['home', [['counter-long', 'powder-room'], ['rotunda', 'loft-red-room'], ['underpass', 'loft-curtain'], ['boardwalk-house', 'loft-window']]]];
+/* WAYS IN AND OUT ── the photograph you come in by, and the one it turns into on the way to the World. A new pair every visit, drawn from two lists.
+   THE RULES  always in color, never black and white. Nobody in them, not even far away. Never a red one to come in by. Never the same one twice in a row. */
+const WAY_IN = ['loft-lamp', 'loft-dining', 'loft-curtain', 'loft-sofa', 'loft-mirror', 'loft-bed', 'loft-table', 'conservatory', 'corridor', 'spiral-stair'];
+const WAY_OUT = ['shoreline', 'kelp-rocks', 'shutters', 'philodendron', 'pergola', 'palm-glass', 'lot-sedan', 'mossy-branches', 'conservatory', 'spiral-stair', 'gerbera', 'loft-mirror', 'loft-dining', 'powder-room', 'loft-red-room', 'loft-red-curtain'];
 PHOTOS['powder-room'] = PHOTOS['powder-room'] || {title:'Powder room, red', alt:'Bulb-lit mirror and sink in a red-tiled powder room', red:true};
-const WIDER = {'loft-lamp':'loft-lamp-wide', 'loft-mirror':'loft-mirror-wide', 'loft-sofa':'loft-sofa-wide', 'loft-dining':'loft-through', 'loft-curtain':'loft-through'};
-const JOURNEY = (() => { const q = new URLSearchParams(location.search), w = k => COMPUTER && WIDER[k] || k, a = q.get('photo'), b = q.get('end'), has = k => k && (PHOTOS[k] || /^loft-/.test(k)); const hot = k => /^(loft-red|powder-room)/.test(k); if (has(a) && has(b) && !hot(a)) return [w(a), w(b)];
-  let last = ''; try { last = localStorage.getItem('cot-last') || ''; } catch {} const all = WAYS.filter(([k]) => !q.get('way') || k === q.get('way')).flatMap(x => x[1]), c = all.filter(j => has(a) ? j[0] === a : j.join() !== last), j = c.length ? c[Math.floor(Math.random() * c.length)] : has(a) ? [a, all[Math.floor(Math.random() * all.length)][1]] : all[0]; try { localStorage.setItem('cot-last', j.join()); } catch {} return j.map(w); })();
+const WIDER = {'loft-lamp':'loft-lamp-wide', 'loft-mirror':'loft-mirror-wide', 'loft-sofa':'loft-sofa-wide', 'loft-dining':'loft-through', 'loft-curtain':'loft-through'}, TALL_ONLY = ['loft-bed', 'loft-table'];
+const JOURNEY = (() => { const q = new URLSearchParams(location.search), w = k => COMPUTER && WIDER[k] || k, a = q.get('photo'), b = q.get('end'); let was = []; try { was = (localStorage.getItem('cot-last') || '').split(','); } catch {}
+  const pick = (l, no) => { const c = l.filter(k => !no.some(x => x && w(x) === w(k))); return c[Math.floor(Math.random() * c.length)]; };
+  const i = WAY_IN.includes(a) ? a : pick(WAY_IN.filter(k => !COMPUTER || !TALL_ONLY.includes(k)), [was[0], WAY_OUT.includes(b) && b]), o = WAY_OUT.includes(b) && w(b) !== w(i) ? b : pick(WAY_OUT, [i, was[1]]); try { localStorage.setItem('cot-last', [i, o].join()); } catch {} return [w(i), w(o)]; })();
 const feed = (() => {
   const season = SEASON || SEASONS[0];
   const lead = (season && PHOTOS[season.lead]) ? season.lead : FIRST;
@@ -2177,18 +2181,12 @@ function schedule(){}
 caption(); ready(at).then(shade); new ResizeObserver(() => shade()).observe($('#reel'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!document.documentElement.dataset.room) schedule(); });
 
-/* day is the spa, night is the club — set by the clock, or by hand */
-function setMode(night){
-  document.documentElement.classList.toggle('night', night);
-  document.querySelector('meta[name=theme-color]').content = night ? '#0A0A0D' : '#E8E4DC';
-  $('#mode').textContent = night ? 'Day' : 'Night';
-  $('#mode').setAttribute('aria-label', night ? 'Switch to day' : 'Switch to night');
-}
-{ let saved = null; try{ saved = localStorage.getItem('cot-mode'); }catch{}
-  const h = new Date().getHours();
-  setMode(saved ? saved === 'night' : (h >= 19 || h < 6)); }
-$('#mode').onclick = () => { const n = !document.documentElement.classList.contains('night'); setMode(n);
-  try{ localStorage.setItem('cot-mode', n ? 'night' : 'day'); }catch{} };
+/* ONE DESIGN, TWO LIGHT LEVELS ── a comfort setting, not a second look. Off is darker and warmer, for a dim room; on lifts the exposure a little, for daylight. White type in both.
+   It follows the phone's own light or dark setting until someone picks. */
+document.documentElement.classList.add('night');
+function setLight(on){ document.documentElement.classList.toggle('bright', on); document.querySelector('meta[name=theme-color]').content = on ? '#1d1a17' : '#0b0908'; $('#mode').setAttribute('aria-checked', on); }
+{ let saved = null; try { saved = localStorage.getItem('cot-bright'); } catch {} setLight(saved ? saved === '1' : matchMedia('(prefers-color-scheme: light)').matches); }
+$('#mode').onclick = () => { const on = !document.documentElement.classList.contains('bright'); setLight(on); try { localStorage.setItem('cot-bright', on ? '1' : '0'); } catch {} };
 
 /* the breath: inhale (image), hold (statement), exhale (statement leaves) */
 
@@ -2311,10 +2309,7 @@ function openProject(id){ const n = BOOK.findIndex(x => x.p.id === id); if (n >=
 /* the room's words go, the project comes up in the same light */
 function bookOpen(el){ reel.classList.add('reading'); el.animate([{opacity:0}, {opacity:1}], {duration:1300, delay:260, easing:'ease', fill:'backwards'}); }
 function bookClose(el, done){ reel.classList.remove('reading'); el.animate([{opacity:1}, {opacity:0}], {duration:520, easing:'ease', fill:'forwards'}).finished.then(a => { done && done(); el.getAnimations().forEach(x => x.cancel()); }, () => {}); }
-$('#cvall').onclick = e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.firstChild.data = o ? 'Short version ' : 'See full CV '; $('#cv').classList.toggle('all', o); document.querySelectorAll('#cv .rest').forEach(x => x.hidden = !o); dirty = true; };
-/* coffee is day, wine is night */
-const pour = () => { const n = document.documentElement.classList.contains('night'); document.querySelectorAll('[data-pour]').forEach(e => { e.textContent = e.dataset.pour.split('|')[n ? 1 : 0]; }); document.querySelectorAll('[data-drink]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.drink === 'night') === n)); };
-document.querySelectorAll('[data-drink]').forEach(b => b.onclick = () => { if ((b.dataset.drink === 'night') !== document.documentElement.classList.contains('night')) $('#mode').click(); pour(); }); $('#mode').addEventListener('click', () => setTimeout(pour)); pour();
+$('#cvall').onclick = e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.firstChild.data = o ? 'Short version ' : 'See full CV '; $('#story').classList.toggle('all', o); document.querySelectorAll('#story .rest').forEach(x => { x.hidden = !o; x.classList.add('on'); }); center_(); dirty = true; };
 
 /* prices on the menu and in the form — a vow, not a checkout */
 const $$m = n => '$' + n.toLocaleString('en-US');
@@ -2486,13 +2481,13 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => {
 const pull = $('#pull'), pg = $('#pages'), bd = $('.bd'), gl = $('.gl'), fd = $('.fd'), inn = $('.fd .in'), fr = $('.fr'), guide = $('.guide'), keyb = $('.pullkey'), told = $('.told'), wd = $('#wd'), meet = $('.meet'), thread = $('.thread'), slot = $('.slot'), st = $('.statement'), spoken = $('.statement .spoken');
 const ROOM = ['story', 'practice', 'world'], LEAF = ROOM.map(id => document.getElementById(id)), OP = LEAF.map(l => l.querySelector('.opener')), LAMPS = OP.map(o => o.querySelector('.light')), ib = bd.firstElementChild, ig = gl.firstElementChild, ig2 = gl.lastElementChild;
 const Q = new URLSearchParams(location.search), keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
-const isNight = () => document.documentElement.classList.contains('night'); let nt = isNight() ? 1 : 0;
+const isNight = () => !document.documentElement.classList.contains('bright'); let nt = isNight() ? 1 : 0;
 /* ═══ THE GLASS ═══ smooth, wet, always moving a little. The photograph you came in by hangs behind it, just out of reach, like a shape in fog. As you walk down
    the page a second photograph wells up through the first along the same slow swells, and comes into focus as the first thing on the wall. */
 const WET = (() => {
   const cv = $('#wet'), G = !Q.has('flat') && cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power'}); if (!G) return null;
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;uniform sampler2D uA,uB;uniform vec2 uR,uSA,uSB;uniform float uT,uM,uF,uN,uD,uL,uY,uV;uniform vec2 uE;float a;
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D uA,uB;uniform vec2 uR,uSA,uSB;uniform float uT,uM,uF,uN,uD,uV;uniform vec2 uE;float a;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+1.),f-1.),u.x),u.y);}
 /* how deep the glass is here: long slow swells, folded once through each other */
@@ -2500,70 +2495,65 @@ float deep(vec2 p){p*=mix(1.5,1.,smoothstep(.5,1.2,a));vec2 q=vec2(n(p*.8+vec2(u
 /* a photograph seen r out of focus */
 vec3 see(sampler2D t,vec2 s,vec2 u,float r){float b=max(0.,log2(r*620.+.001));vec2 k=s;vec3 c=texture2D(t,clamp((u-.5)*k+.5,.002,.998),b).rgb;for(int i=0;i<9;i++){float q=float(i)*2.39996,d=sqrt((float(i)+.5)/9.);c+=texture2D(t,clamp((u+vec2(cos(q)/a,sin(q))*d*r-.5)*k+.5,.002,.998),b).rgb;}return c*.1;}
 float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
-/* BY DAY the same light turned inside out. At night the lamp is light in the dark; by day it is colour in the light. Three ways to do it, for choosing. */
-vec3 day(vec3 c,float m,float red){float mx=max(c.r,max(c.g,c.b)),l=lum(c);vec3 h=c/(mx+.02),o;
- if(uY<.5){vec3 p=pow(h,vec3(1.35));p=mix(vec3(lum(p)),p,1.2);p+=max(0.,.50-lum(p))*vec3(1.,.95,.9);o=mix(vec3(.952,.942,.922),clamp(p,0.,1.),smoothstep(.02,.62,mx)*mix(.94,.62,red));}
- else if(uY<1.5){vec3 e=pow(max(mix(vec3(l),c,1.5),0.),vec3(.42))*1.02+.06;e+=max(0.,.56-lum(e))*vec3(.92,.96,1.06);o=e;}
- else{vec3 e=1.-pow(max(mix(vec3(l),c,1.5),0.),vec3(.8))*.92;e=mix(vec3(lum(e)),e,1.15);e+=max(0.,.64-lum(e))*vec3(.96,.99,1.04);o=e;}
- o*=1.-.07*smoothstep(.45,1.4,m);return clamp(o,0.,1.);}
-void main(){a=uR.x/uR.y;if(uT<.001){gl_FragColor=vec4(0.);return;}vec2 p=v*vec2(a,1.);float e=smoothstep(0.,.86,uT),A=smoothstep(0.,.05,uT),E=.006;
+void main(){float K=clamp((uN-.16)/.44,0.,1.);a=uR.x/uR.y;if(uT<.001){gl_FragColor=vec4(0.);return;}vec2 p=v*vec2(a,1.);float e=smoothstep(0.,.86,uT),A=smoothstep(0.,.05,uT),E=.006;
  float H=deep(p);vec2 g=vec2(deep(p+vec2(E,0.))-H,deep(p+vec2(0.,E))-H)/E;float m=length(g);vec2 b=g/(1.+.55*m)/vec2(a,1.);
  float f=clamp(H*1.15+.5,0.,1.),M=smoothstep(0.,1.,(uM*1.95-f)/.95),turn=4.*uM*(1.-uM),go=4.*e*(1.-e);
  float k=e*.112+go*.085+turn*e*.17+e*uV*.10;                                             /* it bends most on the way in, on the way out, and while one picture is becoming the other */
  float r=.062*pow(e,1.4)*(.72+.75*f)+turn*e*.016;vec2 u=mix(v,v*.86+.07,e*e);
  vec3 c=vec3(0.);if(M<.998)c+=see(uA,uSA,u-b*(k+M*.22*e),r)*(1.-M);if(M>.002)c+=see(uB,uSB,u-b*(k-(1.-M)*.22*e),r)*M;
- vec3 raw=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.15)*.5,clamp((uN-.16)/.44,0.,1.));
- float l=dot(c,vec3(.3,.59,.11))+.002;float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),ch=(hi-lo)/(hi+.02);vec3 t=max(mix(vec3(l),c,mix(1.75,1.02,smoothstep(.45,.8,ch)*smoothstep(.0,.5,c.r-c.g))),0.);float top=mix(.36,.20,uN),to=top*(1.-exp(-pow(l,1.35)*1.5*mix(1.75,1.2,uN)/top))+.014;t*=to/l;{float mx=max(t.r,max(t.g,t.b)),k0=mix(.40,.25,uN),cap=mix(.60,.40,uN);if(mx>k0)t*=(k0+(cap-k0)*(1.-exp(-(mx-k0)/(cap-k0))))/mx;}
+ vec3 raw=mix(vec3(lum(c)),c,mix(1.06,1.15,K))*mix(.74,.46,K);
+ float l=dot(c,vec3(.3,.59,.11))+.002;float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),ch=(hi-lo)/(hi+.02);vec3 t=max(mix(vec3(l),c,mix(mix(1.42,1.75,K),1.02,smoothstep(.45,.8,ch)*smoothstep(.0,.5,c.r-c.g))),0.);float top=mix(.38,.175,K),to=top*(1.-exp(-pow(l,mix(.92,1.35,K))*mix(1.9,1.75,K)/top))+.014;t*=to/l;{float mx=max(t.r,max(t.g,t.b)),k0=mix(.42,.22,K),cap=mix(.60,.33,K);if(mx>k0)t*=(k0+(cap-k0)*(1.-exp(-(mx-k0)/(cap-k0))))/mx;}
  vec3 N=normalize(vec3(-g*.75,1.));float s1=pow(max(dot(N,normalize(vec3(-.34,.5,1.25))),0.),30.),s2=pow(max(dot(N,normalize(vec3(-.46,.62,1.1))),0.),160.);vec3 lamp=mix(vec3(.96,.98,1.),vec3(1.,.84,.64),uN*.8);
  t+=lamp*(s1*.060+s2*.055)*mix(1.,.62,uN);t*=1.-.16*smoothstep(.5,1.5,m);
  /* over a red room the glass keeps to its darkest red, so the red in the mark still reads */
- t*=1.-.58*mix(uE.x,uE.y,M);
- if(uL>.001){vec3 dd=day(c,m,mix(uE.x,uE.y,M));dd+=(s1*.10+s2*.16)*(1.-dd*.4);t=mix(t,dd,uL);}
- c=mix(raw,t,e);if(uD>.001){float q=lum(c);c=mix(c,mix(max(mix(vec3(q),c,1.3),0.)*.34,clamp(mix(vec3(q),c,1.12)*.97,0.,1.),uL),uD);}
+ t*=1.-.58*mix(uE.x,uE.y,M);t=mix(t*.94+vec3(.040,.038,.036),t*vec3(1.06,.985,.86),K);
+ c=mix(raw,t,e);if(uD>.001){float q=lum(c);c=mix(c,max(mix(vec3(q),c,1.3),0.)*mix(.50,.32,K),uD);}
  float z=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;c+=z*.024*e;gl_FragColor=vec4(clamp(c,0.,1.)*A,A);}`;
   const sh = (k, s) => { const o = G.createShader(k); G.shaderSource(o, s); G.compileShader(o); if (!G.getShaderParameter(o, G.COMPILE_STATUS)) console.error('glass', G.getShaderInfoLog(o)); return o; }, pr = G.createProgram();
   G.attachShader(pr, sh(G.VERTEX_SHADER, VS)); G.attachShader(pr, sh(G.FRAGMENT_SHADER, FS)); G.linkProgram(pr); if (!G.getProgramParameter(pr, G.LINK_STATUS)) return null; G.useProgram(pr);
   G.bindBuffer(G.ARRAY_BUFFER, G.createBuffer()); G.bufferData(G.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), G.STATIC_DRAW); G.enableVertexAttribArray(0); G.bindAttribLocation(pr, 0, 'p'); G.vertexAttribPointer(G.getAttribLocation(pr, 'p'), 2, G.FLOAT, false, 0, 0);
-  const loc = {}; 'uA uB uR uSA uSB uT uM uF uN uD uL uY uV uE'.split(' ').forEach(k => loc[k] = G.getUniformLocation(pr, k)); const tex = {}, dim = {A:1, B:1}, want = {};
+  const loc = {}; 'uA uB uR uSA uSB uT uM uF uN uD uV uE'.split(' ').forEach(k => loc[k] = G.getUniformLocation(pr, k)); const tex = {}, dim = {A:1, B:1}, want = {};
   function load(slot, key){ if (want[slot] === key) return; want[slot] = key; const im = new Image(); im.onload = () => { if (want[slot] !== key) return; const t = tex[slot] || G.createTexture(), n = 'AB'.indexOf(slot), sq = document.createElement('canvas'); dim[slot] = im.naturalWidth / im.naturalHeight; sq.width = sq.height = 1024; sq.getContext('2d').drawImage(im, 0, 0, 1024, 1024);   /* square, so it can be read at every focus */
       G.activeTexture(G.TEXTURE0 + n); G.bindTexture(G.TEXTURE_2D, t); G.pixelStorei(G.UNPACK_FLIP_Y_WEBGL, true); G.texImage2D(G.TEXTURE_2D, 0, G.RGB, G.RGB, G.UNSIGNED_BYTE, sq); G.generateMipmap(G.TEXTURE_2D);
       for (const [a, b] of [[G.TEXTURE_WRAP_S, G.CLAMP_TO_EDGE], [G.TEXTURE_WRAP_T, G.CLAMP_TO_EDGE], [G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR], [G.TEXTURE_MAG_FILTER, G.LINEAR]]) G.texParameteri(G.TEXTURE_2D, a, b); G.uniform1i(loc['u' + slot], n); tex[slot] = t; tick = 0; last = ''; dirty = true; }; im.src = `img/1600/${key}.webp`; }
   let push = 0, sway = 0, last = '', flow = Math.random() * 30, ly = 0, tick = 0, mix_ = 0, w = 0, h = 0; const cover = r => { const a = w / h; return r > a ? [a / r, 1] : [1, r / a]; };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); me.lost = true; cv.style.visibility = 'hidden'; dirty = true; });
-  const me = {lost:false, day:0, red:[0, 0], set(k){ me.red = k.map(x => RED_(x) ? 1 : 0); last = ''; load('A', k[0]); load('B', k[1]); }, get ready(){ return !!(tex.A && tex.B); },
+  const me = {lost:false, red:[0, 0], set(k){ me.red = k.map(x => RED_(x) ? 1 : 0); last = ''; load('A', k[0]); load('B', k[1]); }, get ready(){ return !!(tex.A && tex.B); },
     size(W, H){ const s = Math.min(1, 800 / Math.max(W, H)); w = Math.round(W * s); h = Math.round(H * s); if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; G.viewport(0, 0, w, h); last = ''; } tick = 0; },
-    draw(T, M, y, N, force, D = 0, quick = false, L = 0){ if (me.lost) return; if (T <= .001){ if (cv.style.visibility !== 'hidden') cv.style.visibility = 'hidden'; return; } if (!me.ready) return; const now = performance.now(), dt = Math.min(60, now - tick); if (dt < (quick ? 10 : D >= 1 ? 58 : 30) && tick && !force) return; tick = now; cv.style.visibility = 'visible';
+    draw(T, M, y, N, force, D = 0, quick = false){ if (me.lost) return; if (T <= .001){ if (cv.style.visibility !== 'hidden') cv.style.visibility = 'hidden'; return; } if (!me.ready) return; const now = performance.now(), dt = Math.min(60, now - tick); if (dt < (quick ? 10 : D >= 1 ? 58 : 30) && tick && !force) return; tick = now; cv.style.visibility = 'visible';
       const v = (y - ly) / H; ly = y; push += (v * .2 - push) * (force ? 1 : 1 - Math.exp(-dt / 160)); sway += (Math.min(1, Math.abs(v) * 9) - sway) * (force ? 1 : 1 - Math.exp(-dt / 260)); mix_ += (M - mix_) * (force ? 1 : 1 - Math.exp(-dt / 320)); if (Math.abs(push) < 2e-5) push = 0; if (sway < .002) sway = 0; if (Math.abs(M - mix_) < .0006) mix_ = M; flow += push;
-      const now_ = [w, h, T, mix_, flow, N, D, L, sway].map(x => x.toFixed(5)).join(); if (now_ === last && !force) return; last = now_;
-      G.uniform1f(loc.uL, L); G.uniform1f(loc.uY, me.day); G.uniform1f(loc.uV, sway); G.uniform2f(loc.uE, ...me.red); G.uniform2f(loc.uR, w, h); G.uniform2f(loc.uSA, ...cover(dim.A)); G.uniform2f(loc.uSB, ...cover(dim.B)); G.uniform1f(loc.uT, T); G.uniform1f(loc.uM, mix_); G.uniform1f(loc.uF, flow); G.uniform1f(loc.uN, .16 + .44 * N); G.uniform1f(loc.uD, D); G.clearColor(0, 0, 0, 0); G.clear(G.COLOR_BUFFER_BIT); G.drawArrays(G.TRIANGLES, 0, 3); }};
+      const now_ = [w, h, T, mix_, flow, N, D, sway].map(x => x.toFixed(5)).join(); if (now_ === last && !force) return; last = now_;
+      G.uniform1f(loc.uV, sway); G.uniform2f(loc.uE, ...me.red); G.uniform2f(loc.uR, w, h); G.uniform2f(loc.uSA, ...cover(dim.A)); G.uniform2f(loc.uSB, ...cover(dim.B)); G.uniform1f(loc.uT, T); G.uniform1f(loc.uM, mix_); G.uniform1f(loc.uF, flow); G.uniform1f(loc.uN, .16 + .44 * N); G.uniform1f(loc.uD, D); G.clearColor(0, 0, 0, 0); G.clear(G.COLOR_BUFFER_BIT); G.drawArrays(G.TRIANGLES, 0, 3); }};
   return me;
 })();
 /* THE PHOTOGRAPH ── one to let you in, another to let you out. JOURNEY is picked when the page opens. The second becomes the first thing on the wall. */
 let homeKey = '', hm = null, pair = [], way = -1; const wideOf = k => COMPUTER && WIDER[k] || k;
-function choose(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const was = pair[1]; if (JOURNEY[0] === p.photo) pair = [p.photo, JOURNEY[1]]; else { const o = WAYS.flatMap(w => w[1]).map(j => wideOf(j[1])).filter(k => k !== p.photo); pair = [p.photo, o[Math.floor(Math.random() * o.length)]]; } if (was && was !== pair[1]) build(); }
+function choose(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey = p.photo; const was = pair[1]; if (JOURNEY[0] === p.photo) pair = [p.photo, JOURNEY[1]]; else { const o = WAY_OUT.map(wideOf).filter(k => k !== p.photo); pair = [p.photo, o[Math.floor(Math.random() * o.length)]]; } if (was && was !== pair[1]) build(); }
 function takeHome(){ choose(); if (ig.dataset.k !== pair.join()){ ig.dataset.k = pair.join(); ig.src = `img/800/${pair[0]}.webp`; ig2.src = `img/800/${pair[1]}.webp`; if (WET) WET.set(pair); way = -1; } door(0); }
 function door(n){ if (way === n || !pair.length) return; way = n; const im = posts[at].querySelector('img'), k = pair[n], src = !n && im.complete && im.currentSrc || `img/1600/${k}.webp`; ib.src = src; if (hm) hm.firstChild.src = `img/1600/${pair[1]}.webp`; }
 let W = 1, H = 1, M = 16, TT = 80, BB = 70, phone = false, dirty = true, walked = false, arrived = false, meetY = 0, here = -2, thick = 0, drift = 0, mv = null;
 let W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME = ['About', 'Studio', 'World'], DO = ['Get in touch', 'Start a project', 'Add to Orbit'], ACT = ['sheet-hello', 'sheet-contact', 'sheet-add'], shut = $('#shut');
 function size(){ W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
   for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB]]) reel.style.setProperty(k, v + 'px');
-  $('#sp').style.height = H * .9 + 'px'; wd.style.height = H * 2.1 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT - 10}px,#000 ${TT + 30}px,#000 ${H - BB - 30}px,transparent ${H - BB + 4}px)`;
-  line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0 && !sheetOpen()) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); dirty = true; }
-const END = () => pull.scrollHeight - H;
+  $('#sp').style.height = H * .9 + 'px'; wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT - 10}px,#000 ${TT + 30}px,#000 ${H - BB - 30}px,transparent ${H - BB + 4}px)`;
+  center_(); line_(); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0 && !sheetOpen()) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); dirty = true; }
+const END = () => pull.scrollHeight - pull.clientHeight;
+/* THE DATUM ── on a computer every heading stops when it is exactly in the middle of the frame, whatever its height, and lets go when the last line beside it reaches the same baseline */
+function center_(){ document.querySelectorAll('.pg .s > .hd').forEach(h => { h.style.top = phone ? '' : (pull.clientHeight - h.getBoundingClientRect().height) / 2 + 'px'; }); }
 /* "Let's meet in the middle": it waits where you read it until About comes up to it, then they go on together */
 function line_(){ const r = reel.getBoundingClientRect(); meet.style.fontSize = slot.style.fontSize = getComputedStyle(spoken).fontSize; const ss_ = spoken.style, was = [ss_.animation, ss_.transform]; ss_.animation = ss_.transform = 'none'; meetY = spoken.getBoundingClientRect().top - r.top; [ss_.animation, ss_.transform] = was; const s = slot.getBoundingClientRect().top - r.top + pull.scrollTop; thread.style.height = s + slot.offsetHeight + 'px'; meet.style.bottom = H - meetY - slot.offsetHeight + 'px'; }
 const RED_ = k => /^(loft-red|powder-room)/.test(k);
-let wD = 0, dim = 1, wld_ = 0; function paint(){
-  const y = pull.scrollTop, k = y / H, on = y > 1, dT = wd.offsetTop, e = END(), wld = cl((y - dT + H * .15) / (H * 1.25));
+let wD = 0, wld_ = 0, came = 0; function paint(){
+  const y = pull.scrollTop, k = y / H, on = y > 1, dT = wd.offsetTop, e = END(), w0 = dT + H * .1, wld = cl((y - w0) / Math.max(1, e - H * .1 - w0));   /* the wall is all the way up a little before the page runs out, so it is never nearly there */
   if (on !== walked){ if (on) line_(); walked = on; reel.classList.toggle('walk', on); if (on){ reel.classList.add('met'); takeHome(); } say(); }
-  bd.style.visibility = on && wld <= 0 ? 'visible' : 'hidden'; wld_ = wld; fd.style.setProperty('--fade', ss(.3, .85, wld).toFixed(3)); wD = ss(0, .3, wld); if (!mv) pg.style.opacity = y > dT - H ? 1 - ss(dT - H * .8, dT - H * .34, y) : ''; st.style.animation = on ? 'none' : ''; const v = mv ? mv.v : 1;
+  bd.style.visibility = on && wld <= 0 ? 'visible' : 'hidden'; wld_ = wld; fd.style.setProperty('--fade', ss(.3, .85, wld).toFixed(3)); wD = ss(0, .3, wld); if (!mv) pg.style.opacity = y > dT - H ? 1 - ss(dT - H * .46, dT - H * .1, y) : ''; st.style.animation = on ? 'none' : ''; const v = mv ? mv.v : 1;
   st.style.opacity = on ? (1 - ss(.06, .4, k)) * v : ''; st.style.visibility = k > .42 ? 'hidden' : ''; spoken.style.visibility = on ? 'hidden' : '';
-  { const w = ss(.12, .62, k) * nt; if (w !== meet.w_){ meet.w_ = w; meet.style.color = `rgb(${lerp(216, 255, w)} ${lerp(16, 255, w)} ${lerp(47, 255, w)})`; } }
-  thick = ss(.015, .92, k) * (1 - ss(dT - H * .95, dT - H * .2, y)); drift = cl((y - H * 1.5) / (OP[2].offsetTop - H * 1.2)); drift = lerp(drift, drift * drift * (3 - 2 * drift), .5); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
+  { const w = ss(.12, .62, k); if (w !== meet.w_){ meet.w_ = w; meet.style.color = `rgb(${lerp(216, 255, w)} ${lerp(16, 255, w)} ${lerp(47, 255, w)})`; } }
+  thick = ss(.015, .92, k) * (1 - ss(dT - H * .42, dT + H * .08, y)); drift = cl((y - H * 1.5) / (OP[2].offsetTop - H * 1.2)); drift = lerp(drift, drift * drift * (3 - 2 * drift), .5); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
   { const red = wld <= 0 && RED_(pair[on && drift > .5 ? 1 : 0]); if (red !== reel.red_){ reel.red_ = red; reel.classList.toggle('onred', red); } }
   const soft_ = !WET || WET.lost || !WET.ready; const qf = wld_ > 0 ? 1 : thick; gl.style.opacity = soft_ ? qf : 0; if (soft_) ig2.style.opacity = drift; gl.style.visibility = soft_ && qf > .002 ? 'visible' : 'hidden'; fd.style.backgroundColor = soft_ ? `rgb(16 15 15/${(wD * .88).toFixed(3)})` : '';
-  fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = y >= e - 4 && e > H;
-  if (arrived !== was){ fd.classList.toggle('live', arrived); keyb.classList.toggle('on', arrived); vel = [0, 0]; if (arrived){ if (!out_){ cam = start(); out_ = true; } else cam = {...cam1}; put(); } else { cam1 = {...cam}; if (now_) near_(null); if (kin) pullKind(kin); } say(); }
+  fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = wld >= 1 && e > H; { const k = !mv && !now_ && y > dT - H * .2; if (k !== keyb.on_){ keyb.on_ = k; keyb.classList.toggle('on', k); } }
+  if (arrived !== was){ fd.classList.toggle('live', arrived); vel = [0, 0]; came = performance.now(); if (arrived){ if (!out_){ cam = start(); out_ = true; } else cam = {...cam1}; put(); if (kin) nearKin(); } else { cam1 = {...cam}; if (now_) near_(null); if (kin) pullKind(kin); } say(); }
   if (hm) hm.firstChild.style.filter = nt > .02 && wld < 1 ? `brightness(${lerp(lerp(1, .5, nt), 1, ss(0, 1, wld))})` : '';
   if (wld > 0 && !arrived && home){ const x = ss(0, 1, wld), z0 = W / home.w, c = cam1, z = Math.exp(lerp(Math.log(z0), Math.log(c.z), x)), m = (1 / z - 1 / z0) / (1 / c.z - 1 / z0 || 1); cam = {s:lerp(home.s, c.s, m), y:lerp(home.y - (H / 2 - RM.cy) / z0, c.y, m), z}; put(); }
   let h = -1; LEAF.forEach((l, n) => { if (y > l.offsetTop - H * .5) h = n; }); if (h >= 0) at0 = (y - LEAF[h].offsetTop) / LEAF[h].offsetHeight; if (h !== here){ here = h; document.title = h < 0 ? 'care of TANNER' : NAME[h] + ' — care of TANNER'; } foot();
@@ -2590,20 +2580,36 @@ function offer(n){ const id = ACT[n], same = openSheetEl && openSheetEl.id === i
 const did = {drag:false}; function say(){ const open = !!(openSheetEl || now_), t = walked || open ? '' : 'Scroll to come in'; shut.hidden = !now_; guide.classList.toggle('on', !!t); if (t) guide.textContent = t; }
 
 /* ═══ THE WALL ═══ one flat wall, hung all over. It starts with the photograph you came in through and goes out from there in every direction: big things, small things,
-   nothing lined up, nothing crooked. Photographs are bare. Words sit on one plain dark card, the same for all of them; a small dot says what kind of thing it is. */
+   nothing lined up, nothing crooked. Photographs are bare. Everything else is on the same dark card, at the same sizes, and says what to do with it in one small word at the top:
+   the Studio counts in dimensions, the World in senses. After that each thing is made like what it is:
+     READ    an idea      words on ruled lines, with room left under them for the next thought
+     LISTEN  a song       its own sound, drawn, with a round play button. Never a cover
+     WATCH   a clip       a screen, the shape of one, with a play mark in the middle and time along the foot
+     LOOK    an artifact  the photograph, bare
+     LOOK    a thing      made by hand and sent in without a picture: a wall label
+     MEET    a person     a calling card, with the arrow that takes you to them
+     PLAY    the paper    Cultural Spit, upright like an issue, with its pages showing down the side */
 const CATS = [['idea', 'Ideas'], ['artifact', 'Artifacts'], ['sensation', 'Sensations'], ['link', 'In orbit']], ORB_NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'}, TALL = {calla:1325/2000};
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}), rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 let T = [], UP = [], home = null, RM = {x0:0, x1:1, rh:1, zw:.3, cy:0, av:1}, cam = {s:0, y:0, z:1}, cam1 = {...cam}, out_ = false, now_ = null, kin = null, fid = 0, flying = false, vel = [0, 0];
 const rm = document.createElement('div'); rm.className = 'rm'; inn.append(rm); 
 hm = document.createElement('div'); hm.className = 'tl home'; hm.innerHTML = '<img alt="" draggable="false">'; rm.append(hm);
 function fillField(){ WORLD.sort((a, b) => b.date.localeCompare(a.date)); rm.querySelectorAll('.tl:not(.home)').forEach(e => e.remove()); let sn = 0;
-  T = WORLD.map(e => { const pic = e.photo && PHOTOS[e.photo], md = media(e), see = md && md.thumb, hear = md && /^(audio|spotify|soundcloud)$/.test(md.type), b = document.createElement('button'), as = pic ? 'pic' : e.cat === 'sensation' ? see && !hear || !md && sn++ % 3 === 1 ? 'film' : 'song' : see ? 'pic' : e.cat; b.type = 'button'; b.className = `tl ${as}${as === 'pic' ? '' : ' note'} k-${e.cat}`; b.setAttribute('aria-label', `${ORB_NAME[e.cat]}: ${e.title}`); const ti = esc(e.title);
-    b.innerHTML = as === 'pic' ? pic ? `<img srcset="${srcset(e.photo)}" sizes="${innerWidth <= 760 ? '70vw' : '34vw'}" alt="" loading="lazy" decoding="async" draggable="false">` : `<img src="${esc(md.thumb)}" alt="" draggable="false">`
-      : as === 'film' ? `${see ? `<span class="mv"><img src="${esc(md.thumb)}" alt="" draggable="false"></span>` : ''}<span class="t">${ti}</span><span class="lb"><i class="dot"></i>Watch</span>` : as === 'song' ? `<span class="t">${ti}</span><span class="lb"><i class="dot"></i>Listen</span>${md && md.type === 'audio' ? apHtml(md.src) : ''}`
-      : as === 'link' ? `<span class="t">${ti}</span><span class="p">${esc(e.text)}</span><span class="lb"><i class="dot"></i>${esc(e.kind || 'In orbit')}</span>` : `<span class="t">${ti}</span><span class="p">${esc(e.text)}</span><span class="lb"><i class="dot"></i>Idea</span>`;
-    rm.append(b); return {el:b, e, as, ar: pic ? TALL[e.photo] || 1600/1061 : as === 'film' ? 16/9 : see ? 4/3 : 0}; });
-  const s = document.createElement('a'); s.className = 'tl note spit'; s.href = 'https://culturalspit.com'; s.draggable = false; s.innerHTML = `<span class="t">Play Cultural Spit</span><span class="p">Issue ${SEASON ? SEASON.issue : '01'}, from care of TANNER</span>`; rm.append(s);
-  const w = document.createElement('div'); w.className = 'tl note word'; w.innerHTML = '<span class="t"><span class="logo" role="img" aria-label="care of TANNER"></span> is a world in itself, in orbit with the one it’s shaped by: a conversation pit for world-building in a post-digital landscape. Let’s meet in the middle.</span>'; rm.append(w); T.push({el:w, as:'word'}, {el:s, as:'spit'}); }
+  T = WORLD.map(e => { const pic = e.photo && PHOTOS[e.photo], md = media(e), see = md && md.thumb, hear = md && /^(audio|spotify|soundcloud)$/.test(md.type), b = document.createElement('button');
+    const as = pic || md && md.type === 'image' ? 'pic' : hear ? 'song' : md ? 'film' : e.cat === 'sensation' ? sn++ % 3 === 1 ? 'film' : 'song' : e.cat === 'artifact' ? 'piece' : e.cat;
+    b.type = 'button'; b.className = `tl ${as}${as === 'pic' ? '' : ' note'} k-${e.cat}`; b.setAttribute('aria-label', `${VERB[as]}: ${e.title}`);
+    b.innerHTML = as === 'pic' ? pic ? `<img srcset="${srcset(e.photo)}" sizes="${innerWidth <= 760 ? '70vw' : '34vw'}" alt="" loading="lazy" decoding="async" draggable="false">` : `<img src="${esc(md.thumb)}" alt="" draggable="false">` : face(as, e, md);
+    rm.append(b); return {el:b, e, as, ar: pic ? TALL[e.photo] || 1600/1061 : as === 'film' ? 16/9 : as === 'pic' ? 4/3 : 0}; });
+  const s = document.createElement('a'); s.className = 'tl note spit k-spit'; s.href = 'https://culturalspit.com'; s.draggable = false; s.innerHTML = `<span class="vb">Play</span><span class="t">Cultural Spit</span><span class="p">Issue ${SEASON ? SEASON.issue : '01'}<br>From care of\u00a0TANNER</span><span class="at">culturalspit.com</span>`; rm.append(s); T.push({el:s, as:'spit'}); }
+const VERB = {idea:'Read', piece:'Look', song:'Listen', film:'Watch', pic:'Look', link:'Meet', spit:'Play'};
+/* a song's own line of sound: drawn from its title, so the same song always looks like itself */
+function wave(t){ let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 99991; const N = 46; let d = ''; for (let i = 0; i < N; i++){ const a = .5 + .5 * Math.sin(i * .31 + h), b = rnd(h + i), q = Math.sin(Math.PI * (i + .7) / (N + .4)), v = 2 + 17 * Math.pow(q, .45) * (.18 + .82 * a * (.35 + .65 * b)); d += `M${i * 4 + 1} ${(20 - v).toFixed(1)}V${(20 + v).toFixed(1)}`; } return `<svg viewBox="0 0 182 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`; }
+const HOST = e => { if (!e.href || e.href === '#') return ''; try { return new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''); } catch { return ''; } };
+function face(as, e, md){ const ti = esc(e.title), vb = `<span class="vb">${VERB[as]}</span>`, say = e.text ? `<span class="p">${esc(e.text)}</span>` : '';
+  if (as === 'song'){ const w = wave(e.title), real = md && md.type === 'audio'; return `${vb}<span class="${real ? 'ap ' : ''}sound"${real ? ` data-src="${esc(md.src)}"` : ''}><span class="ap-b"${real ? ' role="button" tabindex="0" aria-label="Play"' : ''}><i></i><span class="ap-l vh">Play</span></span><span class="ap-bar">${w}<span class="ap-fill">${w}</span></span></span><span class="cap"><span>${ti}</span><span class="ap-t">${real ? '0:00' : ''}</span></span>`; }
+  if (as === 'film') return `${md && md.thumb ? `<span class="mv"><img src="${esc(md.thumb)}" alt="" draggable="false"></span>` : ''}${vb}<i class="go_"></i><span class="cap"><span>${ti}</span></span><i class="reel_"></i>`;
+  if (as === 'link') return `${vb}<i class="arr ne to_"></i><span class="t">${ti}</span>${say}${HOST(e) ? `<span class="at">${esc(HOST(e))}</span>` : ''}`;
+  return `${vb}<span class="t">${ti}</span>${say}${as === 'idea' ? '<span class="room_"></span>' : ''}`; }
 /* HANGING ── every piece comes in towards the middle of its wall from any side and stops where it meets something. It tries sixty ways in and takes the one that sits closest
    without lining up with anything near it. Small photographs sometimes go up partly behind a big one. Each wall is hung six times; the best one stays. */
 function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s = s * 16807 % 2147483647) / 2147483647, up = first ? [{...first}] : [], cy = Rh / 2; let bad = 0;
@@ -2619,12 +2625,13 @@ function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s =
   return {up, x0, x1, bad:bad / up.length * .5 + (x1 - x0) / Rh / ax * .4 + run * 3}; }
 const best_ = (items, Rh, G, first, k, ax) => { let b = null; for (let q = 1; q <= 10; q++){ const t = hang(items, Rh, G, first, (q + k) * 7919, ax); if (!b || t.bad < b.bad) b = t; } return b; };
 function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.photo && o.e.photo === pair[1]); T.forEach(o => { o.el.style.display = o === twin ? 'none' : ''; }); const tp = TT + (phone ? 52 : 60), bt = BB + (phone ? 54 : 60), real = Math.max(H - tp - bt, 90), av = Math.max(real, 260), unit = phone ? Math.min(W * 1.5, 620) : Math.min(av, W * .46), G = phone ? 15 : 26, by = k => T.filter(o => o.as === k && o !== twin);
-  /* who goes up first, closest to the way in: ideas, then the rest, people furthest out but never in a clump; photographs all the way through */
-  const N = [], a = by('idea'), s = by('song'), f = by('film'), p = by('link'), word = by('word')[0], spit = by('spit')[0]; { const r = [s, p, a.slice(3), f, p.splice(Math.ceil(p.length / 2))]; N.push(a[0], word, a[1], s.shift(), spit, a[2]); while (r.some(l => l.length)) r.forEach(l => { if (l.length) N.push(l.shift()); }); } const Q_ = [], n_ = N.filter(Boolean), P = by('pic'), per = P.length / Math.max(1, n_.length); let k = 0; n_.forEach((o, i) => { const to = Math.round((i + .6) * per); while (k < to && P[k]) Q_.push(P[k++]); Q_.push(o); }); Q_.push(...P.slice(k));
-  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], Wn = phone ? [156, 208, 136, 180] : [206, 286, 176, 240]; let pi = 0;
-  Q_.forEach((o, i) => { const r = rnd(i * 5 + 1); if (o.ar){ const q = SZ[pi++ % SZ.length] * (.92 + r * .16); o.h = unit * q * (phone ? .72 : 1) * (o.ar < 1 ? 1.45 : 1); if (o.as === 'film') o.h = Math.max(o.h, phone ? 104 : 140); o.w = o.h * o.ar; if (phone && o.w > W * .84){ o.w = W * .84; o.h = o.w / o.ar; } o.big = o.as === 'pic' && q > .26; o.tuck = o.as === 'pic' && q < .2; }
-    else { const z = {idea:[phone ? 33 : 40, phone ? 12 : 20], song:[phone ? 30 : 38, 16], link:[phone ? 23 : 27, 9], word:[phone ? 17 : 20, 0], spit:[phone ? 38 : 46, 0]}[o.as]; o.el.style.setProperty('--z', (z[0] + z[1] * r).toFixed(1) + 'px'); o.el.style.height = 'auto'; o.w = o.as === 'word' ? (phone ? 244 : 344) : o.as === 'spit' ? (phone ? 184 : 238) : Wn[i % 4]; o.el.style.width = o.w + 'px'; const pd = parseFloat(getComputedStyle(o.el).paddingLeft), tw = Math.max(...[...o.el.children].map(c => c.scrollWidth)); if (tw + pd * 2 > o.w){ o.w = Math.ceil(tw + pd * 2 + 2); o.el.style.width = o.w + 'px'; } o.h = Math.ceil(o.el.offsetHeight * (1 + [.02, .22, .08, .36][(i * 3 + 1) % 4] * (o.as === 'word' ? .15 : 1))); o.big = o.tuck = false; } });
-  const area = Q_.reduce((m, o) => m + (o.w + G) * (o.h + G), 0), ax = phone ? .6 : 1.95, Rh = Math.round(Math.max(av * 1.3, Math.sqrt(area / .6 / ax)));
+  /* who goes up first, closest to the way in: one of each kind, then the rest, people furthest out but never in a clump; photographs all the way through */
+  const N = [], a = by('idea'), s = by('song'), f = by('film').concat(by('piece')), p = by('link'), spit = by('spit')[0]; { const r = [s, p, a.slice(3), f, p.splice(Math.ceil(p.length / 2))]; N.push(a[0], s.shift(), p.shift(), f.shift(), spit, a[1], a[2]); while (r.some(l => l.length)) r.forEach(l => { if (l.length) N.push(l.shift()); }); } const Q_ = [], n_ = N.filter(Boolean), P = by('pic'), per = P.length / Math.max(1, n_.length); let k = 0; n_.forEach((o, i) => { const to = Math.round((i + .6) * per); while (k < to && P[k]) Q_.push(P[k++]); Q_.push(o); }); Q_.push(...P.slice(k));
+  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], WD = phone ? {idea:[178, 204], song:[214, 236], link:[204, 204], piece:[178, 204], spit:[188, 188]} : {idea:[224, 262], song:[276, 306], link:[262, 262], piece:[224, 262], spit:[208, 208]}; let pi = 0;
+  Q_.forEach((o, i) => { const r = rnd(i * 5 + 1); if (o.ar){ const q = SZ[pi++ % SZ.length] * (.92 + r * .16); o.h = unit * q * (phone ? .72 : 1) * (o.ar < 1 ? 1.45 : 1); if (o.as === 'film') o.h = Math.max(o.h, phone ? 120 : 156); o.w = o.h * o.ar; if (phone && o.w > W * .84){ o.w = W * .84; o.h = o.w / o.ar; } o.big = o.as === 'pic' && q > .26; o.tuck = o.as === 'pic' && q < .2; }
+    else { const w = WD[o.as]; o.el.style.height = 'auto'; o.w = w[i % 2]; o.el.style.width = o.w + 'px'; const pd = parseFloat(getComputedStyle(o.el).paddingLeft), tw = Math.max(0, ...[...o.el.querySelectorAll('.t,.at')].map(c => c.scrollWidth)); if (tw + pd * 2 > o.w){ o.w = Math.ceil(tw + pd * 2 + 2); o.el.style.width = o.w + 'px'; }
+      o.h = Math.max(Math.ceil(o.el.offsetHeight), o.as === 'link' ? Math.round(o.w / 1.66) : o.as === 'spit' ? Math.round(o.w * 1.36) : 0); o.big = o.tuck = false; } });
+  const area = Q_.reduce((m, o) => m + (o.w + G) * (o.h + G), 0), ax = phone && W < H ? .6 : 1.95, Rh = Math.round(Math.max(av * 1.3, Math.sqrt(area / .6 / ax)));
   home = {el:hm, as:'home', d:0, e:twin && twin.e, ar:W / H}; hm.style.cursor = twin ? 'pointer' : ''; home.h = unit * (phone ? .66 : .54); home.w = home.h * W / H; const A = best_(Q_.map(o => ({w:o.w, h:o.h, big:o.big, o})), Rh, G, {w:home.w, h:home.h, x:0, y:Rh / 2, big:true, o:home}, 0, ax);
   UP = A.up.map(u => { const o = u.o; o.s = u.x; o.y = u.y; o.d = o.as === 'home' ? 0 : cl((u.h / unit - .3) * 2.2, -.8, 1); o.px = o.py = NaN; const e = o.el.style; e.width = o.w + 'px'; e.height = o.h + 'px'; e.left = o.s - o.w / 2 + 'px'; e.top = o.y - o.h / 2 + 'px'; e.zIndex = Math.round(10 + o.d * 8); const q = cl((o.d + .8) / 1.8); e.boxShadow = `0 ${(5 + q * 24).toFixed(0)}px ${(12 + q * 44).toFixed(0)}px -${(5 + q * 7).toFixed(0)}px rgb(var(--sh))`; return o; });
   RM = {x0:A.x0, x1:A.x1, rh:Rh, av:real, cy:tp + real / 2, zw:Math.min((W - (phone ? 36 : 120)) / (A.x1 - A.x0), real / Rh)}; inn.style.left = W / 2 + 'px'; inn.style.top = RM.cy + 'px'; cam1 = start(); out_ = false; if (arrived){ cam = start(); out_ = true; } put(); }
@@ -2632,37 +2639,51 @@ function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.pho
 const start = () => bound({s:0, y:RM.rh / 2, z:1}), whole = () => ({s:(RM.x0 + RM.x1) / 2, y:RM.rh / 2, z:RM.zw}), FAR = () => Math.sqrt(RM.zw);
 function bound(c){ const z = c.z, hw = W * .36 / z, hh = RM.av / 2 / z - (phone ? 30 : 44); c.s = RM.x1 - RM.x0 < hw * 2 ? (RM.x0 + RM.x1) / 2 : cl(c.s, RM.x0 + hw, RM.x1 - hw); c.y = hh * 2 >= RM.rh ? RM.rh / 2 : cl(c.y, hh, RM.rh - hh); if (z < 1){ const t = 1 - ss(RM.zw, RM.zw * 1.9, z), w = whole(); c.s = lerp(c.s, w.s, t); c.y = lerp(c.y, w.y, t); } return c; }
 function put(){ const z = cam.z; rm.style.transform = `translate3d(${(-cam.s * z).toFixed(2)}px,${(-cam.y * z).toFixed(2)}px,0) scale(${z})`; const f = reduced || now_ ? 0 : .045 * ss(RM.zw * 1.3, .9, z); UP.forEach(o => { const x = (o.s - cam.s) * o.d * f, y = (o.y - cam.y) * o.d * f; if (Math.abs(x - o.px) < .05 && Math.abs(y - o.py) < .05) return; o.px = x; o.py = y; o.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; }); if (arrived) say(); }
-function fly(c, ms = 1700){ const a = {...cam}, t0 = performance.now(), id = ++fid; vel = [0, 0]; flying = true; if (reduced){ cam = {...c}; flying = false; return put(); } const f = n => { if (id !== fid) return; const k = cl((n - t0) / ms), e = io3(k), z = Math.exp(lerp(Math.log(a.z), Math.log(c.z), e)), m = Math.abs(a.z - c.z) < .001 ? e : (1 / z - 1 / a.z) / (1 / c.z - 1 / a.z); cam = {s:lerp(a.s, c.s, m), y:lerp(a.y, c.y, m), z}; put(); if (k < 1) requestAnimationFrame(f); else flying = false; }; requestAnimationFrame(f); }
+let to_ = cam; function fly(c, ms = 1700){ to_ = c; const a = {...cam}, t0 = performance.now(), id = ++fid; vel = [0, 0]; flying = true; if (reduced){ cam = {...c}; flying = false; return put(); } const f = n => { if (id !== fid) return; const k = cl((n - t0) / ms), e = io3(k), z = Math.exp(lerp(Math.log(a.z), Math.log(c.z), e)), m = Math.abs(a.z - c.z) < .001 ? e : (1 / z - 1 / a.z) / (1 / c.z - 1 / a.z); cam = {s:lerp(a.s, c.s, m), y:lerp(a.y, c.y, m), z}; put(); if (k < 1) requestAnimationFrame(f); else flying = false; }; requestAnimationFrame(f); }
 /* come closer to one thing */
-function near_(o){ if (now_){ now_.el.classList.remove('now'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); keyb.classList.toggle('on', arrived && !o); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
+function near_(o){ if (now_){ now_.el.classList.remove('now'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
   o.el.classList.add('now'); const im = o.el.querySelector('img[srcset]'); if (im) im.sizes = '90vw'; const e = o.e, md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type)); if (md && /^(youtube|vimeo|video)$/.test(md.type)) o.el.insertAdjacentHTML('beforeend', cuMedia(md));
-  told.innerHTML = (o.as === 'pic' || o.as === 'home' || o.as === 'film' ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && o.as !== 'idea' && o.as !== 'link' ? `<p>${esc(e.text)}</p>` : '') + (md && /^(spotify|soundcloud)$/.test(md.type) ? cuMedia(md) : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : '');
+  told.innerHTML = (o.as === 'pic' || o.as === 'home' || o.as === 'film' ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && !/^(idea|link|piece)$/.test(o.as) ? `<p>${esc(e.text)}</p>` : '') + (md && /^(spotify|soundcloud)$/.test(md.type) ? cuMedia(md) : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : '');
   const low = H < 440, top = low ? TT : TT + 48, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
 function pullKind(k){ kin = !k || kin === k ? null : k; fd.classList.toggle('pulled', !!kin); UP.forEach(o => o.el.classList.toggle('kin', !!kin && !!o.e && o.e.cat === kin)); keyb.classList.toggle('one', !!kin); keyb.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === kin));
-  if (kin && arrived && cam.z > FAR()){ const c = T.filter(o => o.e && o.e.cat === kin), d = o => Math.hypot(o.s - cam.s, o.y - cam.y), q = c.sort((a, b) => d(a) - d(b))[0]; if (q && (Math.abs(q.s - cam.s) > W * .34 / cam.z || Math.abs(q.y - cam.y) > RM.av * .36 / cam.z)) fly(bound({s:q.s, y:q.y, z:1}), 1900); } }
+  if (kin) arrived ? nearKin() : go(END, 1500); }   /* picked on the way in: it takes you the rest of the way */
+function nearKin(){ if (cam.z <= FAR()) return; const c = T.filter(o => o.e && o.e.cat === kin), d = o => Math.hypot(o.s - cam.s, o.y - cam.y), q = c.sort((a, b) => d(a) - d(b))[0]; if (q && (Math.abs(q.s - cam.s) > W * .34 / cam.z || Math.abs(q.y - cam.y) > RM.av * .36 / cam.z)) fly(bound({s:q.s, y:q.y, z:1}), 1900); }
 keyb.innerHTML = CATS.map(([k, l]) => `<button type="button" data-cat="${k}" class="k-${k}" aria-pressed="false"><i class="dot"></i>${l}</button>`).join(''); keyb.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (now_) near_(null); pullKind(b.dataset.cat); });
-/* drag, pinch, scroll. Only the wall moves: the mark, the key and the pills stay exactly where they are. Past the top, or past the whole wall, you are on your way back out. */
-let pts = new Map(), moved = false, last2 = null, downAt = [0, 0]; const back = dy => { gid++; pull.scrollTop -= dy * 1.3; };
-function move(dx, dy){ fid++; flying = false; if (pull.scrollTop < END() - 1) return back(dy); const y = cam.y - dy / cam.z, c = bound({s:cam.s - dx / cam.z, y, z:cam.z}); if (c.y - y > .5 && dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.2) back(dy); cam = c; put(); }
+/* THE HAND ── drag, pinch, scroll. Only the wall moves: the mark, the key and the pills stay exactly where they are. Past the top, or past the whole wall, you are on your way back out.
+   Fingers are read from the list the browser keeps of what is touching the glass right now, so one that lifts off somewhere else is never still counted. A mouse is one finger. */
+let g = null, moved = false, fingers = 0, hold = null, throw_ = 0; const pt_ = l => [...l].map(t => [t.clientX, t.clientY]), mid_ = q => q.length > 1 ? [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2] : q[0], gap_ = q => Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]);
+const atTop = () => cam.y <= bound({...cam, y:-1e9}).y + 1;
+function move(dx, dy){ if (g && g.home && !flying) g.home = false; if (g && g.home){ to_.s -= dx / to_.z; to_.y -= dy / to_.z; bound(to_); return; }   /* stepping back from something: the wall goes on settling, your drag is added to it */
+  fid++; flying = false; if (g && (g.out || atTop() && dy > 0 && dy > Math.abs(dx) * 1.2)){ g.out = true; gid++; pull.scrollTop -= dy * 1.3; if (pull.scrollTop >= END() - 1) g.out = false; return; }
+  cam = bound({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}); put(); }
 function zoomAt(f, px, py){ const r = reel.getBoundingClientRect(), sx = px - r.left - W / 2, sy = py - r.top - RM.cy, ws = cam.s + sx / cam.z, wy = cam.y + sy / cam.z, z = cl(cam.z * f, RM.zw * .72, 2.6); fid++; flying = false; cam = bound({s:ws - sx / z, y:wy - sy / z, z}); put(); }
 const leave = () => go(() => OP[2].offsetTop + lastWorld(), 1900), settle = () => { if (cam.z < RM.zw * .86) return leave(); if (cam.z < RM.zw) fly(whole(), 700); };
-const drug = () => { if (!did.drag){ did.drag = true; say(); } };
-fd.addEventListener('pointerdown', e => { if (!arrived || e.target.closest('.ap,iframe,video')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1){ moved = false; downAt = [e.clientX, e.clientY]; } vel = [0, 0]; last2 = null; });
-/* a second finger may land on the key or a pill; it still counts */
-reel.addEventListener('pointerdown', e => { if (arrived && pts.size === 1 && !pts.has(e.pointerId) && !fd.contains(e.target)){ pts.set(e.pointerId, [e.clientX, e.clientY]); last2 = null; } }, true);
-addEventListener('pointermove', e => { const o = pts.get(e.pointerId); if (!o) return; const n = [e.clientX, e.clientY]; if (pts.size === 1){ if (!moved && Math.hypot(n[0] - downAt[0], n[1] - downAt[1]) < 7) return; pts.set(e.pointerId, n); if (!moved){ moved = true; if (now_) near_(null); drug(); } const dx = n[0] - o[0], dy = n[1] - o[1]; vel = [lerp(vel[0], dx, .4), lerp(vel[1], dy, .4)]; vel.t = performance.now(); move(dx, dy); } else { pts.set(e.pointerId, n); if (pts.size !== 2) return; moved = true; if (now_) near_(null); drug(); const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (last2 && last2.d > 4){ zoomAt(d / last2.d, m[0], m[1]); cam = bound({s:cam.s - (m[0] - last2.m[0]) / cam.z, y:cam.y - (m[1] - last2.m[1]) / cam.z, z:cam.z}); put(); } last2 = {d, m}; } });
-const letGo = e => { if (!pts.delete(e.pointerId)) return; const two_ = last2; last2 = null; if (pts.size) return; if (performance.now() - (vel.t || 0) > 90 || two_) vel = [0, 0]; const gone = END() - pull.scrollTop; if (gone > H * .1) leave(); else if (gone > 0) go(END, 700); else settle(); setTimeout(() => { moved = false; }, 30); }; addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+const drug = () => { did.drag = true; };
+function take(q){ g = {p:q, from:mid_(q), two:q.length > 1}; moved = false; vel = [0, 0]; }
+function pulls(q){ if (!g || !q.length) return; if (q.length !== g.p.length){ g.p = q; g.two = true; vel = [0, 0]; return; } const a = mid_(g.p), b = mid_(q), n = performance.now();
+  if (!moved){ if (q.length < 2 && Math.hypot(b[0] - g.from[0], b[1] - g.from[1]) < 6) return; moved = true; drug(); if (now_){ near_(null); g.home = flying; } }
+  const dx = b[0] - a[0], dy = b[1] - a[1], was = g.p; g.p = q; if (q.length > 1){ g.home = false; const d = gap_(was); if (d > 4) zoomAt(gap_(q) / d, b[0], b[1]); cam = bound({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}); return put(); }
+  vel = [lerp(vel[0], dx, .4), lerp(vel[1], dy, .4)]; vel.t = n; move(dx, dy); }
+function lets(q){ if (!g) return; if (q.length){ g.p = q; g.two = true; vel = [0, 0]; return; } const was = g; g = null; if (performance.now() - (vel.t || 0) > 90 || was.two || was.home || was.out) vel = [0, 0]; const gone = END() - pull.scrollTop; if (gone > H * .07) leave(); else { if (gone > 1) go(END, 500); if (moved && !was.home) settle(); } setTimeout(() => { if (!g) moved = false; }, 40); }
+document.addEventListener('touchstart', e => { fingers = e.touches.length; const onGlass = e.target.closest('.fr,.pullkey'); if (openSheetEl || e.target.closest('iframe,video')) return;
+  if (!arrived){ throw_ = 0; hold = onGlass && e.touches.length === 1 ? {y:e.touches[0].clientY, on:false, t:0} : null; return; }   /* a swipe that starts on a pill still moves the page under it */
+  if (!g && !onGlass && !fd.contains(e.target)) return; if (g){ g.p = pt_(e.touches); g.two = true; vel = [0, 0]; } else take(pt_(e.touches)); }, {passive:true, capture:true});
+document.addEventListener('touchmove', e => { if (hold){ const y = e.touches[0].clientY, d = y - hold.y; if (!hold.on && Math.abs(d) < 7) return; hold.on = true; hold.y = y; hold.t = performance.now(); throw_ = lerp(throw_, d, .5); if (e.cancelable) e.preventDefault(); gid++; pull.scrollTop -= d; return; } if (g){ if (e.cancelable) e.preventDefault(); pulls(pt_(e.touches)); } else if (inWorld() && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false, capture:true});
+['touchend', 'touchcancel'].forEach(k => document.addEventListener(k, e => { fingers = e.touches.length; if (hold){ if (!hold.on || performance.now() - hold.t > 90) throw_ = 0; hold = null; } lets(pt_(e.touches)); }, {passive:true, capture:true}));
+fd.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button || !arrived || e.target.closest('iframe,video')) return; take([[e.clientX, e.clientY]]); });
+addEventListener('pointermove', e => { if (!g || e.pointerType === 'touch') return; if (!e.buttons) return lets([]); pulls([[e.clientX, e.clientY]]); }); ['pointerup', 'pointercancel'].forEach(k => addEventListener(k, e => { if (e.pointerType !== 'touch') lets([]); }));
+/* a drag that ends on a play button is still a drag */
+addEventListener('click', e => { if (moved && fd.contains(e.target)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 const lastWorld = () => { const s = [...LEAF[2].querySelectorAll('.s')].pop(); return s.offsetTop + s.offsetHeight / 2 - H / 2 - OP[2].offsetTop; };
-fd.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); return; } const el = e.target.closest('.tl'); if (el && el.classList.contains('spit') && cam.z > FAR()) return; e.preventDefault(); const o = el && UP.find(q => q.el === el); if (cam.z < FAR()){ drug(); return fly(bound(o ? {s:o.s, y:o.y, z:1} : {s:cam.s, y:cam.y, z:1}), 2200); } o && o.e && o !== now_ ? near_(o) : now_ && near_(null); }, true);
-let wt = 0; fd.addEventListener('wheel', e => { e.preventDefault(); drug(); if (now_) near_(null); if (e.ctrlKey || e.metaKey){ zoomAt(Math.exp(-cl(e.deltaY, -60, 60) * .011), e.clientX, e.clientY); clearTimeout(wt); wt = setTimeout(() => { if (arrived && !pts.size) settle(); }, 260); return; } vel = [0, 0]; const dy = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? 0 : e.deltaY, dx = Math.abs(e.deltaY) > Math.abs(e.deltaX) * 2 ? 0 : e.deltaX; if (dy < 0 && cam.y <= bound({...cam, y:-1e9}).y + 1){ pull.scrollTop += dy; return; } move(-dx, -dy); }, {passive:false});
+fd.addEventListener('click', e => { const el = e.target.closest('.tl'); if (el && el.classList.contains('spit') && cam.z > FAR()) return; e.preventDefault(); const o = el && UP.find(q => q.el === el); if (cam.z < FAR()){ drug(); return fly(bound(o ? {s:o.s, y:o.y, z:1} : {s:cam.s, y:cam.y, z:1}), 2200); } o && o.e && o !== now_ ? near_(o) : now_ && near_(null); }, true);
+let wt = 0, wl = 0, riding = false; fd.addEventListener('wheel', e => { e.preventDefault(); drug(); if (now_) near_(null); if (e.ctrlKey || e.metaKey){ zoomAt(Math.exp(-cl(e.deltaY, -60, 60) * .011), e.clientX, e.clientY); clearTimeout(wt); wt = setTimeout(() => { if (arrived && !g) settle(); }, 260); return; } vel = [0, 0]; { const n = performance.now(), run = n - wl < 110; wl = n; if (run && (came > 0 && n - came < 1500) && riding) return; riding = false; }   /* the tail of the scroll that brought you here doesn't push the wall */ const dy = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? 0 : e.deltaY, dx = Math.abs(e.deltaY) > Math.abs(e.deltaX) * 2 ? 0 : e.deltaX; if (dy < 0 && atTop()){ gid++; pull.scrollTop += dy; return; } if (pull.scrollTop < END() - 1) pull.scrollTop = END(); move(-dx, -dy); }, {passive:false});
 fd.addEventListener('dragstart', e => e.preventDefault());
 /* two fingers move the wall, never the page */
 const inWorld = () => walked && here === 2 && !openSheetEl; ['gesturestart', 'gesturechange', 'gestureend'].forEach(k => document.addEventListener(k, e => { if (inWorld()) e.preventDefault(); }, {passive:false, capture:true}));
-['touchstart', 'touchmove'].forEach(k => document.addEventListener(k, e => { if (inWorld() && e.cancelable && (e.touches.length > 1 || arrived && k === 'touchmove' && fd.contains(e.target))) e.preventDefault(); }, {passive:false, capture:true}));
-document.addEventListener('wheel', e => { if (inWorld() && (e.ctrlKey || e.metaKey)) e.preventDefault(); }, {passive:false, capture:true});
+document.addEventListener('wheel', e => { if (!arrived){ wl = performance.now(); riding = true; } if (inWorld() && (e.ctrlKey || e.metaKey)) e.preventDefault(); }, {passive:false, capture:true});
 
 /* ═══ MOVING ABOUT ═══ next door you walk. Further than that, the words fade and the light stays. */
-let gid = 0; function go(where, ms){ const aim = typeof where === 'function' ? where : () => where, to = aim(), a = pull.scrollTop, t0 = performance.now(), id = ++gid; if (reduced){ pull.scrollTop = to; return; } ms = ms || cl(Math.abs(to - a) / H * 900, 1100, 2300); const f = t => { if (id !== gid){ pull.style.transform = ''; return; } const k = cl((t - t0) / ms), e = k * k * k * (k * (k * 6 - 15) + 10), v = a + (aim() - a) * e; pull.scrollTop = v; const d = pull.scrollTop - v; pull.style.transform = k < 1 && Math.abs(d) < 1.5 ? `translate3d(0,${d.toFixed(3)}px,0)` : ''; if (k < 1) requestAnimationFrame(f); else dirty = true; }; requestAnimationFrame(f); }
+let gid = 0, going = 0; function go(where, ms){ const aim = typeof where === 'function' ? where : () => where, to = aim(), a = pull.scrollTop, t0 = performance.now(), id = ++gid; if (reduced){ pull.scrollTop = to; return; } going = id; ms = ms || cl(Math.abs(to - a) / H * 900, 1100, 2300); const f = t => { if (id !== gid){ pull.style.transform = ''; return; } const k = cl((t - t0) / ms), e = k * k * k * (k * (k * 6 - 15) + 10), v = a + (aim() - a) * e; pull.scrollTop = v; const d = pull.scrollTop - v; pull.style.transform = k < 1 && Math.abs(d) < 1.5 ? `translate3d(0,${d.toFixed(3)}px,0)` : ''; if (k < 1) requestAnimationFrame(f); else { dirty = true; going = 0; } }; requestAnimationFrame(f); }
 ['wheel', 'touchstart', 'pointerdown'].forEach(k => pull.addEventListener(k, () => { gid++; }, {passive:true}));
 function jump(y, to){ gid++; fid++; if (mv) return; if (!walked) takeHome(); mv = {t0:performance.now(), from:walked ? arrived ? 1 : thick : 0, to, y, done:false, v:1, wall:arrived}; if (reduced) mv.t0 -= 1e4; if (!walked){ reel.classList.add('walk', 'met'); bd.style.visibility = 'visible'; } }
 function jumping(){ const k = cl((performance.now() - mv.t0) / 1900), c = .4; mv.v = k < c ? 1 - ss(0, c, k) : ss(c, 1, k); if (k >= c && !mv.done){ mv.done = true; fd.style.opacity = ''; pull.scrollTop = mv.y; paint(); st.style.animation = mv.y ? 'none' : ''; } pg.style.opacity = mv.v; if (mv.wall && !mv.done) fd.style.opacity = mv.v; if (!walked && !mv.done){ st.style.animation = 'none'; st.style.opacity = mv.v; } const T_ = lerp(mv.from, mv.to, ss(0, .92, k)); if (k >= 1){ mv = null; pg.style.opacity = ''; fd.style.opacity = ''; paint(); } return T_; }
@@ -2670,17 +2691,20 @@ function goRoom(n, at_){ if (openSheetEl) closeSheet(); if (now_) near_(null); c
 document.querySelectorAll('[data-room-go]').forEach(b => b.onclick = () => goRoom(ROOM.indexOf(b.dataset.roomGo)));
 pull.addEventListener('click', e => { if (walked) return; const r = spoken.getBoundingClientRect(); if (e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12 && e.clientY < r.bottom + 12) goRoom(0); });
 document.querySelectorAll('a.home').forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.href = location.pathname + location.search; }));
-addEventListener('keydown', e => { if (sheetOpen()){ if (e.key === 'Escape') closeSheet(); if (e.key === 'Tab') trapTab(e); if (openSheetEl && openSheetEl.id === 'sheet-project' && /^Arrow(Left|Right)$/.test(e.key) && !e.target.closest('input,.tarea')) step_(e.key === 'ArrowRight' ? 1 : -1); return; } if (e.key === 'Escape' && now_) near_(null); if (arrived && !now_ && /^Arrow/.test(e.key)){ e.preventDefault(); drug(); const [x, y] = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1]}[e.key]; if (y < 0 && cam.y <= bound({...cam, y:-1e9}).y + 1) return leave(); fly(bound({s:cam.s + x * W * .5 / cam.z, y:cam.y + y * RM.av * .5 / cam.z, z:cam.z}), 900); } });
+addEventListener('keydown', e => { if (sheetOpen()){ if (e.key === 'Escape') closeSheet(); if (e.key === 'Tab') trapTab(e); if (openSheetEl && openSheetEl.id === 'sheet-project' && /^Arrow(Left|Right)$/.test(e.key) && !e.target.closest('input,.tarea')) step_(e.key === 'ArrowRight' ? 1 : -1); return; } if (e.key === 'Escape' && now_) near_(null); if (arrived && !now_ && /^Arrow/.test(e.key)){ e.preventDefault(); drug(); const [x, y] = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1]}[e.key]; if (y < 0 && atTop()) return leave(); fly(bound({s:cam.s + x * W * .5 / cam.z, y:cam.y + y * RM.av * .5 / cam.z, z:cam.z}), 900); } });
 fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); if (o && o.el.matches(':focus-visible') && !now_) fly(bound({s:o.s, y:o.y, z:1}), 1100); });
-pull.addEventListener('scroll', () => { dirty = true; }, {passive:true});
-let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ const dt = cl(n - pt || 16, 1, 80); pt = n; const nn = isNight() ? 1 : 0; if (Math.abs(nn - nt) > .002) dirty = true, nt += (nn - nt) * (1 - Math.exp(-dt / 900)); else nt = nn; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } if (q === null) q = wld_ > 0 ? 1 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (wld_ > 0) tS = 1; else if (wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; const lit = nt < .5 && walked && (arrived || wld_ > 0 || mv && tS > .42 || pull.scrollTop > H * .5), thr = lit && wld_ < .9 && tS < .5 && pull.scrollTop > H * 2 || lit && wld_ > 0 && wld_ < .6; if (lit !== reel.lit_){ reel.lit_ = lit; reel.classList.toggle('lit', lit); } if (thr !== reel.thr_){ reel.thr_ = thr; reel.classList.toggle('thr', thr); } if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, wD, n - busy_ < 900, (1 - nt) * dim);
-  if (arrived && !pts.size && !flying && Math.hypot(...vel) > .2){ const v = vel; vel = [v[0] * .945, v[1] * .945]; cam = bound({s:cam.s - v[0] / cam.z, y:cam.y - v[1] / cam.z, z:cam.z}); put(); } requestAnimationFrame(loop); }
+let sy = 0, sd = 0, sAt = 0; pull.addEventListener('scroll', () => { dirty = true; const y = pull.scrollTop; if (Math.abs(y - sy) > .5) sd = y > sy ? 1 : -1; sy = y; sAt = performance.now(); }, {passive:true});
+/* you never stop halfway through the door: let go past the middle and it takes you the rest of the way; start back out and it takes you back to the words */
+function door_(n){ if (!walked || mv || g || fingers || openSheetEl || going === gid && going || n - sAt < 170 || !sAt) return; sAt = 0; if (arrived){ if (pull.scrollTop < END() - 1) go(END, 400); return; } if (wld_ <= 0) return; if (sd > 0 ? wld_ > .3 : wld_ > .8) go(END, 900); else if (sd < 0) leave(); }
+let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ door_(n); const dt = cl(n - pt || 16, 1, 80); pt = n; const nn = isNight() ? 1 : 0; if (Math.abs(nn - nt) > .002) dirty = true, nt += (nn - nt) * (1 - Math.exp(-dt / 900)); else nt = nn; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } if (q === null) q = wld_ > 0 ? 1 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (wld_ > 0) tS = 1; else if (wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, wD, n - busy_ < 900);
+  if (throw_ && !hold){ if (mv || arrived || Math.abs(throw_) < .3) throw_ = 0; else { pull.scrollTop -= throw_; throw_ *= Math.exp(-dt / 320); } }
+  if (arrived && !g && !flying && Math.hypot(...vel) > .2){ const v = vel; vel = [v[0] * .945, v[1] * .945]; cam = bound({s:cam.s - v[0] / cam.z, y:cam.y - v[1] / cam.z, z:cam.z}); put(); } requestAnimationFrame(loop); }
 $('#mode').addEventListener('click', () => { dirty = true; });
 { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {root:pull, threshold:0, rootMargin:'0px 0px -10% 0px'}); document.querySelectorAll('.pg .say,.pg .s').forEach(x => io.observe(x)); }
 /* prices and the request form call things by name, the way the Studio does */
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h) b.textContent = h[0]; });
 document.querySelectorAll('.form .dim').forEach(d => { const t = [...d.childNodes].filter(n => n.nodeType === 3).pop(), m = t && t.data.split(/\s+—\s+/); if (m && m.length === 2) t.data = m.join('\u00a0— '); });
-choose(); if (WET) WET.day = Math.max(0, 'abc'.indexOf(Q.get('day') || 'a')); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
+choose(); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
 { const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall|help|index)$/.test(h) || pr >= 0){ takeHome(); const at_ = q => $(q).getBoundingClientRect().top - reel.getBoundingClientRect().top + pull.scrollTop - TT - 26; pull.scrollTop = h === 'wall' ? END() : h === 'help' ? at_('#contents .part:nth-child(2)') : h === 'index' ? at_('#index') : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0) setTimeout(() => openBook(pr), 60); } } say(); requestAnimationFrame(loop);
 
 
