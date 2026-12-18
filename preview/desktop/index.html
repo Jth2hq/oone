@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Computer view, on any screen</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#0b0908;color:#F6F3EE;font:400 15px/1.35 "early-sans-variable","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.stage{position:relative;flex:none;width:100%;overflow:hidden;background:#0b0908}.stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0b0908}
+.bar{display:grid;gap:14px;padding:16px}.row{display:flex;flex-wrap:wrap;gap:8px}
+button{flex:1 1 auto;min-height:44px;padding:0 14px;border:1px solid rgb(255 255 255/.28);border-radius:999px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}button[aria-pressed=true]{background:#F6F3EE;color:#171513;border-color:#F6F3EE}
+p{color:#F6F3EE}h1{font-size:15px;font-weight:600}
+@media (orientation:landscape) and (max-height:560px){body{flex-direction:row}.stage{height:100%}.bar{flex:1;align-content:center;padding:10px;gap:10px}.row{flex-direction:column}button{min-height:34px;padding:0 10px;font-size:13px}.hint{display:none}h1{display:none}}
+</style>
+</head>
+<body>
+<div class="stage"><iframe title="The site at computer size" allow="autoplay; encrypted-media"></iframe></div>
+<div class="bar">
+  <div class="row" id="which" role="group" aria-label="Version"><button data-v="a">A. Open</button><button data-v="b">B. Card</button><button data-v="c">C. Side</button></div>
+  <div class="row" id="what" role="group" aria-label="Pop-up"><button data-o="0">Get in touch</button><button data-o="1">Start a project</button><button data-o="2">Add to Orbit</button><button data-o="">Close</button></div>
+  <p class="hint">This is the computer version. Turn your phone sideways to see it larger. You can tap and scroll inside it too.</p>
+</div>
+<script>
+const q = new URLSearchParams(location.search), f = document.querySelector('iframe'), stage = document.querySelector('.stage'), W = 1280, H = 800; let v = /^[abc]$/.test(q.get('v')) ? q.get('v') : 'a', open_ = '';
+const land = () => innerWidth > innerHeight && innerHeight <= 560;
+function fit(){ const k = land() ? Math.min(innerHeight / H, (innerWidth - 150) / W) : Math.min(innerWidth / W, (innerHeight - 190) / H); f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = `scale(${k})`; stage.style.height = H * k + 'px'; stage.style.width = land() ? W * k + 'px' : '100%'; f.style.left = land() ? 0 : Math.max(0, (innerWidth - W * k) / 2) + 'px'; }
+function marks(){ document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
+function load(){ marks(); f.src = `../site/?photo=loft-lamp&end=shoreline&pop=${v}#${['story', 'practice', 'world'][open_ || 0]}`; }
+function show(n){ open_ = n; const w = f.contentWindow; if (!w || !w.closeSheet) return; if (n === '') return w.closeSheet(); w.closeSheet(); w.goRoom(+n); setTimeout(() => w.openSheet(['sheet-hello', 'sheet-contact', 'sheet-add'][n]), 1500); }
+f.addEventListener('load', () => { if (open_ !== '') setTimeout(() => f.contentWindow.openSheet(['sheet-hello', 'sheet-contact', 'sheet-add'][open_]), 1100); });
+document.querySelector('#which').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v !== v){ v = b.dataset.v; if (open_ === '') open_ = '0'; load(); } };
+document.querySelector('#what').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.o); };
+addEventListener('resize', fit); open_ = q.get('o') || '0'; fit(); load();
+</script>
+</body>
+</html>
