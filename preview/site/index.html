@@ -1347,7 +1347,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .dr i{display:none;flex:none;width:6px;height:6px;margin-right:.65em;border-radius:50%;background:#E0183A}.dr.on i{display:block}
 @media (hover:hover) and (pointer:fine){.dr:hover,.light:hover{background:rgb(var(--pill)/.82)}}
 @container screen (max-width:760px){.fr{letter-spacing:.03em}.dr{padding:0 .9em}.dr i{margin-right:.5em}}
-@container screen (max-width:322px){.fr{font-size:10px;letter-spacing:0}.dr{padding:0 .7em}.dr i{width:5px;height:5px;margin-right:.4em}}
+@container screen (max-width:322px){.fr{font-size:10px;letter-spacing:0}.dr{padding:0 .5em}.dr i{width:5px;height:5px;margin-right:.35em}}
 .guide{position:absolute;margin:0;left:50%;translate:-50% 0;bottom:calc(var(--hgt) + clamp(24px,4cqh,40px));text-align:center;opacity:0;visibility:hidden;transition:opacity 1s var(--breath),visibility 0s 1s;white-space:nowrap;text-shadow:0 1px 10px rgb(0 0 0/.6)}
 .guide.on{opacity:1;visibility:visible;transition:opacity 1.8s var(--breath)}.guide.can{pointer-events:auto}
 .rim{z-index:3;background:linear-gradient(180deg,rgb(14 13 12/.5),transparent 18%,transparent 76%,rgb(14 13 12/.42));transition:opacity 1.2s var(--ui)}.reel.walk .rim{opacity:0}
@@ -1528,6 +1528,7 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
 html:root #reel.sky > .sheet-wrap select option{color:#1C1A18}
 .reel.sky .glass .tube,.reel.sky ~ .glass .tube{opacity:0!important}.reel.sky .glass .grain,.reel.sky ~ .glass .grain{opacity:.13!important}
 .reel.walk::after{opacity:0!important}
+@media (max-width:330px){html:root{--mg:16px}}   /* smallest phones: the one margin comes in so the pills never touch */
 </style>
 </head>
 <body>
@@ -2492,7 +2493,7 @@ let wL = 0, wD = 0, wld_ = 0; function paint(){
   /* the line you were met with waits where it is until About comes up to it, then they go on together */
   { const r = reel.getBoundingClientRect(), s = slot.getBoundingClientRect().top - r.top, my = Math.min(meetY, s), o = on ? ss(TT - 30, TT + 26, my) : 0, w = ss(.12, .62, k); meet.style.visibility = o > 0 ? 'visible' : 'hidden'; if (o > 0){ meet.style.transform = `translate3d(0,${my}px,0)`; meet.style.opacity = o * v; meet.style.color = `rgb(${lerp(216, 255, w)} ${lerp(16, 255, w)} ${lerp(47, 255, w)})`; } }
   thick = ss(.015, .92, k) * (1 - ss(dT - H * .95, dT - H * .2, y)); const s0 = LEAF[1].offsetTop, s1 = LEAF[2].offsetTop; drift = ss(s0 - H * .5, s1, y); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
-  const soft_ = !WET || WET.lost || !WET.ready; gl.style.opacity = soft_ ? thick : 0; gl.style.visibility = soft_ && thick > .002 ? 'visible' : 'hidden';
+  const soft_ = !WET || WET.lost || !WET.ready; const qf = wld_ > 0 ? 1 : thick; gl.style.opacity = soft_ ? qf : 0; gl.style.visibility = soft_ && qf > .002 ? 'visible' : 'hidden'; fd.style.backgroundColor = soft_ ? `rgb(16 15 15/${(wD * .88 * (nt > .5 ? 1 : 0)).toFixed(3)})` : '';
   fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = y >= e - 4 && e > H;
   if (arrived !== was){ fd.classList.toggle('live', arrived); keyb.classList.toggle('on', arrived); vel = [0, 0]; if (arrived){ if (!out_){ cam = start(); out_ = true; } else cam = {...cam1}; put(); } else { cam1 = {...cam}; if (now_) near_(null); if (kin) pullKind(kin); } say(); }
   if (hm) hm.firstChild.style.filter = nt > .02 && wld < 1 ? `brightness(${lerp(lerp(1, .5, nt), 1, ss(0, 1, wld))})` : '';
@@ -2591,7 +2592,7 @@ function jumping(){ const k = cl((performance.now() - mv.t0) / 1900), c = .4; mv
 function goRoom(n, at_){ if (openSheetEl) closeSheet(); if (now_) near_(null); const to = () => at_ ? at_.offsetTop - TT * .2 : OP[n].offsetTop + H * .06, y = pull.scrollTop, d = Math.abs(to() - y); if (!walked && n === 0) return go(to, 3000); d < H * 1.4 && !arrived ? go(to) : jump(to(), 1); }
 document.querySelectorAll('[data-room-go]').forEach(b => b.onclick = () => goRoom(ROOM.indexOf(b.dataset.roomGo)));
 pull.addEventListener('click', e => { if (walked) return; const r = spoken.getBoundingClientRect(); if (e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12 && e.clientY < r.bottom + 12) goRoom(0); });
-document.querySelectorAll('a.home').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (openSheetEl) closeSheet(); if (now_) near_(null); if (walked) jump(0, 0); }));
+document.querySelectorAll('a.home').forEach(a => a.addEventListener('click', e => { e.preventDefault(); location.href = location.pathname + location.search; }));
 addEventListener('keydown', e => { if (sheetOpen()){ if (e.key === 'Escape') closeSheet(); if (e.key === 'Tab') trapTab(e); if (openSheetEl && openSheetEl.id === 'sheet-project' && /^Arrow(Left|Right)$/.test(e.key) && !e.target.closest('input,.tarea')) step_(e.key === 'ArrowRight' ? 1 : -1); return; } if (e.key === 'Escape' && now_) near_(null); if (arrived && !now_ && /^Arrow/.test(e.key)){ e.preventDefault(); drug(); const [x, y] = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1]}[e.key]; if (y < 0 && cam.y <= bound({...cam, y:-1e9}).y + 1) return leave(); fly(bound({s:cam.s + x * W * .5 / cam.z, y:cam.y + y * RM.av * .5 / cam.z, z:cam.z}), 900); } });
 fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); if (o && o.el.matches(':focus-visible') && !now_) fly(bound({s:o.s, y:o.y, z:1}), 1100); });
 pull.addEventListener('scroll', () => { dirty = true; }, {passive:true});
