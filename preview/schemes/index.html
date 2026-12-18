@@ -308,7 +308,7 @@ html.night .reel::after,.reel.light::after,html[data-room] .reel::after{opacity:
 .bd > div,.gl > div{position:absolute;inset:0;overflow:hidden;opacity:0}
 .bd img,.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bd .z,.gl .z{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
-html.night .bd img,html.night .gl img{filter:brightness(.5) saturate(1.15)}
+html.night .bd > div:first-child img,html.night .gl > div:first-child img{filter:brightness(.5) saturate(1.15)}  /* night dims the room, never the work */
 .gl{z-index:2;visibility:hidden}
 .gl::after{content:"";position:absolute;inset:0;z-index:5;background:rgb(14 13 12/var(--dim,.5))}
 /* the glass has an edge: one lit line, and the thickness just inside it */
@@ -396,7 +396,6 @@ html.night .bd img,html.night .gl img{filter:brightness(.5) saturate(1.15)}
 .fd.live{pointer-events:auto;z-index:4;cursor:grab}
 .fd .in{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
 .fd img{max-width:none;position:absolute;left:0;top:0;display:block;object-fit:cover;background:#1a1918;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:opacity .5s var(--ui)}
-html.night .fd img{filter:brightness(.6) saturate(1.1)}
 .fd.near img:not(.now){opacity:.16}
 .ttl{z-index:5;left:var(--m);right:var(--m);top:auto;bottom:calc(var(--b) + 12px);height:auto;text-align:center;opacity:0;transition:opacity .4s var(--ui);color:var(--osd);font:500 clamp(19px,1.9cqi,30px)/1.2 var(--sans);letter-spacing:-.015em;text-shadow:0 1px 14px rgb(0 0 0/.8)}
 .ttl.on{opacity:1}
@@ -412,7 +411,7 @@ html.night .fd img{filter:brightness(.6) saturate(1.1)}
 @container screen (max-width:760px){[data-s=c] .bd .half .z{bottom:calc(100% - var(--half))}}
 
 /* the doors and the three asks stay readable over any picture */
-.fd::after,.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(12 11 10/.55),transparent 16%,transparent 74%,rgb(12 11 10/.8))}
+.fd::after,.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(12 11 10/.6),transparent 16%,transparent 72%,rgb(12 11 10/.72) 88%,rgb(12 11 10/.86))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -904,6 +903,7 @@ function paint(){
   $('.shade2').style.opacity = ss(.2, .8, k);
   /* World: step back until the portal is one picture in the field */
   fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = wld >= .999; if (arrived !== was){ fd.classList.toggle('live', arrived); vx = vy = 0; if (arrived) field(0); else { cam.x = cam.y = 0; if (now_) near_(null); } }
+  hm.style.filter = document.documentElement.classList.contains('night') && wld < 1 ? `brightness(${lerp(.5, 1, ss(0, 1, wld))}) saturate(${lerp(1.15, 1, wld)})` : '';
   if (wld > 0 && !arrived) field(lerp(Math.log(zoom / HS), 0, ss(0, 1, wld)));
   const here = wld > .35 ? 2 : y > wT - H * .5 ? 1 : k > .55 ? 0 : -1; document.querySelectorAll('.hud .door').forEach((d, n) => d.toggleAttribute('aria-current', n === here));
 }
@@ -939,6 +939,6 @@ document.querySelectorAll('.idx li').forEach(li => li.firstChild.onclick = () =>
 $('.hud .home').addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); home_(() => go(0)); });
 pull.addEventListener('scroll', () => { dirty = true; }, {passive:true});
 function loop(){ if (dirty){ dirty = false; paint(); } if (arrived){ if (fly){ const k = cl((performance.now() - fly.t) / (reduced ? 1 : 850)), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; cam.x = lerp(fly.a.x, fly.b.x, e); cam.y = lerp(fly.a.y, fly.b.y, e); cam.z = lerp(fly.a.z, fly.b.z, e); if (k >= 1) fly = null; } else if (!hold){ cam.x += vx; cam.y += vy; vx *= .94; vy *= .94; } field(cam.z); } requestAnimationFrame(loop); }
-new ResizeObserver(size).observe(reel); size(); try { const a = +sessionStorage.getItem('at'); if (a > .01) { takeHome(); pull.scrollTop = a * (pull.scrollHeight - H); } sessionStorage.removeItem('at'); } catch {} loop();
+new ResizeObserver(size).observe(reel); size(); try { const a = +sessionStorage.getItem('at'); if (a > .01) { takeHome(); pull.scrollTop = a * (pull.scrollHeight - H); } sessionStorage.removeItem('at'); } catch {} { const n = ['story', 'practice', 'world'].indexOf(location.hash.slice(1)); if (n >= 0){ takeHome(); pull.scrollTop = DOORS[n]() + (n === 1 && S !== 'b' ? seg * .2 : 0); } } loop();
 </script>
 </body></html>
