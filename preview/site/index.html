@@ -1393,7 +1393,7 @@ html.night .bd img{filter:brightness(.5) saturate(1.15)}
 .pg .give{margin:0;padding:0;list-style:none;display:grid;gap:2.3em}.pg .give b{display:block;font:800 var(--h4)/1.15 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:.004em;margin-bottom:.35em}
 .pg .keys_ b{display:flex;align-items:center;gap:.6em}
 /* the index */
-.pg .idx .hd{position:sticky;top:calc(var(--t) + 6cqh)}.pg .idx .tx{padding-top:.4em}
+.pg .idx .tx{padding-top:.4em}
 .pg .peek{margin-top:40px;height:min(38cqh,320px);display:flex;justify-content:flex-end}.pg .peek img{max-width:100%;height:100%;object-fit:contain;object-position:right top;opacity:0;transition:opacity .9s var(--breath)}.pg .peek img.on{opacity:1}.draw{filter:invert(1) grayscale(1);mix-blend-mode:screen}
 .pg .grp + .grp{margin-top:3.4em}.pg .grp h3{margin-bottom:.35em}.pg .grp > p{margin-bottom:1.3em}
 .pg .grp button{display:flex;align-items:baseline;gap:1.2em;width:100%;padding:.4em 0;font:400 var(--sm)/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance}
@@ -1523,8 +1523,8 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
 @media (max-width:330px){html:root{--mg:16px}}   /* smallest phones: the one margin comes in so the pills never touch */
 /* ═══ TYPE ═══ the live site's way: one left edge for everything you read. Small red number, the whole line in capitals, then a fine rule between one thing and the next.
    Bold runs straight into plain. Lipstick is only ever the mark and "Let's meet in the middle". */
-.pg{--line:1px solid rgb(255 255 255/.3)}
-.pg .hd{text-align:left}@container screen (min-width:761px){.pg .s:has(> .tx #contents) .hd{position:sticky;top:calc(var(--t) + 6cqh)}}.pg .peek{justify-content:flex-start}.pg .peek img{object-position:left top}
+.pg{--line:1px solid rgb(var(--ring)/.3)}
+.pg .hd{text-align:left}.pg .peek{justify-content:flex-start}.pg .peek img{object-position:left top}
 .pg .say .deck.two{margin-top:0}.pg .say .deck + .offer{margin-top:calc(var(--lead)*2.4)}.pg .sig{font:400 var(--sm)/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 .tl.idea .t{font:500 calc(var(--z)*.72)/1.02 var(--sans);font-stretch:75%;text-transform:uppercase;letter-spacing:-.005em}
 .pg #contents{margin-top:clamp(56px,5cqi,76px)}.pg .grp + .grp{margin-top:clamp(64px,5.2cqi,88px)}.pg .part{padding:0}
@@ -1538,13 +1538,48 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
 .pg .acts.after{margin-top:clamp(40px,3.4cqi,56px)}
 /* the line, held by the browser */
 .thread{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;visibility:hidden}.reel.walk .thread{visibility:visible}.thread .meet{position:sticky;top:auto;left:auto;right:auto;visibility:inherit;will-change:auto}
-.reel.onred .statement .spoken{color:#fff}
-/* over the red room the mark and the small numbers go white, so they never sink into it */
-.reel .logo,.pg .grp .num{transition:filter .9s var(--ui),color .9s var(--ui)}.reel.onred :is(.fr,.pg,.statement) .logo{filter:brightness(0) invert(1)}.reel.onred .pg .grp .num{color:#fff}
+/* only the small numbers go white over a red room. The red in the mark is never anything but red */
+.pg .grp .num{transition:color .9s var(--ui)}.reel.onred .pg .grp .num{color:#fff}
 /* pills: the glass is its own layer, so it can ease to a new width while the word changes */
-.dr{background:none!important;box-shadow:none}.dr .bg{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui)}.dr .lab{position:relative;display:flex;align-items:center}.dr .gone{position:absolute;top:0;bottom:0;white-space:nowrap;pointer-events:none}.dr .gone i{display:none!important}.dr .gone.dot i{display:block!important}
+.dr{background:none!important;box-shadow:none}.dr .bg{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui)}.dr .lab{position:relative;display:flex;align-items:center}.dr u{display:inline-block;text-decoration:none}.dr .gone{position:absolute;top:0;bottom:0;display:flex;align-items:center;white-space:pre;pointer-events:none}.dr .gone i{display:block!important;margin:0!important}
 @media (hover:hover) and (pointer:fine){.dr:hover .bg{background:rgb(var(--pill)/.82)}}
 html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:root #reel > .sheet-wrap .form .dim{font-size:calc(var(--h3)*.86)!important;line-height:.98!important;margin-top:2em}html:root #reel > .sheet-wrap .form legend{font-size:calc(var(--h3)*1.26)!important}
+
+/* ═══ THE DATUM ═══ as on the live site. On a computer the heading comes to the middle of the page and holds there while what it names goes by beside it. When the last line arrives the
+   two land on one baseline, and go on together. */
+@container screen (min-width:761px){
+  .pg .s:not(.credits){align-items:stretch}
+  .pg .s:not(.credits) > .hd{position:sticky;align-self:start;top:calc(50cqh - var(--h2)*.9);width:min(100%,400px)}
+  .pg .s:not(.credits) > .hd h2{text-box:trim-end cap alphabetic}.pg .s:not(.credits) > .hd .sub{text-box:trim-end cap alphabetic}
+  .pg .s:not(.credits) > .hd:has(.face){top:calc(50cqh - 150px)}
+  .pg .s:not(.credits) > .tx{align-self:end;padding-top:0}.pg .s:not(.credits) > .tx > :last-child{margin-bottom:0}
+  .pg .s:not(.credits) > .tx > p:last-child:not(.acts),.pg .s:not(.credits) > .tx .give:last-child > li:last-child{text-box:trim-end cap alphabetic;padding-bottom:0}
+  .pg .s:not(.credits) > .tx > .acts:last-child{display:flex;align-items:flex-end;line-height:1;min-height:0}.pg .tx > .acts:last-child .go{display:block;min-height:0;padding-block:0;line-height:1;text-box:trim-end cap alphabetic}
+  .pg .idx .peek{position:absolute;left:0;right:0;bottom:calc(100% + 34px);margin:0;height:min(27cqh,250px);align-items:flex-end}.pg .peek img{object-position:left bottom}
+}
+.pg .hand{padding-block:13cqh 2cqh;min-height:0}.pg .seat{min-height:72cqh}
+
+/* ═══ DAY ═══ the same walk with the light turned inside out: ink where there was white, glass that is bright where it was dark. The light carries all the way through the World: its colour, dark type, start to finish. */
+.reel.lit{--fg:#1a1613;--pill:255 253 250;--ring:26 22 19;--card:rgb(255 252 247/.8);--sh:74 40 14/.34}
+.reel.lit .fr .top{text-shadow:none}.reel.lit :is(.fr,.pg) .logo{background-image:url(brand/care-of-tanner.webp);filter:none}
+.reel.lit .pg .grp .num{color:#c40d31}.reel.lit .dr .bg,.reel.lit .light{background:rgb(var(--pill)/.55)}
+html:root #reel.lit > .sheet-wrap:not(#sheet-project){--ink:#1a1613;--ink-2:#1a1613;background:linear-gradient(180deg,rgb(255 255 255/.5),rgb(255 255 255/.12) 130px),rgb(250 246 240/.42)!important;-webkit-backdrop-filter:blur(26px) saturate(1.5) brightness(1.08);backdrop-filter:blur(26px) saturate(1.5) brightness(1.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(255 255 255/.35),0 -24px 60px rgb(60 40 20/.16)}
+html:root #reel.lit > .sheet-wrap select option{color:#1a1613}
+html:root #reel.lit > #sheet-project{color:#1a1613}.reel.lit .bk :is(.tbar,.tarea,.tarea:focus,.tabc){color:#1a1613}.reel.lit .draw{filter:grayscale(1);mix-blend-mode:multiply}
+/* Close sits inside what it closes; Day and Night never leave the top */
+.shut_{position:absolute;z-index:3;right:var(--mg);top:clamp(20px,2.6cqh,28px);padding:0;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit;cursor:pointer;white-space:nowrap}.shut_::after{content:"";position:absolute;inset:-16px -14px}
+#sheet-project > .shut_{top:calc(var(--t) + 6px)}
+html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(72px,10cqh,96px)!important}
+#shut{position:absolute;right:0;top:calc(100% + 18px)}
+.reel.lit .glass .tube,.reel.lit ~ .glass .tube{opacity:0!important}.reel.lit .glass .grain,.reel.lit ~ .glass .grain{opacity:.15!important}
+.reel.lit::after{opacity:0!important}.reel::after{transition:opacity .8s var(--ui)}
+/* the wall by day hangs straight on the light; pieces fade out under the header and the pills instead of into black */
+.reel.lit .fd::after{display:none}.reel.lit .fd{--o:rgb(0 0 0/calc(1 - var(--fade,0)));-webkit-mask-image:linear-gradient(180deg,var(--o) calc(var(--t) + 2px),#000 calc(var(--t) + 92px),#000 calc(100% - var(--b) - 84px),var(--o) calc(100% - var(--b) + 2px));mask-image:linear-gradient(180deg,var(--o) calc(var(--t) + 2px),#000 calc(var(--t) + 92px),#000 calc(100% - var(--b) - 84px),var(--o) calc(100% - var(--b) + 2px))}
+.reel.lit .tl .logo{background-image:url(brand/care-of-tanner.webp)}.reel.lit .tl.note{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.reel.lit .k-idea{--k:#7a54f0}.reel.lit .k-sensation{--k:#2f5bf0}.reel.lit .k-link{--k:#d9113a}
+/* passing through the second photograph, the header sits on a breath of light so dark type still reads */
+.fr::before{content:"";position:absolute;z-index:-1;left:calc(var(--mg)*-1);right:calc(var(--mg)*-1);top:calc(var(--mg)*-1);height:calc(var(--t) + 70px);background:linear-gradient(180deg,rgb(255 250 243/.78),rgb(255 250 243/.5) 55%,transparent);opacity:0;transition:opacity .6s var(--ui);pointer-events:none}.reel.thr .fr::before{opacity:1}
+.reel.thr .dr .bg{background:rgb(var(--pill)/.8)}
 </style>
 </head>
 <body>
@@ -1584,24 +1619,25 @@ html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:r
     <div class="pg" id="pages"><div class="room-scroll" id="pull" tabindex="-1"><div class="thread" aria-hidden="true"><p class="meet">Let&rsquo;s meet in the middle.</p></div><div id="sp"></div>
 <article class="leaf" id="story" aria-label="About">
   <section class="say opener" data-n="0"><p class="slot" aria-hidden="true">Let&rsquo;s meet in the middle.</p><h1 class="ln">About</h1><p class="deck ln"><span class="logo" role="img" aria-label="care of TANNER"></span> is a design practice and a namesake&nbsp;— architecture, interiors, objects, print and digital work, made with care for the people who use them.</p><p class="offer ln"><button type="button" class="light" data-do="0">Get in touch</button></p></section>
+  <section class="say seat" data-n="0"><h2 class="ln">Have a seat.</h2><p class="deck ln">Coffee or wine? By day I&rsquo;ll pour you a coffee. By night, a wine. Tap either one to change the light.</p><p class="offer cup ln"><button type="button" data-drink="day">Coffee</button><button type="button" data-drink="night">Wine</button></p></section>
   <section class="s"><div class="hd"><h2>The story</h2></div>
     <div class="tx"><p><b>TANNER</b> is my middle name, and &ldquo;care of&rdquo; means looked after by. Bring me a table, a room, a menu or an invitation, and it&rsquo;s taken care of. When a friend takes the lead, it&rsquo;ll be care of them.</p>
       <p>People, places, projects, objects, culture. The work lives in the <em>Studio</em>; the friends, makers and things that surround it live in the <em>World</em>. Good ideas, better company&nbsp;— the same ideas in different places.</p></div></section>
   <section class="say beat" data-n="0"><h2 class="ln">By middle name,<br>I&rsquo;m Tanner.</h2><p class="mono ln who">Joshua Tanner Harrison</p></section>
   <section class="s"><div class="hd"><figure class="op face"><img src="img/800/supper.webp" srcset="img/800/supper.webp 800w, img/1600/supper.webp 1600w" sizes="(max-width:760px) 72vw, 30vw" alt="Josh Harrison at supper, laughing, in a teal room" width="1600" height="1061" decoding="async"></figure></div>
     <div class="tx mid_"><h2>The author</h2><p class="sig">Josh Harrison</p><p>Brooklyn-based designer working across buildings, interiors, furniture, print, brands and photography. It&rsquo;s all just storytelling.</p></div></section>
-  <section class="say"><h2 class="ln">Coffee or wine?</h2><p class="deck ln">By day I&rsquo;ll pour you a coffee. By night, a wine. Tap either one to change the light.</p><p class="offer cup ln"><button type="button" data-drink="day">Coffee</button><button type="button" data-drink="night">Wine</button></p></section>
   <section class="s credits" id="cv"><h2>Experience</h2><ol class="cr"><li><span class="did">Project Manager, Store Design<small class="yr">2026 –</small></span><span class="for">Ralph Lauren<small>New York</small><small class="x">Global retail-design documentation: fixture, hardware, finish and image packages, held to one standard across teams and vendors.</small></span></li><li><span class="did">Designer<small class="yr">2024–26</small></span><span class="for">Wesley Moon Inc.<small>New York</small><small class="x">High-end residential interiors through Design Development: millwork, stone and mosaic, coordinated with vendors and fabricators.</small></span></li><li><span class="did">Designer<small class="yr">2023–24</small></span><span class="for">Hart Howerton<small>New York</small><small class="x">Residential and hospitality interiors from concept through construction documents.</small></span></li><li><span class="did">Architecture Coordinator<small class="yr">2017–20</small></span><span class="for">Bedrock Detroit<small>Detroit</small><small class="x">Placed through Venture for America. Vision documents for downtown redevelopment; owner’s rep on an interior renovation.</small></span></li><li><span class="did">Fellow<small class="yr">2017–19</small></span><span class="for">Venture for America<small>Detroit</small><small class="x">National fellowship that led to a role at Bedrock Detroit.</small></span></li></ol><h2>Education</h2><ol class="cr"><li><span class="did">Master of Architecture<small class="yr">2020–22</small></span><span class="for">University of Virginia</span></li><li><span class="did">Bachelor of Science in Architecture<small>Design Thinking</small><span style="display:block;margin-top:.7em">Bachelor of Arts in American Studies<small>Visual + Popular Culture</small></span><small class="yr">2013–17</small></span><span class="for">University of Virginia</span></li></ol><button type="button" class="go" id="cvall" aria-expanded="false">See full CV <i class="arr" aria-hidden="true"></i></button><div class="rest" hidden><h2>More experience</h2><ol class="cr"><li><span class="did">Extern + Summer Designer<small class="yr">2022</small></span><span class="for">Hart Howerton<small>San Francisco</small><small class="x">Winter externship on resort and residential planning that led back for the summer as a designer.</small></span></li><li><span class="did">Architectural Intern<small class="yr">2021</small></span><span class="for">MGA Partners<small>Philadelphia</small><small class="x">Renderings and design support for cultural and academic buildings, including a performing arts center.</small></span></li><li><span class="did">Extern<small class="yr">2017</small></span><span class="for">Gensler<small>Washington, DC</small><small class="x">Winter externship in workplace and interiors: drawings, presentations and client-facing graphics.</small></span></li><li><span class="did">Extern<small class="yr">2016</small></span><span class="for">National Building Museum<small>Washington, DC</small><small class="x">Winter externship supporting exhibitions and public programs on architecture and design.</small></span></li></ol><h2>Academic in nature</h2><ol class="cr"><li><span class="did">Lecture, Design Research Methods<small class="yr">2022</small></span><span class="for">University of Colorado Denver<small class="x">The research and design behind <i>When Time Takes Over</i>, from first sources to finished publication.</small></span></li><li><span class="did">Raven Society<small class="yr">2022</small></span><span class="for">University of Virginia<small class="x">UVA’s oldest honor society, founded in 1904, inviting students for academic distinction.</small></span></li><li><span class="did">Bevin + Vito Cetta Endowed Scholarship<small class="yr">2022</small></span><span class="for">University of Virginia<small class="x">School of Architecture award supporting a graduate student’s final year.</small></span></li><li><span class="did">Student Instructor<small class="yr">2016, 2020–22</small></span><span class="for">University of Virginia<small class="x">Foundation studios, architectural theory + computer-aided design.</small></span></li><li><span class="did">Peter L. Page Grant<small class="yr">2021</small></span><span class="for">University of Virginia<small class="x">Awarded by the Serpentine Society, UVA’s LGBTQ+ alumni association, for academic achievement, financial need and commitment to the LGBTQ+ community.</small></span></li><li><span class="did">Exhibition + Publication, Detroit Design 139<small class="yr">2017–19</small></span><span class="for">Bedrock Detroit<small class="x">Vision documents and exhibition design (installation, print, digital) for the city’s biennial.</small></span></li><li><span class="did">21 Society<small class="yr">2017</small></span><span class="for">University of Virginia<small class="x">One of 21 fourth-years recognized at year’s end for quietly serving the University.</small></span></li><li><span class="did">Orientation Leader<small class="yr">2016</small></span><span class="for">University of Virginia<small class="x">Guided incoming first-year and transfer students.</small></span></li><li><span class="did">Director of Operations, rADical<small class="yr">2015–17</small></span><span class="for">University of Virginia<small class="x">Student-run branding agency: client design work as a designer, then recruiting and onboarding.</small></span></li></ol></div></section>
   <section class="s"><div class="hd"><h2>In action</h2></div><div class="tx"><p class="mk"><span class="logo start" role="img" aria-label="care of TANNER"></span> is a meditation on finding the root, the middle, the stitch, the self.</p><p>The thread, not the trend. I start with what&rsquo;s already there and follow how things relate, decision after decision.</p></div></section>
 </article>
 <article class="leaf" id="practice" aria-label="Studio">
-  <section class="say opener" data-n="1"><h1 class="ln">Studio</h1><p class="deck ln">One practice, every scale.</p><p class="deck two ln">What are we making?</p><p class="offer ln"><button type="button" class="light" data-do="1">Start a project</button></p></section>
+  <section class="say opener" data-n="1"><h1 class="ln">Studio</h1><p class="deck ln">One practice, every scale.</p><p class="deck two ln">Bring your <span data-pour="coffee|wine">wine</span>. What are we making?</p><p class="offer ln"><button type="button" class="light" data-do="1">Start a project</button></p></section>
   <section class="s"><div class="hd"><h2>A practice</h2></div>
     <div class="tx"><p class="mk"><span class="logo start" role="img" aria-label="care of TANNER"></span> looks for the thread&nbsp;— architecture and interiors, objects, print and digital, worked as one landscape.</p>
       <p>A building, a room, a chair, a book, a website: each is a set of decisions about how someone will feel when they meet it. I take on work at any scale, from choosing the right lamp to seeing a building from first sketch through construction, and keep the same eye on every piece.</p>
       <p>Every project is a negotiation&nbsp;— between a client and a place, a budget and a wish, two materials meeting at an edge. The work is to find the middle and detail it well.</p></div></section>
   <section class="s"><div class="hd"><h2>Where I can help</h2></div><div class="tx"><p>By hand and by eye. No project is too small to ask about.</p><div id="contents"></div><p class="acts after"><button type="button" class="go" data-sheet="sheet-prices">See prices <i class="arr" aria-hidden="true"></i></button></p></div></section>
   <section class="say beat" data-n="1"><h2 class="ln">Design is a<br>negotiation.</h2><p class="mono ln who">care of TANNER</p></section>
+  <section class="say hand" data-n="1"><p class="deck ln">Let me hand you something to read.</p></section>
   <section class="s idx" id="projects"><div class="hd"><h2>Selected work</h2><p class="sub">The same eye, at any scale.</p><figure class="peek" aria-hidden="true"><img alt=""></figure></div><div class="tx"><nav aria-label="Project index" id="index"></nav><p class="acts after"><button type="button" class="go" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p></div></section>
   <section class="s"><div class="hd"><h2>In context</h2></div><div class="tx"><p>No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p><p>That field lives in the World. Notes, sightings, people&nbsp;— worth knowing.</p></div></section>
 </article>
@@ -1613,7 +1649,7 @@ html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:r
   <section class="s"><div class="hd"><h2>What&rsquo;s out there</h2></div>
     <ul class="give keys_ tx"><li class="k-idea"><b><i class="dot"></i>Ideas.</b> Things I&rsquo;m thinking through.</li><li class="k-artifact"><b><i class="dot"></i>Artifacts.</b> Film photographs and things made by hand.</li><li class="k-sensation"><b><i class="dot"></i>Sensations.</b> Songs, clips and nights worth remembering.</li><li class="k-link"><b><i class="dot"></i>In orbit.</b> Friends and makers worth knowing&nbsp;— what they make, offer and do.</li></ul></section>
   <section class="s"><div class="hd"><h2>Stay a while</h2></div>
-    <ul class="give tx"><li><b>Drag.</b> To look around, in any direction.</li><li><b>Pinch.</b> To step back and see the whole wall.</li><li><b>Tap.</b> Anything, to come closer.</li><li><b>Scroll back up.</b> To leave the way you came in.</li></ul></section>
+    <div class="tx"><p>Another <span data-pour="cup|glass">glass</span>? There&rsquo;s plenty here to watch, read and listen to.</p><ul class="give"><li><b>Drag.</b> To look around, in any direction.</li><li><b>Pinch.</b> To step back and see the whole wall.</li><li><b>Tap.</b> Anything, to come closer.</li><li><b>Scroll back up.</b> To leave the way you came in.</li></ul></div></section>
 </article>
 <div id="wd"></div></div></div>
     <div class="told" aria-live="polite"></div><div class="pullkey" role="group" aria-label="Filter the log"></div>
@@ -2032,14 +2068,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ── the reel ──────────────────────────────────────────────────────── */
 const HOLD = 5400, FADE = 1600;   // one breath per post
 /* WAYS IN AND OUT ── the photograph you come in by, and the one it turns into on the way to the World */
-const WAYS = [['rooms', [['loft-lamp', 'loft-red-room'], ['powder-room', 'loft-mirror'], ['loft-red-curtain', 'loft-dining'], ['loft-window', 'powder-room']]],
-  ['out', [['powder-room', 'jetty-gulls'], ['loft-red-room', 'spiral-stair'], ['loft-lamp', 'shoreline'], ['loft-dining', 'gorse-hill']]],
-  ['light', [['powder-room', 'philodendron'], ['loft-lamp', 'leap'], ['loft-window', 'conservatory'], ['loft-sofa', 'shutters']]],
-  ['shape', [['powder-room', 'mirror-bulb'], ['loft-red-room', 'bethesda'], ['loft-curtain', 'stelae'], ['loft-window', 'breezeblock']]],
+const WAYS = [['rooms', [['loft-lamp', 'powder-room'], ['loft-window', 'loft-red-room'], ['loft-dining', 'loft-mirror'], ['loft-bed', 'loft-red-curtain']]],
+  ['out', [['loft-lamp', 'shoreline'], ['loft-window', 'jetty-gulls'], ['loft-dining', 'gorse-hill'], ['loft-sofa', 'spiral-stair']]],
+  ['light', [['loft-lamp', 'leap'], ['loft-window', 'conservatory'], ['loft-sofa', 'shutters'], ['loft-mirror', 'loft-red-room']]],
+  ['shape', [['loft-curtain', 'stelae'], ['loft-mirror', 'mirror-bulb'], ['loft-window', 'breezeblock'], ['loft-table', 'bethesda']]],
   ['home', [['counter-long', 'powder-room'], ['rotunda', 'loft-red-room'], ['underpass', 'loft-curtain'], ['boardwalk-house', 'loft-window']]]];
 PHOTOS['powder-room'] = PHOTOS['powder-room'] || {title:'Powder room, red', alt:'Bulb-lit mirror and sink in a red-tiled powder room', red:true};
 const WIDER = {'loft-lamp':'loft-lamp-wide', 'loft-mirror':'loft-mirror-wide', 'loft-sofa':'loft-sofa-wide', 'loft-dining':'loft-through', 'loft-curtain':'loft-through'};
-const JOURNEY = (() => { const q = new URLSearchParams(location.search), w = k => COMPUTER && WIDER[k] || k, a = q.get('photo'), b = q.get('end'), has = k => k && (PHOTOS[k] || /^loft-/.test(k)); if (has(a) && has(b)) return [w(a), w(b)];
+const JOURNEY = (() => { const q = new URLSearchParams(location.search), w = k => COMPUTER && WIDER[k] || k, a = q.get('photo'), b = q.get('end'), has = k => k && (PHOTOS[k] || /^loft-/.test(k)); const hot = k => /^(loft-red|powder-room)/.test(k); if (has(a) && has(b) && !hot(a)) return [w(a), w(b)];
   let last = ''; try { last = localStorage.getItem('cot-last') || ''; } catch {} const all = WAYS.filter(([k]) => !q.get('way') || k === q.get('way')).flatMap(x => x[1]), c = all.filter(j => has(a) ? j[0] === a : j.join() !== last), j = c.length ? c[Math.floor(Math.random() * c.length)] : has(a) ? [a, all[Math.floor(Math.random() * all.length)][1]] : all[0]; try { localStorage.setItem('cot-last', j.join()); } catch {} return j.map(w); })();
 const feed = (() => {
   const season = SEASON || SEASONS[0];
@@ -2186,6 +2222,7 @@ function stack(el, opening, done){
     el.animate([{transform:'translate3d(0,102%,0)'}, {transform:'none'}], {duration:720, easing:UPWARD}); return; }
   leaving = () => done && done(); setTimeout(() => { if (!leaving) return; leaving = null; const from = el.style.transform || 'none'; el.animate([{transform:from}, {transform:'translate3d(0,102%,0)'}], {duration:440, easing:'cubic-bezier(.5,0,.8,.5)', fill:'forwards'}).finished.then(a => { done && done(); el.style.transform = ''; a.cancel(); }, () => {}); }, 0);
 }
+document.querySelectorAll('.sheet-wrap').forEach(el => { const x = document.createElement('button'); x.type = 'button'; x.className = 'shut_'; x.textContent = 'Close ×'; x.onclick = () => closeSheet(); el.prepend(x); });
 document.querySelectorAll('.sheet-wrap:not(#sheet-project)').forEach(el => { const sh = el.querySelector('.sheet'); let y0 = null, dy = 0, t0 = 0;
   el.addEventListener('touchstart', e => { y0 = e.touches.length === 1 && sh.scrollTop <= 0 && !e.target.closest('input,textarea,select') ? e.touches[0].clientY : null; dy = 0; t0 = e.timeStamp; }, {passive:true});
   el.addEventListener('touchmove', e => { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy <= 0 && !el.style.transform){ if (dy < -6) y0 = null; return; } if (e.cancelable) e.preventDefault(); el.style.transform = `translate3d(0,${Math.max(0, dy)}px,0)`; }, {passive:false});
@@ -2276,7 +2313,7 @@ function bookOpen(el){ reel.classList.add('reading'); el.animate([{opacity:0}, {
 function bookClose(el, done){ reel.classList.remove('reading'); el.animate([{opacity:1}, {opacity:0}], {duration:520, easing:'ease', fill:'forwards'}).finished.then(a => { done && done(); el.getAnimations().forEach(x => x.cancel()); }, () => {}); }
 $('#cvall').onclick = e => { const b = e.currentTarget, o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.firstChild.data = o ? 'Short version ' : 'See full CV '; $('#cv').classList.toggle('all', o); document.querySelectorAll('#cv .rest').forEach(x => x.hidden = !o); dirty = true; };
 /* coffee is day, wine is night */
-const pour = () => { const n = document.documentElement.classList.contains('night'); document.querySelectorAll('[data-drink]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.drink === 'night') === n)); };
+const pour = () => { const n = document.documentElement.classList.contains('night'); document.querySelectorAll('[data-pour]').forEach(e => { e.textContent = e.dataset.pour.split('|')[n ? 1 : 0]; }); document.querySelectorAll('[data-drink]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.drink === 'night') === n)); };
 document.querySelectorAll('[data-drink]').forEach(b => b.onclick = () => { if ((b.dataset.drink === 'night') !== document.documentElement.classList.contains('night')) $('#mode').click(); pour(); }); $('#mode').addEventListener('click', () => setTimeout(pour)); pour();
 
 /* prices on the menu and in the form — a vow, not a checkout */
@@ -2455,39 +2492,50 @@ const isNight = () => document.documentElement.classList.contains('night'); let 
 const WET = (() => {
   const cv = $('#wet'), G = !Q.has('flat') && cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'low-power'}); if (!G) return null;
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;uniform sampler2D uA,uB;uniform vec2 uR,uSA,uSB;uniform float uT,uM,uF,uN,uD;float a;
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D uA,uB;uniform vec2 uR,uSA,uSB;uniform float uT,uM,uF,uN,uD,uL,uY,uV;uniform vec2 uE;float a;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+1.),f-1.),u.x),u.y);}
 /* how deep the glass is here: long slow swells, folded once through each other */
 float deep(vec2 p){p*=mix(1.5,1.,smoothstep(.5,1.2,a));vec2 q=vec2(n(p*.8+vec2(uF*.6,uF)),n(p*.8+vec2(4.7,-uF*.8)));return n(p*vec2(1.2,.85)+q*1.5+vec2(uF*.35,0.))+.3*n(p*vec2(2.1,1.5)-q*1.6+vec2(9.3,uF*.5));}
 /* a photograph seen r out of focus */
 vec3 see(sampler2D t,vec2 s,vec2 u,float r){float b=max(0.,log2(r*620.+.001));vec2 k=s;vec3 c=texture2D(t,clamp((u-.5)*k+.5,.002,.998),b).rgb;for(int i=0;i<9;i++){float q=float(i)*2.39996,d=sqrt((float(i)+.5)/9.);c+=texture2D(t,clamp((u+vec2(cos(q)/a,sin(q))*d*r-.5)*k+.5,.002,.998),b).rgb;}return c*.1;}
+float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
+/* BY DAY the same light turned inside out. At night the lamp is light in the dark; by day it is colour in the light. Three ways to do it, for choosing. */
+vec3 day(vec3 c,float m,float red){float mx=max(c.r,max(c.g,c.b)),l=lum(c);vec3 h=c/(mx+.02),o;
+ if(uY<.5){vec3 p=pow(h,vec3(1.35));p=mix(vec3(lum(p)),p,1.2);p+=max(0.,.50-lum(p))*vec3(1.,.95,.9);o=mix(vec3(.952,.942,.922),clamp(p,0.,1.),smoothstep(.02,.62,mx)*mix(.94,.62,red));}
+ else if(uY<1.5){vec3 e=pow(max(mix(vec3(l),c,1.5),0.),vec3(.42))*1.02+.06;e+=max(0.,.56-lum(e))*vec3(.92,.96,1.06);o=e;}
+ else{vec3 e=1.-pow(max(mix(vec3(l),c,1.5),0.),vec3(.8))*.92;e=mix(vec3(lum(e)),e,1.15);e+=max(0.,.64-lum(e))*vec3(.96,.99,1.04);o=e;}
+ o*=1.-.07*smoothstep(.45,1.4,m);return clamp(o,0.,1.);}
 void main(){a=uR.x/uR.y;if(uT<.001){gl_FragColor=vec4(0.);return;}vec2 p=v*vec2(a,1.);float e=smoothstep(0.,.86,uT),A=smoothstep(0.,.05,uT),E=.006;
  float H=deep(p);vec2 g=vec2(deep(p+vec2(E,0.))-H,deep(p+vec2(0.,E))-H)/E;float m=length(g);vec2 b=g/(1.+.55*m)/vec2(a,1.);
  float f=clamp(H*1.15+.5,0.,1.),M=smoothstep(0.,1.,(uM*1.95-f)/.95),turn=4.*uM*(1.-uM),go=4.*e*(1.-e);
- float k=e*.112+go*.085+turn*e*.17;                                             /* it bends most on the way in, on the way out, and while one picture is becoming the other */
+ float k=e*.112+go*.085+turn*e*.17+e*uV*.10;                                             /* it bends most on the way in, on the way out, and while one picture is becoming the other */
  float r=.062*pow(e,1.4)*(.72+.75*f)+turn*e*.016;vec2 u=mix(v,v*.86+.07,e*e);
  vec3 c=vec3(0.);if(M<.998)c+=see(uA,uSA,u-b*(k+M*.22*e),r)*(1.-M);if(M>.002)c+=see(uB,uSB,u-b*(k-(1.-M)*.22*e),r)*M;
  vec3 raw=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.15)*.5,clamp((uN-.16)/.44,0.,1.));
  float l=dot(c,vec3(.3,.59,.11))+.002;float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),ch=(hi-lo)/(hi+.02);vec3 t=max(mix(vec3(l),c,mix(1.75,1.02,smoothstep(.45,.8,ch)*smoothstep(.0,.5,c.r-c.g))),0.);float top=mix(.36,.20,uN),to=top*(1.-exp(-pow(l,1.35)*1.5*mix(1.75,1.2,uN)/top))+.014;t*=to/l;{float mx=max(t.r,max(t.g,t.b)),k0=mix(.40,.25,uN),cap=mix(.60,.40,uN);if(mx>k0)t*=(k0+(cap-k0)*(1.-exp(-(mx-k0)/(cap-k0))))/mx;}
  vec3 N=normalize(vec3(-g*.75,1.));float s1=pow(max(dot(N,normalize(vec3(-.34,.5,1.25))),0.),30.),s2=pow(max(dot(N,normalize(vec3(-.46,.62,1.1))),0.),160.);vec3 lamp=mix(vec3(.96,.98,1.),vec3(1.,.84,.64),uN*.8);
  t+=lamp*(s1*.060+s2*.055)*mix(1.,.62,uN);t*=1.-.16*smoothstep(.5,1.5,m);
- c=mix(raw,t,e);if(uD>.001){float q=dot(c,vec3(.3,.59,.11));c=mix(c,max(mix(vec3(q),c,1.3),0.)*.34,uD);}
+ /* over a red room the glass keeps to its darkest red, so the red in the mark still reads */
+ t*=1.-.58*mix(uE.x,uE.y,M);
+ if(uL>.001){vec3 dd=day(c,m,mix(uE.x,uE.y,M));dd+=(s1*.10+s2*.16)*(1.-dd*.4);t=mix(t,dd,uL);}
+ c=mix(raw,t,e);if(uD>.001){float q=lum(c);c=mix(c,mix(max(mix(vec3(q),c,1.3),0.)*.34,clamp(mix(vec3(q),c,1.12)*.97,0.,1.),uL),uD);}
  float z=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;c+=z*.024*e;gl_FragColor=vec4(clamp(c,0.,1.)*A,A);}`;
   const sh = (k, s) => { const o = G.createShader(k); G.shaderSource(o, s); G.compileShader(o); if (!G.getShaderParameter(o, G.COMPILE_STATUS)) console.error('glass', G.getShaderInfoLog(o)); return o; }, pr = G.createProgram();
   G.attachShader(pr, sh(G.VERTEX_SHADER, VS)); G.attachShader(pr, sh(G.FRAGMENT_SHADER, FS)); G.linkProgram(pr); if (!G.getProgramParameter(pr, G.LINK_STATUS)) return null; G.useProgram(pr);
   G.bindBuffer(G.ARRAY_BUFFER, G.createBuffer()); G.bufferData(G.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), G.STATIC_DRAW); G.enableVertexAttribArray(0); G.bindAttribLocation(pr, 0, 'p'); G.vertexAttribPointer(G.getAttribLocation(pr, 'p'), 2, G.FLOAT, false, 0, 0);
-  const loc = {}; 'uA uB uR uSA uSB uT uM uF uN uD'.split(' ').forEach(k => loc[k] = G.getUniformLocation(pr, k)); const tex = {}, dim = {A:1, B:1}, want = {};
+  const loc = {}; 'uA uB uR uSA uSB uT uM uF uN uD uL uY uV uE'.split(' ').forEach(k => loc[k] = G.getUniformLocation(pr, k)); const tex = {}, dim = {A:1, B:1}, want = {};
   function load(slot, key){ if (want[slot] === key) return; want[slot] = key; const im = new Image(); im.onload = () => { if (want[slot] !== key) return; const t = tex[slot] || G.createTexture(), n = 'AB'.indexOf(slot), sq = document.createElement('canvas'); dim[slot] = im.naturalWidth / im.naturalHeight; sq.width = sq.height = 1024; sq.getContext('2d').drawImage(im, 0, 0, 1024, 1024);   /* square, so it can be read at every focus */
       G.activeTexture(G.TEXTURE0 + n); G.bindTexture(G.TEXTURE_2D, t); G.pixelStorei(G.UNPACK_FLIP_Y_WEBGL, true); G.texImage2D(G.TEXTURE_2D, 0, G.RGB, G.RGB, G.UNSIGNED_BYTE, sq); G.generateMipmap(G.TEXTURE_2D);
-      for (const [a, b] of [[G.TEXTURE_WRAP_S, G.CLAMP_TO_EDGE], [G.TEXTURE_WRAP_T, G.CLAMP_TO_EDGE], [G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR], [G.TEXTURE_MAG_FILTER, G.LINEAR]]) G.texParameteri(G.TEXTURE_2D, a, b); G.uniform1i(loc['u' + slot], n); tex[slot] = t; tick = 0; dirty = true; }; im.src = `img/1600/${key}.webp`; }
-  let push = 0, flow = Math.random() * 30, ly = 0, tick = 0, mix_ = 0, w = 0, h = 0; const cover = r => { const a = w / h; return r > a ? [a / r, 1] : [1, r / a]; };
+      for (const [a, b] of [[G.TEXTURE_WRAP_S, G.CLAMP_TO_EDGE], [G.TEXTURE_WRAP_T, G.CLAMP_TO_EDGE], [G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR], [G.TEXTURE_MAG_FILTER, G.LINEAR]]) G.texParameteri(G.TEXTURE_2D, a, b); G.uniform1i(loc['u' + slot], n); tex[slot] = t; tick = 0; last = ''; dirty = true; }; im.src = `img/1600/${key}.webp`; }
+  let push = 0, sway = 0, last = '', flow = Math.random() * 30, ly = 0, tick = 0, mix_ = 0, w = 0, h = 0; const cover = r => { const a = w / h; return r > a ? [a / r, 1] : [1, r / a]; };
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); me.lost = true; cv.style.visibility = 'hidden'; dirty = true; });
-  const me = {lost:false, set(k){ load('A', k[0]); load('B', k[1]); }, get ready(){ return !!(tex.A && tex.B); },
-    size(W, H){ const s = Math.min(1, 800 / Math.max(W, H)); w = Math.round(W * s); h = Math.round(H * s); if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; G.viewport(0, 0, w, h); } tick = 0; },
-    draw(T, M, y, N, force, D = 0, quick = false){ if (me.lost) return; if (T <= .001){ if (cv.style.visibility !== 'hidden') cv.style.visibility = 'hidden'; return; } if (!me.ready) return; const now = performance.now(), dt = Math.min(60, now - tick); if (dt < (quick ? 10 : D >= 1 ? 58 : 30) && tick && !force) return; tick = now; cv.style.visibility = 'visible';
-      push += ((y - ly) / H * .13 - push) * (force ? 1 : 1 - Math.exp(-dt / 140)); flow += (reduced ? 0 : dt * .00014) + push; ly = y; mix_ += (M - mix_) * (force ? 1 : 1 - Math.exp(-dt / 520));
-      G.uniform2f(loc.uR, w, h); G.uniform2f(loc.uSA, ...cover(dim.A)); G.uniform2f(loc.uSB, ...cover(dim.B)); G.uniform1f(loc.uT, T); G.uniform1f(loc.uM, mix_); G.uniform1f(loc.uF, flow); G.uniform1f(loc.uN, .16 + .44 * N); G.uniform1f(loc.uD, D); G.clearColor(0, 0, 0, 0); G.clear(G.COLOR_BUFFER_BIT); G.drawArrays(G.TRIANGLES, 0, 3); }};
+  const me = {lost:false, day:0, red:[0, 0], set(k){ me.red = k.map(x => RED_(x) ? 1 : 0); last = ''; load('A', k[0]); load('B', k[1]); }, get ready(){ return !!(tex.A && tex.B); },
+    size(W, H){ const s = Math.min(1, 800 / Math.max(W, H)); w = Math.round(W * s); h = Math.round(H * s); if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; G.viewport(0, 0, w, h); last = ''; } tick = 0; },
+    draw(T, M, y, N, force, D = 0, quick = false, L = 0){ if (me.lost) return; if (T <= .001){ if (cv.style.visibility !== 'hidden') cv.style.visibility = 'hidden'; return; } if (!me.ready) return; const now = performance.now(), dt = Math.min(60, now - tick); if (dt < (quick ? 10 : D >= 1 ? 58 : 30) && tick && !force) return; tick = now; cv.style.visibility = 'visible';
+      const v = (y - ly) / H; ly = y; push += (v * .2 - push) * (force ? 1 : 1 - Math.exp(-dt / 160)); sway += (Math.min(1, Math.abs(v) * 9) - sway) * (force ? 1 : 1 - Math.exp(-dt / 260)); mix_ += (M - mix_) * (force ? 1 : 1 - Math.exp(-dt / 320)); if (Math.abs(push) < 2e-5) push = 0; if (sway < .002) sway = 0; if (Math.abs(M - mix_) < .0006) mix_ = M; flow += push;
+      const now_ = [w, h, T, mix_, flow, N, D, L, sway].map(x => x.toFixed(5)).join(); if (now_ === last && !force) return; last = now_;
+      G.uniform1f(loc.uL, L); G.uniform1f(loc.uY, me.day); G.uniform1f(loc.uV, sway); G.uniform2f(loc.uE, ...me.red); G.uniform2f(loc.uR, w, h); G.uniform2f(loc.uSA, ...cover(dim.A)); G.uniform2f(loc.uSB, ...cover(dim.B)); G.uniform1f(loc.uT, T); G.uniform1f(loc.uM, mix_); G.uniform1f(loc.uF, flow); G.uniform1f(loc.uN, .16 + .44 * N); G.uniform1f(loc.uD, D); G.clearColor(0, 0, 0, 0); G.clear(G.COLOR_BUFFER_BIT); G.drawArrays(G.TRIANGLES, 0, 3); }};
   return me;
 })();
 /* THE PHOTOGRAPH ── one to let you in, another to let you out. JOURNEY is picked when the page opens. The second becomes the first thing on the wall. */
@@ -2505,12 +2553,12 @@ const END = () => pull.scrollHeight - H;
 /* "Let's meet in the middle": it waits where you read it until About comes up to it, then they go on together */
 function line_(){ const r = reel.getBoundingClientRect(); meet.style.fontSize = slot.style.fontSize = getComputedStyle(spoken).fontSize; const ss_ = spoken.style, was = [ss_.animation, ss_.transform]; ss_.animation = ss_.transform = 'none'; meetY = spoken.getBoundingClientRect().top - r.top; [ss_.animation, ss_.transform] = was; const s = slot.getBoundingClientRect().top - r.top + pull.scrollTop; thread.style.height = s + slot.offsetHeight + 'px'; meet.style.bottom = H - meetY - slot.offsetHeight + 'px'; }
 const RED_ = k => /^(loft-red|powder-room)/.test(k);
-let wD = 0, wld_ = 0; function paint(){
+let wD = 0, dim = 1, wld_ = 0; function paint(){
   const y = pull.scrollTop, k = y / H, on = y > 1, dT = wd.offsetTop, e = END(), wld = cl((y - dT + H * .15) / (H * 1.25));
   if (on !== walked){ if (on) line_(); walked = on; reel.classList.toggle('walk', on); if (on){ reel.classList.add('met'); takeHome(); } say(); }
   bd.style.visibility = on && wld <= 0 ? 'visible' : 'hidden'; wld_ = wld; fd.style.setProperty('--fade', ss(.3, .85, wld).toFixed(3)); wD = ss(0, .3, wld); if (!mv) pg.style.opacity = y > dT - H ? 1 - ss(dT - H * .8, dT - H * .34, y) : ''; st.style.animation = on ? 'none' : ''; const v = mv ? mv.v : 1;
   st.style.opacity = on ? (1 - ss(.06, .4, k)) * v : ''; st.style.visibility = k > .42 ? 'hidden' : ''; spoken.style.visibility = on ? 'hidden' : '';
-  { const w = ss(.12, .62, k), c = RED_(pair[0]) ? 1 : w; if (w !== meet.w_){ meet.w_ = w; meet.style.color = `rgb(${lerp(216, 255, c)} ${lerp(16, 255, c)} ${lerp(47, 255, c)})`; } }
+  { const w = ss(.12, .62, k) * nt; if (w !== meet.w_){ meet.w_ = w; meet.style.color = `rgb(${lerp(216, 255, w)} ${lerp(16, 255, w)} ${lerp(47, 255, w)})`; } }
   thick = ss(.015, .92, k) * (1 - ss(dT - H * .95, dT - H * .2, y)); drift = cl((y - H * 1.5) / (OP[2].offsetTop - H * 1.2)); drift = lerp(drift, drift * drift * (3 - 2 * drift), .5); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
   { const red = wld <= 0 && RED_(pair[on && drift > .5 ? 1 : 0]); if (red !== reel.red_){ reel.red_ = red; reel.classList.toggle('onred', red); } }
   const soft_ = !WET || WET.lost || !WET.ready; const qf = wld_ > 0 ? 1 : thick; gl.style.opacity = soft_ ? qf : 0; if (soft_) ig2.style.opacity = drift; gl.style.visibility = soft_ && qf > .002 ? 'visible' : 'hidden'; fd.style.backgroundColor = soft_ ? `rgb(16 15 15/${(wD * .88).toFixed(3)})` : '';
@@ -2520,22 +2568,26 @@ let wD = 0, wld_ = 0; function paint(){
   if (wld > 0 && !arrived && home){ const x = ss(0, 1, wld), z0 = W / home.w, c = cam1, z = Math.exp(lerp(Math.log(z0), Math.log(c.z), x)), m = (1 / z - 1 / z0) / (1 / c.z - 1 / z0 || 1); cam = {s:lerp(home.s, c.s, m), y:lerp(home.y - (H / 2 - RM.cy) / z0, c.y, m), z}; put(); }
   let h = -1; LEAF.forEach((l, n) => { if (y > l.offsetTop - H * .5) h = n; }); if (h >= 0) at0 = (y - LEAF[h].offsetTop) / LEAF[h].offsetHeight; if (h !== here){ here = h; document.title = h < 0 ? 'care of TANNER' : NAME[h] + ' — care of TANNER'; } foot();
 }
-/* THE ROW ── three pills that stay where they are. A red dot sits in the one whose page you are on; once you have passed that page's own button, the pill says it.
-   A change is one slow breath: the old word goes, the new one comes, and the pill and its neighbours ease to fit. Nothing is swapped. */
-const EASE_ = 'cubic-bezier(.45,.05,.15,1)'; let row_ = '';
+/* THE ROW ── three pills that stay where they are. A red dot sits in the one whose page you are on; once you have passed that page's own button, the word becomes what you can do there.
+   It becomes it, it isn't swapped: the letters the two share travel to their new places (Studio, Start a project), the rest fill in around them, and the pill opens to fit. */
+const EASE_ = 'cubic-bezier(.5,0,.12,1)', spell = (b, s) => { b.innerHTML = [...s].map(c => `<u>${c === ' ' ? '&nbsp;' : c}</u>`).join(''); }; let row_ = '';
+function shared(a, b){ const A = a.toUpperCase(), B = b.toUpperCase(), n = A.length, m = B.length, L = Array.from({length:n + 1}, () => Array(m + 1).fill(0)); for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] && A[i].trim() ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]); const o = []; for (let i = 0, j = 0; i < n && j < m;) if (A[i] === B[j] && A[i].trim() && L[i][j] === L[i + 1][j + 1] + 1) o.push([i++, j++]); else L[i + 1][j] >= L[i][j + 1] ? i++ : j++; return o; }
+DR.forEach((b, n) => { b.say_ = NAME[n]; spell(b.querySelector('b'), NAME[n]); });
 function foot(){ const r = reel.getBoundingClientRect(), read = reel.classList.contains('reading'), t = DR.map((b, n) => { const at = walked && (read ? n === 1 : n === here), off = at && (read || arrived || LAMPS[n].getBoundingClientRect().bottom < r.top + TT); return at ? off ? 2 : 1 : 0; }).join(''); if (t === row_) return; const first = !row_; row_ = t;
-  const was = DR.map(b => { const q = b.getBoundingClientRect(), g = b.querySelector('.bg').getBoundingClientRect(), l = b.querySelector('.lab'); return {x:g.left, w:g.width, lab:l.cloneNode(true), o:+getComputedStyle(l).opacity}; });
-  DR.forEach((b, n) => { b.act = t[n] === '2'; const now = t[n] + (b.act ? DO[n] : NAME[n]); b.ch = b.st !== now; b.st = now; b.classList.toggle('on', t[n] > 0); b.toggleAttribute('aria-current', t[n] > 0); b.querySelector('b').textContent = b.act ? DO[n] : NAME[n]; b.setAttribute('aria-label', b.act ? DO[n] : NAME[n]); });
-  if (first || reduced) return; DR.forEach(b => [b, ...b.querySelectorAll('.bg,.lab')].forEach(e => e.getAnimations().forEach(a => a.cancel())));
-  const now = DR.map(b => b.getBoundingClientRect()); DR.forEach((b, n) => { const a = was[n], q = now[n], dx = a.x - q.left, dw = a.w - q.width, T = {duration:760, easing:EASE_}, lab = b.querySelector('.lab'); b.querySelectorAll('.gone').forEach(x => x.remove());
-    if (Math.abs(dx) > .2) b.animate([{transform:`translate3d(${dx}px,0,0)`}, {transform:'none'}], T); if (Math.abs(dw) > .2) b.querySelector('.bg').animate([{width:a.w + 'px'}, {width:q.width + 'px'}], T); if (!b.ch) return;
-    lab.animate([{transform:`translate3d(${dw / 2}px,0,0)`}, {transform:'none'}], T); lab.animate([{opacity:0}, {opacity:0, offset:.28}, {opacity:1}], {duration:760, easing:'ease-out'});
-    const g = a.lab; g.classList.add('gone'); g.setAttribute('aria-hidden', 'true'); g.classList.toggle('dot', was[n].lab.dataset.dot === '1'); b.append(g); const gx = (a.w - g.offsetWidth) / 2; g.style.left = gx + 'px'; g.animate([{transform:'none'}, {transform:`translate3d(${-dw / 2}px,0,0)`}], {...T, fill:'forwards'}); g.animate([{opacity:a.o}, {opacity:0}], {duration:300, easing:'ease-out', fill:'forwards'}).finished.then(() => g.remove(), () => g.remove()); });
-  DR.forEach((b, n) => { b.querySelector('.lab').dataset.dot = t[n] > 0 ? 1 : 0; }); }
+  const L = e => e.getBoundingClientRect().left, O = e => +getComputedStyle(e).opacity, was = DR.map(b => { const g = b.querySelector('.bg').getBoundingClientRect(), d = b.querySelector('.lab > i'); return {x:g.left, w:g.width, s:b.say_ || b.textContent, ch:[...b.querySelectorAll('.lab u')].map(u => [u.textContent, L(u), O(u)]), dot:b.classList.contains('on') && [L(d), O(d)]}; });
+  DR.forEach((b, n) => { b.act = t[n] === '2'; const s = b.act ? DO[n] : NAME[n]; b.classList.toggle('on', t[n] > 0); b.toggleAttribute('aria-current', t[n] > 0); if (b.say_ !== s){ b.say_ = s; spell(b.querySelector('b'), s); } b.setAttribute('aria-label', s); });
+  if (first || reduced) return; DR.forEach(b => { b.querySelectorAll('.gone').forEach(x => x.remove()); [b, ...b.querySelectorAll('.bg,.lab > i,u')].forEach(e => e.getAnimations().forEach(a => a.cancel())); });
+  DR.forEach((b, n) => { const a = was[n], q = b.getBoundingClientRect(), dx = a.x - q.left, dw = a.w - q.width, T = {duration:980, easing:EASE_}, U = [...b.querySelectorAll('.lab u')], nx = U.map(L), pairs = shared(a.s, b.say_), kept = new Set(pairs.map(x => x[1])), gone = new Set(a.ch.map((_, k) => k)), d = b.querySelector('.lab > i'), dL = L(d), move = (e, from, to) => Math.abs(from) > .2 && e.animate([{transform:`translate3d(${from}px,0,0)`}, {transform:'none'}], T);
+    move(b, dx); if (Math.abs(dw) > .2) b.querySelector('.bg').animate([{width:a.w + 'px'}, {width:q.width + 'px'}], T);
+    pairs.forEach(([i, j]) => { gone.delete(i); move(U[j], a.ch[i][1] - nx[j] - dx); if (a.ch[i][2] < .98) U[j].animate([{opacity:a.ch[i][2]}, {opacity:1}], {duration:400}); });
+    const P = pairs.map(x => x[1]); U.forEach((u, j) => { if (kept.has(j)) return; const near = P.length ? P.reduce((m, k) => Math.abs(k - j) < Math.abs(m - j) ? k : m, P[0]) : j, pr = pairs.find(x => x[1] === near), from = pr ? a.ch[pr[0]][1] - nx[near] - dx : dw / 2; u.animate([{opacity:0, transform:`translate3d(${from}px,0,0)`}, {opacity:0, offset:.22 + Math.min(.2, Math.abs(near - j) * .025)}, {opacity:1, transform:'none'}], T); });
+    const put_ = (x, html, o) => { const g = document.createElement('span'); g.className = 'gone'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = html; g.style.left = x - q.left - dx + 'px'; b.append(g); g.animate([{opacity:o}, {opacity:0}], {duration:360, easing:'ease-out', fill:'forwards'}).finished.then(() => g.remove(), () => g.remove()); };
+    gone.forEach(k => a.ch[k][0].trim() && put_(a.ch[k][1], a.ch[k][0], a.ch[k][2]));
+    if (t[n] > 0){ if (a.dot) move(d, a.dot[0] - dL - dx); else d.animate([{opacity:0, transform:'scale(.2)'}, {opacity:1, transform:'none'}], {duration:700, delay:160, easing:EASE_, fill:'backwards'}); } else if (a.dot) put_(a.dot[0], '<i></i>', a.dot[1]); }); }
 const tell = foot; shut.onclick = () => openSheetEl ? closeSheet() : near_(null);
 DR.forEach((b, n) => b.onclick = () => b.act ? offer(n) : goRoom(n)); document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => offer(+b.dataset.do));
 function offer(n){ const id = ACT[n], same = openSheetEl && openSheetEl.id === id; if (openSheetEl) closeSheet(); if (same) return; id === 'sheet-add' ? $('#add').click() : openSheet(id, id === 'sheet-contact' ? '#contact-title' : '#hello-title'); }
-const did = {drag:false}; function say(){ const open = !!(openSheetEl || now_), t = walked || open ? '' : 'Scroll to come in'; shut.hidden = !open; $('#mode').hidden = open; guide.classList.toggle('on', !!t); if (t) guide.textContent = t; }
+const did = {drag:false}; function say(){ const open = !!(openSheetEl || now_), t = walked || open ? '' : 'Scroll to come in'; shut.hidden = !now_; guide.classList.toggle('on', !!t); if (t) guide.textContent = t; }
 
 /* ═══ THE WALL ═══ one flat wall, hung all over. It starts with the photograph you came in through and goes out from there in every direction: big things, small things,
    nothing lined up, nothing crooked. Photographs are bare. Words sit on one plain dark card, the same for all of them; a small dot says what kind of thing it is. */
@@ -2621,14 +2673,14 @@ document.querySelectorAll('a.home').forEach(a => a.addEventListener('click', e =
 addEventListener('keydown', e => { if (sheetOpen()){ if (e.key === 'Escape') closeSheet(); if (e.key === 'Tab') trapTab(e); if (openSheetEl && openSheetEl.id === 'sheet-project' && /^Arrow(Left|Right)$/.test(e.key) && !e.target.closest('input,.tarea')) step_(e.key === 'ArrowRight' ? 1 : -1); return; } if (e.key === 'Escape' && now_) near_(null); if (arrived && !now_ && /^Arrow/.test(e.key)){ e.preventDefault(); drug(); const [x, y] = {ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1]}[e.key]; if (y < 0 && cam.y <= bound({...cam, y:-1e9}).y + 1) return leave(); fly(bound({s:cam.s + x * W * .5 / cam.z, y:cam.y + y * RM.av * .5 / cam.z, z:cam.z}), 900); } });
 fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); if (o && o.el.matches(':focus-visible') && !now_) fly(bound({s:o.s, y:o.y, z:1}), 1100); });
 pull.addEventListener('scroll', () => { dirty = true; }, {passive:true});
-let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ const dt = cl(n - pt || 16, 1, 80); pt = n; const nn = isNight() ? 1 : 0; if (Math.abs(nn - nt) > .002) nt += (nn - nt) * (1 - Math.exp(-dt / 900)); else nt = nn; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } if (q === null) q = wld_ > 0 ? 1 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (wld_ > 0) tS = 1; else if (wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, wD, n - busy_ < 900);
+let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ const dt = cl(n - pt || 16, 1, 80); pt = n; const nn = isNight() ? 1 : 0; if (Math.abs(nn - nt) > .002) dirty = true, nt += (nn - nt) * (1 - Math.exp(-dt / 900)); else nt = nn; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } if (q === null) q = wld_ > 0 ? 1 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (wld_ > 0) tS = 1; else if (wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; const lit = nt < .5 && walked && (arrived || wld_ > 0 || mv && tS > .42 || pull.scrollTop > H * .5), thr = lit && wld_ < .9 && tS < .5 && pull.scrollTop > H * 2 || lit && wld_ > 0 && wld_ < .6; if (lit !== reel.lit_){ reel.lit_ = lit; reel.classList.toggle('lit', lit); } if (thr !== reel.thr_){ reel.thr_ = thr; reel.classList.toggle('thr', thr); } if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, wD, n - busy_ < 900, (1 - nt) * dim);
   if (arrived && !pts.size && !flying && Math.hypot(...vel) > .2){ const v = vel; vel = [v[0] * .945, v[1] * .945]; cam = bound({s:cam.s - v[0] / cam.z, y:cam.y - v[1] / cam.z, z:cam.z}); put(); } requestAnimationFrame(loop); }
 $('#mode').addEventListener('click', () => { dirty = true; });
 { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {root:pull, threshold:0, rootMargin:'0px 0px -10% 0px'}); document.querySelectorAll('.pg .say,.pg .s').forEach(x => io.observe(x)); }
 /* prices and the request form call things by name, the way the Studio does */
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h) b.textContent = h[0]; });
 document.querySelectorAll('.form .dim').forEach(d => { const t = [...d.childNodes].filter(n => n.nodeType === 3).pop(), m = t && t.data.split(/\s+—\s+/); if (m && m.length === 2) t.data = m.join('\u00a0— '); });
-choose(); reel.classList.toggle('onred', RED_(pair[0])); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
+choose(); if (WET) WET.day = Math.max(0, 'abc'.indexOf(Q.get('day') || 'a')); fillField(); new ResizeObserver(size).observe(reel); document.fonts?.ready.then(size); size();
 { const h = location.hash.slice(1), n = ROOM.indexOf(h), pr = BOOK.findIndex(x => 'project-' + x.p.id === h); if (n >= 0 || /^(projects|wall|help|index)$/.test(h) || pr >= 0){ takeHome(); const at_ = q => $(q).getBoundingClientRect().top - reel.getBoundingClientRect().top + pull.scrollTop - TT - 26; pull.scrollTop = h === 'wall' ? END() : h === 'help' ? at_('#contents .part:nth-child(2)') : h === 'index' ? at_('#index') : n >= 0 ? OP[n].offsetTop + H * .06 : $('#projects').offsetTop; if (pr >= 0) setTimeout(() => openBook(pr), 60); } } say(); requestAnimationFrame(loop);
 
 
