@@ -191,7 +191,7 @@ html.night .lamp.b-day{background:radial-gradient(95% 80% at 50% 0%,color-mix(in
 html.night .lamp{mix-blend-mode:color;opacity:.13}
 .statement{position:absolute;inset:0;z-index:3;margin:0;display:grid;place-content:center;padding:0 var(--m);
   text-align:center;color:var(--osd);pointer-events:none;
-  background:radial-gradient(95% 85% at 50% 50%,rgb(20 18 16/.42),transparent 75%);
+  background:radial-gradient(95% 85% at 50% 50%,rgb(20 18 16/calc(.42*var(--sh,1))),transparent 75%);
   transition:opacity 2.2s var(--breath)}
 .statement .ln{display:block;font:500 clamp(21px,2.9cqi,46px)/1.16 var(--sans);letter-spacing:-.015em;
   opacity:0;transform:translateY(.25em);text-shadow:0 1px 22px rgb(0 0 0/.32);
@@ -1497,7 +1497,7 @@ html:root #reel > .sheet-wrap .m-price{font-family:var(--sans)}html:root #reel >
 html:root #reel > .sheet-wrap :is(.btn-act,.btn-link){display:inline-flex;align-items:center;gap:.8em;width:auto;height:auto;min-height:48px;padding:0;border:0;border-radius:0;box-shadow:none;background:none!important;color:var(--ink)!important;font:400 var(--tag)/1.3 var(--mono);font-stretch:100%;letter-spacing:.09em;text-transform:uppercase;text-decoration:none!important}
 html:root #reel > .sheet-wrap .form :is(legend,.dim),html:root #reel > .sheet-wrap .field > span{color:var(--ink-2)}
 html:root #reel > .sheet-wrap .form .dim b{color:var(--ink);min-width:0}
-html:root #reel > .sheet-wrap .form :is(input:not([type=checkbox]):not([type=radio]):not(.hp),textarea,select){background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:0;box-shadow:none;color:var(--ink);padding:.35em 0 .5em;font:500 var(--lead)/1.35 var(--sans)}
+html:root #reel > .sheet-wrap .form :is(input:not([type=checkbox]):not([type=radio]):not(.hp),textarea,select){background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:0;box-shadow:none;color:var(--ink);padding:.5em 0 .6em;font:400 var(--read)/1.35 var(--sans);letter-spacing:0}
 html:root #reel > .sheet-wrap .form :is(input,textarea,select):focus{background:transparent;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 html:root #reel > .sheet-wrap select option{color:#1C1A18}
 html:root #reel > .sheet-wrap .picks{gap:2px 26px}
@@ -1507,7 +1507,7 @@ html:root #reel > .sheet-wrap .picks input:checked + span{color:var(--ink);font-
 html:root #reel > .sheet-wrap .picks input:checked + span::before{background:var(--ink);box-shadow:none}
 html:root #reel > .sheet-wrap .picks small,html:root #reel > .sheet-wrap .picks .pp{color:inherit;font-size:.9em;margin-left:.3em}
 html:root #reel > .sheet-wrap .tally{background:none;border-radius:0;box-shadow:none;padding:0}
-html:root #reel > .sheet-wrap .form .upload input::file-selector-button{color:var(--ink);box-shadow:none;padding:0;text-decoration:none}
+html:root #reel > .sheet-wrap .form .upload input::file-selector-button{font:400 var(--sm)/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-right:1.1em;color:var(--ink);box-shadow:none;padding:0;text-decoration:none}
 #pull,#sheet-project .sheet{scrollbar-width:none}#pull::-webkit-scrollbar,#sheet-project .sheet::-webkit-scrollbar{display:none}
 
 html:root #reel > .sheet-wrap .side_ > h2{font-size:clamp(58px,6.4cqi,98px)!important;line-height:.86;letter-spacing:-.028em}
@@ -1597,7 +1597,7 @@ html:root #reel .bk img[src*="care-of-tanner"]{filter:none}
 .reel.deep .pullkey{opacity:0;visibility:hidden;transition:opacity .4s var(--ui),visibility 0s .4s}
 
 /* ── nothing is blended over the whole screen while the wall travels, and nothing breathes behind it */
-html.onwall .lamp,html.onwall .glass .scan,html.onwall .glass .tube,html.onwall .glass .band{display:none!important}html.onwall .glass .grain{mix-blend-mode:normal!important;opacity:.05!important}.reel.walk .lamp{animation:none}
+html.onwall .lamp,html.onwall .glass .scan,html.onwall .glass .tube,html.onwall .glass .band{display:none!important}html.onwall.onwall .glass .grain{mix-blend-mode:normal;opacity:.05;animation:grain_ 1.2s linear both}@keyframes grain_{from{opacity:0}to{opacity:.05}}.reel.walk .lamp{animation:none}
 /* ── going: the words are faded by turn() alone, so nothing else may ease them. Opening: what is under the sheet dims, and that is all that happens to it */
 .pg{transition:none!important}.reel.reading .pg{visibility:hidden;opacity:1!important}#pull,#bk,.pjkey{transition:opacity .5s var(--ui)}.reel.deep :is(#pull,#bk){opacity:.5}.reel.deep .pjkey{opacity:0;pointer-events:none}
 .say.now_ .ln,.s.now_ > *{animation:none!important;opacity:1;transform:none;transition:none}
@@ -1670,7 +1670,7 @@ html:root #reel > .sheet-wrap .act_ .send{display:grid;gap:8px}html:root #reel >
   html:root #reel > .sheet-wrap .vows{margin-top:-.55em}#sheet-process .main_ img{display:block;width:100%;height:auto}#sheet-process .main_ img + img{margin-top:18px}
 }
 @container screen (max-width:760px){
-  html:root #reel > .sheet-wrap:not(#sheet-project){--pt:62px;--pb:calc(var(--b) + 12px)}
+  html:root #reel > .sheet-wrap:not(#sheet-project){--pt:calc(var(--mg)*2.3 + var(--nav)*.72);--pb:calc(var(--b) + 12px)}
   .sheet-body > .side_{margin-bottom:32px}.sheet-body > .act_{margin-top:30px!important;padding-bottom:26px}.sheet-body > .main_{padding-bottom:30px}.sheet-body > .main_:has(+ .act_),.sheet-body:has(> .act_) > form{padding-bottom:0}
 }
 @media (prefers-contrast:more){.sheet-wrap:not(#sheet-project)::before{background:rgb(16 14 13/.92)}}@media (prefers-reduced-transparency:reduce){.sheet-wrap:not(#sheet-project)::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(20 17 15/.97)}}
@@ -1699,12 +1699,12 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
 
 /* ═══ ONE PANEL ═══ on a computer. Get in touch, Start a project, Add to Orbit and the prices all come in from the right and fill that side of the frame from top to bottom: the title, one column to fill in, and Send at the foot of it.
    A click anywhere off the panel, Close, Escape, Back, or a push the way it came all put it away. On a phone everything still comes up from the bottom. */
-.cap_{position:absolute;z-index:3;left:var(--in,var(--mg));right:var(--in,var(--mg));top:clamp(20px,2.6cqh,28px);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.cap_ > span{color:var(--rd)}.cap_ .shut_{right:auto;top:auto;position:relative}
+.cap_{position:absolute;z-index:3;left:var(--in,var(--mg));right:var(--in,var(--mg));top:var(--mg);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:400 var(--nav)/.72 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cap_ > span{color:var(--rd)}.cap_ > *{line-height:inherit;text-box:trim-both cap alphabetic}.cap_ .shut_{right:auto;top:auto;position:relative;margin-right:-.15em}
 .nw{display:inline-block}.b_{display:none}.side_ .b_{display:inline}
 @container screen (min-width:761px){
   .nw{display:inline;white-space:nowrap}.b_{display:inline}.p_{display:none}
-  html:root #reel > .sheet-wrap:not(#sheet-project){--over:60px;--oy:0px;--cw:clamp(340px,34cqi,410px);--y:calc(var(--oy) + var(--t) + clamp(4px,(100cqh - 640px)*.1,28px));--in:0px;border-radius:0;box-shadow:none!important}
+  html:root #reel > .sheet-wrap:not(#sheet-project){--over:60px;--oy:0px;--cw:clamp(326px,32cqi,384px);--y:calc(var(--oy) + var(--t) + clamp(4px,(100cqh - 640px)*.1,28px));--in:0px;border-radius:0;box-shadow:none!important}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 calc(var(--over)*-1)!important;--tint:270deg}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{inset:calc(var(--over)*-1) 0 0 0!important;--oy:var(--over);--cw:min(100cqi - var(--mg)*2,clamp(820px,62cqi,900px));--c1:clamp(228px,18.8cqi,280px);--cg:clamp(40px,4.4cqi,52px)}
   html:root #reel > #sheet-process:not(#sheet-project)[data-from]{--cw:min(100cqi - var(--mg)*2,1100px);--c1:clamp(252px,24cqi,300px)}
@@ -1724,7 +1724,7 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
   .roll_{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;margin:-6px -8px 0;padding:6px 8px 0;--ft:0px;--fb:0px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}.roll_::-webkit-scrollbar{display:none}
   .roll_ > .side_{margin-bottom:24px}.sheet-body > .roll_ ~ .act_{flex:none;position:static;margin-top:auto!important;padding-top:16px}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form{gap:16px}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form :is(.row2,.picks){grid-template-columns:minmax(0,1fr);gap:20px}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form .picks{gap:0}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form .picks span{padding-block:.28em}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form .picks span::before{top:.68em}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .form .cta-row{margin-top:-4px}
-  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] .form{gap:24px}html:root #reel > .sheet-wrap:not(#sheet-project) .form :is(input:not([type=checkbox]):not([type=radio]):not(.hp),textarea,select){padding:.15em 0 .4em}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] form > .row2:first-child .field > span{text-box:trim-start cap alphabetic}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] .form{gap:24px}html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] form > .row2:first-child .field > span{text-box:trim-start cap alphabetic}
   html:root #reel > .sheet-wrap .side_ > h2 + p{margin-top:16px}
   .reel.deep :is(#pull,#bk){opacity:.2}
   #reel .sheet-wrap .form textarea{resize:none}
@@ -1745,7 +1745,7 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
 .pg h1,.pg h2,html:root #reel > #sheet-project .bk h2,html:root #reel > .sheet-wrap .side_ > h2{word-spacing:.07em}
 .pg .opener .one{font-weight:400}.pg .opener .one .slot{font-weight:400}
 html:root #reel > .sheet-wrap .form legend,html:root #reel > .sheet-wrap .form .dim,html:root #reel > .sheet-wrap .field > span{font:400 var(--sm)/1.4 var(--mono)!important;font-stretch:100%!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:var(--ink)}
-html:root #reel > .sheet-wrap .form legend{margin:0 0 .7em}html:root #reel > .sheet-wrap .form legend small{display:block;margin:.1em 0 0!important;font:inherit!important;letter-spacing:inherit;text-transform:inherit;opacity:1}
+html:root #reel > .sheet-wrap .form legend{margin:0 0 .7em}html:root #reel > .sheet-wrap .form :is(legend,.field > span) small{display:block!important;margin:.2em 0 0!important;font:400 var(--tag)/1.45 var(--mono)!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1}.form :is(legend,.field > span) small::first-letter{text-transform:uppercase}
 html:root #reel > .sheet-wrap .form .picks .pp{display:block;margin:.1em 0 0!important;font:400 var(--tag)/1.4 var(--mono)!important;letter-spacing:.02em}html:root #reel > .sheet-wrap .form .dim strong{font-weight:600}.fold_{text-align:left;font:400 var(--read)/1.4 var(--sans);letter-spacing:0;text-transform:none;color:inherit}html:root #reel > .sheet-wrap .form .dim .fold_ b{font:400 var(--sm)/1 var(--mono)!important;letter-spacing:.07em!important}
 html:root #reel > .sheet-wrap .form .dim b{display:inline!important;color:var(--rd)!important;margin-right:.9em!important;font:inherit!important}
 html:root #reel > .sheet-wrap .m-group .num_{margin:0 0 .9em;font:400 var(--sm)/1 var(--mono);letter-spacing:.09em;color:var(--rd)}
@@ -1753,12 +1753,18 @@ html:root #reel > .sheet-wrap .m-group .num_{margin:0 0 .9em;font:400 var(--sm)/
 .reel.onred{--rd:#ff8793}.reel.onred .sheet-wrap{--rd:#ff5364}.reel.onred .pg :is(#contents,#index) .grp .num{color:var(--rd)}
 
 html:root #reel > .sheet-wrap .form ::placeholder{color:rgb(246 243 238/.68)}
+/* one step between one question and the next, whatever kind of question it is */
+html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form{--fg:28px;gap:var(--fg)}html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form .row2{gap:var(--fg) 28px}html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form fieldset{padding-top:0}
+@container screen (min-width:761px){html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form{--fg:22px}}
+/* a phone's margin is narrow: the marks come down with it, so there is still air on both sides of them */
+@container screen (max-width:760px){html:root #reel > .sheet-wrap .form .dim .fold_ b,html:root #reel > .sheet-wrap .m-group .num_{font-size:10px!important;letter-spacing:0!important;text-indent:0}html:root #reel > .sheet-wrap .form .dim .fold_ b{top:.7em}html:root #reel > .sheet-wrap .m-group .num_{top:calc((var(--s2) - 10px)*.72)}
+  html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{width:9px;height:9px;top:.84em;left:calc((var(--mg) + 9px)/-2)}html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::before{outline-width:1px;outline-offset:2px}}
 /* ═══ THE MARGIN ═══ in every pop-up, on every screen: circles and numbers hang in the margin, and every line of words, the first or the third, starts on one edge. The title, the labels, the choices, what you type, Send. */
-html:root #reel > .sheet-wrap:not(#sheet-project){--gut:27px}html:root #reel > #sheet-process:not(#sheet-project){--gut:0px}
+html:root #reel > .sheet-wrap:not(#sheet-project){--gut:0px}
 html:root #reel > .sheet-wrap .form .picks input + span,html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span{padding-left:0}
-html:root #reel > .sheet-wrap .form .picks input + span::before,html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{left:calc(var(--gut)*-1)}
-.fold_ > span:first-child{position:relative;display:block}html:root #reel > .sheet-wrap .form .dim .fold_ b{position:absolute;left:calc(var(--gut)*-1);top:.34em;margin:0!important}
-html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .sheet-wrap .m-group .num_{position:absolute;left:calc(var(--gut)*-1);top:calc((var(--s2) - var(--sm))*.8);margin:0}
+html:root #reel > .sheet-wrap .form .picks input + span::before{left:calc((var(--mg) + 9px)/-2)}html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{left:calc((var(--mg) + 11px)/-2)}
+.fold_ > span:first-child{position:relative;display:block}html:root #reel > .sheet-wrap .form .dim .fold_ b{position:absolute;left:calc(var(--mg)*-1);width:var(--mg);text-align:center;text-indent:.07em;top:.34em;margin:0!important}
+html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .sheet-wrap .m-group .num_{position:absolute;left:calc(var(--mg)*-1);width:var(--mg);text-align:center;text-indent:.09em;top:calc((var(--s2) - var(--sm))*.8);margin:0}
 @container screen (max-width:760px){
   html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding:0 var(--in) 0 calc(var(--in) + var(--gut))!important}.cap_{left:calc(var(--in,var(--mg)) + var(--gut,0px))}
   html:root #reel > .sheet-wrap .form .picks{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -1766,7 +1772,7 @@ html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .shee
 @container screen (min-width:761px){
   .sheet-wrap[data-from=r] > .cap_{box-sizing:border-box;padding-left:var(--gut)}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .sheet-body{padding:0 0 0 var(--gut)!important}
-  .roll_{margin-left:calc(var(--gut)*-1 - 8px);padding-left:calc(var(--gut) + 8px)}
+  .roll_,.foldb_ > div{margin-left:calc(var(--mg)*-1);padding-left:var(--mg)}
   .sheet-wrap[data-from=b] .sheet-body > :is(form,.main_){padding-left:var(--gut)}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] .form :is(.row2,.picks){column-gap:calc(26px + var(--gut))}
 }
@@ -1778,8 +1784,8 @@ html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .shee
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]::after{display:none}
   html:root .reel.deep :is(#pull,#bk){opacity:.3}.reel.deep :is(#pull,#bk,.fd){pointer-events:none}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]{border-radius:var(--r-in);width:calc(var(--cw) + var(--mg)*2)}
-  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 auto!important;--y:calc(var(--mg) + (var(--lg) - var(--nav))/2)}
-  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{--cw:min(100cqi - var(--mg)*4,clamp(740px,58cqi,820px));--c1:clamp(200px,17.6cqi,252px);--cg:36px;--y:30px;inset:calc(var(--mg)*2 + var(--lg)*.854) auto 0 calc(50% - var(--cw)/2 - var(--mg))!important;border-radius:var(--r-in) var(--r-in) 0 0}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 auto!important;--y:var(--mg)}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{--cw:min(100cqi - var(--mg)*4,clamp(740px,58cqi,820px));--c1:clamp(200px,17.6cqi,252px);--cg:36px;--y:var(--mg);inset:calc(var(--mg)*2 + var(--lg)*.854) auto 0 calc(50% - var(--cw)/2 - var(--mg))!important;border-radius:var(--r-in) var(--r-in) 0 0}
 }
 
 /* Studio never leaves the middle. Its word can grow, the other two keep their own ends */
@@ -2841,11 +2847,13 @@ function doors_(){ const s = reel.style, D = OP.map(o => o.querySelector('.deck'
 function center_(){ const room = H - TT - BB - 2 * AIR - 8; document.querySelectorAll('.pg .s').forEach(q => { const t = q.querySelector('.tx'); q.classList.toggle('tall_', !phone && !!t && t.offsetHeight > room); }); document.querySelectorAll('.pg .s > .hd').forEach(h => { const t = h.parentNode.querySelector('.tx'); h.style.marginBottom = ''; if (phone || !t || !h.parentNode.classList.contains('tall_')) return; let low = 0; const w = document.createTreeWalker(t, 4); for (let n; (n = w.nextNode());){ const e = n.parentNode; if (!n.data.trim() || e.closest('.acts,[hidden],.drop_:not(.open)') || !e.offsetParent) continue; const g = document.createRange(); g.selectNodeContents(n); const b = g.getBoundingClientRect(); low = Math.max(low, b.bottom - parseFloat(getComputedStyle(e).fontSize) * .24); } if (low) h.style.marginBottom = Math.max(0, t.getBoundingClientRect().bottom - low) + 'px'; }); }
 function line_(){ const r = reel.getBoundingClientRect(); meet.style.fontSize = slot.style.fontSize = getComputedStyle(spoken).fontSize; const ss_ = spoken.style, was = [ss_.animation, ss_.transform]; ss_.animation = ss_.transform = 'none'; meetY = spoken.getBoundingClientRect().top - r.top; [ss_.animation, ss_.transform] = was; slotY = slot.getBoundingClientRect().top - OP[0].getBoundingClientRect().top; meet.style.top = slotY + 'px'; seq_(); }
 const RED_ = k => /^(loft-red|powder-room)/.test(k);
+const LIT = [['.lamp', .13], ['.glass .scan', 0], ['.glass .tube', .3], ['.glass .grain', .26]].flatMap(([q, o]) => [...document.querySelectorAll(q)].map(e => [e, o])); let lit_ = 1;
+function lights_(w){ const l = w >= 1 || w <= 0 ? 1 : 1 - ss(.12, .92, w); if (l === lit_) return; lit_ = l; LIT.forEach(([e, o]) => { e.style.transition = l === 1 ? '' : 'none'; e.style.opacity = l === 1 ? '' : (o * l).toFixed(4); }); }
 let wD = 0, wld_ = 0, came = 0; function paint(){
   const y = pull.scrollTop, k = q_ * .9 / RUN, on = y > 1 || q_ > .004, dT = wd.offsetTop, e = END(), w0 = dT + H * .1, wld = cl((y - w0) / Math.max(1, e - H * .1 - w0));   /* the wall is all the way up a little before the page runs out, so it is never nearly there */
   if (on !== walked){ if (on){ if (!came_) came_ = [...LNS, spoken].map(e => +getComputedStyle(e).opacity); line_(); } else came_ = [1, 1, 1, 1]; walked = on; [...LNS, spoken].forEach(e => { e.style.animation = 'none'; }); spoken.style.opacity = 1; spoken.style.transform = 'none'; reel.classList.toggle('walk', on); if (on){ reel.classList.add('met'); takeHome(); } say(); }
-  bd.style.visibility = on && wld <= 0 ? 'visible' : 'hidden'; wld_ = wld; fd.style.setProperty('--fade', ss(.3, .85, wld).toFixed(3)); wD = ss(0, .3, wld); if (!mv) pg.style.opacity = y > dT - H ? 1 - ss(dT - H * .46, dT - H * .1, y) : ''; { const o = y > dT - H * .1; if (o !== pull.o_){ pull.o_ = o; pg.style.visibility = o ? 'hidden' : ''; pull.classList.toggle('bare_', o); } } pull.style.visibility = wld >= 1 ? 'hidden' : ''; st.style.animation = on ? 'none' : ''; const v = mv ? mv.v : 1;
-  st.style.opacity = on ? v : ''; st.style.visibility = q_ > .9 ? 'hidden' : ''; if (q_ !== seq_.q || on !== seq_.on){ seq_.q = q_; seq_.on = on; seq_(); } spoken.style.visibility = on ? 'hidden' : '';
+  bd.style.visibility = on && wld <= 0 ? 'visible' : 'hidden'; wld_ = wld; if (!mv) lights_(wld); fd.style.setProperty('--fade', ss(.3, .85, wld).toFixed(3)); wD = ss(0, .3, wld); if (!mv) pg.style.opacity = y > dT - H ? 1 - ss(dT - H * .46, dT - H * .1, y) : ''; { const o = y > dT - H * .1; if (o !== pull.o_){ pull.o_ = o; pg.style.visibility = o ? 'hidden' : ''; pull.classList.toggle('bare_', o); } } pull.style.visibility = wld >= 1 ? 'hidden' : ''; st.style.animation = on ? 'none' : ''; const v = mv ? mv.v : 1;
+  st.style.opacity = on ? v : ''; st.style.visibility = q_ > .9 ? 'hidden' : ''; { const a = (1 - ss(.45, .9, q_)).toFixed(3); if (a !== st.a_){ st.a_ = a; st.style.setProperty('--sh', a); } } if (q_ !== seq_.q || on !== seq_.on){ seq_.q = q_; seq_.on = on; seq_(); } spoken.style.visibility = on ? 'hidden' : '';
 
   thick = ss(.015, .92, k) * (1 - ss(dT - H * .42, dT + H * .08, y)); drift = cl((y - H * FREE) / (land_(2) - H * FREE)); drift = lerp(drift, drift * drift * (3 - 2 * drift), .5); if (thick > .98 || !k || y > dT) door(drift > .5 ? 1 : 0);
   { const red = wld <= 0 && RED_(pair[on && drift > .5 ? 1 : 0]); if (red !== reel.red_){ reel.red_ = red; reel.classList.toggle('onred', red); } }
@@ -3068,6 +3076,7 @@ let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); func
 { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {root:pull, threshold:0, rootMargin:'0px 0px -10% 0px'}); document.querySelectorAll('.pg .say,.pg .s').forEach(x => x !== OP[0] && io.observe(x)); }
 /* prices and the request form call things by name, the way the Studio does */
 document.querySelectorAll('#menu .m-group h3 b').forEach(b => { const h = HELP[b.textContent.trim()]; if (h){ b.closest('h3').insertAdjacentHTML('beforebegin', `<p class="num_">${b.textContent.trim()}</p>`); b.textContent = h[0]; } });
+document.querySelectorAll('.form .field > span').forEach(x => { const m = x.textContent.split(/\s+—\s+/); if (m.length === 2){ const h = document.createElement('small'); h.textContent = m[1]; x.textContent = m[0]; x.append(h); } });   /* a label is one short line; what is worth adding sits under it, smaller */
 document.querySelectorAll('.form .dim').forEach(d => { const t = [...d.childNodes].filter(n => n.nodeType === 3).pop(), m = t && t.data.split(/\s+—\s+/); if (m && m.length === 2) t.data = m.join('\u00a0— '); });
 document.querySelectorAll('#contact-form .dim').forEach(d => { const p = d.nextElementSibling, b = document.createElement('button'), w = document.createElement('div'), i = document.createElement('div'), m = document.createElement('span'), a = document.createElement('i'); b.type = 'button'; b.className = 'fold_'; b.setAttribute('aria-expanded', 'false'); m.className = 'many_'; a.className = 'arr'; a.setAttribute('aria-hidden', 'true'); const t = document.createElement('span'); t.append(...d.childNodes); { const x = [...t.childNodes].filter(n => n.nodeType === 3).pop(), c = x.data.search(/\u00a0?\s*\u2014/); if (c > 0){ const g = document.createElement('strong'); g.textContent = x.data.slice(0, c).trim(); x.data = x.data.slice(c); x.before(g); } } b.append(t, m, a); d.append(b); w.className = 'foldb_'; p.before(w); i.append(p); w.append(i);
   b.onclick = () => { if (phone) return; const on = !w.classList.contains('open'); document.querySelectorAll('.foldb_.open').forEach(x => { x.classList.remove('open'); x.previousElementSibling.querySelector('.fold_').setAttribute('aria-expanded', 'false'); }); w.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
