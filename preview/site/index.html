@@ -1458,14 +1458,14 @@ html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180de
 .tl.note .p{display:block;margin-top:9px;font:400 14px/1.46 var(--sans);text-wrap:pretty}
 .tl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* listen */
-.tl .mk{position:absolute;right:var(--pd);top:var(--pd);width:0;height:0;margin-top:-1px;border-left:11px solid var(--kt);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
-.tl .em{display:block;margin-top:16px;border-radius:var(--r);background:rgb(255 255 255/.07);overflow:hidden;pointer-events:none}.tl .em.spotify{height:80px}.tl .em.soundcloud{height:120px}.tl .em iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}.tl .em.soundcloud iframe{height:120px}
-.tl.now .em,.tl.now .em iframe{pointer-events:auto}
 .tl .ap{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;color:#fff;flex-wrap:nowrap}.tl .ap-b{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:none;cursor:pointer}.tl .ap-b .ap-l{display:none}.tl .ap-b i{width:0;height:0;margin-left:3px;border-left:12px solid #171513;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}.tl .ap.on .ap-b i{width:11px;height:13px;margin:0;border:0;border-left:4px solid #171513;border-right:4px solid #171513;box-sizing:border-box}
 .tl .ap-bar{order:0;flex:1 1 auto;min-width:0;height:16px;position:relative}.tl .ap-bar::before{background:rgb(255 255 255/.4)}.tl .ap-fill{background:var(--k);height:3px;margin-top:-1px}.tl .ap-t{display:block;flex:none;font:400 11px/1 var(--mono);color:#fff}
 /* watch */
-.tl.film{background:#0b0a09}.tl.film .mv{position:absolute;inset:0;overflow:hidden}.tl.film .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 11 10/.5),rgb(12 11 10/.14) 45%,rgb(12 11 10/.66))}.tl.film :is(.vb,.t){position:relative}.tl.film .t{margin-top:auto}
-.tl.film .go_{position:absolute;left:50%;top:50%;width:0;height:0;translate:-38% -50%;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.tl.cover{--pd:15px;flex-direction:row;align-items:flex-end;gap:12px;background:#24211e}.tl.cover .mv{position:absolute;inset:0;overflow:hidden}.tl.cover .mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 11 10/0) 38%,rgb(12 11 10/.5) 66%,rgb(12 11 10/.86));transition:opacity .6s var(--breath)}
+.tl.cover .t{position:relative;flex:1 1 auto;min-width:0;margin:0;font-size:22px;line-height:.94;padding-bottom:1px;transition:opacity .4s var(--breath)}.tl.cover .t.long{font-size:17px;line-height:1}
+/* one play button, on anything that plays */
+.tl .pl_{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;transition:opacity .4s var(--breath)}.tl .pl_::before{content:"";margin-left:3px;border-left:12px solid #171513;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.tl.cover.now :is(.t,.pl_),.tl.cover.now .mv::after{opacity:0}
 /* meet */
 .tl.link .t,.tl.spit .t{margin-top:auto;padding-top:22px}.tl.link .p{margin-top:6px}.tl .to_{position:absolute;right:var(--pd);top:var(--pd);width:13px;height:13px;margin-top:-1px;background:currentColor}.tl .at{margin-top:13px;letter-spacing:.03em;text-transform:none}
 /* play: the one that is filled in */
@@ -1478,7 +1478,7 @@ html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180de
 .pullkey{gap:clamp(16px,2.6cqi,42px)}.pullkey button{position:relative;display:flex;align-items:center;gap:.6em;min-height:36px;font:400 var(--nav)/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--fg);cursor:pointer;transition:opacity .5s var(--breath)}.pullkey button::after{content:"";position:absolute;inset:-5px -8px}.pullkey.one button[aria-pressed=false]{opacity:.4}
 .told{position:absolute;z-index:5;left:var(--mg);right:var(--mg);bottom:calc(var(--b) + 24px);display:grid;justify-items:center;text-align:center;gap:.5em;pointer-events:none;opacity:0;transition:opacity .4s var(--ui);color:var(--fg);font:400 var(--read)/1.5 var(--sans)}
 .told.on{opacity:1;transition:opacity 1.2s var(--breath) .4s}.told h3{margin:0;font:800 var(--h3)/1.06 var(--sans);font-stretch:75%;text-transform:uppercase}.told p{margin:0;max-width:30em}.told a{pointer-events:auto;color:inherit}
-.tl .cu-media,.told .cu-media{pointer-events:auto;border-radius:0}.tl .cu-media{position:absolute;inset:0;aspect-ratio:auto}.told .cu-media{width:min(420px,84cqi)}
+.tl .cu-media,.told .cu-media{pointer-events:auto;border-radius:0}.tl .cu-media{position:absolute;left:0;top:0;width:calc(100%*var(--z,1));height:calc(100%*var(--z,1));max-height:none;aspect-ratio:auto;transform:scale(calc(1/var(--z,1)));transform-origin:0 0}.told .cu-media{width:min(var(--cw,320px),100%)}.told .cu-media.embed.sp{height:80px;margin-bottom:8px}.told .cu-media.embed:not(.sp){height:120px;margin-bottom:8px}
 @container screen (max-width:760px){.pullkey{gap:0;justify-content:space-between;}.pullkey button{letter-spacing:.02em;font-size:10.5px;gap:.45em}}
 
 /* ── a second piece of glass ── every form, price list and project is the same page under one more, darker pane. No picture of its own. */
@@ -1523,7 +1523,7 @@ html:root #reel > .sheet-wrap .m-svc h4{font:800 var(--h4)/1.2 var(--sans)!impor
 @container screen (max-width:560px){.pg,.bk,.sheet-wrap{--h1:min(74px,19.6cqi);--h2:min(42px,11.2cqi);--h3:min(26px,7.4cqi);--lead:min(19.5px,5.6cqi);--voice:min(38px,11cqi)}html:root #reel > .sheet-wrap .side_ > h2{font-size:min(58px,13.4cqi)!important}}
 @container screen (max-width:352px){.pg,.bk,.sheet-wrap{}}
 html:root #reel > .sheet-wrap .form .dim b{display:none}
-@container screen (max-height:440px){.told{left:54%;right:var(--mg);top:50%;bottom:auto!important;translate:0 -50%;justify-items:start;text-align:left}}
+@container screen (max-height:440px){.told.snd{left:46%!important;gap:.3em}.told{left:54%;right:var(--mg);top:50%;bottom:auto!important;translate:0 -50%;justify-items:start;text-align:left}}
 .reel.sky .glass .tube
 .reel.walk::after{opacity:0!important}
 @media (max-width:330px){html:root{--mg:16px}}   /* smallest phones: the one margin comes in so the pills never touch */
@@ -2223,21 +2223,19 @@ const wfBox = k => { const [m, st, r] = WF_T[k]; return `<span class="wf" style=
 const WORLD = [
   {id:'l1',cat:'idea',date:'2026-05-12',title:'Lorem ipsum',text:'Lorem ipsum dolor sit amet.'},
   {id:'p1',cat:'artifact',date:'2026-05-02',title:'Consectetur adipiscing',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'piazza-sphere'},
-  {id:'l2',cat:'sensation',date:'2026-04-28',title:'Sed do',text:'Lorem ipsum dolor sit amet.'},
+  {id:'s1',cat:'sensation',date:'2026-12-19',title:'Dopamine',track:'Dopamine',text:'Robyn',href:'https://open.spotify.com/track/168GHxsiJyT9tlJN74ZO11',thumb:'https://i.scdn.co/image/ab67616d0000b2739cbfcf95a4ea14c9d074da96'},
   {id:'l3',cat:'idea',date:'2026-04-10',title:'Tempor incididunt',text:'Lorem ipsum dolor sit amet.'},
   {id:'p2',cat:'artifact',date:'2026-04-04',title:'Ut labore et dolore',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'kelp-rocks'},
-  {id:'l4',cat:'sensation',date:'2026-03-22',title:'Magna aliqua',text:'Lorem ipsum dolor sit amet.'},
+  {id:'s2',cat:'sensation',date:'2026-12-19',title:'Night Rain',track:'Night Rain',text:'Crazy P',href:'https://open.spotify.com/track/065EXR36jfQwLHOzIv6CqT',thumb:'https://i.scdn.co/image/ab67616d0000b27348e8c73b440c453919615d37'},
   {id:'p3',cat:'artifact',date:'2026-03-12',title:'Quis nostrud',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'checker-threshold'},
   {id:'l5',cat:'idea',date:'2026-03-08',title:'Ullamco laboris',text:'Lorem ipsum dolor sit amet.'},
   {id:'p4',cat:'artifact',date:'2026-02-22',title:'Nisi ut aliquip',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'gorse-hill'},
-  {id:'l6',cat:'sensation',date:'2026-02-14',title:'Ex ea',text:'Lorem ipsum dolor sit amet.'},
-  {id:'l7',cat:'sensation',date:'2026-02-02',title:'Duis aute',text:'Lorem ipsum dolor sit amet.'},
+  {id:'v1',cat:'sensation',date:'2026-12-19',title:'Rosalía, Lux',text:'NYT concert',href:'https://www.youtube.com/watch?v=oxpdrl9gfTU'},
+  {id:'s3',cat:'sensation',date:'2026-12-19',title:'A Place Called Space',track:'A Place Called Space',text:'The Juan MacLean',href:'https://open.spotify.com/track/7lQipY7uqLs4aAdN5xQaao',thumb:'https://i.scdn.co/image/ab67616d0000b27398ab52b0259ce000728bd21a'},
   {id:'p5',cat:'artifact',date:'2025-12-20',title:'Reprehenderit voluptate',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'bouquet-park'},
-  {id:'l8',cat:'sensation',date:'2026-01-15',title:'Velit esse',text:'Lorem ipsum dolor sit amet.'},
   {id:'p6',cat:'artifact',date:'2025-11-22',title:'Excepteur sint',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.',photo:'powder-room'},
   {id:'l9',cat:'idea',date:'2025-12-04',title:'Occaecat cupidatat',text:'Lorem ipsum dolor sit amet.'},
-  {id:'l10',cat:'sensation',date:'2025-11-15',title:'Non proident',text:'Lorem ipsum dolor sit amet.'},
-  {id:'l11',cat:'sensation',date:'2025-10-30',title:'Sunt in',text:'Lorem ipsum dolor sit amet.'},
+  {id:'s4',cat:'sensation',date:'2026-12-19',title:'Always',track:'Always',text:'Bent',href:'https://open.spotify.com/track/4lsGBZWdjhnLBLY8Xp38g0',thumb:'https://i.scdn.co/image/ab67616d0000b2734edaa45867394c59202a7f46'},
   {id:'l12',cat:'idea',date:'2025-09-22',title:'Deserunt mollit',text:'Lorem ipsum dolor sit amet.'},
   {id:'w03',cat:'link',date:'2026-11-02',title:'Lorem ipsum',text:'Lorem ipsum dolor sit amet.'},
   {id:'w04',cat:'link',date:'2026-10-28',title:'Dolor sit',text:'Lorem ipsum dolor sit amet.'},
@@ -2699,11 +2697,11 @@ function media(e){
   const h = u.hostname.replace(/^www\.|^m\./, ''), href = u.href;
   let m;
   if ((h === 'youtube.com' || h === 'youtube-nocookie.com') && (m = (u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/) || [])[1])))
-    return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
-  if (h === 'youtu.be' && (m = u.pathname.slice(1, 12))) return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
+    return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/maxresdefault.jpg`, less:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
+  if (h === 'youtu.be' && (m = u.pathname.slice(1, 12))) return {type:'youtube', id:m, thumb:`https://i.ytimg.com/vi/${m}/maxresdefault.jpg`, less:`https://i.ytimg.com/vi/${m}/hqdefault.jpg`};
   if (h === 'vimeo.com' && (m = u.pathname.match(/^\/(\d+)/))) return {type:'vimeo', id:m[1], thumb:e.thumb};
-  if (h === 'open.spotify.com' && (m = u.pathname.match(/^\/(?:intl-\w+\/)?(track|album|playlist|episode|show)\/(\w+)/))) return {type:'spotify', kind:m[1], id:m[2], thumb:e.thumb};
-  if (h === 'soundcloud.com' && u.pathname.split('/').filter(Boolean).length >= 2) return {type:'soundcloud', src:href, thumb:e.thumb};
+  if (h === 'open.spotify.com' && (m = u.pathname.match(/^\/(?:intl-\w+\/)?(track|album|playlist|episode|show)\/(\w+)/))) return {type:'spotify', kind:m[1], id:m[2], thumb:e.thumb, less:e.less};
+  if (h === 'soundcloud.com' && u.pathname.split('/').filter(Boolean).length >= 2) return {type:'soundcloud', src:href, thumb:e.thumb, less:e.less};
   for (const k of ['image', 'video', 'audio']) if (MEDIA_EXT[k].test(u.pathname)) return {type:k, src:href, thumb: k === 'image' ? href : ''};
   return null;
 }
@@ -2714,7 +2712,7 @@ function withThumbs(list){
   return Promise.all(list.map(e => { const md = media(e); if (!md || md.up || md.thumb || !OEMBED[md.type]) return e;
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 3500);
     return fetch(OEMBED[md.type]() + encodeURIComponent(e.href), {signal: ctl.signal}).then(r => r.ok ? r.json() : {})
-      .then(j => { if (/^https:\/\//.test(j.thumbnail_url || '')) e.thumb = j.thumbnail_url; return e; }).catch(() => e).finally(() => clearTimeout(t)); }));
+      .then(j => { if (/^https:\/\//.test(j.thumbnail_url || '')){ e.less = j.thumbnail_url; e.thumb = j.thumbnail_url.replace('ab67616d00001e02', 'ab67616d0000b273').replace(/-(?:large|t200x200|t300x300)\.(jpg|png)/, '-t500x500.$1'); } if (j.title) e.track = String(j.title); return e; }).catch(() => e).finally(() => clearTimeout(t)); }));
 }
 const apHtml = src => `<span class="ap" data-src="${esc(src)}"><span class="ap-b" role="button" tabindex="0" aria-label="Play"><i></i><span class="ap-l">Play</span></span>` +
   `<span class="ap-bar" aria-hidden="true"><span class="ap-fill"></span></span><span class="ap-t">0:00</span></span>`;
@@ -2724,7 +2722,7 @@ function cuMedia(md){
   if (md.type === 'video' && md.drive) return `<div class="cu-media tall"><iframe src="https://drive.google.com/file/d/${esc(md.drive)}/preview" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
   if (md.type === 'video') return `<div class="cu-media tall"><video src="${esc(md.src)}" controls playsinline autoplay></video></div>`;
   if (md.type === 'image') return `<img src="${esc(md.src)}" alt="">`;
-  if (md.type === 'spotify') return `<div class="cu-media embed sp"><iframe src="https://open.spotify.com/embed/${esc(md.kind)}/${esc(md.id)}" title="Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+  if (md.type === 'spotify') return `<div class="cu-media embed sp"><iframe src="https://open.spotify.com/embed/${esc(md.kind)}/${esc(md.id)}" title="Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
   if (md.type === 'soundcloud') return `<div class="cu-media embed"><iframe src="https://w.soundcloud.com/player/?url=${encodeURIComponent(md.src)}&color=%231c1a18&auto_play=true&hide_related=true&show_comments=false&show_reposts=false&visual=false" title="SoundCloud" allow="autoplay"></iframe></div>`;
   return '';
 }
@@ -2897,23 +2895,21 @@ const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'
 let T = [], UP = [], home = null, RM = {x0:0, x1:1, rh:1, zw:.3, cy:0, av:1}, cam = {s:0, y:0, z:1}, cam1 = {...cam}, out_ = false, now_ = null, kin = null, fid = 0, flying = false, vel = [0, 0], rest = [0, 0], rz = 0, pull_ = 0, opened = 0;
 const rm = document.createElement('div'); rm.className = 'rm'; inn.append(rm); 
 hm = document.createElement('div'); hm.className = 'tl home'; hm.innerHTML = '<img alt="" draggable="false">'; rm.append(hm);
-function fillField(){ WORLD.sort((a, b) => b.date.localeCompare(a.date)); rm.querySelectorAll('.tl:not(.home)').forEach(e => e.remove()); let sn = 0;
+function fillField(){ WORLD.sort((a, b) => b.date.localeCompare(a.date)); rm.querySelectorAll('.tl:not(.home)').forEach(e => e.remove()); 
   T = WORLD.map(e => { const pic = e.photo && PHOTOS[e.photo], md = media(e), see = md && md.thumb, hear = md && /^(audio|spotify|soundcloud)$/.test(md.type), b = document.createElement('button');
-    const as = pic || md && md.type === 'image' ? 'pic' : hear ? 'song' : md ? 'film' : e.cat === 'sensation' ? sn++ % 3 === 1 ? 'film' : 'song' : e.cat === 'artifact' ? 'piece' : e.cat;
-    b.type = 'button'; b.className = `tl ${as}${as === 'pic' ? '' : ' note'} k-${e.cat}`; b.setAttribute('aria-label', `${VERB[as]}: ${e.title}`);
+    const as = pic || md && md.type === 'image' ? 'pic' : hear ? 'song' : md ? 'film' : e.cat === 'sensation' ? 'song' : e.cat === 'artifact' ? 'piece' : e.cat;
+    const cov = as === 'film' || hear && md.type !== 'audio'; b.type = 'button'; b.className = `tl ${as}${as === 'pic' ? '' : ' note'}${cov ? ' cover' : ''} k-${e.cat}`; b.setAttribute('aria-label', `${VERB[as]}: ${e.title}${cov && e.text ? ', ' + e.text : ''}`);
     b.innerHTML = as === 'pic' ? pic ? `<img srcset="${srcset(e.photo)}" sizes="${innerWidth <= 760 ? '70vw' : '34vw'}" alt="" loading="lazy" decoding="async" draggable="false">` : `<img src="${esc(md.thumb)}" alt="" draggable="false">` : face(as, e, md);
-    rm.append(b); return {el:b, e, as, ar: pic ? TALL[e.photo] || 1600/1061 : as === 'film' ? 16/9 : as === 'pic' ? 4/3 : 0}; });
+    rm.append(b); return {el:b, e, as, cov, ar: pic ? TALL[e.photo] || 1600/1061 : as === 'film' ? 16/9 : as === 'pic' ? 4/3 : cov ? 1 : 0}; });
   const s = document.createElement('a'); s.className = 'tl note spit k-spit'; s.href = 'https://culturalspit.com'; s.draggable = false; s.innerHTML = `<span class="vb">Play</span><i class="arr ne to_"></i><span class="t">Cultural Spit</span><span class="p">A weekly digest, from care of\u00a0TANNER</span><span class="at">Issue ${SEASON ? SEASON.issue : '01'}</span>`; rm.append(s); T.push({el:s, as:'spit'}); }
 const VERB = {idea:'Read', piece:'Look', song:'Listen', film:'Watch', pic:'Look', link:'Meet', spit:'Play'};
 const HOST = e => { if (!e.href || e.href === '#') return ''; try { return new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''); } catch { return ''; } };
-function face(as, e, md){ const ti = esc(e.title), vb = `<span class="vb">${VERB[as]}</span>`, say = e.text ? `<span class="p">${esc(e.text)}</span>` : '';
-  if (as === 'song'){ const k = md && md.type; return `${vb}<i class="mk"></i><span class="t">${ti}</span>${say}${k === 'audio' ? apHtml(md.src) : k ? `<span class="em ${k}" data-em="${k}"></span>` : ''}`; }
-  if (as === 'film') return `${md && md.thumb ? `<span class="mv"><img src="${esc(md.thumb)}" alt="" draggable="false"></span>` : ''}${vb}<i class="go_"></i><span class="t">${ti}</span>`;
+const less_ = im => { const l = im.dataset.less; if (l && im.src !== l && (!im.naturalWidth || im.naturalWidth < 200)){ im.removeAttribute('data-less'); im.src = l; } };
+function face(as, e, md){ const ti = esc(e.title), vb = `<span class="vb">${VERB[as]}</span>`, say = e.text ? `<span class="p">${esc(e.text)}</span>` : '', k = md && md.type;
+  if (as === 'film' || as === 'song' && k && k !== 'audio') return `<span class="mv">${md.thumb ? `<img src="${esc(md.thumb)}"${md.less ? ` data-less="${esc(md.less)}" onload="less_(this)" onerror="less_(this)"` : ''} alt="" decoding="async" draggable="false">` : ''}</span><span class="t${e.title.length > 26 ? ' long' : ''}">${ti}</span><i class="pl_"></i>`;
+  if (as === 'song') return `${vb}<span class="t">${ti}</span>${say}${k ? apHtml(md.src) : ''}`;
   if (as === 'link') return `${vb}<i class="arr ne to_"></i><span class="t">${ti}</span>${say}${HOST(e) ? `<span class="at">${esc(HOST(e))}</span>` : ''}`;
   return `${vb}<span class="t">${ti}</span>${say}`; }
-/* the players load when you get near them, so the wall stays light. Until you come closer a player is looked at, not touched: a drag that starts on one still moves the wall */
-function players_(){ T.forEach(o => { const q = o.el.querySelector && o.el.querySelector('.em:empty'); if (!q || !arrived) return; if (Math.abs(o.s - cam.s) * cam.z > W * 1.1 || Math.abs(o.y - cam.y) * cam.z > H * 1.1 || cam.z < .5) return; const md = media(o.e); q.innerHTML = md.type === 'spotify' ? `<iframe src="https://open.spotify.com/embed/${esc(md.kind)}/${esc(md.id)}?theme=0" title="Spotify: ${esc(o.e.title)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" tabindex="-1"></iframe>` : `<iframe src="https://w.soundcloud.com/player/?url=${encodeURIComponent(md.src)}&color=%232f86ff&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false" title="SoundCloud: ${esc(o.e.title)}" allow="autoplay" tabindex="-1"></iframe>`; }); }
-setInterval(() => { if (arrived && !g && !flying && !mv && !rest[0] && !rest[1] && performance.now() - Math.max(stir, came) > 600) players_(); }, 500);   /* never while the wall is moving */
 /* HANGING ── every piece comes in towards the middle of its wall from any side and stops where it meets something. It tries sixty ways in and takes the one that sits closest
    without lining up with anything near it. Small photographs sometimes go up partly behind a big one. Each wall is hung six times; the best one stays. */
 function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s = s * 16807 % 2147483647) / 2147483647, up = first ? [{...first}] : [], cy = Rh / 2; let bad = 0;
@@ -2928,11 +2924,13 @@ function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s =
   let run = 0; for (let y = Rh * .12; y < Rh * .88; y += 5){ let e = x0, m = 0; up.filter(o => Math.abs(o.y - y) < o.h / 2).sort((a, b) => a.x - b.x).forEach(o => { m = Math.max(m, o.x - o.w / 2 - e); e = Math.max(e, o.x + o.w / 2); }); run = Math.max(run, Math.max(m, x1 - e) / (x1 - x0)); } for (let x = x0 + (x1 - x0) * .12; x < x1 - (x1 - x0) * .12; x += 5){ let e = 0, m = 0; up.filter(o => Math.abs(o.x - x) < o.w / 2).sort((a, b) => a.y - b.y).forEach(o => { m = Math.max(m, o.y - o.h / 2 - e); e = Math.max(e, o.y + o.h / 2); }); run = Math.max(run, Math.max(m, Rh - e) / Rh); }
   return {up, x0, x1, bad:bad / up.length * .5 + (x1 - x0) / Rh / ax * .4 + run * 3}; }
 const best_ = (items, Rh, G, first, k, ax) => { let b = null; for (let q = 1; q <= 16; q++){ const t = hang(items, Rh, G, first, (q + k) * 7919, ax); if (!b || t.bad < b.bad) b = t; } return b; };
+/* a long word gets smaller before it runs into the play button */
+function snug_(o){ const t = o.el.querySelector('.t'); t.style.fontSize = ''; o.el.style.width = o.w + 'px'; o.el.style.height = o.h + 'px'; const r = t.clientWidth / t.scrollWidth; if (r < 1) t.style.fontSize = Math.max(13, parseFloat(getComputedStyle(t).fontSize) * r - .3).toFixed(1) + 'px'; }
 function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.photo && o.e.photo === pair[1]); T.forEach(o => { o.el.style.display = o === twin ? 'none' : ''; }); const tp = TT + (phone ? 52 : 14), bt = BB + (phone ? 54 : 60), real = Math.max(H - tp - bt, 90), av = Math.max(real, 260), unit = phone ? Math.min(W * 1.5, 620) : Math.min(av, W * .46), G = phone ? 15 : 26, by = k => T.filter(o => o.as === k && o !== twin);
   /* who goes up first, closest to the way in: one of each kind, then the rest, people furthest out but never in a clump; photographs all the way through */
   const N = [], a = by('idea'), s = by('song'), f = by('film').concat(by('piece')), p = by('link'), spit = by('spit')[0]; { const r = [s, p, a.slice(3), f, p.splice(Math.ceil(p.length / 2))]; N.push(a[0], s.shift(), p.shift(), f.shift(), spit, a[1], a[2]); while (r.some(l => l.length)) r.forEach(l => { if (l.length) N.push(l.shift()); }); } const Q_ = [], n_ = N.filter(Boolean), P = by('pic'), per = P.length / Math.max(1, n_.length); let k = 0; n_.forEach((o, i) => { const to = Math.round((i + .6) * per); while (k < to && P[k]) Q_.push(P[k++]); Q_.push(o); }); Q_.push(...P.slice(k));
-  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], WD = phone ? {idea:[188, 212], song:[256, 256], link:[204, 204], piece:[188, 212], spit:[212, 212]} : {idea:[226, 254], song:[300, 300], link:[262, 262], piece:[226, 254], spit:[290, 290]}; let pi = 0;
-  Q_.forEach((o, i) => { const r = rnd(i * 5 + 1); if (o.ar){ const q = SZ[pi++ % SZ.length] * (.92 + r * .16); o.h = unit * q * (phone ? .72 : 1) * (o.ar < 1 ? 1.45 : 1); if (o.as === 'film') o.h = Math.max(o.h, phone ? 120 : 156); o.w = o.h * o.ar; if (phone && o.w > W * .84){ o.w = W * .84; o.h = o.w / o.ar; } o.big = o.as === 'pic' && q > .26; o.tuck = o.as === 'pic' && q < .2; }
+  const SZ = [.46, .17, .30, .14, .56, .22, .15, .38, .18, .26], WD = phone ? {idea:[188, 212], song:[256, 256], link:[204, 204], piece:[188, 212], spit:[212, 212]} : {idea:[226, 254], song:[300, 300], link:[262, 262], piece:[226, 254], spit:[290, 290]}; let pi = 0, co_ = 0;
+  Q_.forEach((o, i) => { const r = rnd(i * 5 + 1); if (o.ar){ const q = SZ[pi++ % SZ.length] * (.92 + r * .16); o.h = unit * q * (phone ? .72 : 1) * (o.ar < 1 ? 1.45 : 1); if (o.cov) o.h = (phone ? [204, 184] : [272, 240])[co_++ % 2] * (o.as === 'film' ? .72 : 1); o.w = o.h * o.ar; if (o.cov) snug_(o); if (phone && o.w > W * .84){ o.w = W * .84; o.h = o.w / o.ar; } o.big = o.as === 'pic' && q > .26; o.tuck = o.as === 'pic' && q < .2; }
     else { const w = WD[o.as]; o.el.style.height = 'auto'; o.w = w[i % 2]; o.el.style.width = o.w + 'px'; const pd = parseFloat(getComputedStyle(o.el).paddingLeft), tw = Math.max(0, ...[...o.el.querySelectorAll('.t,.at')].map(c => c.scrollWidth)); if (tw + pd * 2 > o.w){ o.w = Math.ceil(tw + pd * 2 + 2); o.el.style.width = o.w + 'px'; }
       o.h = Math.max(Math.ceil(o.el.offsetHeight), o.as === 'link' || o.as === 'spit' ? Math.round(o.w / 1.75) : 0); o.big = o.tuck = false; } });
   const area = Q_.reduce((m, o) => m + (o.w + G) * (o.h + G), 0), ax = phone && W < H ? .6 : 1.95, Rh = Math.round(Math.max(av * 1.3, Math.sqrt(area / .6 / ax)));
@@ -2954,11 +2952,15 @@ function put(){ const z = cam.z; rm.style.transform = `translate3d(${(-cam.s * z
 let due = false, past = 0; const soon = () => { due = true; };   /* a finger can report faster than the screen draws: the wall is placed once per frame, at the newest position */
 let to_ = cam, fa_ = cam; function fly(c, ms = 1700){ to_ = c; const a = fa_ = {...cam}, t0 = performance.now(), id = ++fid; vel = [0, 0]; rest = [0, 0]; rz = 0; flying = true; if (reduced){ cam = {...c}; flying = false; return put(); } const f = n => { if (id !== fid) return; const k = cl((n - t0) / ms), e = io3(k), z = Math.exp(lerp(Math.log(a.z), Math.log(c.z), e)), m = Math.abs(a.z - c.z) < .001 ? e : (1 / z - 1 / a.z) / (1 / c.z - 1 / a.z); cam = {s:lerp(a.s, c.s, m), y:lerp(a.y, c.y, m), z}; put(); if (k < 1) requestAnimationFrame(f); else flying = false; }; requestAnimationFrame(f); }
 function lean(dx, dy){ const z = cam.z, x = dx / z, y = dy / z, t = bound({s:to_.s + x, y:to_.y + y, z:to_.z}); fa_.s += x; fa_.y += y; to_.s = t.s; to_.y = t.y; }
+/* a song that is put away stops at once; its player is taken out when the words have faded */
+const OPEN_ = {spotify:'Open in Spotify', soundcloud:'Open in SoundCloud', youtube:'Watch on YouTube', vimeo:'Watch on Vimeo'}, SPOT = 'https://open.spotify.com';
+function quiet_(){ const f = told.querySelector('.cu-media iframe'); if (!f) return; f.src.startsWith(SPOT) ? f.contentWindow.postMessage({command:'pause'}, SPOT) : f.contentWindow.postMessage('{"method":"pause"}', 'https://w.soundcloud.com'); const of = told.of_; setTimeout(() => { if (now_ && now_.e === of) return; if (told.of_ === of){ told.innerHTML = ''; told.of_ = null; } }, 460); }
+addEventListener('message', ev => { if (ev.origin !== SPOT || !ev.data || ev.data.type !== 'ready') return; const f = told.querySelector('.sp iframe'); if (f && !f.on_ && ev.source === f.contentWindow){ f.on_ = true; f.contentWindow.postMessage({command:'play'}, SPOT); } });
 /* come closer to one thing */
-function near_(o){ opened = performance.now(); brush = o ? -1 : 0; rest = [0, 0]; rz = 0; shed = false; if (now_){ now_.el.classList.remove('now'); now_.el.style.removeProperty('--r'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); if (o) players_(); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
-  o.el.classList.add('now'); const im = o.el.querySelector('img[srcset]'); if (im) im.sizes = '90vw'; const e = o.e, md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type)); if (md && /^(youtube|vimeo|video)$/.test(md.type)) o.el.insertAdjacentHTML('beforeend', cuMedia(md));
-  told.innerHTML = (o.as === 'pic' || o.as === 'home' || o.as === 'film' ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && !/^(idea|link|piece|song)$/.test(o.as) ? `<p>${esc(e.text)}</p>` : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : '');
-  const low = H < 440, top = low ? TT : TT + 18, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); o.el.style.setProperty('--r', (rr / Math.max(1, z)).toFixed(2) + 'px'); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
+function near_(o){ opened = performance.now(); brush = o ? -1 : 0; rest = [0, 0]; rz = 0; shed = false; if (now_ && now_ !== o){ now_.el.classList.remove('now'); now_.el.style.removeProperty('--r'); now_.el.querySelector('.cu-media')?.remove(); apStop(); quiet_(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
+  o.el.classList.add('now'); const im = o.el.querySelector('img[srcset]'); if (im) im.sizes = '90vw'; const e = o.e, md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type)); if (md && /^(youtube|vimeo|video)$/.test(md.type) && !o.el.querySelector('.cu-media')) o.el.insertAdjacentHTML('beforeend', cuMedia(md)); const snd = o.cov && o.as === 'song', same = snd && e.track && e.track.trim().toLowerCase() === e.title.trim().toLowerCase();
+  if (told.of_ !== e) told.innerHTML = (snd ? cuMedia(md) : '') + (o.as === 'pic' || o.as === 'home' || o.as === 'film' || snd && !same ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && (snd ? !same : !/^(idea|link|piece|song)$/.test(o.as)) ? `<p>${esc(e.text)}</p>` : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">${OPEN_[md && md.type] || 'Visit ' + esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : ''); told.of_ = e;
+  const low = H < 440, top = low ? TT : TT + 18, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); o.el.style.setProperty('--r', (rr / Math.max(1, z)).toFixed(2) + 'px'); o.el.style.setProperty('--z', z.toFixed(4)); told.style.setProperty('--cw', Math.max(290, o.w * z).toFixed(1) + 'px'); told.classList.toggle('snd', snd); told.style.translate = o.cov && !low ? `0 ${(-(room - o.h * z) / 2).toFixed(1)}px` : ''; fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
 function pullKind(k){ kin = !k || kin === k ? null : k; fd.classList.toggle('pulled', !!kin); UP.forEach(o => o.el.classList.toggle('kin', !!kin && !!o.e && o.e.cat === kin)); keyb.classList.toggle('one', !!kin); keyb.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === kin));
   if (kin) arrived ? nearKin() : go(END, 1500); }   /* picked on the way in: it takes you the rest of the way */
 function nearKin(){ if (cam.z <= FAR()) return; const c = T.filter(o => o.e && o.e.cat === kin), d = o => Math.hypot(o.s - cam.s, o.y - cam.y), q = c.sort((a, b) => d(a) - d(b))[0]; if (q && (Math.abs(q.s - cam.s) > W * .34 / cam.z || Math.abs(q.y - cam.y) > RM.av * .36 / cam.z)) fly(bound({s:q.s, y:q.y, z:1}), 1900); }
