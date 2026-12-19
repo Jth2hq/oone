@@ -63,7 +63,8 @@
   --wall:clamp(10px,2.2vw,32px);
   --reveal:5px;                         /* steel edge: 5 · shadow line: 2 · hairline: 1 */
   --gap:2px;
-  --radius:calc(var(--mg) + var(--hgt)/2 + var(--reveal));   /* the same centre as the pill that stands in it: the margin, and half a pill. size() sets it to the pixel */
+  --sw:calc(100vw - 2*var(--reveal) - max(var(--wall),env(safe-area-inset-left)) - max(var(--wall),env(safe-area-inset-right)));   /* the screen's width, known before anything has loaded */
+  --radius:calc(clamp(38px,var(--sw)*.031,46px)/2 + var(--reveal));   /* half a button's height (--hgt), set here only, so it is right from the first frame */
   --r-in:calc(var(--radius) - var(--reveal));
   --rs:calc(var(--r-in) / 2);   /* the small corner: half the frame's. Buttons, the key, the pieces on the wall */
 
@@ -2828,7 +2829,7 @@ let slotY = 0, W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME
 const RUN = 1.5, PIN = .8, FREE = 2.75, SHOWN = 2.42, SEQ = {go:[.10, .14, .42], ride:[.34, 1.50], h1:[.92, 1.52], deck:[1.28, 1.90], offer:[1.72, 2.32]};
 /* where a room stands when you are in it: in the middle of the frame */
 const land_ = n => n ? TRACK[n].offsetTop + (TRACK[n].offsetHeight - H) / 2 : H * SHOWN;
-let RR = 24, rr = 10; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLeftRadius) || 24; W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; { const h = DR[0].offsetHeight, R = (h / 2).toFixed(2) + 'px', d = document.documentElement; rr = h / 4; if (d.r_ !== R){ d.r_ = R; d.style.setProperty('--radius', `calc(${R} + var(--reveal))`); d.style.setProperty('--rs', rr.toFixed(2) + 'px'); RR = parseFloat(R); } } TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
+let RR = 24, rr = 10; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLeftRadius) || 24; W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; rr = DR[0].offsetHeight / 4; TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
   /* what scrolls is gone well before it reaches the mark or the pills: AIR is the clear space it leaves, SOFT is how softly it goes */
   AIR = H < 440 ? 0 : phone ? 10 : 14; SOFT = H < 440 ? 18 : phone ? 28 : H < 780 ? 18 : 24; if (!phone && H >= 440 && H < 780) AIR = 10;
   for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB], ['--hold', TT + AIR + SOFT + 6]]) reel.style.setProperty(k, v + 'px');
