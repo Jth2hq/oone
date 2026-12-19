@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Film plates</title>
+<style>html,body{margin:0;background:#171513;color:#fff}body{width:1920px;height:992px;overflow:hidden}#n{position:absolute;right:0;bottom:0;width:40px;height:20px;border:0;background:#171513;color:#171513;z-index:3;outline:0;font-size:6px}iframe{position:absolute;left:0;top:0;width:720px;height:720px;border:0;transform:scale(2.6666667);transform-origin:0 0}</style></head>
+<body><iframe aria-hidden="true" title="" src="about:blank"></iframe><button id="n" aria-label="loading"></button>
+<script>
+/* the placeholder pieces of the World's wall, at the phone's size, laid out in rows so they can be filmed sharp. The button: next screen */
+const F = document.querySelector('iframe'), wait = ms => new Promise(r => setTimeout(r, ms)), f1 = x => +x.toFixed(2);
+F.style.width = '405px'; F.src = '../site/?photo=loft-lamp&end=shoreline';
+F.onload = async () => { const w = F.contentWindow, D = F.contentDocument; if (!D.querySelector('#reel')) return; await D.fonts.ready; await wait(3500); w.eval('pull.scrollTop = END()'); await wait(4000);
+  const L = w.eval("T.filter(o => o.as !== 'pic' && (o.as === 'spit' || /^[lw]\\d+$/.test(o.e && o.e.id || '')))").map(o => { const c = o.el.cloneNode(true), b = o.el; return {id:o.as === 'spit' ? 'spit' : o.e.id, c, w:b.offsetWidth, h:b.offsetHeight}; }).sort((a, b) => a.h - b.h || a.w - b.w);
+  const reel = D.querySelector('#reel'), hold = D.createElement('div'); hold.className = 'fd live'; hold.style.cssText = 'position:absolute;left:-15px;top:-15px;width:720px;height:372px;visibility:visible!important;opacity:1!important;overflow:visible;background:none';
+  const s = D.createElement('style'); s.textContent = 'html,body{background:#171513!important;overflow:visible!important}html *{overflow-clip-margin:0}body *:not(.hold_):not(.hold_ *){visibility:hidden!important}.hold_{visibility:visible!important}.hold_ .tl{box-shadow:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}.device,.frame,#reel{overflow:visible!important;clip-path:none!important;contain:none}'; D.head.append(s); hold.classList.add('hold_');
+  D.querySelectorAll('#reel > *').forEach(e => { if (!e.matches('canvas')) e.remove(); }); reel.append(hold);
+  const pages = [[]], J = []; let x = 6, y = 6, rh = 0; for (const o of L){ if (x + o.w > 714){ x = 6; y += rh + 6; rh = 0; } if (y + o.h > 366){ pages.push([]); x = 6; y = 6; rh = 0; } pages[pages.length - 1].push([o, x, y]); J.push([o.id, pages.length - 1, x, y, o.w, o.h].map(v => typeof v === 'number' ? f1(v) : v)); x += o.w + 6; rh = Math.max(rh, o.h); }
+  for (const e of [D.querySelector('.device'), D.querySelector('.frame')]){ const r = e.getBoundingClientRect(); e.style.setProperty('width', r.width + 'px', 'important'); e.style.setProperty('height', r.height + 'px', 'important'); e.style.setProperty('margin', '0', 'important'); e.style.setProperty('max-width', 'none', 'important'); }
+  F.style.width = '720px'; await wait(500); { const r = reel.getBoundingClientRect(); hold.style.left = -r.left + 'px'; hold.style.top = -r.top + 'px'; }
+  const n = document.querySelector('#n'); let k = 0; const show = () => { hold.replaceChildren(...pages[k].map(([o, x, y]) => { o.c.style.left = x + 'px'; o.c.style.top = y + 'px'; o.c.style.width = o.w + 'px'; o.c.style.height = o.h + 'px'; return o.c; })); n.setAttribute('aria-label', 'part ' + k + ' of ' + pages.length); n.blur(); };
+  n.onclick = () => { k++; show(); }; show(); document.title = 'ready ' + J.map(j => j.join(',')).join(' '); n.textContent = 'plates ready'; };
+</script></body></html>
