@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Film plates</title>
+<style>html,body{margin:0;background:#000;color:#fff}body{width:1080px;height:992px;overflow:hidden}#n{position:absolute;right:0;bottom:0;width:60px;height:30px;border:0;background:#000;color:#000;z-index:3;outline:0}iframe{position:absolute;left:0;top:0;width:405px;height:720px;border:0;transform:scale(2.6666667);transform-origin:0 0}</style></head>
+<body><iframe aria-hidden="true" title="" src="../site/?photo=loft-lamp&end=shoreline"></iframe><button id="n" aria-label="loading"></button>
+<script>
+/* the Type Studies project of the phone site on plain black, so it can be filmed sharp */
+const Q = new URLSearchParams(location.search), F = document.querySelector('iframe'), wait = ms => new Promise(r => setTimeout(r, ms)), f1 = x => +x.toFixed(2);
+F.onload = async () => { const w = F.contentWindow, D = F.contentDocument; await D.fonts.ready; await wait(3000); w.eval('goRoom(1)'); await wait(2500); w.eval("openProject('types')"); await wait(3000);
+  const s = D.createElement('style'); s.textContent = `html,body{background:#000!important}body *:not(.open):not(.open *){visibility:hidden!important}.sheet-wrap.open{overflow:visible!important;box-shadow:none!important;transition:none!important;background:none!important}.sheet-wrap.open *{text-shadow:none!important}
+  .sheet-wrap.open .sheet{overflow:visible!important;-webkit-mask:none!important;mask:none!important;-webkit-mask-image:none!important;mask-image:none!important}.strip img,.tarea,.tbar input[type=range]{visibility:hidden!important}`; D.head.appendChild(s); await wait(400);
+  const el = D.querySelector('#sheet-project'), q = x => D.querySelector(x), o = el.getBoundingClientRect(), R = {}; D.activeElement && D.activeElement.blur(); Object.entries({pjkey:'.pjkey', bk:'#bk', strip:'#bk .strip', count:'#bk .count', span:'#bk .count span', under:'#bk .under', h2:'#bk h2', range:'#bk input[type=range]', tarea:'#bk .tarea', abc:'#bk .s-abc', gal:'#pj-gal'}).forEach(([k, x]) => { const r = q(x).getBoundingClientRect(); R[k] = [r.left, r.top, r.width, r.height].map(f1); }); R.fs = w.getComputedStyle(q('#bk .tarea')).fontSize;
+  D.querySelectorAll('#reel > *:not(.open)').forEach(e => { if (!e.matches('canvas')) e.remove(); });
+  const n = document.querySelector('#n'); let k = 0; const show = () => { const p = k < 5 ? k : 0; el.style.setProperty('transform', 'translateY(' + -(300 * p) + 'px)', 'important'); if (k > 4){ const t = q('#bk .strip'); t.style.scrollSnapType = 'none'; t.scrollLeft = t.clientWidth * (k - 4); } n.setAttribute('aria-label', 'part ' + k); n.blur(); };
+  n.onclick = () => { k++; show(); }; show(); document.title = 'ready ' + JSON.stringify(R); n.textContent = 'plates ready'; };
+</script></body></html>
