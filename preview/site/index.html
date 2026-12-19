@@ -1756,15 +1756,12 @@ html:root #reel > .sheet-wrap .form ::placeholder{color:rgb(246 243 238/.68)}
 /* one step between one question and the next, whatever kind of question it is */
 html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form{--fg:28px;gap:var(--fg)}html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form .row2{gap:var(--fg) 28px}html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form fieldset{padding-top:0}
 @container screen (min-width:761px){html:root #reel > .sheet-wrap:not(#sheet-project)[id] .form{--fg:22px}}
-/* a phone's margin is narrow: the marks come down with it, so there is still air on both sides of them */
-@container screen (max-width:760px){html:root #reel > .sheet-wrap .form .dim .fold_ b,html:root #reel > .sheet-wrap .m-group .num_{font-size:10px!important;letter-spacing:0!important;text-indent:0}html:root #reel > .sheet-wrap .form .dim .fold_ b{top:.7em}html:root #reel > .sheet-wrap .m-group .num_{top:calc((var(--s2) - 10px)*.72)}
-  html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{width:9px;height:9px;top:.84em;left:calc((var(--mg) + 9px)/-2)}html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::before{outline-width:1px;outline-offset:2px}}
 /* ═══ THE MARGIN ═══ in every pop-up, on every screen: circles and numbers hang in the margin, and every line of words, the first or the third, starts on one edge. The title, the labels, the choices, what you type, Send. */
-html:root #reel > .sheet-wrap:not(#sheet-project){--gut:0px}
-html:root #reel > .sheet-wrap .form .picks input + span,html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span{padding-left:0}
-html:root #reel > .sheet-wrap .form .picks input + span::before{left:calc((var(--mg) + 9px)/-2)}html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{left:calc((var(--mg) + 11px)/-2)}
-.fold_ > span:first-child{position:relative;display:block}html:root #reel > .sheet-wrap .form .dim .fold_ b{position:absolute;left:calc(var(--mg)*-1);width:var(--mg);text-align:center;text-indent:.07em;top:.34em;margin:0!important}
-html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .sheet-wrap .m-group .num_{position:absolute;left:calc(var(--mg)*-1);width:var(--mg);text-align:center;text-indent:.09em;top:calc((var(--s2) - var(--sm))*.8);margin:0}
+html:root #reel > .sheet-wrap:not(#sheet-project){--gut:0px;--in2:27px}
+html:root #reel > .sheet-wrap .form .picks input + span,html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span{padding-left:var(--in2)}
+html:root #reel > .sheet-wrap .form .picks input + span::before{left:0}html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{left:3px;width:10px;height:10px;top:.8em}html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::before{outline-width:1px;outline-offset:2px}
+.fold_ > span:first-child{position:relative;display:block}html:root #reel > .sheet-wrap .form .dim .fold_ b{display:inline-block!important;width:var(--in2);margin:0 0 0 calc(var(--in2)*-1)!important}.fold_ > span:first-child{padding-left:var(--in2)}
+
 @container screen (max-width:760px){
   html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding:0 var(--in) 0 calc(var(--in) + var(--gut))!important}.cap_{left:calc(var(--in,var(--mg)) + var(--gut,0px))}
   html:root #reel > .sheet-wrap .form .picks{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -1772,7 +1769,6 @@ html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .shee
 @container screen (min-width:761px){
   .sheet-wrap[data-from=r] > .cap_{box-sizing:border-box;padding-left:var(--gut)}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r] .sheet-body{padding:0 0 0 var(--gut)!important}
-  .roll_,.foldb_ > div{margin-left:calc(var(--mg)*-1);padding-left:var(--mg)}
   .sheet-wrap[data-from=b] .sheet-body > :is(form,.main_){padding-left:var(--gut)}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] .form :is(.row2,.picks){column-gap:calc(26px + var(--gut))}
 }
