@@ -14,7 +14,6 @@
 <link rel="preload" as="image" href="brand/care-of-tanner-light.webp">
 <link rel="icon" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/favicon.png">
-<script>{const p=new URLSearchParams(location.search).get("pop");document.documentElement.dataset.pop=/^[abc]$/.test(p)?p:"a"}</script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    care of TANNER — Issue 01, Autumn/Winter 2026
@@ -1699,9 +1698,8 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
 @container screen (min-width:761px){.pullkey{right:calc(var(--mg) + 18px)!important}}@container screen (max-width:760px){.pullkey{left:calc(var(--mg) + 13px);right:calc(var(--mg) + 13px)}.pullkey::before{inset:-1px -13px}}
 .fr #shut{margin-right:16px}
 
-/* ═══ WHERE THINGS COME FROM ═══ on a computer. The row at the bottom is a map: About at the left, Studio in the middle, World at the right. What each one opens comes in from that side, and what you fill in stands on that side.
-   The glass covers the whole page and you still see the page through it. It is thickest behind the words and thins out as it goes away from them. Nothing has a box round it: one column, as wide as a hand-written note and no wider.
-   A click anywhere off the column, Close, Escape, Back, or a push the way it came all put it away. On a phone everything still comes up from the bottom. */
+/* ═══ WHERE THINGS COME FROM ═══ on a computer. The row at the bottom is a map: About at the left, Studio in the middle, World at the right. What each one opens comes in from that side, and what you fill in stands on that side:
+   one column, as wide as a hand-written note and no wider. A click anywhere off the panel, Close, Escape, Back, or a push the way it came all put it away. On a phone everything still comes up from the bottom. */
 .cap_{position:absolute;z-index:3;left:var(--in,var(--mg));right:var(--in,var(--mg));top:clamp(20px,2.6cqh,28px);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:400 var(--nav)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .cap_ > span{color:var(--rd)}.cap_ .shut_{right:auto;top:auto;position:relative}
 .nw{display:inline-block}.b_{display:none}.side_ .b_{display:inline}
@@ -1711,7 +1709,7 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=l]{inset:0 calc(var(--over)*-1) 0 0!important;--tint:90deg}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 calc(var(--over)*-1)!important;--tint:270deg}
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{inset:calc(var(--over)*-1) 0 0 0!important;--oy:var(--over);--cw:min(100cqi - var(--mg)*2,clamp(820px,62cqi,900px));--c1:clamp(228px,18.8cqi,280px);--cg:clamp(40px,4.4cqi,52px)}
-  html:root #reel > #sheet-process:not(#sheet-project)[data-from]{--cw:min(100cqi - var(--mg)*2,1100px)}
+  html:root #reel > #sheet-process:not(#sheet-project)[data-from]{--cw:min(100cqi - var(--mg)*2,1100px);--c1:clamp(252px,24cqi,300px)}
   .sheet-wrap:not(#sheet-project)::before{-webkit-backdrop-filter:blur(13px) saturate(1.25) brightness(.92);backdrop-filter:blur(13px) saturate(1.25) brightness(.92);box-shadow:none;
     background:linear-gradient(var(--tint,90deg),rgb(21 19 17/.70),rgb(21 19 17/.60) 34%,rgb(21 19 17/.34) 74%,rgb(21 19 17/.28))}
   .sheet-wrap[data-from=b]::before{background:radial-gradient(70% 120% at 50% 50%,rgb(21 19 17/.66),rgb(21 19 17/.58) 55%,rgb(21 19 17/.36))}
@@ -1767,6 +1765,7 @@ html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .shee
 @container screen (max-width:760px){
   html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding:0 var(--in) 0 calc(var(--in) + var(--gut))!important}.cap_{left:calc(var(--in,var(--mg)) + var(--gut,0px))}
   html:root #reel > .sheet-wrap .form .picks{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  html:root #reel > .sheet-wrap .form legend small{display:block}html:root #reel > .sheet-wrap .form legend small::before{content:none}
 }
 @container screen (min-width:761px){
   .sheet-wrap:is([data-from=l],[data-from=r]) > .cap_{box-sizing:border-box;padding-left:var(--gut)}
@@ -1776,33 +1775,16 @@ html:root #reel > .sheet-wrap .m-group{position:relative}html:root #reel > .shee
   html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b] .form :is(.row2,.picks){column-gap:calc(26px + var(--gut))}
 }
 
-/* ═══ THREE WAYS TO OPEN, to compare, on a computer ═══ a: the clear layer comes up over the whole page and the form stands in the middle of it, no box. b: a small clear card in the middle, the page still there around it.
-   c: a panel from the side its button is on, only as wide as what is in it. In a and b every pop-up opens the same way in the same place. */
+/* ═══ ONE CLEAR PANEL, FROM THE SIDE ITS BUTTON IS ON ═══ only as wide as what is in it, corners like the frame, the page still there beside it */
 @container screen (min-width:761px){
-  /* a */
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project)[data-from]{inset:calc(var(--over)*-1) 0 0 0!important;--oy:var(--over);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--oy) + var(--t) + 2px) 0 calc(var(--b) + 8px)}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]){--cw:clamp(360px,34cqi,430px)}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project)[data-from]::before{background:radial-gradient(64% 120% at 50% 54%,rgb(21 19 17/.68),rgb(21 19 17/.56) 55%,rgb(21 19 17/.34))}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project)[data-from]::after{--lit:90deg;inset:0 0 auto 0;width:auto;height:1px}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project)[data-from] > :is(.cap_,.sheet){position:relative;inset:auto;flex:none}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project)[data-from] > .sheet{flex:0 1 auto;min-height:0;margin-top:26px}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) > .sheet,html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) > .sheet{display:flex;flex-direction:column}
-  html:root[data-pop=a] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) .sheet-body,html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) .sheet-body{height:auto;min-height:0;flex:0 1 auto}
-  /* b */
-  html:root:is([data-pop=b],[data-pop=c]) #reel > .sheet-wrap:not(#sheet-project)[data-from]{--over:0px;--oy:0px;box-shadow:0 0 0 200vmax rgb(10 9 8/.36),0 18px 60px rgb(0 0 0/.34)!important}
-  html:root:is([data-pop=b],[data-pop=c]) #reel > .sheet-wrap:not(#sheet-project)[data-from]::before{background:linear-gradient(180deg,rgb(255 255 255/.07),transparent 110px),rgb(21 19 17/.56);box-shadow:inset 0 0 0 1px rgb(255 255 255/.15),inset 0 1px 0 rgb(255 255 255/.34);-webkit-backdrop-filter:blur(20px) saturate(1.3) brightness(.88);backdrop-filter:blur(20px) saturate(1.3) brightness(.88)}
-  html:root:is([data-pop=b],[data-pop=c]) #reel > .sheet-wrap:not(#sheet-project)[data-from]::after{display:none}
-  html:root:is([data-pop=b],[data-pop=c]) .reel.deep :is(#pull,#bk){opacity:.3}html:root[data-pop=a] .reel.deep :is(#pull,#bk){opacity:.1}html:root[data-pop=b] .reel.deep :is(#pull,#bk){opacity:0}.reel.deep :is(#pull,#bk,.fd){pointer-events:none}
-  html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project)[data-from]{--pad:30px;--gut:25px;--cw:clamp(350px,32cqi,400px);box-sizing:border-box;inset:calc(var(--t) - 4px) 0 calc(var(--b) - 4px) 0!important;margin:auto;display:flex;flex-direction:column;width:calc(var(--cw) + var(--pad)*2);height:fit-content;max-height:calc(100cqh - var(--t) - var(--b) + 8px);border-radius:var(--r-in);padding:24px var(--pad) 18px}
-  html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{--cw:min(100cqi - var(--mg)*2 - 60px,clamp(720px,57cqi,810px));--c1:clamp(200px,17.6cqi,252px);--cg:32px}
-  html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project)[data-from] > :is(.cap_,.sheet){position:relative;inset:auto;width:auto!important;flex:none}
-  html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project)[data-from] > .sheet{flex:0 1 auto;min-height:0;margin-top:22px}
-  html:root[data-pop=b] .roll_ > .side_{margin-bottom:20px}html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) .form{gap:13px}html:root[data-pop=b] .sheet-body > .roll_ ~ .act_{padding-top:10px}html:root[data-pop=b] #reel > .sheet-wrap:not(#sheet-project):is([data-from=l],[data-from=r]) .form textarea{min-height:2.6em}
-  /* c */
-  html:root[data-pop=c] #reel > .sheet-wrap:not(#sheet-project)[data-from]{border-radius:var(--r-in);width:calc(var(--cw) + var(--mg)*2)}
-  html:root[data-pop=c] #reel > .sheet-wrap:not(#sheet-project)[data-from=l]{inset:0 auto 0 0!important}
-  html:root[data-pop=c] #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 auto!important}
-  html:root[data-pop=c] #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{--cw:min(100cqi - var(--mg)*4,clamp(740px,58cqi,820px));--c1:clamp(200px,17.6cqi,252px);--cg:36px;--y:30px;inset:calc(var(--mg)*2 + var(--lg)*.854) auto 0 calc(50% - var(--cw)/2 - var(--mg))!important;border-radius:var(--r-in) var(--r-in) 0 0}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]{--over:0px;--oy:0px;box-shadow:0 0 0 200vmax rgb(10 9 8/.36),0 18px 60px rgb(0 0 0/.34)!important}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]::before{background:linear-gradient(180deg,rgb(255 255 255/.07),transparent 110px),rgb(21 19 17/.56);box-shadow:inset 0 0 0 1px rgb(255 255 255/.15),inset 0 1px 0 rgb(255 255 255/.34);-webkit-backdrop-filter:blur(20px) saturate(1.3) brightness(.88);backdrop-filter:blur(20px) saturate(1.3) brightness(.88)}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]::after{display:none}
+  html:root .reel.deep :is(#pull,#bk){opacity:.3}.reel.deep :is(#pull,#bk,.fd){pointer-events:none}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from]{border-radius:var(--r-in);width:calc(var(--cw) + var(--mg)*2)}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=l]{inset:0 auto 0 0!important}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=r]{inset:0 0 0 auto!important}
+  html:root #reel > .sheet-wrap:not(#sheet-project)[data-from=b]{--cw:min(100cqi - var(--mg)*4,clamp(740px,58cqi,820px));--c1:clamp(200px,17.6cqi,252px);--cg:36px;--y:30px;inset:calc(var(--mg)*2 + var(--lg)*.854) auto 0 calc(50% - var(--cw)/2 - var(--mg))!important;border-radius:var(--r-in) var(--r-in) 0 0}
 }
 
 /* Studio never leaves the middle. Its word can grow, the other two keep their own ends */
@@ -2453,12 +2435,11 @@ document.querySelectorAll('.sheet-wrap:not(#sheet-project,#sheet-entry,#sheet-pr
 function edge_(sh){ const a = sh.scrollTop, z = sh.scrollHeight - sh.clientHeight - a; sh.style.setProperty('--ft', Math.min(30, a) + 'px'); sh.style.setProperty('--fb', Math.min(38, Math.max(0, z)) + 'px'); }
 function set_(el){ const s = el.querySelector('.side_'), sh = el.querySelector('.sheet'), ro = el.querySelector('.roll_'); if (s) sh.style.setProperty('--sd', s.offsetHeight + 'px'); edge_(sh); if (ro) edge_(ro); }
 /* out of sight, on the side it came from. On a phone that is always the bottom */
-const POP = document.documentElement.dataset.pop || 'a', from_s = el => phone || POP !== 'c' ? 'b' : el.dataset.from, away_ = el => ({l:'translate3d(calc(-100% - 64px),0,0)', r:'translate3d(calc(100% + 64px),0,0)', b:`translate3d(0,calc(100% + ${phone || POP !== 'a' ? 130 : 0}px),0)`})[from_s(el)];
+const from_s = el => phone ? 'b' : el.dataset.from, away_ = el => ({l:'translate3d(calc(-100% - 64px),0,0)', r:'translate3d(calc(100% + 64px),0,0)', b:'translate3d(0,calc(100% + 130px),0)'})[from_s(el)];
 reel.addEventListener('click', e => { if (openSheetEl && !phone && !e.target.closest('.sheet-wrap,.fr,.dr,button,a')) closeSheet(); });
 let slab_ = null;   /* the sheet that is up, or on its way up or down: the glass behind bends where it is */
 const tiles_ = [...document.querySelectorAll('.sheet-wrap:not(#sheet-project)')], still_ = el => [el, el.querySelector('.sheet')].forEach(x => x.getAnimations().forEach(a => a.cancel()));
 tiles_.forEach(el => { const x = document.createElement('button'), c = document.createElement('div'); x.type = 'button'; x.className = 'shut_'; x.textContent = 'Close ×'; x.onclick = () => closeSheet(); c.className = 'cap_'; c.append(el.querySelector('.sheet-head span'), x); el.prepend(c);
-  let off = false; const past = e => { if (phone || !el.contains(e.target)) return false; const r = el.querySelector('.sheet').getBoundingClientRect(); return e.clientX < r.left - 24 || e.clientX > r.right + 24; }; el.addEventListener('pointerdown', e => { off = past(e); }); el.addEventListener('click', e => { if (off && past(e)) closeSheet(); });
   const ro = el.querySelector('.roll_'); if (ro) ro.addEventListener('scroll', () => edge_(ro), {passive:true}); el.addEventListener('click', e => { if (e.target.closest('.x,[data-close]')) closeSheet(); });
   const sh = el.querySelector('.sheet'); sh.addEventListener('scroll', () => edge_(sh), {passive:true}); new ResizeObserver(() => { if (openSheetEl === el) set_(el); }).observe(sh.firstElementChild); let p0 = null, d = 0, t0 = 0, on = false;
   /* push it back the way it came */
@@ -3019,7 +3000,7 @@ let sy = 0, sd = 0, sAt = 0; pull.addEventListener('scroll', () => { dirty = tru
 /* you never stop halfway through the door: once the words have gone it takes you the rest of the way; start back out and it takes you back to the words */
 function door_(n){ if (!walked || mv || g || fingers || openSheetEl || going === gid && going || n - sAt < 170 || !sAt) return; sAt = 0; if (arrived){ if (pull.scrollTop < END() - 1) go(END, 400); return; } if (pull.scrollTop < wd.offsetTop - H * .3) return; sd > 0 ? go(END, cl((END() - pull.scrollTop) / H * 1100, 500, 1300)) : leave(); }
 /* where the sheet is this frame, told to the glass in its own units */
-let sl_ = ''; function slab__(n){ let s = [0, 0, 0, 0, 0, 0, 0]; if (slab_ && slab_.classList.contains('open') && wld_ <= 0){ const r = slab_.getBoundingClientRect(), q = reel.getBoundingClientRect(), f = from_s(slab_); let [l, t, e, b] = [r.left - q.left, r.top - q.top, r.right - q.left, r.bottom - q.top + 120]; if (!phone && (POP === 'a' || f !== 'b')){ if (f !== 'r') l -= 120; if (f !== 'l') e += 120; if (f !== 'b') t -= 120; } if (POP === 'b' && !phone) b -= 120;
+let sl_ = ''; function slab__(n){ let s = [0, 0, 0, 0, 0, 0, 0]; if (slab_ && slab_.classList.contains('open') && wld_ <= 0){ const r = slab_.getBoundingClientRect(), q = reel.getBoundingClientRect(), f = from_s(slab_); let [l, t, e, b] = [r.left - q.left, r.top - q.top, r.right - q.left, r.bottom - q.top + 120]; if (f === 'l') l -= 120; if (f === 'r') e += 120; if (f !== 'b') t -= 120;
   s = [(l + e) / 2 / H, 1 - (t + b) / 2 / H, (e - l) / 2 / H, (b - t) / 2 / H, (parseFloat(getComputedStyle(slab_).borderTopLeftRadius) || 16) / H, (phone ? 30 : 44) / H, f === 'b' ? 1 : 2]; } const k = s.map(x => x.toFixed(4)).join(); if (k !== sl_){ sl_ = k; busy_ = n; WET && WET.slab(s); } }
 const PART = OP.map((o, n) => ['h1', '.one', '.deck', '.offer'].map(q => o.querySelector(q)).map((e, i) => ({e, i, v:-1})).filter(x => n || x.i !== 1));
 function unfold_(dt, now){ if (!walked) return; const y = pull.scrollTop; PART.forEach((l, n) => { const p = (y - pin_(n)) / H; if (p < -1.2 || p > DWELL + 1.1) return; const a = n ? -.30 : Math.min(-.02, -(meetY - slotY) / H);

@@ -18,19 +18,16 @@ p{color:#F6F3EE}h1{font-size:15px;font-weight:600}
 <body>
 <div class="stage"><iframe title="The site at computer size" allow="autoplay; encrypted-media"></iframe></div>
 <div class="bar">
-  <div class="row" id="which" role="group" aria-label="Version"><button data-v="a">A. Open</button><button data-v="b">B. Card</button><button data-v="c">C. Side</button></div>
   <div class="row" id="what" role="group" aria-label="Pop-up"><button data-o="0">Get in touch</button><button data-o="1">Start a project</button><button data-o="2">Add to Orbit</button><button data-o="">Close</button></div>
   <p class="hint">This is the computer version. Turn your phone sideways to see it larger. You can tap and scroll inside it too.</p>
 </div>
 <script>
-const q = new URLSearchParams(location.search), f = document.querySelector('iframe'), stage = document.querySelector('.stage'), W = 1280, H = 800; let v = /^[abc]$/.test(q.get('v')) ? q.get('v') : 'a', open_ = '';
+const q = new URLSearchParams(location.search), f = document.querySelector('iframe'), stage = document.querySelector('.stage'), W = 1280, H = 800; let open_ = '';
 const land = () => innerWidth > innerHeight && innerHeight <= 560;
 function fit(){ const k = land() ? Math.min(innerHeight / H, (innerWidth - 150) / W) : Math.min(innerWidth / W, (innerHeight - 190) / H); f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = `scale(${k})`; stage.style.height = H * k + 'px'; stage.style.width = land() ? W * k + 'px' : '100%'; f.style.left = land() ? 0 : Math.max(0, (innerWidth - W * k) / 2) + 'px'; }
-function marks(){ document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
-function load(){ marks(); f.src = `../site/?photo=loft-lamp&end=shoreline&pop=${v}#${['story', 'practice', 'world'][open_ || 0]}`; }
+function load(){ f.src = `../site/?photo=loft-lamp&end=shoreline#${['story', 'practice', 'world'][open_ || 0]}`; }
 function show(n){ open_ = n; const w = f.contentWindow; if (!w || !w.closeSheet) return; if (n === '') return w.closeSheet(); w.closeSheet(); w.goRoom(+n); setTimeout(() => w.openSheet(['sheet-hello', 'sheet-contact', 'sheet-add'][n]), 1500); }
 f.addEventListener('load', () => { if (open_ !== '') setTimeout(() => f.contentWindow.openSheet(['sheet-hello', 'sheet-contact', 'sheet-add'][open_]), 1100); });
-document.querySelector('#which').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v !== v){ v = b.dataset.v; if (open_ === '') open_ = '0'; load(); } };
 document.querySelector('#what').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.o); };
 addEventListener('resize', fit); open_ = q.get('o') || '0'; fit(); load();
 </script>
