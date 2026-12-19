@@ -65,6 +65,7 @@
   --gap:2px;
   --radius:calc(var(--mg) + var(--hgt)/2 + var(--reveal));   /* the same centre as the pill that stands in it: the margin, and half a pill. size() sets it to the pixel */
   --r-in:calc(var(--radius) - var(--reveal));
+  --rs:calc(var(--r-in) / 2);   /* the small corner: half the frame's. Buttons, the key, the pieces on the wall */
 
   /* inside the screen (screen-relative — resolved where used) */
   --m:clamp(16px,2.4cqi,36px);          /* THE margin */
@@ -211,7 +212,7 @@ html.night .lamp{mix-blend-mode:color;opacity:.13}
   opacity:0;animation:exhale 1s var(--arrive) 4.5s forwards}
 .hud > *{position:absolute;pointer-events:auto}
 @keyframes exhale{to{opacity:1}}
-.chip{display:flex;align-items:center;gap:.7em;height:clamp(34px,2.7cqi,42px);padding:0 1.1em;border-radius:999px;
+.chip{display:flex;align-items:center;gap:.7em;height:clamp(34px,2.7cqi,42px);padding:0 1.1em;border-radius:var(--rs);
   background:rgb(18 17 15/.42);box-shadow:inset 0 0 0 1px rgb(255 255 255/.16);
   font:400 clamp(11px,.82cqi,13px)/1 var(--mono);letter-spacing:.04em;color:var(--osd);white-space:nowrap;
   text-shadow:.6px 0 0 rgb(216 16 47/.4),-.6px 0 0 rgb(47 98 196/.4);transition:background .2s var(--ui)}
@@ -296,7 +297,7 @@ html[data-room=story] #story,html[data-room=practice] #practice,html[data-room=w
 /* no native scroll bar (it took a gutter and cut the colour bands short); a thin pill like the room buttons floats in only while you scroll */
 .room-scroll::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
 .sheet{scrollbar-width:none}
-.sbar{position:absolute;left:0;top:0;z-index:11;width:8px;height:56px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s var(--ui);will-change:transform,opacity;
+.sbar{position:absolute;left:0;top:0;z-index:11;width:8px;height:56px;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .25s var(--ui);will-change:transform,opacity;
   background:rgb(18 17 15/.38);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18),0 6px 20px -10px rgb(0 0 0/.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
 .sbar.on,.sbar.drag{opacity:1;transition-duration:.1s;pointer-events:auto;cursor:grab;touch-action:none}
 .sbar.drag{cursor:grabbing;background:rgb(18 17 15/.55)}
@@ -1200,7 +1201,7 @@ html:root .cvmore > h3:first-of-type{margin-top:1.6em}
 
 /* UPLOAD ── a native file input, its button drawn as the outlined pill */
 .form .upload input{padding:.55em .6em;font:400 var(--t-mono)/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2)}
-.form .upload input::file-selector-button{margin-right:1em;height:32px;padding:0 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--ink);
+.form .upload input::file-selector-button{margin-right:1em;height:32px;padding:0 14px;border:0;border-radius:var(--rs);background:none;box-shadow:inset 0 0 0 1px var(--ink);
   font:400 var(--t-mono)/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 /* ORBIT MEDIA ── a post's link can carry a photo, a clip or a sound. Same tiles, same rules:
    clips loop silently in the tile and play with sound in the close-up; a sound plays in place from the tile. */
@@ -1337,7 +1338,7 @@ html:root .post img,html:root .bd img{filter:brightness(.51) saturate(1.1)}
 /* the doors, where they have always been. Two stay quiet, one turns into its offer. None of them leaves. */
 /* three pills. A pill is always somewhere to go or something to do, so it always looks like one. */
 .row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}   /* the space between them is always the same on both sides */
-.dr,.light{position:relative;display:flex;align-items:center;justify-content:center;height:var(--hgt);padding:0 1.2em;border-radius:999px;pointer-events:auto;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui),box-shadow .7s var(--ui)}
+.dr,.light{position:relative;display:flex;align-items:center;justify-content:center;height:var(--hgt);padding:0 1.2em;border-radius:var(--rs);pointer-events:auto;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui),box-shadow .7s var(--ui)}
 .dr::after,.light::after{content:"";position:absolute;inset:-8px -3px}.dr b{font-weight:400}
 .dr i{display:none;flex:none;width:6px;height:6px;margin-right:.65em;border-radius:50%;background:#E0183A}.dr.on i{display:block}
 @media (hover:hover) and (pointer:fine){.dr:hover,.light:hover{background:rgb(var(--pill)/.82)}}
@@ -1438,7 +1439,7 @@ html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180de
 .k-idea{--k:#B99AF5;--kt:#CDB5FF}.k-sensation{--k:#2F86FF;--kt:#5AA2FF}.k-artifact{--k:#fff;--kt:#fff}.k-link,.k-spit{--k:#F02347;--kt:#ff6b7c}
 .dot{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k)}
 
-.fd{z-index:2;visibility:hidden;overflow:hidden;touch-action:none}
+.fd{z-index:2;visibility:hidden;overflow:hidden;touch-action:none}html,body{overscroll-behavior:none}
 .fd.live{pointer-events:auto;z-index:4;cursor:grab}
 .fd .in{position:absolute;width:0;height:0}.rm{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 
@@ -1449,7 +1450,7 @@ html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180de
 .told .meta{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .tl.home{cursor:inherit}
 /* ONE TILE ── a plain panel a shade lighter than the wall, no line round it, the frame's rounded corners, white type. One size of title, one of text, one small word */
-.fd{--r:14px;background:radial-gradient(120% 85% at 50% 38%,#24211e,#171513 62%,var(--ground))}.rm{will-change:transform}
+.fd{--r:var(--rs);background:radial-gradient(120% 85% at 50% 38%,#24211e,#171513 62%,var(--ground))}.rm{will-change:transform}
 .tl,.tl img,.tl .mv{border-radius:var(--r)}.tl.home,.tl.home img{border-radius:var(--hr,var(--r))}
 .tl.note{--pd:18px;display:flex;flex-direction:column;align-items:stretch;padding:var(--pd);overflow:hidden;background:#2c2926}
 .tl .vb,.tl .at{display:block;font:400 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}.tl .vb{color:var(--kt)}
@@ -1458,7 +1459,7 @@ html:root #reel > #sheet-project .sheet{-webkit-mask-image:linear-gradient(180de
 .tl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* listen */
 .tl .mk{position:absolute;right:var(--pd);top:var(--pd);width:0;height:0;margin-top:-1px;border-left:11px solid var(--kt);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
-.tl .em{display:block;margin-top:16px;border-radius:12px;background:rgb(255 255 255/.07);overflow:hidden;pointer-events:none}.tl .em.spotify{height:80px}.tl .em.soundcloud{height:120px}.tl .em iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}.tl .em.soundcloud iframe{height:120px}
+.tl .em{display:block;margin-top:16px;border-radius:var(--r);background:rgb(255 255 255/.07);overflow:hidden;pointer-events:none}.tl .em.spotify{height:80px}.tl .em.soundcloud{height:120px}.tl .em iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}.tl .em.soundcloud iframe{height:120px}
 .tl.now .em,.tl.now .em iframe{pointer-events:auto}
 .tl .ap{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;color:#fff;flex-wrap:nowrap}.tl .ap-b{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:none;cursor:pointer}.tl .ap-b .ap-l{display:none}.tl .ap-b i{width:0;height:0;margin-left:3px;border-left:12px solid #171513;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}.tl .ap.on .ap-b i{width:11px;height:13px;margin:0;border:0;border-left:4px solid #171513;border-right:4px solid #171513;box-sizing:border-box}
 .tl .ap-bar{order:0;flex:1 1 auto;min-width:0;height:16px;position:relative}.tl .ap-bar::before{background:rgb(255 255 255/.4)}.tl .ap-fill{background:var(--k);height:3px;margin-top:-1px}.tl .ap-t{display:block;flex:none;font:400 11px/1 var(--mono);color:#fff}
@@ -1546,7 +1547,7 @@ html:root #reel > .sheet-wrap .form .dim b{display:none}
 .pg .grp .num{transition:color .9s var(--ui)}.reel.onred .pg .grp:not(.k-idea,.k-sensation) .num{color:#fff}
 .pg :is(#kinds,#index){margin-top:clamp(40px,3.4cqi,52px)}.pg #kinds .grp{--c_:var(--kt)}.pg #kinds .grp .num{color:var(--kt);text-transform:uppercase}.pg #kinds .grp + .grp{margin-top:clamp(32px,2.7cqi,42px)}.pg #kinds .grp h3 + p{margin:.55em 0 0}
 /* pills: the glass is its own layer, so it can ease to a new width while the word changes */
-.dr{background:none!important;box-shadow:none}.dr .bg{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui)}.dr .lab{position:relative;display:flex;align-items:center}.dr u{display:inline-block;text-decoration:none}.dr .gone{position:absolute;top:0;bottom:0;display:flex;align-items:center;white-space:pre;pointer-events:none}.dr .gone i{display:block!important;margin:0!important}
+.dr{background:none!important;box-shadow:none}.dr .bg{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:var(--rs);background:rgb(var(--pill)/.5);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.2);transition:background .4s var(--ui)}.dr .lab{position:relative;display:flex;align-items:center}.dr u{display:inline-block;text-decoration:none}.dr .gone{position:absolute;top:0;bottom:0;display:flex;align-items:center;white-space:pre;pointer-events:none}.dr .gone i{display:block!important;margin:0!important}
 @media (hover:hover) and (pointer:fine){.dr:hover .bg{background:rgb(var(--pill)/.82)}}
 html:root #reel > .sheet-wrap .form .dim i{font:inherit;font-style:normal}html:root #reel > .sheet-wrap .form .dim{font-size:calc(var(--h3)*.86)!important;line-height:.98!important;margin-top:2em}html:root #reel > .sheet-wrap .form legend{font-size:calc(var(--h3)*1.26)!important}
 
@@ -1676,8 +1677,8 @@ html:root #reel > .sheet-wrap .act_ .send{display:grid;gap:8px}html:root #reel >
 
 /* the tools of the World, and Close over a picture: the same small glass as the pills */
 html.onwall .dr .bg,.reel.looking .dr .bg{-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);background:rgb(var(--pill)/.58)}
-.pullkey::before{content:"";position:absolute;z-index:-1;inset:-1px -18px;border-radius:999px;background:rgb(var(--pill)/.58);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.16);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
-#shut::before{content:"";position:absolute;z-index:-1;inset:-12px -16px;border-radius:999px;background:rgb(var(--pill)/.58);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.16);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
+.pullkey::before{content:"";position:absolute;z-index:-1;inset:calc(50% - var(--hgt)/2) -18px;border-radius:var(--rs);background:rgb(var(--pill)/.58);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.16);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
+#shut::before{content:"";position:absolute;z-index:-1;inset:calc(50% - var(--hgt)/2) -16px;border-radius:var(--rs);background:rgb(var(--pill)/.58);box-shadow:inset 0 0 0 1px rgb(var(--ring)/.16);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
 html.onwall .fr .home .logo,.reel.looking .fr .home .logo{filter:drop-shadow(0 0 9px rgb(0 0 0/.55)) drop-shadow(0 1px 2px rgb(0 0 0/.35))}
 
 /* About comes up the way the other two do. It waits until the line that carries you in has met it, then title, words and button arrive together */
@@ -2827,12 +2828,12 @@ let slotY = 0, W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME
 const RUN = 1.5, PIN = .8, FREE = 2.75, SHOWN = 2.42, SEQ = {go:[.10, .14, .42], ride:[.34, 1.50], h1:[.92, 1.52], deck:[1.28, 1.90], offer:[1.72, 2.32]};
 /* where a room stands when you are in it: in the middle of the frame */
 const land_ = n => n ? TRACK[n].offsetTop + (TRACK[n].offsetHeight - H) / 2 : H * SHOWN;
-let RR = 24; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLeftRadius) || 24; W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; { const R = (M + DR[0].offsetHeight / 2).toFixed(2) + 'px', d = document.documentElement; if (d.r_ !== R){ d.r_ = R; d.style.setProperty('--radius', `calc(${R} + var(--reveal))`); RR = parseFloat(R); } } TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
+let RR = 24, rr = 10; function size(){ RR = parseFloat(getComputedStyle(reel).borderTopLeftRadius) || 24; W = reel.clientWidth; H = reel.clientHeight; phone = W <= 760; const r = reel.getBoundingClientRect(); M = fr.getBoundingClientRect().left - r.left; { const h = DR[0].offsetHeight, R = (h / 2).toFixed(2) + 'px', d = document.documentElement; rr = h / 4; if (d.r_ !== R){ d.r_ = R; d.style.setProperty('--radius', `calc(${R} + var(--reveal))`); d.style.setProperty('--rs', rr.toFixed(2) + 'px'); RR = parseFloat(R); } } TT = M + fr.querySelector('.top').offsetHeight + (phone ? 12 : 16); BB = M + DR[0].offsetHeight + (phone ? 14 : 18);
   /* what scrolls is gone well before it reaches the mark or the pills: AIR is the clear space it leaves, SOFT is how softly it goes */
   AIR = H < 440 ? 0 : phone ? 10 : 14; SOFT = H < 440 ? 18 : phone ? 28 : H < 780 ? 18 : 24; if (!phone && H >= 440 && H < 780) AIR = 10;
   for (const [k, v] of [['--M', M], ['--t', TT], ['--b', BB], ['--hold', TT + AIR + SOFT + 6]]) reel.style.setProperty(k, v + 'px');
   $('#sp').style.height = H * PIN + 'px'; reel.style.setProperty('--dwell', Math.round(H * (FREE - PIN)) + 'px'); reel.style.setProperty('--half', Math.round((H - TT - BB - 2 * AIR) / 2) + 'px'); wd.style.height = H * 2 + 'px'; pull.style.webkitMaskImage = pull.style.maskImage = `linear-gradient(180deg,transparent ${TT + AIR}px,#000 ${TT + AIR + SOFT}px,#000 ${H - BB - AIR - SOFT}px,transparent ${H - BB - AIR}px)`;
-  doors_(); { const r = OP[0].getBoundingClientRect(), o = LAMPS[0].parentNode.getBoundingClientRect(); TRACK[0].style.marginBottom = phone ? '' : Math.max(0, Math.round((H - TT - BB - 2 * AIR) / 2 - (r.bottom - o.bottom))) + 'px'; } center_(); line_(); LEAF.forEach((l, n) => { l.style.scrollMarginTop = l.offsetTop - land_(n) + 'px'; }); build(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); if (bookOn) hold_(); if (lookOn){ rest_(); lk.querySelectorAll('img').forEach(fit_); lk.scrollLeft = L_.n * lk.clientWidth; } dirty = true; }
+  doors_(); { const r = OP[0].getBoundingClientRect(), o = LAMPS[0].parentNode.getBoundingClientRect(); TRACK[0].style.marginBottom = phone ? '' : Math.max(0, Math.round((H - TT - BB - 2 * AIR) / 2 - (r.bottom - o.bottom))) + 'px'; } center_(); line_(); LEAF.forEach((l, n) => { l.style.scrollMarginTop = l.offsetTop - land_(n) + 'px'; }); rehang(); if (arrived) pull.scrollTop = END(); else if (here >= 0 && W !== W0) { /* turned the phone: stay in the room you were in */ const l = LEAF[here]; pull.scrollTop = l.offsetTop + l.offsetHeight * (at0 || 0); } W0 = W; if (WET) WET.size(W, H); if (bookOn) hold_(); if (lookOn){ rest_(); lk.querySelectorAll('img').forEach(fit_); lk.scrollLeft = L_.n * lk.clientWidth; } dirty = true; }
 const END = () => pull.scrollHeight - pull.clientHeight;
 /* a heading starts level with its words and goes with them. Where the words are longer than the frame it waits at the top of the page while they go by, and leaves with the last line of them */
 function doors_(){ const s = reel.style, D = OP.map(o => o.querySelector('.deck')); slot.style.fontSize = getComputedStyle(spoken).fontSize; s.setProperty('--one', Math.ceil(slot.offsetHeight * 1.06) + 'px'); s.setProperty('--dk', '0px'); s.setProperty('--dk', Math.ceil(Math.max(...D.map(d => d.getBoundingClientRect().height))) + 'px');
@@ -2852,7 +2853,7 @@ let wD = 0, wld_ = 0, came = 0; function paint(){
   fd.style.visibility = wld > 0 ? 'visible' : 'hidden'; const was = arrived; arrived = wld >= 1 && e > H; { const k = !mv && !now_ && y > dT - H * .2; if (k !== keyb.on_){ keyb.on_ = k; keyb.classList.toggle('on', k); } }
   if (arrived !== was){ fd.classList.toggle('live', arrived); document.documentElement.classList.toggle('onwall', arrived); vel = [0, 0]; came = performance.now(); if (arrived){ if (!out_){ cam = start(); out_ = true; } else cam = {...cam1}; put(); if (kin) nearKin(); } else { cam1 = {...cam}; if (now_) near_(null); if (kin) pullKind(kin); } say(); }
   sun = on ? lerp(.82, .3, ss(.12, .9, cl((y - H * 1.4) / (dT - H * 2.4)))) : .82; if (on && wld <= 0) ib.style.filter = tone(nt);
-  if (hm && home) hm.style.setProperty('--hr', lerp(RR * home.w / W, 14, wld).toFixed(2) + 'px');
+  if (hm && home) hm.style.setProperty('--hr', lerp(RR * home.w / W, rr, wld).toFixed(2) + 'px');
   if (hm) hm.firstChild.style.filter = wld < 1 ? `brightness(${lerp(dim_(nt), 1, ss(0, .7, wld)).toFixed(3)}) saturate(${lerp(1.1, 1, wld).toFixed(3)})` : '';
   if (wld > 0 && !arrived && home){ const x = ss(0, 1, wld), z0 = W / home.w, c = cam1, z = Math.exp(lerp(Math.log(z0), Math.log(c.z), x)), m = (1 / z - 1 / z0) / (1 / c.z - 1 / z0 || 1); cam = {s:lerp(home.s, c.s, m), y:lerp(home.y - (H / 2 - RM.cy) / z0, c.y, m), z}; put(); }
   let h = -1; LEAF.forEach((l, n) => { if (y > (n ? land_(n) - H * .5 : H * 1.05)) h = n; }); if (h >= 0) at0 = (y - LEAF[h].offsetTop) / LEAF[h].offsetHeight; if (h !== here){ here = h; document.title = h < 0 ? 'care of TANNER' : NAME[h] + ' — care of TANNER'; } foot();
@@ -2889,7 +2890,7 @@ const did = {drag:false}; function say(){ const open = !!(openSheetEl || now_ ||
      PLAY    the digest   Cultural Spit, the one tile that is filled in */
 const CATS = [['idea', 'Ideas'], ['artifact', 'Artifacts'], ['sensation', 'Sensations'], ['link', 'In orbit']], ORB_NAME = {idea:'Idea', sensation:'Sensation', artifact:'Artifact', link:'In orbit'}, TALL = {calla:1325/2000};
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}), rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-let T = [], UP = [], home = null, RM = {x0:0, x1:1, rh:1, zw:.3, cy:0, av:1}, cam = {s:0, y:0, z:1}, cam1 = {...cam}, out_ = false, now_ = null, kin = null, fid = 0, flying = false, vel = [0, 0];
+let T = [], UP = [], home = null, RM = {x0:0, x1:1, rh:1, zw:.3, cy:0, av:1}, cam = {s:0, y:0, z:1}, cam1 = {...cam}, out_ = false, now_ = null, kin = null, fid = 0, flying = false, vel = [0, 0], rest = [0, 0], rz = 0, pull_ = 0, opened = 0;
 const rm = document.createElement('div'); rm.className = 'rm'; inn.append(rm); 
 hm = document.createElement('div'); hm.className = 'tl home'; hm.innerHTML = '<img alt="" draggable="false">'; rm.append(hm);
 function fillField(){ WORLD.sort((a, b) => b.date.localeCompare(a.date)); rm.querySelectorAll('.tl:not(.home)').forEach(e => e.remove()); let sn = 0;
@@ -2908,7 +2909,7 @@ function face(as, e, md){ const ti = esc(e.title), vb = `<span class="vb">${VERB
   return `${vb}<span class="t">${ti}</span>${say}`; }
 /* the players load when you get near them, so the wall stays light. Until you come closer a player is looked at, not touched: a drag that starts on one still moves the wall */
 function players_(){ T.forEach(o => { const q = o.el.querySelector && o.el.querySelector('.em:empty'); if (!q || !arrived) return; if (Math.abs(o.s - cam.s) * cam.z > W * 1.1 || Math.abs(o.y - cam.y) * cam.z > H * 1.1 || cam.z < .5) return; const md = media(o.e); q.innerHTML = md.type === 'spotify' ? `<iframe src="https://open.spotify.com/embed/${esc(md.kind)}/${esc(md.id)}?theme=0" title="Spotify: ${esc(o.e.title)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" tabindex="-1"></iframe>` : `<iframe src="https://w.soundcloud.com/player/?url=${encodeURIComponent(md.src)}&color=%232f86ff&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false" title="SoundCloud: ${esc(o.e.title)}" allow="autoplay" tabindex="-1"></iframe>`; }); }
-setInterval(() => { if (arrived && !g && !flying && !mv) players_(); }, 500);
+setInterval(() => { if (arrived && !g && !flying && !mv && !rest[0] && !rest[1] && performance.now() - Math.max(stir, came) > 600) players_(); }, 500);   /* never while the wall is moving */
 /* HANGING ── every piece comes in towards the middle of its wall from any side and stops where it meets something. It tries sixty ways in and takes the one that sits closest
    without lining up with anything near it. Small photographs sometimes go up partly behind a big one. Each wall is hung six times; the best one stays. */
 function hang(items, Rh, G, first, seed, ax){ let s = seed; const R = () => (s = s * 16807 % 2147483647) / 2147483647, up = first ? [{...first}] : [], cy = Rh / 2; let bad = 0;
@@ -2933,18 +2934,25 @@ function build(){ if (!T.length) return; const twin = T.find(o => o.e && o.e.pho
   const area = Q_.reduce((m, o) => m + (o.w + G) * (o.h + G), 0), ax = phone && W < H ? .6 : 1.95, Rh = Math.round(Math.max(av * 1.3, Math.sqrt(area / .6 / ax)));
   home = {el:hm, as:'home', d:0, e:twin && twin.e, ar:W / H}; hm.style.cursor = twin ? 'pointer' : ''; home.h = unit * (phone ? .66 : .54); home.w = home.h * W / H; const A = best_(Q_.map(o => ({w:o.w, h:o.h, big:o.big, o})), Rh, G, {w:home.w, h:home.h, x:0, y:Rh / 2, big:true, o:home}, 0, ax);
   UP = A.up.map(u => { const o = u.o; o.s = u.x; o.y = u.y; o.d = o.as === 'home' ? 0 : cl((u.h / unit - .3) * 2.2, -.8, 1); o.px = o.py = NaN; const e = o.el.style; e.width = o.w + 'px'; e.height = o.h + 'px'; e.left = o.s - o.w / 2 + 'px'; e.top = o.y - o.h / 2 + 'px'; e.zIndex = Math.round(10 + o.d * 8); const q = cl((o.d + .8) / 1.8); e.boxShadow = `0 ${(5 + q * 24).toFixed(0)}px ${(12 + q * 44).toFixed(0)}px -${(5 + q * 7).toFixed(0)}px rgb(var(--sh))`; return o; });
-  RM = {x0:A.x0, x1:A.x1, rh:Rh, av:real, cy:tp + real / 2, zw:Math.min((W - (phone ? 36 : 120)) / (A.x1 - A.x0), real / Rh)}; inn.style.left = W / 2 + 'px'; inn.style.top = RM.cy + 'px'; cam1 = start(); out_ = false; if (arrived){ cam = start(); out_ = true; } put(); }
+  RM = {x0:A.x0, x1:A.x1, rh:Rh, av:real, W, H, phone, f:!!document.fonts?.check('900 20px "early-sans-variable"'), cy:tp + real / 2, zw:Math.min((W - (phone ? 36 : 120)) / (A.x1 - A.x0), real / Rh)}; inn.style.left = W / 2 + 'px'; inn.style.top = RM.cy + 'px'; cam1 = start(); out_ = false; if (arrived){ cam = start(); out_ = true; } put(); }
+let hung = '', hang_ = 0; function rehang(){ const f = !!document.fonts?.check('900 20px "early-sans-variable"'), k = [W, H, f].join(); if (k === hung || !T.length) return; clearTimeout(hang_);
+  if (hung && RM.W && phone === RM.phone && f === RM.f && Math.abs(W / RM.W - 1) < .09 && Math.abs(H / RM.H - 1) < .12){ const tp = TT + (phone ? 52 : 14), real = Math.max(H - tp - BB - (phone ? 54 : 60), 90); RM.av = real; RM.cy = tp + real / 2; RM.zw = Math.min((W - (phone ? 36 : 120)) / (RM.x1 - RM.x0), real / RM.rh); inn.style.left = W / 2 + 'px'; inn.style.top = RM.cy + 'px'; home.w = home.h * W / H; home.el.style.width = home.w + 'px'; home.el.style.left = home.s - home.w / 2 + 'px'; if (arrived && !now_ && !flying) cam = bound(cam); else if (now_){ const n = now_; now_ = null; near_(n); } put(); return; }   /* a little wider or narrower: the same wall, the same place on it */
+  const do_ = () => { hung = k; let o = null, at = null; const c = arrived ? cam : cam1; if (out_ && home){ o = now_ || UP.reduce((b, q) => { const d = Math.hypot(q.s - c.s, q.y - c.y); return !b || d < b[1] ? [q, d] : b; }, null)?.[0]; at = o && {s:(c.s - o.s) / o.w, y:(c.y - o.y) / o.h, z:c.z, far:c.z / RM.zw}; } const n = now_; fid++; flying = false; build(); if (!o) return;
+  const q = bound({s:o.s + at.s * o.w, y:o.y + at.y * o.h, z:at.far < 1.9 ? RM.zw * at.far : at.z}); cam1 = q; out_ = true; if (arrived){ cam = {...q}; put(); if (n){ now_ = null; near_(n); } } }; if (!hung || !out_) do_(); else { inn.style.left = W / 2 + 'px'; hang_ = setTimeout(do_, 160); } }
 /* where you are on it: s across, y down, z how close */
 const start = () => bound({s:0, y:RM.rh / 2, z:1}), whole = () => ({s:(RM.x0 + RM.x1) / 2, y:RM.rh / 2, z:RM.zw}), FAR = () => Math.sqrt(RM.zw);
-function bound(c){ const z = c.z, hw = W * .12 / z, hh = Math.min(RM.av * .2 / z, RM.rh / 2); c.s = RM.x1 - RM.x0 < hw * 2 ? (RM.x0 + RM.x1) / 2 : cl(c.s, RM.x0 + hw, RM.x1 - hw); c.y = cl(c.y, hh, RM.rh - hh); if (z < 1){ const t = 1 - ss(RM.zw, RM.zw * 1.9, z), w = whole(); c.s = lerp(c.s, w.s, t); c.y = lerp(c.y, w.y, t); } return c; }
+function bound(c){ const z = c.z, hw = W * .12 / z, hh = Math.min(RM.av * .2 / z, RM.rh / 2), w = whole(), open = z < 1 ? ss(RM.zw, RM.zw * 1.9, z) : 1, ax = Math.max(0, (RM.x1 - RM.x0) / 2 - hw) * open, ay = Math.max(0, RM.rh / 2 - hh) * open; c.s = cl(c.s, w.s - ax, w.s + ax); c.y = cl(c.y, w.y - ay, w.y + ay); return c; }
+/* if you are a little outside it (something at the very edge, opened) you are let back in gently, never snapped */
+function within(c, p){ const b = bound({...c}), o = bound({...p}), es = Math.abs(p.s - o.s) * .86, ey = Math.abs(p.y - o.y) * .86; c.s = b.s + cl(c.s - b.s, -es, es); c.y = b.y + cl(c.y - b.y, -ey, ey); return c; }
 function put(){ const z = cam.z; rm.style.transform = `translate3d(${(-cam.s * z).toFixed(2)}px,${(-cam.y * z + past * .32).toFixed(2)}px,0) scale(${z.toFixed(5)})`; }
-let due = false, past = 0, pastAt = 0; const soon = () => { due = true; };   /* a finger can report faster than the screen draws: the wall is placed once per frame, at the newest position */
-let to_ = cam; function fly(c, ms = 1700){ to_ = c; const a = {...cam}, t0 = performance.now(), id = ++fid; vel = [0, 0]; flying = true; if (reduced){ cam = {...c}; flying = false; return put(); } const f = n => { if (id !== fid) return; const k = cl((n - t0) / ms), e = io3(k), z = Math.exp(lerp(Math.log(a.z), Math.log(c.z), e)), m = Math.abs(a.z - c.z) < .001 ? e : (1 / z - 1 / a.z) / (1 / c.z - 1 / a.z); cam = {s:lerp(a.s, c.s, m), y:lerp(a.y, c.y, m), z}; put(); if (k < 1) requestAnimationFrame(f); else flying = false; }; requestAnimationFrame(f); }
+let due = false, past = 0; const soon = () => { due = true; };   /* a finger can report faster than the screen draws: the wall is placed once per frame, at the newest position */
+let to_ = cam, fa_ = cam; function fly(c, ms = 1700){ to_ = c; const a = fa_ = {...cam}, t0 = performance.now(), id = ++fid; vel = [0, 0]; rest = [0, 0]; rz = 0; flying = true; if (reduced){ cam = {...c}; flying = false; return put(); } const f = n => { if (id !== fid) return; const k = cl((n - t0) / ms), e = io3(k), z = Math.exp(lerp(Math.log(a.z), Math.log(c.z), e)), m = Math.abs(a.z - c.z) < .001 ? e : (1 / z - 1 / a.z) / (1 / c.z - 1 / a.z); cam = {s:lerp(a.s, c.s, m), y:lerp(a.y, c.y, m), z}; put(); if (k < 1) requestAnimationFrame(f); else flying = false; }; requestAnimationFrame(f); }
+function lean(dx, dy){ const z = cam.z, x = dx / z, y = dy / z, t = bound({s:to_.s + x, y:to_.y + y, z:to_.z}); fa_.s += x; fa_.y += y; to_.s = t.s; to_.y = t.y; }
 /* come closer to one thing */
-function near_(o){ if (now_){ now_.el.classList.remove('now'); now_.el.style.removeProperty('--r'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); if (o) players_(); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
+function near_(o){ opened = performance.now(); brush = o ? -1 : 0; rest = [0, 0]; rz = 0; shed = false; if (now_){ now_.el.classList.remove('now'); now_.el.style.removeProperty('--r'); now_.el.querySelector('.cu-media')?.remove(); apStop(); } const was = now_; now_ = o; say(); fd.classList.toggle('near', !!o); if (o) players_(); keyb.on_ = !o && wld_ > 0; keyb.classList.toggle('on', keyb.on_); told.classList.toggle('on', !!o); if (!o){ if (was && arrived) fly(bound({s:was.s, y:was.y, z:1}), 1500); return; }
   o.el.classList.add('now'); const im = o.el.querySelector('img[srcset]'); if (im) im.sizes = '90vw'; const e = o.e, md = media(e), live = e.href && e.href !== '#' && !(md && !md.up && /^(image|video|audio)$/.test(md.type)); if (md && /^(youtube|vimeo|video)$/.test(md.type)) o.el.insertAdjacentHTML('beforeend', cuMedia(md));
   told.innerHTML = (o.as === 'pic' || o.as === 'home' || o.as === 'film' ? `<h3>${esc(e.title)}</h3>` : '') + (e.text && !/^(idea|link|piece|song)$/.test(o.as) ? `<p>${esc(e.text)}</p>` : '') + `<p class="meta">${[ORB_NAME[e.cat], e.date && fmtDate(e.date), e.by && 'Sent by ' + esc(e.by)].filter(Boolean).join(', ')}</p>` + (live ? `<p><a href="${esc(e.href)}" target="_blank" rel="noopener">Visit ${esc(new URL(e.href, document.baseURI).hostname.replace(/^www\./, ''))}</a></p>` : '');
-  const low = H < 440, top = low ? TT : TT + 18, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); o.el.style.setProperty('--r', (14 / Math.max(1, z)).toFixed(2) + 'px'); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
+  const low = H < 440, top = low ? TT : TT + 18, room = Math.max(90, H - top - BB - (low ? 0 : told.offsetHeight + 50)), z = Math.min((low ? W * .42 : phone ? W - 2 * M - 16 : W * .46) / o.w, room / o.h, o.ar ? 9 : phone ? 1.5 : 1.7); o.el.style.setProperty('--r', (rr / Math.max(1, z)).toFixed(2) + 'px'); fly({s:o.s + (low ? W * .22 / z : 0), y:o.y - (top + room / 2 - RM.cy) / z, z}, 1800); }
 function pullKind(k){ kin = !k || kin === k ? null : k; fd.classList.toggle('pulled', !!kin); UP.forEach(o => o.el.classList.toggle('kin', !!kin && !!o.e && o.e.cat === kin)); keyb.classList.toggle('one', !!kin); keyb.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === kin));
   if (kin) arrived ? nearKin() : go(END, 1500); }   /* picked on the way in: it takes you the rest of the way */
 function nearKin(){ if (cam.z <= FAR()) return; const c = T.filter(o => o.e && o.e.cat === kin), d = o => Math.hypot(o.s - cam.s, o.y - cam.y), q = c.sort((a, b) => d(a) - d(b))[0]; if (q && (Math.abs(q.s - cam.s) > W * .34 / cam.z || Math.abs(q.y - cam.y) > RM.av * .36 / cam.z)) fly(bound({s:q.s, y:q.y, z:1}), 1900); }
@@ -2954,24 +2962,26 @@ keyb.innerHTML = CATS.map(([k, l]) => `<button type="button" data-cat="${k}" cla
 let g = null, moved = false, fingers = 0, hold = null, throw_ = 0; const pt_ = l => [...l].map(t => [t.clientX, t.clientY]), mid_ = q => q.length > 1 ? [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2] : q[0], gap_ = q => Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]);
 /* LEAVING ── the wall has an edge at the top, and reaching it only stops you. To go back out you start again from the edge and pull past it; it gives a little, then lets go. */
 const atTop = () => cam.y <= bound({...cam, y:-1e9}).y + 1, GIVE = () => Math.min(150, H * .2);
-function give(d){ past = Math.max(0, d); soon(); }
-function move(dx, dy){ if (g && g.home && !flying) g.home = false; if (g && g.home){ to_.s -= dx / to_.z; to_.y -= dy / to_.z; bound(to_); return; }   /* stepping back from something: the wall goes on settling, your drag is added to it */
-  fid++; flying = false; if (g && g.top && (past > 0 || dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.4)){ give(past + dy); if (past > 0){ cam = bound({s:cam.s - dx / cam.z, y:cam.y, z:cam.z}); return; } }
-  cam = bound({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}); soon(); }
-function zoomAt(f, px, py){ const r = reel.getBoundingClientRect(), sx = px - r.left - W / 2, sy = py - r.top - RM.cy, ws = cam.s + sx / cam.z, wy = cam.y + sy / cam.z, z = cl(cam.z * f, RM.zw * .72, 2.6); fid++; flying = false; cam = bound({s:ws - sx / z, y:wy - sy / z, z}); soon(); }
-const leave = () => go(() => pin_(2) + lastWorld(), 1500), settle = () => { if (cam.z < RM.zw * .86) return leave(); if (cam.z < RM.zw) fly(whole(), 700); };
+function give(d){ past = pull_ = Math.max(0, d); soon(); }
+function move(dx, dy){ if (g && g.home && !flying) g.home = false; if (g && g.home){ lean(-dx, -dy); return; }   /* stepping back from something: the wall goes on settling, your drag is added to it */
+  fid++; flying = false; if (g && g.top && (past > 0 || dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.4)){ give(past + dy); if (past > 0){ cam = within({s:cam.s - dx / cam.z, y:cam.y, z:cam.z}, cam); return; } }
+  cam = within({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}, cam); soon(); }
+function zoomAt(f, px, py){ const r = reel.getBoundingClientRect(), sx = px - r.left - W / 2, sy = py - r.top - RM.cy, ws = cam.s + sx / cam.z, wy = cam.y + sy / cam.z, lo = cam.z < RM.zw ? Math.pow(f, .4) : f, z = cl(cam.z * lo, RM.zw * .8, Math.max(2.6, cam.z)); fid++; flying = false; cam = within({s:ws - sx / z, y:wy - sy / z, z}, cam); soon(); }   /* past the whole wall it gives, but less and less */
+const leave = v => go(() => pin_(2) + lastWorld(), 1500, v || 0), settle = () => { const out = wide && cam.z < RM.zw * .9; wide = false; if (out) return leave(); if (cam.z < RM.zw) return fly(whole(), 700); if (shed && cam.z > 1.5) fly(bound({s:cam.s, y:cam.y, z:1}), 1100); shed = false; };
+/* wide: this pinch began with the whole wall already in view, so going past it means out. shed: you pinched your way out of something that was open, so it doesn't leave you with your nose against the wall */
+let wide = false, shed = false; const widen = () => { wide = cam.z < RM.zw * 1.04; };
 const drug = () => { did.drag = true; };
-function take(q){ g = {p:q, from:mid_(q), two:q.length > 1, top:atTop() && cam.z > FAR(), log:[]}; moved = false; vel = [0, 0]; past = 0; }
-function pulls(q){ if (!g || !q.length) return; if (q.length !== g.p.length){ g.p = q; g.two = true; vel = [0, 0]; return; } const a = mid_(g.p), b = mid_(q), n = performance.now();
-  if (!moved){ if (q.length < 2 && Math.hypot(b[0] - g.from[0], b[1] - g.from[1]) < 6) return; moved = true; drug(); if (now_){ near_(null); g.home = flying; } }
-  const dx = b[0] - a[0], dy = b[1] - a[1], was = g.p; g.p = q; if (q.length > 1){ g.home = false; const d = gap_(was); if (d > 4) zoomAt(gap_(q) / d, b[0], b[1]); cam = bound({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}); return soon(); }
+function take(q){ g = {p:q, from:mid_(q), two:q.length > 1, top:atTop() && cam.z > FAR(), log:[]}; moved = false; vel = [0, 0]; rest = [0, 0]; rz = 0; past = pull_ = 0; if (q.length > 1) widen(); }
+function pulls(q){ if (!g || !q.length) return; if (q.length !== g.p.length){ g.p = q; g.two = true; vel = [0, 0]; if (q.length > 1) widen(); return; } const a = mid_(g.p), b = mid_(q), n = performance.now();
+  if (!moved){ if (q.length < 2 && Math.hypot(b[0] - g.from[0], b[1] - g.from[1]) < 6) return; moved = true; drug(); if (now_){ near_(null); g.home = flying; shed = q.length > 1; } }
+  const dx = b[0] - a[0], dy = b[1] - a[1], was = g.p; g.p = q; if (q.length > 1){ g.home = false; const d = gap_(was); if (d > 4) zoomAt(gap_(q) / d, b[0], b[1]); cam = within({s:cam.s - dx / cam.z, y:cam.y - dy / cam.z, z:cam.z}, cam); return soon(); }
   g.log.push([n, b[0], b[1]]); while (g.log.length > 2 && n - g.log[0][0] > 90) g.log.shift(); move(dx, dy); }
 function lets(q){ if (!g) return; if (q.length){ g.p = q; g.two = true; g.log = []; return; } const was = g, l = g.log, n = performance.now(); g = null; vel = [0, 0];
   if (!was.two && !was.home && !past && l.length > 1 && n - l[l.length - 1][0] < 60){ const a = l[0], b = l[l.length - 1], dt = Math.max(12, b[0] - a[0]); vel = [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt]; const m = Math.hypot(...vel); if (m > 4.5) vel = vel.map(v => v * 4.5 / m); if (m < .06) vel = [0, 0]; }   /* how fast it was going when you let go, in px a millisecond */
   if (past > GIVE()) leave(); else if (!past && moved && !was.home) settle(); setTimeout(() => { if (!g) moved = false; }, 40); }
 document.addEventListener('touchstart', e => { fingers = e.touches.length; const onGlass = e.target.closest('.fr,.pullkey'); if (openSheetEl || e.target.closest('iframe,video')) return;
   if (!arrived){ throw_ = 0; hold = onGlass && e.touches.length === 1 ? {y:e.touches[0].clientY, on:false, t:0} : null; return; }   /* a swipe that starts on a pill still moves the page under it */
-  if (!g && !onGlass && !fd.contains(e.target)) return; if (g){ g.p = pt_(e.touches); g.two = true; vel = [0, 0]; } else take(pt_(e.touches)); }, {passive:true, capture:true});
+  if (!g && !onGlass && !fd.contains(e.target)) return; if (g){ g.p = pt_(e.touches); g.two = true; vel = [0, 0]; widen(); } else take(pt_(e.touches)); }, {passive:true, capture:true});
 document.addEventListener('touchmove', e => { if (hold){ const y = e.touches[0].clientY, d = y - hold.y; if (!hold.on && Math.abs(d) < 7) return; hold.on = true; hold.y = y; hold.t = performance.now(); throw_ = lerp(throw_, d, .5); if (e.cancelable) e.preventDefault(); gid++; pull.scrollTop -= d; return; } if (g){ if (e.cancelable) e.preventDefault(); pulls(pt_(e.touches)); } else if (inWorld() && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false, capture:true});
 ['touchend', 'touchcancel'].forEach(k => document.addEventListener(k, e => { fingers = e.touches.length; if (hold){ if (!hold.on || performance.now() - hold.t > 90) throw_ = 0; hold = null; } lets(pt_(e.touches)); }, {passive:true, capture:true}));
 fd.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button || !arrived || e.target.closest('iframe,video')) return; take([[e.clientX, e.clientY]]); });
@@ -2980,22 +2990,40 @@ addEventListener('pointermove', e => { if (!g || e.pointerType === 'touch') retu
 addEventListener('click', e => { if (moved && fd.contains(e.target)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 const lastWorld = () => { const s = [...LEAF[2].querySelectorAll('.s')].pop(); return s.offsetTop + s.offsetHeight / 2 - H / 2 - pin_(2); };
 fd.addEventListener('click', e => { const el = e.target.closest('.tl'); if (el && el.classList.contains('spit') && cam.z > FAR()) return; e.preventDefault(); const o = el && UP.find(q => q.el === el); if (cam.z < FAR()){ drug(); return fly(bound(o ? {s:o.s, y:o.y, z:1} : {s:cam.s, y:cam.y, z:1}), 2200); } o && o.e && o !== now_ ? near_(o) : now_ && near_(null); }, true);
-let wt = 0, wl = 0, wm = 0, riding = false, fresh = false, tail = false, edge = 0;
-document.addEventListener('wheel', e => { const n = performance.now(), m = Math.hypot(e.deltaX, e.deltaY); fresh = n - wl > 160; wl = n; if (fresh) tail = false; if (tail && !openSheetEl){ e.preventDefault(); e.stopImmediatePropagation(); return; }
-  if (!arrived) riding = true; else if (fresh || n - came > 1400 || n - came > 300 && m > wm + 3) riding = false; wm = m; if (inWorld() && (e.ctrlKey || e.metaKey)) e.preventDefault(); }, {passive:false, capture:true});
-fd.addEventListener('wheel', e => { e.preventDefault(); if (!arrived) return; drug(); if (now_) near_(null); const u = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H : 1, n = performance.now(); vel = [0, 0];
-  if (e.ctrlKey || e.metaKey){ zoomAt(Math.exp(-cl(e.deltaY * u, -60, 60) * .011), e.clientX, e.clientY); clearTimeout(wt); wt = setTimeout(() => { if (arrived && !g) settle(); }, 260); return; }
-  if (riding) return;   /* the tail of the scroll that brought you here doesn't push the wall */
-  let dx = e.deltaX * u, dy = e.deltaY * u; if (e.shiftKey && !dx){ dx = dy; dy = 0; } if (fresh) edge = atTop() && cam.z > FAR() ? 1 : 0;
-  if (edge && dy > 0 && !past) edge = 0;   /* you went down first: it is a pan */
-  if (edge && (past > 0 || dy < 0 && -dy > Math.abs(dx) * 1.4)){ give(past - dy); pastAt = n; if (past > GIVE() * 1.5){ edge = 0; tail = true; return leave(); } if (past > 0){ fid++; flying = false; cam = bound({s:cam.s + dx / cam.z, y:cam.y, z:cam.z}); return; } }
-  if (Math.abs(dx) < Math.abs(dy) * .12) dx = 0; else if (Math.abs(dy) < Math.abs(dx) * .12) dy = 0; fid++; flying = false; cam = bound({s:cam.s + dx / cam.z, y:cam.y + dy / cam.z, z:cam.z}); soon(); }, {passive:false});
+/* THE TRACKPAD ── scroll, pinch and the wheel of a mouse all do one thing: they say how far is left to go, and the wall goes there, a part of the way every frame. So a pinch can turn into a scroll, a scroll into a pinch,
+   and neither shows the seams. rest is what is left to move, rz what is left to zoom (around the pointer, rp), pull_ how far past the top you have pulled. It works wherever the pointer is, over the buttons too. */
+let wl = 0, riding = false, fresh = false, tail = false, edge = 0, stir = 0, brush = 0, ease_ = 34, rp = [0, 0], ws = 0, wlow = 0, w0_ = 0;
+const onWall = () => arrived && !mv && !openSheetEl && !bookOn && !lookOn;
+function glide(dt, n){ if (rest[0] || rest[1]){ const k = 1 - Math.exp(-dt / ease_); let dx = rest[0] * k, dy = rest[1] * k; if (Math.hypot(rest[0], rest[1]) < .2){ dx = rest[0]; dy = rest[1]; rest = [0, 0]; } else rest = [rest[0] - dx, rest[1] - dy];
+    if (flying) lean(dx, dy); else { const c = {s:cam.s + dx / cam.z, y:cam.y + dy / cam.z, z:cam.z}; shore(c, dt); cam = within(c, cam); due = true; } }
+  if (rz){ const k = 1 - Math.exp(-dt / ease_); let d = rz * k; if (Math.abs(rz) < .0006){ d = rz; rz = 0; } else rz -= d; zoomAt(Math.exp(d), rp[0], rp[1]); }
+  if (!g && past !== pull_){ past += (pull_ - past) * (1 - Math.exp(-dt / 40)); if (Math.abs(past - pull_) < .3) past = pull_; due = true; } if (pull_ && !g && n - stir > 140){ pull_ *= Math.exp(-dt / 110); if (pull_ < .5) pull_ = 0; }
+  if (stir && n - stir > 220 && !rest[0] && !rest[1] && !rz && !g && !flying){ stir = 0; if (onWall() && !now_) settle(); } }
+/* the wall slows down as it comes to its edge */
+function shore(c, dt){ const b = bound({s:-1e7, y:-1e7, z:c.z}), e = bound({s:1e7, y:1e7, z:c.z}), q = 1 - Math.exp(-dt / 70), f = (v, p, l, h) => v < p ? p - Math.min(p - v, Math.max((p - l) * q, .6 / c.z)) : v > p ? p + Math.min(v - p, Math.max((h - p) * q, .6 / c.z)) : v; if (cam.s >= b.s && cam.s <= e.s) c.s = f(c.s, cam.s, b.s, e.s); if (cam.y >= b.y && cam.y <= e.y) c.y = f(c.y, cam.y, b.y, e.y); }
+function pinch_(d, x, y, n){ if (n - stir > 220) widen(); stir = n; if (now_){ brush += Math.abs(d); if (d > 0 || brush < .05) return; near_(null); fid++; flying = false; shed = true; } rz = cl(rz + d, -1.2, 1.2); rp = [x, y]; ease_ = 34; }
+document.addEventListener('wheel', e => { const n = performance.now(), m = Math.hypot(e.deltaX, e.deltaY), t = e.target; fresh = n - wl > 160; wl = n; if (fresh){ tail = false; brush = 0; } if (openSheetEl || bookOn || lookOn || !walked) return; const no = () => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+  if (tail) return no();
+  /* on the way in or out it is already going: the same push doesn't stop it, a push the other way does */
+  if (!arrived){ riding = true; ws = m; if (wld_ > 0 && going && going === gid && (e.ctrlKey || e.deltaY * way_ >= 0)) return no(); if (wld_ > 0 && (e.ctrlKey || e.metaKey)) no(); return; }
+  if (!reel.contains(t)) return; no(); if (mv) return; drug(); const u = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H : 1; let dx = e.deltaX * u, dy = e.deltaY * u;
+  if (e.ctrlKey || e.metaKey) return pinch_(-cl(dy, -60, 60) * .011, e.clientX, e.clientY, n);
+  /* the tail of the scroll that brought you here doesn't push the wall: a new push does, or one that has clearly picked up again */
+  ws = lerp(ws, m, .3); if (riding){ if (n - came < 60){ wlow = ws; w0_ = ws; } wlow = Math.min(wlow, ws); if (fresh || ws > wlow * 1.6 + 4 || n - came > 1200 && ws > 6 && ws > w0_ * .8) riding = false; else return; }
+  if (now_){ if (!fresh && n - opened < 1e4 && brush < 0) return; brush += m; if (brush < 26) return; near_(null); }   /* a brush of the fingers doesn't put away what you opened; a scroll does, and goes on moving the wall */
+  if (e.shiftKey && !dx){ dx = dy; dy = 0; } stir = n; vel = [0, 0]; ease_ = e.deltaMode || !dx && Math.abs(dy) >= 90 ? 95 : 34; if (fresh) edge = atTop() && cam.z > FAR() ? 1 : 0;
+  if (edge && dy > 0 && !pull_) edge = 0;   /* you went down first: it is a pan */
+  if (edge && (pull_ > 0 || dy < 0 && -dy > Math.abs(dx) * 1.4)){ pull_ = Math.max(0, pull_ - dy); if (pull_ > GIVE() * 1.5){ edge = 0; tail = true; rest = [0, 0]; return leave(); } if (pull_ > 0) dy = 0; }
+  rest = [rest[0] + dx, rest[1] + dy]; }, {passive:false, capture:true});
+/* Safari says a pinch on the trackpad its own way */
+let gz = 1; ['gesturestart', 'gesturechange', 'gestureend'].forEach(k => document.addEventListener(k, e => { if (!inWorld() && !lookOn) return; e.preventDefault(); if (fingers || g || !onWall()) return; const n = performance.now(); if (k === 'gesturestart'){ gz = 1; brush = 0; widen(); stir = n; return; } const f = e.scale / gz; gz = e.scale; if (f > 0 && isFinite(f) && Math.abs(f - 1) > 1e-5) pinch_(Math.log(f), e.clientX, e.clientY, n); }, {passive:false, capture:true}));
 fd.addEventListener('dragstart', e => e.preventDefault());
 /* two fingers move the wall, never the page */
-const inWorld = () => walked && here === 2 && !openSheetEl && !bookOn; ['gesturestart', 'gesturechange', 'gestureend'].forEach(k => document.addEventListener(k, e => { if (inWorld() || lookOn) e.preventDefault(); }, {passive:false, capture:true}));
+const inWorld = () => walked && here === 2 && !openSheetEl && !bookOn;
 
 /* ═══ MOVING ABOUT ═══ next door you walk. Further than that, the words fade and the light stays. */
-let gid = 0, going = 0; function go(where, ms){ const aim = typeof where === 'function' ? where : () => where, to = aim(), a = pull.scrollTop, t0 = performance.now(), id = ++gid; if (reduced){ pull.scrollTop = to; return; } going = id; ms = ms || cl(Math.abs(to - a) / H * 900, 1100, 2300); const f = t => { if (id !== gid){ pull.style.transform = ''; return; } const k = cl((t - t0) / ms), e = k * k * k * (k * (k * 6 - 15) + 10), v = a + (aim() - a) * e; pull.scrollTop = v; const d = pull.scrollTop - v; pull.style.transform = k < 1 && Math.abs(d) < 1.5 ? `translate3d(0,${d.toFixed(3)}px,0)` : ''; if (k < 1) requestAnimationFrame(f); else { dirty = true; going = 0; } }; requestAnimationFrame(f); }
+let gid = 0, going = 0, way_ = 0; function go(where, ms, v0 = 0){ const aim = typeof where === 'function' ? where : () => where, to = aim(), a = pull.scrollTop, t0 = performance.now(), id = ++gid; if (reduced){ pull.scrollTop = to; return; } going = id; way_ = Math.sign(to - a); ms = ms || cl(Math.abs(to - a) / H * 900, 1100, 2300); v0 = cl(v0 * ms, -Math.abs(to - a) * 1.6, Math.abs(to - a) * 1.6);
+  const f = t => { if (id !== gid){ pull.style.transform = ''; return; } const k = cl((t - t0) / ms), e = k * k * k * (k * (k * 6 - 15) + 10), v = a + (aim() - a) * e + v0 * (k - k * k * k * (6 - k * (8 - 3 * k))); pull.scrollTop = v; const d = pull.scrollTop - v; pull.style.transform = k < 1 && Math.abs(d) < 1.5 ? `translate3d(0,${d.toFixed(3)}px,0)` : ''; if (k < 1) requestAnimationFrame(f); else { dirty = true; going = 0; } }; requestAnimationFrame(f); }
 ['wheel', 'touchstart', 'pointerdown'].forEach(k => pull.addEventListener(k, () => { gid++; }, {passive:true}));
 /* GOING ── what is there fades, the change happens while nothing is showing, what is next comes up. The same for every room, every project, and the way back. The light never blinks.
    A tap that comes while it is still happening is remembered and done next. */
@@ -3019,7 +3047,8 @@ fd.addEventListener('focusin', e => { const o = T.find(q => q.el === e.target); 
     setTimeout(() => { if (id !== run) return; done(); A.forEach(([d, in_]) => [d, in_].forEach(e => e.getAnimations().forEach(a => a.cancel()))); }, ms + 30); if (on){ const y = b.getBoundingClientRect().top - reel.getBoundingClientRect().top; if (y > H * .5) go(pull.scrollTop + y - H * .4, 900); } }; }
 let sy = 0, sd = 0, sAt = 0; pull.addEventListener('scroll', () => { dirty = true; const y = pull.scrollTop; if (Math.abs(y - sy) > .5) sd = y > sy ? 1 : -1; sy = y; sAt = performance.now(); }, {passive:true});
 /* you never stop halfway through the door: once the words have gone it takes you the rest of the way; start back out and it takes you back to the words */
-function door_(n){ if (!walked || mv || g || fingers || openSheetEl || going === gid && going || n - sAt < 170 || !sAt) return; sAt = 0; if (arrived){ if (pull.scrollTop < END() - 1) go(END, 400); return; } if (pull.scrollTop < wd.offsetTop - H * .3) return; sd > 0 ? go(END, cl((END() - pull.scrollTop) / H * 1100, 500, 1300)) : leave(); }
+let vy = 0, vy0 = 0, vt = 0; function door_(n){ { const y = pull.scrollTop, d = cl(n - vt || 16, 1, 80); vt = n; vy = lerp(vy, (y - vy0) / d, .35); vy0 = y; if (!sAt && walked && !arrived && !mv && going !== gid && y >= wd.offsetTop - H * .3) sAt = n; } if (!walked || mv || g || fingers || openSheetEl || going === gid && going || !sAt) return; const calm = n - sAt >= 170; if (!calm && (arrived || touchy || pull.scrollTop < wd.offsetTop - H * .3 || !vy || Math.abs(vy) > .55 || vy * sd < 0 || n - hard < 90)) { if (Math.abs(vy) > .55) hard = n; return; } sAt = 0; if (arrived){ if (pull.scrollTop < END() - 1) go(END, 400); return; } if (pull.scrollTop < wd.offsetTop - H * .3) return; sd > 0 ? go(END, cl((END() - pull.scrollTop) / H * 1100, 500, 1300), calm ? 0 : vy) : leave(calm ? 0 : vy); }
+let touchy = false, hard = 0; document.addEventListener('touchstart', () => { touchy = true; }, {passive:true, capture:true}); document.addEventListener('wheel', () => { touchy = false; }, {passive:true, capture:true});
 /* where the sheet is this frame, told to the glass in its own units */
 let sl_ = ''; function slab__(n){ let s = [0, 0, 0, 0, 0, 0, 0]; if (slab_ && slab_.classList.contains('open') && wld_ <= 0){ const r = slab_.getBoundingClientRect(), q = reel.getBoundingClientRect(), f = from_s(slab_); let [l, t, e, b] = [r.left - q.left + 2, r.top - q.top + 2, r.right - q.left - 2, r.bottom - q.top - 2]; if (f === 'b') b += 120; else e += 120;
   s = [(l + e) / 2 / H, 1 - (t + b) / 2 / H, (e - l) / 2 / H, (b - t) / 2 / H, (parseFloat(getComputedStyle(slab_).borderTopLeftRadius) || 16) / H, (phone ? 30 : 44) / H, f === 'b' ? 1 : 2]; } const k = s.map(x => x.toFixed(4)).join(); if (k !== sl_){ sl_ = k; busy_ = n; WET && WET.slab(s); } }
@@ -3032,7 +3061,7 @@ function seq_(){ const w = walked ? q_ : 0, u = came_ || [1, 1, 1, 1];
 function clock_(dt, now){ const p = Math.min(pull.scrollTop / H, FREE), far = Math.abs(p - p_) > 1.1; p_ = p; if (!p && q_ < .012) q_ = 0, dirty = true; if (p === q_) return; if (now || reduced || far) q_ = p; else { const d = p - q_, m = PACE * dt / 1000; q_ += cl(d * (1 - Math.exp(-dt / 190)), -m * 1.6, m); if (Math.abs(p - q_) < .0006) q_ = p; } dirty = true; }
 let tS = 0, wasW = false, busy_ = 0, lastY = 0; let pt = performance.now(); function loop(n){ door_(n); slab__(n); const dt = cl(n - pt || 16, 1, 80); pt = n; clock_(dt, !!mv); if (Math.abs(sun - nt) > .002) dirty = true, nt += (sun - nt) * (1 - Math.exp(-dt / 420)); else nt = sun; let q = null; if (mv) q = jumping(); if (dirty){ dirty = false; paint(); } const mv_ = q !== null; if (!mv_) q = wld_ > 0 ? 0 : thick; if (mv && (!WET || WET.lost || !WET.ready)){ gl.style.opacity = q; gl.style.visibility = 'visible'; } if (mv_ || wld_ > 0 || wasW) tS = q; else tS += (q - tS) * (1 - Math.exp(-dt / 110)); if (Math.abs(tS - q) < .0015) tS = q; wasW = wld_ > 0; if (pull.scrollTop !== lastY || mv || Math.abs(tS - q) > .001){ busy_ = n; lastY = pull.scrollTop; } if (WET && (walked || mv || tS > 0) && !window.HOLD_) WET.draw(tS, drift, pull.scrollTop, nt, false, 0, n - busy_ < 900);
   if (throw_ && !hold){ if (mv || arrived || Math.abs(throw_) < .3) throw_ = 0; else { pull.scrollTop -= throw_; throw_ *= Math.exp(-dt / 320); } }
-  if (arrived && !g && !flying && (vel[0] || vel[1])){ cam = bound({s:cam.s - vel[0] * dt / cam.z, y:cam.y - vel[1] * dt / cam.z, z:cam.z}); const q = Math.exp(-dt / 380); vel = [vel[0] * q, vel[1] * q]; if (Math.hypot(...vel) < .012) vel = [0, 0]; due = true; } if (past && !g && n - pastAt > 140){ past *= Math.exp(-dt / 110); if (past < .5) past = 0; due = true; } if (due){ due = false; put(); }
+  if (arrived && !g && !flying && (vel[0] || vel[1])){ const c = {s:cam.s - vel[0] * dt / cam.z, y:cam.y - vel[1] * dt / cam.z, z:cam.z}; shore(c, dt); cam = within(c, cam); const q = Math.exp(-dt / 380); vel = [vel[0] * q, vel[1] * q]; if (Math.hypot(...vel) < .012) vel = [0, 0]; due = true; } if (arrived || past) glide(dt, n); if (due){ due = false; put(); }
   requestAnimationFrame(loop); }
 { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }), {root:pull, threshold:0, rootMargin:'0px 0px -10% 0px'}); document.querySelectorAll('.pg .say,.pg .s').forEach(x => x !== OP[0] && io.observe(x)); }
 /* prices and the request form call things by name, the way the Studio does */
