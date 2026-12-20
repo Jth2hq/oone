@@ -802,7 +802,7 @@ html.night .roomnav .chip{background:#26231f;color:var(--osd);box-shadow:inset 0
 #sheet-entry[data-k] .sheet,#sheet-add[data-k] .sheet{background:var(--paper)!important;box-shadow:0 24px 60px rgb(0 0 0/.22),inset 0 0 0 1px var(--ink)}
 #sheet-entry[data-k] .sheet-head,#sheet-add[data-k] .sheet-head{background:transparent!important;color:var(--ink);border-bottom:1px solid var(--ink)}
 #sheet-entry[data-k] .sheet-head button,#sheet-add[data-k] .sheet-head button{color:var(--ink)}
-#sheet-add[data-k] .sheet-head{color:var(--acc-ink)}   /* Add to Orbit keeps the red head, like About — contact and Studio — request */
+#sheet-add[data-k] .sheet-head{color:var(--acc-ink)}   /* Enter Orbit keeps the red head, like About — contact and Studio — request */
 .en-kind{display:flex;align-items:center;gap:.6em;margin:0 0 .8em;text-transform:uppercase;letter-spacing:.09em;color:var(--ink)}
 .en-kind .dot{width:.9em;height:.9em;background:var(--k)}
 
@@ -834,7 +834,7 @@ html.night .roomnav .chip{background:rgb(244 241 235/.14);color:var(--osd);box-s
 .ai-note h3{margin:0 0 8px}
 /* 21 BUTTONS ── three scales, each with one job. The room pills and the header are the frame and stay as they are;
    everything inside a page speaks its own language, in ink on paper:
-   L  ACT    opens a form or sends one (Start a project, Get in touch, Add to Orbit, Send): ink outline pill, heading type.
+   L  ACT    opens a form or sends one (Start a project, Get in touch, Enter Orbit, Send): ink outline pill, heading type.
    M  GO     goes somewhere to read more (See prices, Visit, the process document): mono label on a hairline, arrow.
    S  SORT   changes what is shown, never leaves the page (Orbit filters): mono label + dot, the chosen one underlined. */
 .room .btn-act,.sheet .btn-act{height:clamp(46px,3.4cqi,56px);padding:0 1.5em;gap:.7em;border-radius:999px;background:transparent;color:var(--ink);
@@ -1575,7 +1575,7 @@ html:root #reel > .sheet-wrap:not(#sheet-project) .sheet-body{padding-top:clamp(
 .pg .cr .did{grid-column:1/-1;margin-top:.5em;font:400 var(--sm)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty}.pg .cr .did + .did{margin-top:0}.pg .cr .x{display:none;grid-column:1/-1;margin-top:.55em;font:400 var(--read)/1.5 var(--sans);text-wrap:pretty}.pg #story.all .cr .x{display:block}
 @container screen (min-width:761px){.pg .cr:last-child li:last-child{padding-bottom:0}.pg .s.rest[hidden]{display:none}}.pg .s[hidden]{display:none}
 
-/* ── Add to Orbit ── each kind keeps the colour it has in the key, filled in. The one you pick gets a ring. */
+/* ── Enter Orbit ── each kind keeps the colour it has in the key, filled in. The one you pick gets a ring. */
 html:root #reel > .sheet-wrap #add-form .picks input[value=idea] + span{--k:#B99AF5}html:root #reel > .sheet-wrap #add-form .picks input[value=sensation] + span{--k:#2F86FF}html:root #reel > .sheet-wrap #add-form .picks input[value=artifact] + span{--k:#fff}html:root #reel > .sheet-wrap #add-form .picks input[value=link] + span{--k:#F02347}
 html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span{padding-left:27px}html:root #reel > .sheet-wrap #add-form .picks input[name=kind] + span::before{width:11px;height:11px;top:.76em;background:var(--k)!important;box-shadow:none}
 html:root #reel > .sheet-wrap #add-form .picks input[name=kind]:checked + span::before{outline:1.5px solid #fff;outline-offset:3px}
@@ -1698,7 +1698,7 @@ html:root #reel > .sheet-wrap .form > fieldset:first-child{padding-top:0}@contai
 @container screen (min-width:761px){.pullkey{right:calc(var(--mg) + 18px)!important}}@container screen (max-width:760px){.pullkey{left:calc(var(--mg) + 13px);right:calc(var(--mg) + 13px)}.pullkey::before{inset:-1px -13px}}
 .fr #shut{margin-right:16px}
 
-/* ═══ ONE PANEL ═══ on a computer. Get in touch, Start a project, Add to Orbit and the prices all come in from the right and fill that side of the frame from top to bottom: the title, one column to fill in, and Send at the foot of it.
+/* ═══ ONE PANEL ═══ on a computer. Get in touch, Start a project, Enter Orbit and the prices all come in from the right and fill that side of the frame from top to bottom: the title, one column to fill in, and Send at the foot of it.
    A click anywhere off the panel, Close, Escape, Back, or a push the way it came all put it away. On a phone everything still comes up from the bottom. */
 .cap_{position:absolute;z-index:3;left:var(--in,var(--mg));right:var(--in,var(--mg));top:var(--mg);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:400 var(--nav)/.72 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .cap_ > span{color:var(--rd)}.cap_ > *{line-height:inherit;text-box:trim-both cap alphabetic}.cap_ .shut_{right:auto;top:auto;position:relative;margin-right:-.1em}
@@ -1875,8 +1875,8 @@ html:root #reel > .sheet-wrap .form .picks input + span::before{left:0}html:root
   <section class="s idx" id="projects"><div class="hd"><h2>Selected work</h2></div><div class="tx"><p>The same eye, at any scale.</p><nav aria-label="Project index" id="index"></nav><p class="acts after"><button type="button" class="go" data-sheet="sheet-hello" data-folio>Request the full portfolio <i class="arr" aria-hidden="true"></i></button></p></div></section>
   <section class="s"><div class="hd"><h2>In context</h2></div><div class="tx"><p>No project stands alone. Each one sits in a wider field: the ideas, sensations and artifacts that shape it, and the friends and makers it&rsquo;s made alongside.</p><p>That field lives in the World. Notes, sightings, people&nbsp;— worth knowing.</p></div></section>
 </article>
-<article class="leaf" id="world" aria-label="World"><button type="button" id="add" hidden aria-hidden="true" tabindex="-1">Add to Orbit</button>
-  <section class="say opener" data-n="2"><h1 class="ln">World</h1><p class="one ln">Notes, sightings, people.</p><p class="deck ln">Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p><p class="offer ln"><button type="button" class="light" data-do="2">Add to Orbit</button></p></section>
+<article class="leaf" id="world" aria-label="World"><button type="button" id="add" hidden aria-hidden="true" tabindex="-1">Enter Orbit</button>
+  <section class="say opener" data-n="2"><h1 class="ln">World</h1><p class="one ln">Notes, sightings, people.</p><p class="deck ln">Nothing here is for sale or for hire. It&rsquo;s a celebration of good company, and an open door: add yours.</p><p class="offer ln"><button type="button" class="light" data-do="2">Enter Orbit</button></p></section>
   <section class="s"><div class="hd"><h2>An orbit</h2></div>
     <div class="tx"><p class="mk">A network, hand-stitched by <span class="nobr"><span class="logo" role="img" aria-label="care of TANNER"></span>:</span> everything around the work that isn&rsquo;t the work.</p><p>The ideas, sensations and artifacts that shape it, and the people who make the days better.</p></div></section>
   <section class="s"><div class="hd"><h2>What&rsquo;s out there</h2></div><div class="tx"><p>Drag to look around, in any direction. Pinch to step back. Tap anything to come closer.</p><div id="kinds"><section class="grp part k-idea"><p class="num">Read</p><h3>Ideas</h3><p>Things I&rsquo;m thinking through.</p></section><section class="grp part k-artifact"><p class="num">Look</p><h3>Artifacts</h3><p>Film photographs and things made by hand.</p></section><section class="grp part k-sensation"><p class="num">Listen, watch</p><h3>Sensations</h3><p>Songs, clips and nights worth remembering.</p></section><section class="grp part k-link"><p class="num">Meet</p><h3>In orbit</h3><p>Friends and makers worth knowing&nbsp;— what they make, offer and do.</p></section></div></div></section>
@@ -2013,7 +2013,7 @@ html:root #reel > .sheet-wrap .form .picks input + span::before{left:0}html:root
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="add-title">
         <div class="sheet-head mono"><span>World — entry</span><button class="x">Close ×</button></div>
         <div class="sheet-body">
-          <h2 id="add-title" tabindex="-1">Add to Orbit</h2>
+          <h2 id="add-title" tabindex="-1">Enter Orbit</h2>
           <p>A note, a sighting, a place, a person worth knowing. Everything is read before it goes up.</p>
           <form class="form" id="add-form" data-subject="World submission — care of TANNER">
             <fieldset>
@@ -2630,7 +2630,7 @@ $('#hello-folio').addEventListener('change', e => { $('#hello-form [name=message
 document.addEventListener('click', e => { if (e.target.closest('[data-folio]')){ const c = $('#hello-folio'); c.checked = true; c.dispatchEvent(new Event('change')); } });
 $('#hello-proj').addEventListener('change', e => { $('#hello-type').hidden = !e.target.checked; if (!e.target.checked) $('#hello-type select').value = ''; });
 /* ── forms: the care of TANNER Google script (tools/forms.gs, running under careoftanner@gmail.com).
-   It logs every message in a Sheet and emails it; Add to Orbit waits there for approval, and approved
+   It logs every message in a Sheet and emails it; Enter Orbit waits there for approval, and approved
    entries come back to Orbit from the same link. Until FORMS is filled in, messages go through FormSubmit. ── */
 const UPLOAD_MAX = {video:20, audio:10};   /* MB; photos are resized on the phone first, so any size works */
 async function readUpload(file){
@@ -2747,7 +2747,7 @@ document.addEventListener('click', ev => {
 }, true);
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList?.contains('ap-b')){ ev.preventDefault(); ev.target.click(); } });
 
-/* VISITORS ── Add to Orbit entries that have been approved, read live from the forms script. Same tiles, same rules. */
+/* VISITORS ── Enter Orbit entries that have been approved, read live from the forms script. Same tiles, same rules. */
 if (FORMS) fetch(FORMS + '?orbit').then(r => r.ok ? r.json() : []).then(list => {
   const have = new Set(WORLD.map(e => e.id)), add = (Array.isArray(list) ? list : []).filter(e => e && e.id && !have.has(e.id) && /^(idea|sensation|artifact|link)$/.test(e.cat) && e.title && e.text);
   if (!add.length) return;
@@ -2823,7 +2823,7 @@ function choose(){ const p = feed[at]; if (homeKey === p.photo) return; homeKey 
 function takeHome(){ choose(); if (ig.dataset.k !== pair.join()){ ig.dataset.k = pair.join(); ig.src = `img/800/${pair[0]}.webp`; ig2.src = `img/800/${pair[1]}.webp`; if (WET) WET.set(pair); way = -1; } door(0); }
 function door(n){ if (way === n || !pair.length) return; way = n; const im = posts[at].querySelector('img'), k = pair[n], src = !n && im.complete && im.currentSrc || `img/1600/${k}.webp`; ib.src = src; if (hm) hm.firstChild.src = `img/1600/${pair[1]}.webp`; }
 let AIR = 14, SOFT = 36, W = 1, H = 1, M = 16, TT = 80, BB = 70, phone = false, dirty = true, walked = false, arrived = false, meetY = 0, here = -2, thick = 0, drift = 0, mv = null;
-let slotY = 0, W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME = ['About', 'Studio', 'World'], DO = ['Get in touch', 'Start a project', 'Add to Orbit'], ACT = ['sheet-hello', 'sheet-contact', 'sheet-add'], shut = $('#shut');
+let slotY = 0, W0 = 0, at0 = 0; const DR = [...fr.querySelectorAll('.dr')], NAME = ['About', 'Studio', 'World'], DO = ['Get in touch', 'Start a project', 'Enter Orbit'], ACT = ['sheet-hello', 'sheet-contact', 'sheet-add'], shut = $('#shut');
 /* COMING IN ── from the landing to About is one sequence, measured in screens of scrolling. The three lines leave in the order they came, "Let's meet in the middle" goes up to its place, and the title, the words and the button
    come up around it, each starting while the one before is still arriving. Then it all stands there for a moment, and the page goes on. PIN is where About's page settles behind it, FREE where it lets go, SHOWN where everything is up. */
 const RUN = 1.5, PIN = .8, FREE = 2.75, SHOWN = 2.42, SEQ = {go:[.10, .14, .42], ride:[.34, 1.50], h1:[.92, 1.52], deck:[1.28, 1.90], offer:[1.72, 2.32]};
